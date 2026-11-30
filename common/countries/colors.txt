@@ -1208,12 +1208,6 @@ HBC = {
 	color_ui = rgb { 94 17 14 }
 }
 
-
-EHA = {
-	color = rgb { 1 99 257 }
-	color_ui = rgb { 1 99 257 }
-}
-
 RUT = {
 	color = rgb { 10 67 199 }
 	color_ui = rgb { 10 68 199 }	
@@ -1243,6 +1237,10 @@ VAN = {
 KAZ = {
 	color = rgb { 150 -20 0 }
 	color_ui = rgb { 150 -20 0 }
+}
+EHA = {
+	color = rgb { 1 99 257 }
+	color_ui = rgb { 1 99 257 }
 }
 FFL = {
 	color = rgb { 31 42 223 } 
