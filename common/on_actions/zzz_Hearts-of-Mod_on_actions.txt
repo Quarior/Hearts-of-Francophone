@@ -6,18 +6,68 @@ on_actions = {
 				add_core_of = BLR
 			}
 		}
-	}
-	on_startup = {
 		# Si le kaz existe retire 100k de mp au russe pour les mettre chez le kaz (remise a niveaux car le russe lui pique 100k de mp en début de game)
 		effect = {
 			if = {
-		 limit = { 
-			country_exists = KAZ 
-			KAZ = {is_ai = no}
-					}
-			KAZ = {add_manpower = 100000}
-			SOV = {add_manpower = -100000}
+				limit = { 
+					country_exists = KAZ 
+					KAZ = {is_ai = no}
+				}
+				KAZ = { add_manpower = 100000 }
+				SOV = { add_manpower = -100000 }
+			}
 		}
+		# Force pays de l'Axe de rester dans l'Axe si historique
+		effect = {
+			if = {
+				limit = {
+					is_historical_focus_on = yes
+				}
+				every_country = {
+					limit = {
+						is_ally_with = GER
+					}
+					set_country_flag = force_ally_GER
+					add_ai_strategy = {
+						type = alliance
+						id = GER
+						value = 1000
+					}
+					add_ai_strategy = {
+						type = befriend
+						id = GER		
+						value = 500
+					}
+				}
+			}
+		}
+	}
+	on_daily = {
+		# Retire les effets si plus allié de GER
+		effect = {
+			every_possible_country = {
+				limit = {
+					has_country_flag = force_ally_GER
+					OR = {
+						has_capitulated = yes
+						exists = no
+						NOT = {
+							is_ally_with = GER
+						}
+					}
+				}
+				clr_country_flag = force_ally_GER
+				add_ai_strategy = {
+					type = alliance
+					id = GER
+					value = -1000
+				}
+				add_ai_strategy = {
+					type = befriend
+					id = GER		
+					value = -500
+				}
+			}
 		}
 	}
 	#ROOT: New controller; FROM: Old controller; FROM.FROM: State
