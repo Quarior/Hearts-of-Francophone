@@ -134,6 +134,25 @@ on_actions = {
 		}
 	}
 	on_weekly = {
+		# Retire core FFL si n'existe plus
+		effect = {
+			if = {
+				limit = {
+					FFL = {
+						exists = no
+						any_state = {
+							is_core_of = PREV
+						}
+					}
+				}
+				FFL = {
+					every_core_state = {
+						remove_core_of = PREV
+						add_core_of = FRA
+					}
+				}
+			}
+		}
 		# Si un pays qui possède aucun état mais contrôle un état, le faire disparaître
 		effect = {
 			every_state = {
