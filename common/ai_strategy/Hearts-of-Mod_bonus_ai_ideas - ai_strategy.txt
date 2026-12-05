@@ -1,3 +1,115 @@
+# AI strategies activated according to the country bonus idea.
+# These strategies only influence AI behavior; the country ideas handle the bonuses.
+
+# Bonus & IA - Armée de l'Air
+hom_bonus_ia_armee_de_lair-air_production = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_armee_de_lair
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = build_army
+		id = air
+		value = 100
+	}
+}
+
+hom_bonus_ia_armee_de_lair-air_research = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_armee_de_lair
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research
+		id = air_doctrine
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = aircraft
+		value = 100
+	}
+}
+
+# Bonus & IA - Blindée
+hom_bonus_ia_blindee-armored_production = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_blindee
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 100
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = armor
+		value = 50
+	}
+}
+
+hom_bonus_ia_blindee-armored_research = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_blindee
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research
+		id = armor
+		value = 100
+	}
+}
+
+# Bonus & IA - Économique
+hom_bonus_ia_economique-industry_production = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_economique
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = build_buildings
+		id = industrial_complex
+		value = 100
+	}
+	ai_strategy = {
+		type = build_buildings
+		id = infrastructure
+		value = 25
+	}
+}
+
+hom_bonus_ia_economique-industry_research = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_economique
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research
+		id = industry
+		value = 100
+	}
+}
+
+# Bonus & IA - Massmob
 hom_bonus_ia_massmob-unit_production = {
 	allowed = {
 		always = yes
@@ -45,5 +157,122 @@ hom_bonus_ia_massmob-force_build_armies = {
 	ai_strategy = {
 		type = force_build_armies
 		value = 50
+	}
+}
+
+# Bonus & IA - Prototype
+hom_bonus_ia_prototype-research = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_prototype
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research
+		id = industry
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = electronics
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = infantry
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = armor
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = aircraft
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = naval
+		value = 100
+	}
+}
+
+hom_bonus_ia_prototype-production = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_prototype
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 25
+	}
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 25
+	}
+	ai_strategy = {
+		type = build_army
+		id = air
+		value = 25
+	}
+	ai_strategy = {
+		type = build_army
+		id = navy
+		value = 25
+	}
+}
+
+# Bonus & IA - Naval
+hom_bonus_ia_naval-naval_production = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_naval
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = build_navy
+		id = screen
+		value = 100
+	}
+	ai_strategy = {
+		type = build_navy
+		id = capital
+		value = 75
+	}
+	ai_strategy = {
+		type = build_navy
+		id = submarine
+		value = 50
+	}
+}
+
+hom_bonus_ia_naval-naval_research = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_naval
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = research
+		id = naval
+		value = 100
+	}
+	ai_strategy = {
+		type = research
+		id = naval_doctrine
+		value = 100
 	}
 }
