@@ -1,0 +1,49 @@
+hom_bonus_ia_massmob-unit_production = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_massmob
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 25
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = infantry
+		value = 50
+	}
+}
+
+hom_bonus_ia_massmob-spawn_divisions = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_massmob
+		has_manpower > 10000
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = ai_wanted_divisions_factor
+		value = 250
+	}
+}
+
+hom_bonus_ia_massmob-force_build_armies = {
+	allowed = {
+		always = yes
+	}
+	enable = {
+		has_idea = hom_bonus_ia_massmob
+		num_divisions < 50
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = {
+		type = force_build_armies
+		value = 50
+	}
+}
