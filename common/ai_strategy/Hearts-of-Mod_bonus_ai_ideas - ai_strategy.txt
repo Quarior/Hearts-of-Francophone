@@ -1,5 +1,5 @@
 # AI strategies activated according to the country bonus idea.
-# These strategies only influence AI behavior; the country ideas handle the bonuses.
+# The national ideas grant the bonuses; these strategies guide the AI's choices.
 
 # Bonus & IA - Armée de l'Air
 hom_bonus_ia_armee_de_lair-air_production = {
@@ -11,29 +11,43 @@ hom_bonus_ia_armee_de_lair-air_production = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
-		type = build_army
-		id = air
-		value = 100
-	}
-}
-
-hom_bonus_ia_armee_de_lair-air_research = {
-	allowed = {
-		always = yes
-	}
-	enable = {
-		has_idea = hom_bonus_ia_armee_de_lair
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = research
-		id = air_doctrine
+		type = air_factory_balance
 		value = 100
 	}
 	ai_strategy = {
-		type = research
-		id = aircraft
-		value = 100
+		type = unit_ratio
+		id = fighter
+		value = 60
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = cas
+		value = 25
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = tactical_bomber
+		value = 10
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = strategic_bomber
+		value = 5
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = naval_bomber
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = fighter
+		value = 40
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = cas
+		value = 25
 	}
 }
 
@@ -49,27 +63,17 @@ hom_bonus_ia_blindee-armored_production = {
 	ai_strategy = {
 		type = build_army
 		id = armor
-		value = 100
+		value = 15
 	}
 	ai_strategy = {
 		type = role_ratio
 		id = armor
 		value = 50
 	}
-}
-
-hom_bonus_ia_blindee-armored_research = {
-	allowed = {
-		always = yes
-	}
-	enable = {
-		has_idea = hom_bonus_ia_blindee
-	}
-	abort_when_not_enabled = yes
 	ai_strategy = {
-		type = research
+		type = equipment_production_factor
 		id = armor
-		value = 100
+		value = 75
 	}
 }
 
@@ -83,28 +87,12 @@ hom_bonus_ia_economique-industry_production = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
-		type = build_buildings
-		id = industrial_complex
-		value = 100
+		type = added_military_to_civilian_factory_ratio
+		value = 50
 	}
 	ai_strategy = {
-		type = build_buildings
-		id = infrastructure
-		value = 25
-	}
-}
-
-hom_bonus_ia_economique-industry_research = {
-	allowed = {
-		always = yes
-	}
-	enable = {
-		has_idea = hom_bonus_ia_economique
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = research
-		id = industry
+		type = build_building
+		id = arms_factory
 		value = 100
 	}
 }
@@ -125,6 +113,11 @@ hom_bonus_ia_massmob-unit_production = {
 	}
 	ai_strategy = {
 		type = role_ratio
+		id = infantry
+		value = 50
+	}
+	ai_strategy = {
+		type = equipment_production_factor
 		id = infantry
 		value = 50
 	}
@@ -161,7 +154,7 @@ hom_bonus_ia_massmob-force_build_armies = {
 }
 
 # Bonus & IA - Prototype
-hom_bonus_ia_prototype-research = {
+hom_bonus_ia_prototype-balanced_production = {
 	allowed = {
 		always = yes
 	}
@@ -170,63 +163,46 @@ hom_bonus_ia_prototype-research = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
-		type = research
-		id = industry
-		value = 100
-	}
-	ai_strategy = {
-		type = research
-		id = electronics
-		value = 100
-	}
-	ai_strategy = {
-		type = research
+		type = role_ratio
 		id = infantry
-		value = 100
+		value = 30
 	}
 	ai_strategy = {
-		type = research
+		type = role_ratio
 		id = armor
-		value = 100
+		value = 20
 	}
 	ai_strategy = {
-		type = research
-		id = aircraft
-		value = 100
-	}
-	ai_strategy = {
-		type = research
-		id = naval
-		value = 100
-	}
-}
-
-hom_bonus_ia_prototype-production = {
-	allowed = {
-		always = yes
-	}
-	enable = {
-		has_idea = hom_bonus_ia_prototype
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = build_army
+		type = equipment_production_factor
 		id = infantry
 		value = 25
 	}
 	ai_strategy = {
-		type = build_army
+		type = equipment_production_factor
+		id = artillery
+		value = 25
+	}
+	ai_strategy = {
+		type = equipment_production_factor
 		id = armor
 		value = 25
 	}
 	ai_strategy = {
-		type = build_army
-		id = air
+		type = equipment_production_factor
+		id = fighter
 		value = 25
 	}
 	ai_strategy = {
-		type = build_army
-		id = navy
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 15
+	}
+	ai_strategy = {
+		type = air_factory_balance
+		value = 25
+	}
+	ai_strategy = {
+		type = dockyard_to_military_factory_ratio
 		value = 25
 	}
 }
@@ -241,38 +217,32 @@ hom_bonus_ia_naval-naval_production = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
-		type = build_navy
-		id = screen
-		value = 100
-	}
-	ai_strategy = {
-		type = build_navy
-		id = capital
+		type = dockyard_to_military_factory_ratio
 		value = 75
 	}
 	ai_strategy = {
-		type = build_navy
+		type = unit_ratio
+		id = capital_ship
+		value = 30
+	}
+	ai_strategy = {
+		type = unit_ratio
+		id = screen_ship
+		value = 75
+	}
+	ai_strategy = {
+		type = unit_ratio
 		id = submarine
-		value = 50
-	}
-}
-
-hom_bonus_ia_naval-naval_research = {
-	allowed = {
-		always = yes
-	}
-	enable = {
-		has_idea = hom_bonus_ia_naval
-	}
-	abort_when_not_enabled = yes
-	ai_strategy = {
-		type = research
-		id = naval
-		value = 100
+		value = 20
 	}
 	ai_strategy = {
-		type = research
-		id = naval_doctrine
-		value = 100
+		type = unit_ratio
+		id = carrier
+		value = 15
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = naval_bomber
+		value = 25
 	}
 }
