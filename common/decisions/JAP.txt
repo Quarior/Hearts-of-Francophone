@@ -5814,6 +5814,7 @@ JAP_kwantung_army_decisions = {
 				}
 				else = {
 					set_temp_variable = { dest_owner = ROOT }
+				transfer_state_to_conditionnel_owner  = yes
 				}
 				add_compliance_70_conditionnel_owner = yes
 				add_claim_by = var:dest_owner
@@ -5928,6 +5929,7 @@ JAP_kwantung_army_decisions = {
 				else = {
 					set_temp_variable = { dest_owner = ROOT }
 				}
+				transfer_state_to_conditionnel_owner  = yes
 				add_compliance_70_conditionnel_owner = yes
 				add_claim_by = var:dest_owner
 			}
@@ -6017,6 +6019,7 @@ JAP_kwantung_army_decisions = {
 				else = {
 					set_temp_variable = { dest_owner = ROOT }
 				}
+				transfer_state_to_conditionnel_owner  = yes
 				add_compliance_70_conditionnel_owner = yes
 				add_claim_by = var:dest_owner
 			}
