@@ -339,7 +339,7 @@ hom_bonus_ia_armee_de_lair-research_legacy = {
 	}
 	ai_strategy = {
 		type = research_weight_factor
-		id = nav_bomber3
+		id = naval_bomber3
 		value = 100
 	}
 	ai_strategy = {
