@@ -12,33 +12,64 @@ hom_bonus_ia_armee_de_lair-air_production = {
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = air_factory_balance
-		value = 100
+		value = 50
+	}
+	
+	ai_strategy = {
+		type = build_airplane
+		id = fighter
+		value = 60
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = fighter
 		value = 60
 	}
+
+	ai_strategy = {
+		type = build_airplane
+		id = cas
+		value = 25
+	}
 	ai_strategy = {
 		type = unit_ratio
 		id = cas
 		value = 25
+	}
+
+	ai_strategy = {
+		type = build_airplane
+		id = tactical_bomber
+		value = 10
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = tactical_bomber
 		value = 10
 	}
+
+	ai_strategy = {
+		type = build_airplane
+		id = strategic_bomber
+		value = 5
+	}
 	ai_strategy = {
 		type = unit_ratio
 		id = strategic_bomber
 		value = 5
+	}
+
+	ai_strategy = {
+		type = build_airplane
+		id = naval_bomber
+		value = 10
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = naval_bomber
 		value = 10
 	}
+
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
@@ -63,17 +94,33 @@ hom_bonus_ia_blindee-armored_production = {
 	ai_strategy = {
 		type = build_army
 		id = armor
-		value = 15
+		value = 30
 	}
 	ai_strategy = {
 		type = role_ratio
 		id = armor
-		value = 50
+		value = 30
 	}
 	ai_strategy = {
 		type = equipment_production_factor
 		id = armor
-		value = 75
+		value = 30
+	}
+	
+	ai_strategy = {
+		type = build_army
+		id = motorized
+		value = 20
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = motorized
+		value = 20
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = motorized
+		value = 20
 	}
 }
 
@@ -115,7 +162,7 @@ hom_bonus_ia_massmob-unit_production = {
 	ai_strategy = {
 		type = build_army
 		id = infantry
-		value = 25
+		value = 50
 	}
 	ai_strategy = {
 		type = role_ratio
@@ -169,9 +216,41 @@ hom_bonus_ia_prototype-balanced_production = {
 	}
 	abort_when_not_enabled = yes
 	ai_strategy = {
+		type = build_army
+		id = infantry
+		value = 10
+	}
+	ai_strategy = {
 		type = role_ratio
 		id = infantry
-		value = 30
+		value = 10
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = infantry
+		value = 10
+	}
+	
+	ai_strategy = {
+		type = build_army
+		id = artillery
+		value = 20
+	}
+	ai_strategy = {
+		type = role_ratio
+		id = artillery
+		value = 20
+	}
+	ai_strategy = {
+		type = equipment_production_factor
+		id = artillery
+		value = 20
+	}
+	
+	ai_strategy = {
+		type = build_army
+		id = armor
+		value = 20
 	}
 	ai_strategy = {
 		type = role_ratio
@@ -180,19 +259,10 @@ hom_bonus_ia_prototype-balanced_production = {
 	}
 	ai_strategy = {
 		type = equipment_production_factor
-		id = infantry
-		value = 25
-	}
-	ai_strategy = {
-		type = equipment_production_factor
-		id = artillery
-		value = 25
-	}
-	ai_strategy = {
-		type = equipment_production_factor
 		id = armor
-		value = 25
+		value = 20
 	}
+	
 	ai_strategy = {
 		type = equipment_production_factor
 		id = fighter
@@ -224,28 +294,53 @@ hom_bonus_ia_naval-naval_production = {
 	abort_when_not_enabled = yes
 	ai_strategy = {
 		type = dockyard_to_military_factory_ratio
-		value = 75
+		value = 50
+	}
+	
+	ai_strategy = {
+		type = build_ship
+		id = capital_ship
+		value = 30
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = capital_ship
 		value = 30
 	}
+	
+	ai_strategy = {
+		type = build_ship
+		id = screen_ship
+		value = 75
+	}
 	ai_strategy = {
 		type = unit_ratio
 		id = screen_ship
 		value = 75
+	}
+	
+	ai_strategy = {
+		type = build_ship
+		id = submarine
+		value = 20
 	}
 	ai_strategy = {
 		type = unit_ratio
 		id = submarine
 		value = 20
 	}
+	
+	ai_strategy = {
+		type = build_ship
+		id = carrier
+		value = 15
+	}
 	ai_strategy = {
 		type = unit_ratio
 		id = carrier
 		value = 15
 	}
+	
 	ai_strategy = {
 		type = equipment_production_factor
 		id = naval_bomber
