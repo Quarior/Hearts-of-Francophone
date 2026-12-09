@@ -197,11 +197,11 @@ on_actions = {
 			if = {
 				limit = {
 					NOT = {
-						has_dynamic_modifier = HOFR_buff_des_grandes_cellules
+						has_dynamic_modifier = HOFR_buff_des_sorties_aeriennes
 					}
 				}
 				add_dynamic_modifier = {
-					modifier = HOFR_buff_des_grandes_cellules
+					modifier = HOFR_buff_des_sorties_aeriennes
 				}
 			}
 		}
