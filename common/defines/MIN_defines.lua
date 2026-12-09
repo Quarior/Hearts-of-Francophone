@@ -194,4 +194,6 @@
 	NDefines_Graphics.NGraphics.DRAW_SHADOWS_FADE_LENGTH = 0
 	NDefines_Graphics.NGraphics.DRAW_FOW_CUTOFF = 0
 	NDefines_Graphics.NGraphics.DRAW_FOW_FADE_LENGTH = 0
-
+	NDefines.NCountry.FUEL_CAPACITY_DEFAULT = 50000
+	NDefines.NCountry.FUEL_CAPACITY_PER_FUEL_SILO = 300000
+	NDefines.NAir.AIR_SUPPLY_CONVERSION_SCALE = 0.05

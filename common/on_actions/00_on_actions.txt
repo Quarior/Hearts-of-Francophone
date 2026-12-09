@@ -198,6 +198,23 @@ on_actions = {
 				}
 			}
 		}
+		
+		effect = {
+            every_country = {
+                add_dynamic_modifier = {
+                    modifier = HOFR_buff_des_conversions
+                }
+				
+				add_dynamic_modifier = {
+                    modifier = HOFR_buff_des_grandes_cellules
+                }
+				
+				add_dynamic_modifier = {
+                    modifier = HOFR_buff_des_sorties_aeriennes
+                }
+				
+            }
+        }
 
 	}
 	# country
