@@ -22,8 +22,6 @@ MCSAF_cat_eco = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -56,8 +54,6 @@ MCSAF_cat_eco = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -90,8 +86,6 @@ MCSAF_cat_eco = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -124,8 +118,6 @@ MCSAF_cat_eco = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -158,8 +150,6 @@ MCSAF_cat_eco = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -192,8 +182,6 @@ MCSAF_cat_eco = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -432,8 +420,6 @@ MCSAF_cat_action = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -534,8 +520,6 @@ MCSAF_cat_action = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -568,8 +552,6 @@ MCSAF_cat_guerre = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -602,8 +584,6 @@ MCSAF_cat_guerre = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -635,8 +615,6 @@ MCSAF_cat_guerre = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -669,8 +647,6 @@ MCSAF_cat_guerre = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
@@ -703,8 +679,6 @@ MCSAF_cat_guerre = {
 			base = 1
 		}
 
-		complete_effect = {
-		}
 
 		days_remove = 15
 
