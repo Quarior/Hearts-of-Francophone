@@ -151,7 +151,68 @@ ideas = {
 				war_support_weekly = 0.0025
 			}
 		}
-	}
+	
+
+		# Priorite "Respecter la Democratie des Caraibes" : +10% de production des usines
+		CUB_aide_porto_rico_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.1
+			}
+		}
+	
+
+
+		# Evenement Curacao, option a : -15% de biens de consommation (1 an) pour Cuba
+		CUB_sanction_compensation_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = 0.15
+			}
+		}
+
+		# Evenement Curacao, option a : bonus pour les Pays-Bas (1 an)
+		CUB_compensation_recue_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+	
+}
 
 	# Esprits nationaux caches : actifs, mais absents de la liste des esprits
 	hidden_ideas = {

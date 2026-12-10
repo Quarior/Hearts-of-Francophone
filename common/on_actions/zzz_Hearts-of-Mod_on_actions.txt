@@ -80,7 +80,18 @@ on_actions = {
 				}
 			}
 		}
-	}
+	
+
+		effect = {
+			if = {
+				limit = { country_exists = CUB }
+				CUB = {
+					recruit_character = CUB_liisa_sevrodona
+				}
+			}
+		}
+	
+}
 	on_daily = {
 		# Retire les effets si plus allié de GER
 		effect = {
