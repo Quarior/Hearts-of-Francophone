@@ -1,7 +1,7 @@
 HOFR_buff_des_conversions = { #State Modifer
 	enable = { always = yes }
 
-	icon = GFX_modifiers_generic_defense
+	#icon = GFX_modifiers_generic_defense
     conversion_cost_civ_to_mil_factor = -0.30
 conversion_cost_mil_to_civ_factor = -0.30
 }
@@ -9,7 +9,7 @@ conversion_cost_mil_to_civ_factor = -0.30
 HOFR_buff_des_grandes_cellules = { #State Modifer
 	enable = { always = yes }
 
-	icon = GFX_modifiers_generic_defense
+	#icon = GFX_modifiers_generic_defense
     air_attack_factor = 0.05
     air_defence_factor = 0.05
     air_range_factor = 0.05
@@ -18,6 +18,6 @@ HOFR_buff_des_grandes_cellules = { #State Modifer
 HOFR_buff_des_sorties_aeriennes = { #State Modifer
 	enable = { always = yes }
 
-	icon = GFX_modifiers_generic_defense
+	#icon = GFX_modifiers_generic_defense
     sortie_efficiency = 0.15
 }
