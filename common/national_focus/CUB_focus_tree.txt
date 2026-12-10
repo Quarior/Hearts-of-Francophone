@@ -1,0 +1,831 @@
+focus_tree = {
+	id = CUB_focus_tree
+
+	# Cet arbre remplace l'arbre generique uniquement pour Cuba
+	country = {
+		factor = 0
+		modifier = {
+			add = 20
+			tag = CUB
+		}
+	}
+
+	default = no
+	reset_on_civilwar = no
+
+	initial_show_position = {
+		focus = CUB_preserver_democratie
+	}
+
+	########################################
+	# BRANCHE POLITIQUE (centre de l'arbre)
+	########################################
+
+	# 1 - Preserver la Democratie Cubaine
+	focus = {
+		id = CUB_preserver_democratie
+		icon = GFX_goal_support_democracy
+		x = 15
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_political_power = 50
+			add_timed_idea = {
+				idea = CUB_preserver_democratie_idee
+				days = 365
+			}
+		}
+	}
+
+	# 2 - Promettre d'accelerer la transition du President Barnet
+	focus = {
+		id = CUB_promesse_transition_barnet
+		icon = GFX_goal_generic_political_pressure
+		prerequisite = { focus = CUB_preserver_democratie }
+		x = 15
+		y = 1
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 25
+		}
+	}
+
+	# 3 - Lancer la campagne presidentielle
+	focus = {
+		id = CUB_lancer_campagne
+		icon = GFX_goal_generic_propaganda
+		prerequisite = { focus = CUB_promesse_transition_barnet }
+		x = 15
+		y = 2
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 10
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = CUB_campagne_presidentielle_idee
+				days = 90
+			}
+		}
+	}
+
+	# 4a - Promettre l'unite du pays (choix exclusif)
+	focus = {
+		id = CUB_promesse_unite
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = CUB_lancer_campagne }
+		mutually_exclusive = { focus = CUB_promesse_evolution }
+		x = 14
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_stability = 0.1
+			# Evenement "secret" : le joueur n'est pas prevenu
+			hidden_effect = {
+				country_event = {
+					id = CUB_fraude.1
+					days = 15
+				}
+			}
+		}
+	}
+
+	# 4b - Promettre l'evolution du pays (choix exclusif)
+	focus = {
+		id = CUB_promesse_evolution
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = CUB_lancer_campagne }
+		mutually_exclusive = { focus = CUB_promesse_unite }
+		x = 16
+		y = 3
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_political_power = 150
+			# Evenement "secret" : le joueur n'est pas prevenu
+			hidden_effect = {
+				country_event = {
+					id = CUB_fraude.1
+					days = 15
+				}
+			}
+		}
+	}
+
+	# 5 - La victoire electorale : double choix (A ou B)
+	# Accessibles uniquement si l'accusation de fraude a ete traitee
+	# ET si les elections n'ont pas ete reportees (esprit national actif 120 jours)
+
+	# 5a - Promettre l'industrialisation
+	focus = {
+		id = CUB_promesse_industrialisation
+		icon = GFX_goal_generic_construct_civ_factory
+		# Un seul des deux choix de la priorite 4 suffit (OR)
+		prerequisite = { focus = CUB_promesse_unite focus = CUB_promesse_evolution }
+		mutually_exclusive = { focus = CUB_promesse_production }
+		x = 14
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_country_flag = CUB_fraude_resolue
+			NOT = { has_idea = CUB_elections_reportees_idee }
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_ideas = CUB_industrialisation_idee
+			set_country_flag = CUB_victoire_choix_a
+		}
+	}
+
+	# 5b - Promettre la production
+	focus = {
+		id = CUB_promesse_production
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = CUB_promesse_unite focus = CUB_promesse_evolution }
+		mutually_exclusive = { focus = CUB_promesse_industrialisation }
+		x = 16
+		y = 4
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		available = {
+			has_country_flag = CUB_fraude_resolue
+			NOT = { has_idea = CUB_elections_reportees_idee }
+		}
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_ideas = CUB_production_idee
+			set_country_flag = CUB_victoire_choix_b
+		}
+	}
+
+	# 6 - Triple choix (un seul)
+
+	# 6a - Cooperer avec les candidats communistes
+	focus = {
+		id = CUB_cooperer_communistes
+		icon = GFX_goal_support_communism
+		# Un seul des deux choix de la priorite 5 suffit (OR)
+		prerequisite = { focus = CUB_promesse_industrialisation focus = CUB_promesse_production }
+		mutually_exclusive = { focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		x = 13
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_ideas = CUB_cooperation_communistes_idee
+			# Evenement "secret" apres 10 jours
+			hidden_effect = {
+				country_event = {
+					id = CUB_extremisation.1
+					days = 10
+				}
+			}
+		}
+	}
+
+	# 6b - Alliance avec le centre monarchique
+	focus = {
+		id = CUB_alliance_centre_monarchique
+		icon = GFX_goal_generic_neutrality_focus
+		# Un seul des deux choix de la priorite 5 suffit (OR)
+		prerequisite = { focus = CUB_promesse_industrialisation focus = CUB_promesse_production }
+		mutually_exclusive = { focus = CUB_cooperer_communistes focus = CUB_entente_milices_fascistes }
+		x = 15
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = CUB_alliance_centre_monarchique_idee
+				days = 250
+			}
+			# Evenement "secret" apres 10 jours
+			hidden_effect = {
+				country_event = {
+					id = CUB_extremisation.2
+					days = 10
+				}
+			}
+		}
+	}
+
+	# 6c - Entente avec les milices fascistes
+	focus = {
+		id = CUB_entente_milices_fascistes
+		icon = GFX_goal_support_fascism
+		# Un seul des deux choix de la priorite 5 suffit (OR)
+		prerequisite = { focus = CUB_promesse_industrialisation focus = CUB_promesse_production }
+		mutually_exclusive = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique }
+		x = 17
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			add_timed_idea = {
+				idea = CUB_entente_milices_idee
+				days = 250
+			}
+			# Evenement "secret" apres 10 jours
+			hidden_effect = {
+				country_event = {
+					id = CUB_extremisation.3
+					days = 10
+				}
+			}
+		}
+	}
+
+	# 7 - Resultat des elections (un seul) : un nouveau dirigeant prend la tete du pays
+
+	# 7a - Victoire de la Gauche
+	focus = {
+		id = CUB_victoire_gauche
+		icon = GFX_goal_support_communism
+		# Un seul des trois choix de la priorite 6 suffit (OR)
+		prerequisite = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		mutually_exclusive = { focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 13
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			recruit_character = CUB_lucia_caminos
+			promote_character = CUB_lucia_caminos
+		}
+	}
+
+	# 7b - Victoire du Centre
+	focus = {
+		id = CUB_victoire_centre
+		icon = GFX_goal_support_democracy
+		# Un seul des trois choix de la priorite 6 suffit (OR)
+		prerequisite = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		mutually_exclusive = { focus = CUB_victoire_gauche focus = CUB_victoire_droite }
+		x = 15
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			recruit_character = CUB_andy_garcia
+			promote_character = CUB_andy_garcia
+		}
+	}
+
+	# 7c - Victoire de la Droite
+	focus = {
+		id = CUB_victoire_droite
+		icon = GFX_goal_generic_national_unity
+		# Un seul des trois choix de la priorite 6 suffit (OR)
+		prerequisite = { focus = CUB_cooperer_communistes focus = CUB_alliance_centre_monarchique focus = CUB_entente_milices_fascistes }
+		mutually_exclusive = { focus = CUB_victoire_gauche focus = CUB_victoire_centre }
+		x = 17
+		y = 6
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 5
+		}
+
+		completion_reward = {
+			recruit_character = CUB_barry_seal
+			promote_character = CUB_barry_seal
+		}
+	}
+
+	# 8 - Expansion dans les Caraibes (cumulables, au moins une victoire requise)
+
+	focus = {
+		id = CUB_raid_bahamas_nord
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 10
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			690 = {
+				transfer_state_to = CUB
+				# Petite ile : on change la categorie pour permettre des usines
+				set_state_category = rural
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_raid.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_raid_bahamas_sud
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 12
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			693 = {
+				transfer_state_to = CUB
+				# Petite ile : on change la categorie pour permettre des usines
+				set_state_category = rural
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_raid.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_raid_jamaique
+		icon = GFX_goal_generic_amphibious_assault
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 14
+		y = 8
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			689 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_raid.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_envahir_curacao
+		icon = GFX_goal_generic_oil_refinery
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 16
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			695 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_curacao.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_intervenir_haiti
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 18
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			318 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_cartels.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_intervenir_dominicaine
+		icon = GFX_goal_generic_special_forces
+		prerequisite = { focus = CUB_victoire_gauche focus = CUB_victoire_centre focus = CUB_victoire_droite }
+		x = 20
+		y = 8
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			319 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 1
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_cartels.1
+					days = 3
+				}
+			}
+		}
+	}
+
+	# 9 - Rejoindre les Allies (il faut avoir fait les 6 expansions : un bloc prerequisite par priorite = ET)
+	focus = {
+		id = CUB_rejoindre_allies
+		icon = GFX_goal_generic_allies_build_infantry
+		prerequisite = { focus = CUB_raid_bahamas_nord }
+		prerequisite = { focus = CUB_raid_bahamas_sud }
+		prerequisite = { focus = CUB_raid_jamaique }
+		prerequisite = { focus = CUB_envahir_curacao }
+		prerequisite = { focus = CUB_intervenir_haiti }
+		prerequisite = { focus = CUB_intervenir_dominicaine }
+		x = 15
+		y = 10
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = ENG
+					ENG = { is_faction_leader = yes }
+				}
+				ENG = {
+					add_to_faction = CUB
+				}
+			}
+			else_if = {
+				limit = {
+					country_exists = ENG
+					ENG = { is_in_faction = no }
+				}
+				ENG = {
+					create_faction_from_template = faction_template_allies
+					add_to_faction = CUB
+				}
+			}
+		}
+	}
+
+	# 10 - Porto Rico devient un etat fantoche democratique de Cuba (apres "Rejoindre les Allies")
+	focus = {
+		id = CUB_assurer_democratie_porto_rico
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CUB_rejoindre_allies }
+		x = 17
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			# Si Porto Rico n'existe pas encore : Cuba prend l'etat puis le libere en fantoche
+			if = {
+				limit = {
+					NOT = { country_exists = PUE }
+				}
+				686 = {
+					transfer_state_to = CUB
+				}
+				release_puppet = PUE
+			}
+			else_if = {
+				limit = {
+					country_exists = PUE
+				}
+				puppet = PUE
+			}
+			686 = {
+				add_extra_state_shared_building_slots = 10
+				add_building_construction = {
+					type = industrial_complex
+					level = 5
+					instant_build = yes
+				}
+				add_building_construction = {
+					type = arms_factory
+					level = 5
+					instant_build = yes
+				}
+			}
+			PUE = {
+				recruit_character = CUB_le_poto_rico
+				promote_character = CUB_le_poto_rico
+			}
+			hidden_effect = {
+				country_event = {
+					id = CUB_porto.1
+					days = 7
+				}
+			}
+		}
+	}
+
+	# 11 - Bermudes puis Trinite (a gauche de "Rejoindre les Allies")
+
+	focus = {
+		id = CUB_assurer_bermudes
+		icon = GFX_goal_generic_occupy_states_coastal
+		prerequisite = { focus = CUB_rejoindre_allies }
+		x = 13
+		y = 12
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			696 = {
+				transfer_state_to = CUB
+				# Petite ile : on change la categorie pour permettre des usines
+				set_state_category = rural
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_negocier_trinite
+		icon = GFX_goal_generic_production
+		prerequisite = { focus = CUB_assurer_bermudes }
+		x = 13
+		y = 13
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			691 = {
+				transfer_state_to = CUB
+				add_core_of = CUB
+				add_extra_state_shared_building_slots = 5
+			}
+		}
+	}
+
+	# 12 - Porto Rico recoit les Antilles, l'Ile du vent et l'Ile sous le vent (sous "Assurer la democratie de Porto Rico")
+	focus = {
+		id = CUB_droits_porto_rico
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CUB_assurer_democratie_porto_rico }
+		x = 17
+		y = 13
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = PUE
+				}
+				694 = {
+					transfer_state_to = PUE
+					add_core_of = PUE
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				692 = {
+					transfer_state_to = PUE
+					# Petite ile : on change la categorie pour permettre des usines
+					set_state_category = rural
+					add_core_of = PUE
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				308 = {
+					transfer_state_to = PUE
+					# Petite ile : on change la categorie pour permettre des usines
+					set_state_category = rural
+					add_core_of = PUE
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+				686 = {
+					add_extra_state_shared_building_slots = 6
+					add_building_construction = {
+						type = industrial_complex
+						level = 3
+						instant_build = yes
+					}
+					add_building_construction = {
+						type = arms_factory
+						level = 3
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	# 13 - Choix final : respecter la democratie des Caraibes OU former l'Union des Caraibes
+	# (il faut avoir fait Trinite ET les droits de Porto Rico : deux blocs prerequisite = ET)
+	focus = {
+		id = CUB_respecter_democratie_caraibes
+		icon = GFX_goal_support_democracy
+		prerequisite = { focus = CUB_negocier_trinite }
+		prerequisite = { focus = CUB_droits_porto_rico }
+		mutually_exclusive = { focus = CUB_union_caraibes_focus }
+		x = 14
+		y = 15
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			add_ideas = CUB_aide_porto_rico_idee
+			if = {
+				limit = {
+					country_exists = PUE
+				}
+				PUE = {
+					add_manpower = 200000
+					add_research_slot = 2
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = CUB_union_caraibes_focus
+		icon = GFX_goal_generic_national_unity
+		prerequisite = { focus = CUB_negocier_trinite }
+		prerequisite = { focus = CUB_droits_porto_rico }
+		mutually_exclusive = { focus = CUB_respecter_democratie_caraibes }
+		x = 16
+		y = 15
+		cost = 10
+		search_filters = { FOCUS_FILTER_POLITICAL }
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		completion_reward = {
+			if = {
+				limit = {
+					country_exists = PUE
+				}
+				# Les regions de Porto Rico deviennent aussi des regions nationales de Cuba
+				PUE = {
+					every_owned_state = {
+						add_core_of = CUB
+					}
+				}
+				annex_country = {
+					target = PUE
+					transfer_troops = yes
+				}
+			}
+			add_stability = -0.2
+			add_war_support = -0.1
+		}
+	}
+}

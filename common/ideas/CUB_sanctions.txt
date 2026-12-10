@@ -1,0 +1,42 @@
+ideas = {
+	country = {
+
+		# Evenement Curacao, option a : -15% de biens de consommation (1 an) pour Cuba
+		CUB_sanction_compensation_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = 0.15
+			}
+		}
+
+		# Evenement Curacao, option a : bonus pour les Pays-Bas (1 an)
+		CUB_compensation_recue_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+	}
+}

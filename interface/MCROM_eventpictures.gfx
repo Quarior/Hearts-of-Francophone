@@ -1,0 +1,42 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom1"
+		texturefile = "gfx/event_pictures/MCROM_rom1.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom2"
+		texturefile = "gfx/event_pictures/MCROM_rom2.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom3"
+		texturefile = "gfx/event_pictures/MCROM_rom3.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom4"
+		texturefile = "gfx/event_pictures/MCROM_rom4.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom5"
+		texturefile = "gfx/event_pictures/MCROM_rom5.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom6"
+		texturefile = "gfx/event_pictures/MCROM_rom6.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom7"
+		texturefile = "gfx/event_pictures/MCROM_rom7.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom8"
+		texturefile = "gfx/event_pictures/MCROM_rom8.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom9"
+		texturefile = "gfx/event_pictures/MCROM_rom9.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCROM_rom10"
+		texturefile = "gfx/event_pictures/MCROM_rom10.dds"
+	}
+}

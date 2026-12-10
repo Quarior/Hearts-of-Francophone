@@ -1,0 +1,38 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug1"
+		texturefile = "gfx/event_pictures/MCYUG_yug1.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug2"
+		texturefile = "gfx/event_pictures/MCYUG_yug2.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug3"
+		texturefile = "gfx/event_pictures/MCYUG_yug3.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug4"
+		texturefile = "gfx/event_pictures/MCYUG_yug4.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug5"
+		texturefile = "gfx/event_pictures/MCYUG_yug5.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug6"
+		texturefile = "gfx/event_pictures/MCYUG_yug6.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug7"
+		texturefile = "gfx/event_pictures/MCYUG_yug7.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug8"
+		texturefile = "gfx/event_pictures/MCYUG_yug8.dds"
+	}
+	spriteType = {
+		name = "GFX_report_event_MCYUG_yug9"
+		texturefile = "gfx/event_pictures/MCYUG_yug9.dds"
+	}
+}

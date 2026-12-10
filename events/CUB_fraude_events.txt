@@ -1,0 +1,38 @@
+add_namespace = CUB_fraude
+
+# LA VOZ DE LA HABANA - Accusation de fraude electorale
+country_event = {
+	id = CUB_fraude.1
+	title = CUB_fraude.1.t
+	desc = CUB_fraude.1.d
+	picture = GFX_report_event_CUB_fraude_manifestation
+
+	is_triggered_only = yes
+	fire_only_once = yes
+
+	# a) Maintenir les elections
+	option = {
+		name = CUB_fraude.1.a
+		add_stability = -0.3
+		set_country_flag = CUB_fraude_resolue
+		ai_chance = {
+			base = 1
+		}
+	}
+
+	# b) Reporter les elections
+	option = {
+		name = CUB_fraude.1.b
+		add_stability = 0.1
+		add_political_power = 150
+		set_country_flag = CUB_fraude_resolue
+		# Esprit national visible 120 jours : la victoire electorale est bloquee tant qu'il est actif
+		add_timed_idea = {
+			idea = CUB_elections_reportees_idee
+			days = 120
+		}
+		ai_chance = {
+			base = 1
+		}
+	}
+}

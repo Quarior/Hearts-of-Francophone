@@ -1,0 +1,210 @@
+ideas = {
+	country = {
+
+		# Focus 1 : +0.03% par jour de soutien a la democratie (365 jours)
+		CUB_preserver_democratie_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_democratic_drift_bonus
+
+			modifier = {
+				democratic_drift = 0.03
+			}
+		}
+
+		# Focus 3 : -25% de gain de poids politique (90 jours)
+		CUB_campagne_presidentielle_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_pp_unity_bonus
+
+			modifier = {
+				political_power_factor = -0.25
+			}
+		}
+
+		# Evenement fraude, choix b : rappel visible des 120 jours d'attente (aucun effet)
+		CUB_elections_reportees_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_democracy_banned
+
+			modifier = {
+			}
+		}
+
+		# Focus 5a : -10% de biens de consommation (permanent)
+		CUB_industrialisation_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_goods_red_bonus
+
+			modifier = {
+				consumer_goods_factor = -0.1
+			}
+		}
+
+		# Focus 5b : +5% de production des usines (permanent)
+		CUB_production_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_production_bonus
+
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		# Focus 6a : +3% de population recrutable (permanent)
+		CUB_cooperation_communistes_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_manpower_bonus
+
+			modifier = {
+				conscription_factor = 0.03
+			}
+		}
+
+		# Focus 6b : +0.01 de stabilite par semaine (250 jours)
+		CUB_alliance_centre_monarchique_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_political_support
+
+			modifier = {
+				stability_weekly = 0.0025
+			}
+		}
+
+		# Focus 6c : +0.01 de soutien a la guerre par semaine (250 jours)
+		CUB_entente_milices_idee = {
+			allowed = {
+				always = yes
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			picture = generic_morale_bonus
+
+			modifier = {
+				war_support_weekly = 0.0025
+			}
+		}
+	}
+
+	# Esprits nationaux caches : actifs, mais absents de la liste des esprits
+	hidden_ideas = {
+
+		# Evenement extremisation (apres 6a) : +0.05% par jour de soutien au communisme (200 jours)
+		CUB_extremisme_communiste_idee = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				communism_drift = 0.05
+			}
+		}
+
+		# Evenement extremisation (apres 6b) : +0.05% par jour de soutien a la monarchie = neutralite (200 jours)
+		CUB_extremisme_monarchiste_idee = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				neutrality_drift = 0.05
+			}
+		}
+
+		# Evenement extremisation (apres 6c) : +0.05% par jour de soutien au fascisme (200 jours)
+		CUB_extremisme_fasciste_idee = {
+			allowed = {
+				always = no
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+			removal_cost = -1
+
+			modifier = {
+				fascism_drift = 0.05
+			}
+		}
+	}
+}

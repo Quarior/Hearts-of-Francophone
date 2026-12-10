@@ -1,0 +1,16 @@
+characters={
+	CUB_le_poto_rico={
+		name="Le Poto Rico"
+		portraits={
+			civilian={
+				large="/gfx/leaders/CUB/CUB_le_poto_rico.dds"
+			}
+		}
+		country_leader={
+			ideology=conservatism
+			traits={ CUB_le_poto_rico_trait }
+			expire="1965.1.1.1"
+			id=-1
+		}
+	}
+}

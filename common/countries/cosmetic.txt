@@ -4,18 +4,38 @@ MAL_UK = {
 }
 
 RAJ_UK = {
-	color = rgb { 183 74 18 }
-	color_ui = rgb { 183 74 18 }
+	color = rgb { 170  10  10 }
+	color_ui = rgb { 200  10  10 }
 }
 
 RAJ_FREE = {
-	color = rgb { 183 74 18 }
-	color_ui = rgb { 183 74 18 }
+	color = rgb { 80  165  10 }
+	color_ui = rgb { 80  165  10 }
 }
 
 INS_HOL = {
-    color = rgb { 203 138 74 }
-    color_ui = rgb { 255 179 96 }
+    color = rgb { 176 90 70 }
+    color_ui = rgb { 176 90 70 }
+}
+
+INS_HOL_FLAG = {
+    color = rgb { 176 90 70 }
+    color_ui = rgb { 176 90 70 }
+}
+
+INS_UNION = {
+	color = rgb { 240  166  139 }
+	color_ui = rgb { 240  166  139 }
+}
+
+INS_REP_UNION = {
+    color = rgb { 176 24 35 }
+    color_ui = rgb { 176 24 35 }
+}
+
+INS_aslia = {
+	color = rgb { 101 163 145 }
+	color_ui = rgb { 101 163 145 }
 }
 
 HUN_EMPIRE = {
@@ -309,8 +329,8 @@ SPR_anarchist_spain = {
 	color_ui = rgb { 35 35 35 }
 }
 SPR_republican_spain = {
-	color = rgb { 200 100 31 }
-	color_ui = rgb { 200 100 31 }
+	color = rgb { 242 205 94 }
+	color_ui = rgb { 255 255 122 }
 }
 
 SPA_directory = {
@@ -379,8 +399,8 @@ SPR_anarchist_castille = {
 }
 
 SPR_republican_castille = {
-	color = rgb { 200 100 31 }
-	color_ui = rgb { 200 100 31 }
+	color = rgb { 242 205 94 }
+	color_ui = rgb { 255 255 122 }
 }
 
 KOP_kingdom_portugal = {
@@ -1197,8 +1217,8 @@ ARG_military_union_south_america = {
 }
 
 URG_german = {
-	color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 102 102 153 }
+	color_ui = rgb { 71 71 107 }
 }
 
 ARG_soviet_aligned_communism = {
@@ -1228,8 +1248,8 @@ PAR_anti_imperialism = {
 }
 
 URG_anti_imperialism = {
-	color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 255 255 0 }
+	color_ui = rgb { 255 255 0 }
 }
 
 PAR_greater_paraguay = {
@@ -1238,8 +1258,8 @@ PAR_greater_paraguay = {
 }
 
 URG_greater_uruguay = {
-color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 46 96 115 }
+	color_ui = rgb { 46 96 115  }
 }
 
 BRA_america_do_sul = {
@@ -1268,8 +1288,8 @@ CHL_amerindian_federation = {
 }
 
 URG_is_unaligned_URG_but_has_normal_URG_flag = {
-color = rgb { 0 0 0 }
-	color_ui = rgb { 0 0 0 }
+	color = rgb { 171  190  153 }
+	color_ui = rgb { 171  190  153 }
 }
 
 LGF_UNIFIED = {
@@ -1532,6 +1552,11 @@ BEL_european_union_leader = {
 	color_ui = rgb { 0 51 153 }
 }
 
+HND_UNIFIED = {
+	color = rgb { 204 102 0 }
+	color_ui = rgb { 128 64 0 }
+}
+
 JOR_emirate = {
 	color = rgb { 201 56 93 }
 	color_ui = rgb { 255 73 121 }
@@ -1600,6 +1625,11 @@ PER_viceroyalty_of_iran = {
 PER_viceroyalty_of_persia = {
 	color = rgb { 139 0 0 }
 	color_ui = rgb { 139 0 0 }
+}
+
+samanid_empire_tag = {
+	color = rgb { 0 165 114 }
+	color_ui = rgb { 0 165 114 }
 }
 
 european_union_leader = {
@@ -1748,8 +1778,8 @@ JAP_pure_buddhist_land_tag = {
 }
 
 MAN_republic_of_china = {
-	color = rgb { 1 99 257 }
-	color_ui = rgb { 1 99 257 }
+	color = rgb { 237 179 18 }
+	color_ui = rgb { 224 139 5 }
 }
 
 MAN_peoples_republic_of_china = {
@@ -1773,8 +1803,8 @@ XIC_new_fengtian_clique = {
 }
 
 TSR_empire_of_china = {
-	color = rgb { 1 99 257 }
-	color_ui = rgb { 1 99 257 }
+	color = rgb { 237 152 18 }
+	color_ui = rgb { 224 139 5 }
 }
 
 CHI_great_yuan = {
@@ -1827,8 +1857,22 @@ JAP_pacific_union = {
 	color_ui = rgb { 230 184 0 }
 }
 
+SIA_thailand = { #Mandate 1, Phibun, historical
+	color = rgb { 244 25 2 } 
+	color_ui = rgb { 244 25 2 }
+}
 
-CZE_puppet = {	
+SIA_great_thai_empire = { #Mandate 1, Phibun, historical
+	color = rgb { 252 253 254 }
+	color_ui = rgb { 252 253 254 }
+}
+
+SIA_pan_tai_empire = { 
+	color = rgb { 212 160 23 }
+	color_ui = rgb { 212 160 23 }
+}
+
+CZE_puppet = {
 	color = rgb { 54 167 156 }
 	color_ui = rgb { 70 217 203 }
 }
@@ -1848,8 +1892,64 @@ CZE_SLO_bohemia_expansion = {
 	color_ui = rgb { 255 166 2 }
 }
 
-# MOD
-QUE = {
-	color = rgb { 0 102 255 }
-	color_ui = rgb { 0 31 77 }
+CZE_union_expanded = {
+	color = rgb { 11 11 11 }
+	color_ui = rgb { 11 11 11 }
+}
+
+CZE_union_expanded_puppet = {
+	color = rgb { 11 11 11 }
+	color_ui = rgb { 11 11 11 }
+}
+
+CZE_great_moravia = {
+	color = rgb { 245 135 45 }
+	color_ui = rgb { 245 135 45 }
+}
+
+CZE_fascist_color = {
+	color = rgb { 47 141 130 }
+	color_ui = rgb { 47 141 130 }
+}
+
+CZE_first_monarchy_color = {
+	color = rgb { 111 110 137 }
+	color_ui = rgb { 111 110 137 }
+}
+
+AST_australasia = {
+	color = rgb { 0 102 180 }
+	color_ui = rgb { 0 102 180 }
+}
+
+ROM_CRO_legionary_state = {
+	color = rgb { 72 143 70 }
+	color_ui = rgb { 72 143 69 }
+}
+ROM_GRE_legionary_state = {
+	color = rgb { 72 143 71 }
+	color_ui = rgb { 72 143 69 }
+}
+
+AST_monarchy = {
+	color = rgb { 218 165 32 }
+	color_ui = rgb { 218 165 32 }
+}
+
+ROM_DACIA = {
+	color = rgb { 192 192 192 }
+	color_ui = rgb { 192 192 192 }
+}
+ROM_romanian_bulgarian_ssr = {
+	color = rgb { 170  10  9 }
+	color_ui = rgb { 200  10  9 }
+}
+ROM_legionary_balkan_state = {
+	color = rgb { 72 143 69 }
+    color_ui = rgb { 72 143 69 }
+}
+
+CUB_UNION = {
+	color = rgb { 152 128 43 }
+	color_ui = rgb { 152 128 43 }
 }
