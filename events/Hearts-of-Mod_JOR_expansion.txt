@@ -18,7 +18,11 @@ country_event = {
 			limit = { FROM = { is_subject_of = ROOT } }
 			set_autonomy = { target = FROM autonomy_state = autonomy_free end_wars = no }
 		}
-		FROM = { add_stability = 0.03 }
+		FROM = {
+			set_country_flag = JOR_break_with_allies
+			JOR_leave_allies = yes
+			add_stability = 0.03
+		}
 	}
 	option = {
 		name = hofr_jor_expansion.1.b
@@ -42,6 +46,8 @@ country_event = {
 			add_timed_idea = { idea = JOR_independence_dispute days = 180 }
 			add_political_power = -30
 		}
+		set_country_flag = JOR_break_with_allies
+		JOR_leave_allies = yes
 	}
 }
 
@@ -55,7 +61,7 @@ country_event = {
 	option = {
 		name = hofr_jor_expansion.10.a
 		ai_chance = {
-			factor = 8
+			factor = 65
 			modifier = { add = 12 FROM = { has_completed_focus = JOR_hashemite_diplomacy } }
 			modifier = { add = 16 FROM = { has_completed_focus = JOR_federal_congress } }
 			modifier = { add = 30 has_government = communism FROM = { has_completed_focus = JOR_peoples_congress } }
@@ -73,7 +79,7 @@ country_event = {
 	option = {
 		name = hofr_jor_expansion.10.b
 		ai_chance = {
-			factor = 55
+			factor = 35
 			modifier = { add = 25 FROM = { has_completed_focus = JOR_regional_ultimatums } }
 		}
 		clr_country_flag = JOR_palestine_proposal_pending
@@ -268,8 +274,16 @@ country_event = {
 		if = {
 			limit = { NOT = { has_war_with = FROM } }
 			if = {
+				limit = { owns_state = 855 has_full_control_of_state = 855 }
+				FROM = { transfer_state = 855 }
+			}
+			if = {
 				limit = { owns_state = 679 has_full_control_of_state = 679 }
 				FROM = { transfer_state = 679 }
+			}
+			if = {
+				limit = { owns_state = 856 has_full_control_of_state = 856 }
+				FROM = { transfer_state = 856 }
 			}
 		}
 		clr_country_flag = JOR_hejaz_proposal_pending
@@ -284,10 +298,10 @@ country_event = {
 		if = {
 			limit = {
 				NOT = { OR = { has_war_with = FROM is_in_faction_with = FROM } }
-				OR = { owns_state = 679 }
+				OR = { owns_state = 855 owns_state = 679 owns_state = 856 }
 			}
 			FROM = {
-				create_wargoal = { type = take_state_focus target = ROOT generator = { 679 } expire = 180 }
+				create_wargoal = { type = take_state_focus target = ROOT generator = { 855 679 856 } expire = 180 }
 			}
 		}
 	}

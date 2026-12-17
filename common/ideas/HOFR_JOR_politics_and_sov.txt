@@ -84,11 +84,11 @@ ideas = {
 			modifier = { political_power_gain = 0.15 trade_opinion_factor = 0.10 }
 		}
 
+		# Remove the former spirit from existing saves.
 		JOR_abdullah_national_symbol = {
 			picture = abdallah_i
 			allowed = { original_tag = JOR }
-			cancel = { NOT = { OR = { AND = { has_government = neutrality NOT = { has_completed_focus = JOR_rikabi_government } } AND = { has_government = democratic has_completed_focus = JOR_constitutional_crown } } } }
-			modifier = { stability_factor = 0.15 }
+			cancel = { always = yes }
 		}
 	}
 }

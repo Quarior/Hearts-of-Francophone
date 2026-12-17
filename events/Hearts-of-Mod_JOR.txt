@@ -68,8 +68,7 @@ country_event = {
 	option = {
 		name = hofr_jor.4.a
 		if = {
-			limit = { has_completed_focus = JOR_abu_al_huda_cabinet NOT = { has_country_flag = JOR_mufti_branch_committed } }
-			JOR_select_rifai_cabinet = yes
+			limit = { NOT = { has_country_flag = JOR_mufti_branch_committed } }
 			add_stability = 0.02
 		}
 	}
@@ -114,7 +113,6 @@ country_event = {
 		name = hofr_jor.6.a
 		if = {
 			limit = { NOT = { has_country_flag = JOR_mufti_branch_committed } }
-			JOR_select_hashem_cabinet = yes
 			set_country_flag = JOR_london_negotiations
 			if = {
 				limit = { is_subject_of = ENG }
@@ -129,20 +127,8 @@ country_event = {
 	title = hofr_jor.7.t
 	desc = hofr_jor.7.d
 	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
 	fire_only_once = yes
-
-	trigger = {
-		tag = JOR
-		has_government = neutrality
-		has_country_flag = JOR_london_negotiations
-		country_exists = ENG
-		NOT = { has_war_with = ENG }
-		OR = { is_subject = no is_subject_of = ENG }
-		owns_state = 455
-		controls_state = 455
-	}
-
-	mean_time_to_happen = { days = 1 }
 
 	option = {
 		name = hofr_jor.7.a

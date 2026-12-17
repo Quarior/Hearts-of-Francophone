@@ -10,7 +10,6 @@ country_event = {
 	immediate = {
 		set_country_flag = JOR_mufti_branch_committed
 		JOR_clear_active_cabinet = yes
-		remove_ideas = JOR_abdullah_national_symbol
 		clr_country_flag = JOR_london_negotiations
 		add_stability = -0.10
 
@@ -39,7 +38,6 @@ country_event = {
 		JOR_end_emirate_cabinet = yes
 		set_politics = { ruling_party = fascism elections_allowed = no }
 		set_country_flag = JOR_break_with_allies
-		JOR_leave_allies = yes
 
 		add_country_leader_role = {
 			character = JOR_mohammed_amin_al_husseini
@@ -50,6 +48,7 @@ country_event = {
 			limit = { is_subject = yes }
 			OVERLORD = { set_autonomy = { target = ROOT autonomy_state = autonomy_free end_wars = no } }
 		}
+		JOR_leave_allies = yes
 		set_cosmetic_tag = JOR_palestinian_religious_authority
 		add_political_power = 40
 		add_war_support = 0.05
@@ -203,7 +202,7 @@ country_event = {
 
 	option = {
 		name = hofr_jor_mufti.10.option_c
-		trigger = { has_completed_focus = JOR_abu_al_huda_cabinet }
+		trigger = { has_completed_focus = JOR_democratic_rifai_cabinet }
 		ai_chance = { factor = 10 }
 		if = { limit = { NOT = { has_government = democratic } } set_politics = { ruling_party = democratic elections_allowed = yes } }
 		if = {
@@ -222,7 +221,7 @@ country_event = {
 
 	option = {
 		name = hofr_jor_mufti.10.option_d
-		trigger = { has_completed_focus = JOR_abu_al_huda_cabinet }
+		trigger = { has_completed_focus = JOR_democratic_rifai_cabinet }
 		ai_chance = { factor = 15 }
 		JOR_select_rifai_cabinet = yes
 	}

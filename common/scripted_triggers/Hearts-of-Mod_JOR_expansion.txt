@@ -41,7 +41,9 @@ JOR_can_receive_hejaz_offer = {
 	NOT = { has_country_flag = JOR_hejaz_proposal_pending }
 	NOT = { has_war_with = ROOT }
 	OR = {
+		AND = { owns_state = 855 has_full_control_of_state = 855 }
 		AND = { owns_state = 679 has_full_control_of_state = 679 }
+		AND = { owns_state = 856 has_full_control_of_state = 856 }
 	}
 }
 
