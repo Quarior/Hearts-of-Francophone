@@ -366,6 +366,8 @@ on_actions = {
 					}
 				}
 				JOR = {
+					transfer_state = 455
+					add_state_core = 455
 					load_focus_tree = {
 						tree = HOFR_JOR_historical_focus
 						keep_completed = yes
