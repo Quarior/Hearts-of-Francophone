@@ -144,6 +144,10 @@
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC:0 "L'Australie annexe la Nouvelle-Zélande."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC:0 "L'Australie n'annexe pas automatiquement la Nouvelle-Zélande."
 
+    RULE_HEARTS_OF_MOD_ANNEX_TAHITI:0 "@FRA - Annexion de Tahiti"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_ENABLED_DESC:0 "La France annexe Tahiti."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC:0 "La France n’annexe pas automatiquement Tahiti."
+
     # Désactivation des nations
     RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Désactivation des nations"
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Désactive les pays concernés en leur attribuant l'idée nationale $MIN_AI_disabled$."
