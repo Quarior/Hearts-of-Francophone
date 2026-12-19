@@ -253,6 +253,23 @@ hearts_of_mod_annex_new_zealand = {
 	}
 }
 
+hearts_of_mod_annex_tahiti = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_TAHITI"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 hearts_of_mod_annex_panama = {
 	name = "RULE_HEARTS_OF_MOD_ANNEX_PANAMA"
 	group = "RULE_GROUP_HOF_CONFIGURATION"
