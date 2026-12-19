@@ -91,6 +91,13 @@ on_actions = {
 						}
 						drop_cosmetic_tag = yes
 					}
+					ENG = {
+						set_autonomy = {
+							target = UAE
+							autonomous_state = autonomy_free
+						}
+					}
+					leave_faction = yes
 					load_focus_tree = {
 						tree = UAE_focus_tree
 						keep_completed = no
@@ -195,6 +202,7 @@ on_actions = {
 						}
 						remove_ideas = MIN_AI_disabled
 					}
+					set_cosmetic_tag = JOR_emirate
 					transfer_state = 455
 					add_state_core = 455
 					load_focus_tree = {
@@ -235,22 +243,22 @@ on_actions = {
 						if = {
 							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
 							set_country_flag = MC_ai_cibles_ok
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "GER"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "GER"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "ITA"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "ITA"
 								value = 100
@@ -290,22 +298,22 @@ on_actions = {
 						if = {
 							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
 							set_country_flag = MC_ai_cibles_ok
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "GER"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "GER"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "ITA"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "ITA"
 								value = 100
@@ -345,32 +353,32 @@ on_actions = {
 						if = {
 							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
 							set_country_flag = MC_ai_cibles_ok
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "GER"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "GER"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "ITA"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "ITA"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "JAP"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "JAP"
 								value = 100
