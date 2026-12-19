@@ -1,0 +1,18 @@
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = JOR
+					has_idea = JOR_al_rifai_government
+					has_completed_focus = JOR_abu_al_huda_cabinet
+					NOT = { has_completed_focus = JOR_democratic_rifai_cabinet }
+				}
+				swap_ideas = {
+					remove_idea = JOR_al_rifai_government
+					add_idea = JOR_abu_al_huda_government
+				}
+			}
+		}
+	}
+}

@@ -1,4 +1,15 @@
 leader_traits = {
+	JOR_figure_of_national_unity = {
+		random = no
+		stability_factor = 0.15
+	}
+	JOR_speaker_of_the_house = {
+		random = no
+		political_power_factor = 0.10
+		stability_factor = 0.05
+		democratic_drift = 0.02
+	}
+
 	JOR_hashemite_arbitrator = { random = no stability_factor = 0.05 political_power_gain = 0.05 }
 	JOR_conservative_jurist = { random = no stability_factor = 0.04 political_advisor_cost_factor = -0.10 }
 	JOR_centralizing_director = { random = no war_support_factor = 0.06 army_org_factor = 0.03 stability_factor = -0.03 }

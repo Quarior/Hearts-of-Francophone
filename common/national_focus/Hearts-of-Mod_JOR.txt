@@ -1,11 +1,12 @@
 focus_tree = {
 	id = HOFR_JOR_historical_focus
 	country = {
+		# Arbre charge par la regle de jeu (zzz_Hearts-of-Mod_new_focus_on_actions.txt)
 		factor = 0
 	}
 	default = no
 	reset_on_civilwar = no
-	continuous_focus_position = { x = 35 y = 720 }
+	continuous_focus_position = { x = 35 y = 800 }
 	initial_show_position = { focus = JOR_glubb_command }
 
 	# Industry
@@ -369,6 +370,11 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				date > 1938.8.23
+			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			OR = { has_government = neutrality has_government = democratic }
 			NOT = { has_completed_focus = JOR_rikabi_veterans }
@@ -416,6 +422,11 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				date > 1944.9.1
+			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
 			has_completed_focus = JOR_emir_and_council
@@ -436,6 +447,11 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				date > 1945.2.14
+			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
 			NOT = { has_completed_focus = JOR_rikabi_veterans }
@@ -457,6 +473,11 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				date > 1946.2.14
+			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
 			country_exists = ENG
@@ -467,6 +488,43 @@ focus_tree = {
 		completion_reward = {
 			country_event = { id = hofr_jor.6 }
 			custom_effect_tooltip = JOR_london_treaty_tt
+		}
+	}
+
+	focus = {
+		id = JOR_proclaim_independence
+		icon = GFX_focus_generic_phoenix
+		x = 33
+		y = 5
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		prerequisite = { focus = JOR_prepare_london_treaty }
+		cancel_if_invalid = yes
+		available = {
+			has_government = neutrality
+			has_country_flag = JOR_london_negotiations
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				AND = {
+					date > 1946.4.19
+					has_completed_focus = JOR_democratic_hashem_cabinet
+				}
+			}
+			NOT = { has_country_flag = JOR_mufti_branch_committed }
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			OR = { is_subject = no is_subject_of = ENG }
+			owns_state = 455
+			controls_state = 455
+		}
+		bypass = {
+			is_subject = no
+			has_cosmetic_tag = JOR_hashemite_transjordan
+		}
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = hofr_jor.7 }
 		}
 	}
 
@@ -563,7 +621,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 5 }
 		completion_reward = {
-			add_country_leader_role = { character = JOR_hashim_kheir promote_leader = yes country_leader = { ideology = conservatism } }
+			add_country_leader_role = { character = JOR_hashim_kheir promote_leader = yes country_leader = { ideology = conservatism traits = { JOR_speaker_of_the_house } } }
 		}
 	}
 
@@ -753,11 +811,11 @@ focus_tree = {
 	focus = {
 		id = JOR_hashemite_diplomacy
 		icon = GFX_goal_generic_improve_relations
-		x = 34
-		y = 5
+		x = 31
+		y = 6
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		prerequisite = { focus = JOR_prepare_london_treaty }
+		prerequisite = { focus = JOR_proclaim_independence }
 		available = {
 			has_government = neutrality
 			is_subject = no
@@ -842,7 +900,9 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 8 }
 		completion_reward = {
+			add_state_claim = 855
 			add_state_claim = 679
+			add_state_claim = 856
 			add_state_claim = 453
 			add_state_claim = 446
 			custom_effect_tooltip = JOR_regional_decisions_tt
@@ -880,8 +940,12 @@ focus_tree = {
 			has_full_control_of_state = 1010
 			owns_state = 1011
 			has_full_control_of_state = 1011
+			owns_state = 855
+			has_full_control_of_state = 855
 			owns_state = 679
 			has_full_control_of_state = 679
+			owns_state = 856
+			has_full_control_of_state = 856
 			owns_state = 453
 			has_full_control_of_state = 453
 			owns_state = 446
@@ -901,7 +965,9 @@ focus_tree = {
 			add_state_core = 676
 			add_state_core = 1010
 			add_state_core = 1011
+			add_state_core = 855
 			add_state_core = 679
+			add_state_core = 856
 			add_state_core = 453
 			add_state_core = 446
 			add_stability = 0.05
@@ -1093,7 +1159,6 @@ focus_tree = {
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			add_ideas = JOR_limited_crown
-			add_ideas = JOR_abdullah_national_symbol
 			set_cosmetic_tag = JOR_constitutional_jordan
 		}
 	}
@@ -1379,7 +1444,7 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		ai_will_do = { factor = 8 }
 		completion_reward = {
-			add_ideas = JOR_abdullah_national_symbol
+			JOR_abdullah_bin_al_hussein = { add_country_leader_trait = JOR_figure_of_national_unity }
 		}
 	}
 
@@ -1418,8 +1483,9 @@ focus_tree = {
 			if = {
 				limit = { NOT = { has_country_flag = JOR_rikabi_deceased } }
 				JOR_end_emirate_cabinet = yes
-				remove_ideas = JOR_abdullah_national_symbol
 				set_country_flag = JOR_rikabi_mandate
+				set_country_flag = JOR_break_with_allies
+				JOR_leave_allies = yes
 				set_cosmetic_tag = JOR_arab_jordanian_junta
 				add_country_leader_role = {
 					character = JOR_rida_al_rikabi
@@ -1507,7 +1573,7 @@ focus_tree = {
 		prerequisite = { focus = JOR_palestine_crisis }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 10 modifier = { factor = 0 is_historical_focus_on = yes } }
 		available = {
 			JOR_can_recognize_palestine = yes
 		}
@@ -1526,7 +1592,7 @@ focus_tree = {
 		prerequisite = { focus = JOR_palestinian_independence }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 12 modifier = { factor = 0 is_historical_focus_on = yes } }
 		available = {
 			is_subject = no
 			any_country = {
@@ -1647,9 +1713,14 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 }
 		prerequisite = { focus = JOR_abu_al_huda_cabinet }
 		available = {
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				date > 1944.9.9
+			}
 			OR = { has_government = neutrality has_government = democratic }
 		}
 		completion_reward = {
@@ -1665,9 +1736,14 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 }
 		prerequisite = { focus = JOR_democratic_rifai_cabinet }
 		available = {
+			OR = {
+				is_ai = no
+				is_historical_focus_on = no
+				date > 1945.4.13
+			}
 			OR = { has_government = neutrality has_government = democratic }
 		}
 		completion_reward = {

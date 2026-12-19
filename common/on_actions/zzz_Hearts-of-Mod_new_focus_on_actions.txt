@@ -91,6 +91,13 @@ on_actions = {
 						}
 						drop_cosmetic_tag = yes
 					}
+					ENG = {
+						set_autonomy = {
+							target = UAE
+							autonomous_state = autonomy_free
+						}
+					}
+					leave_faction = yes
 					load_focus_tree = {
 						tree = UAE_focus_tree
 						keep_completed = no
@@ -179,6 +186,43 @@ on_actions = {
 				}
 			}
 		}
+		# Chargement focus JOR
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = hearts_of_mod_new_focus_jor
+						option = ENABLED
+					}
+				}
+				JOR = {
+					if = {
+						limit = {
+							has_idea = MIN_AI_disabled
+						}
+						remove_ideas = MIN_AI_disabled
+					}
+					set_cosmetic_tag = JOR_emirate
+					transfer_state = 455
+					add_state_core = 455
+					load_focus_tree = {
+						tree = HOFR_JOR_historical_focus
+						keep_completed = yes
+					}
+					add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
+					if = {
+						limit = {
+							date > 1938.12.31
+						}
+						complete_national_focus = JOR_emirate_budget
+						complete_national_focus = JOR_peakes_arab_legion
+						complete_national_focus = JOR_emir_and_council
+						unlock_national_focus = JOR_palestine_crisis
+						complete_national_focus = JOR_abu_al_huda_cabinet
+					}
+				}
+			}
+		}
 	}
 	on_monthly = {
 		# IA CUB
@@ -199,22 +243,22 @@ on_actions = {
 						if = {
 							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
 							set_country_flag = MC_ai_cibles_ok
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "GER"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "GER"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "ITA"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "ITA"
 								value = 100
@@ -254,22 +298,22 @@ on_actions = {
 						if = {
 							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
 							set_country_flag = MC_ai_cibles_ok
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "GER"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "GER"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "ITA"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "ITA"
 								value = 100
@@ -309,32 +353,32 @@ on_actions = {
 						if = {
 							limit = { NOT = { has_country_flag = MC_ai_cibles_ok } }
 							set_country_flag = MC_ai_cibles_ok
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "GER"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "GER"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "ITA"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "ITA"
 								value = 100
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = antagonize
 								id = "JAP"
 								value = 200
 							}
-								add_ai_strategy = {
+							add_ai_strategy = {
 								type = conquer
 								id = "JAP"
 								value = 100
@@ -352,40 +396,6 @@ on_actions = {
 					}
 					TAH = {
 						remove_ideas = MC_ai_guerrier_idee
-					}
-				}
-			}
-		}
-		# Chargement focus JOR
-		effect = {
-			if = {
-				limit = {
-					has_game_rule = {
-						rule = hearts_of_mod_new_focus_jor
-						option = ENABLED
-					}
-				}
-				JOR = {
-					load_focus_tree = {
-						tree = HOFR_JOR_historical_focus
-						keep_completed = yes
-					}
-					if = {
-						limit = {
-							has_idea = MIN_AI_disabled
-						}
-						set_cosmetic_tag = DISABLED_NATION_CT
-					}
-					add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
-					if = {
-						limit = {
-							date > 1938.12.31
-						}
-						complete_national_focus = JOR_emirate_budget
-						complete_national_focus = JOR_peakes_arab_legion
-						complete_national_focus = JOR_emir_and_council
-						unlock_national_focus = JOR_palestine_crisis
-						complete_national_focus = JOR_abu_al_huda_cabinet
 					}
 				}
 			}

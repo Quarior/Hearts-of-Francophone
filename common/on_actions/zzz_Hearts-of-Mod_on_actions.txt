@@ -55,6 +55,46 @@ on_actions = {
 				}
 			}
 		}
+		# Si décolonisation mis, UAE doit être indépendant
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = asia_colonization_status
+						option = ASIA_DECOLONIZED
+					}
+				}
+				ENG = {
+					set_autonomy = {
+						target = UAE
+						autonomous_state = autonomy_free
+					}
+				}
+			}
+		}
+		# Si décolonisation mis, TAH doit être indépendant
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = {
+							rule = oceania_colonization_status
+							option = OCEANIA_DECOLONIZED
+						}
+						has_game_rule = {
+							rule = oceania_colonization_status
+							option = OCEANIA_UNITED
+						}
+					}
+				}
+				FRA = {
+					set_autonomy = {
+						target = TAH
+						autonomous_state = autonomy_free
+					}
+				}
+			}
+		}
 		# Force pays de la faction GER de rester dans leur faction si historique
 		effect = {
 			if = {
