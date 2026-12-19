@@ -144,6 +144,10 @@
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC:0 "Australia annexes New Zealand."
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC:0 "Australia does not automatically annex New Zealand."
 
+    RULE_HEARTS_OF_MOD_ANNEX_TAHITI:0 "@FRA - Annexation of Tahiti"
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_ENABLED_DESC:0 "France annexes Tahiti."
+    RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC:0 "France does not automatically annex Tahiti."
+
     # Disabled nations
     RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Disable nations"
     RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Disables the affected countries by assigning them the $MIN_AI_disabled$ national idea."
