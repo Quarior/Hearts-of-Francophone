@@ -45,6 +45,8 @@ on_actions = {
                     1015 = { add_compliance = 70 }
                     294 = { add_compliance = 70 }
                     1016 = { add_compliance = 70 }
+                    annex_country = { target = UAE transfer_troops = no }
+                    658 = { add_compliance = 70 }
                 }
                 if = {
                     limit = {

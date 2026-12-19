@@ -63,6 +63,7 @@ every_possible_country = {
 				tag = AFA
 				tag = NZL
 				tag = COG
+				tag = UAE
 			}
 		}
 	}

@@ -31,6 +31,7 @@ every_state = {
 				tag = GSM
 				tag = SIK
 				tag = TIB
+				tag = UAE
 			}
 		}
 	}
