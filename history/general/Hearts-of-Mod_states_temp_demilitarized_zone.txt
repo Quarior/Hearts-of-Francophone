@@ -4,8 +4,6 @@ every_state = {
 		OWNER = {
 			OR = {
 				tag = PAL
-				tag = JOR
-				tag = KUW
 				tag = OMA
 				tag = MAL
 				tag = IRQ
@@ -32,6 +30,9 @@ every_state = {
 				tag = SIK
 				tag = TIB
 				tag = UAE
+				tag = JOR
+				tag = KUW
+				tag = TAH
 			}
 		}
 	}
