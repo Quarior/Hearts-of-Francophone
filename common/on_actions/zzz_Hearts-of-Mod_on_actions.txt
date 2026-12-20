@@ -1,9 +1,15 @@
 on_actions = {
 	on_startup = {
-		# Ajout de noyau Belarus à Vilna pour éviter un border gore si la Pologne est démantelé
+		# BONUS CORES (for avoid border gore)
 		effect = {
 			784 = {
 				add_core_of = BLR
+			}
+			80 = {
+				add_core_of = MOL
+			}
+			79 = {
+				add_core_of = MOL
 			}
 		}
 		# Si le kaz existe retire 100k de mp au russe pour les mettre chez le kaz (remise a niveaux car le russe lui pique 100k de mp en début de game)
