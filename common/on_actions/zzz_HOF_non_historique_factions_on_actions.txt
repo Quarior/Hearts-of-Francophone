@@ -1,0 +1,133 @@
+# Hearts of Francophone : en mode "Jouer en Non-Historique", les factions de depart redeviennent celles du jeu de base
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+				}
+				# Axe : Allemagne seule
+				if = {
+					limit = { country_exists = GER GER = { is_faction_leader = yes } }
+					GER = {
+						dismantle_faction = yes
+						create_faction_from_template = faction_template_axis
+						every_other_country = {
+							limit = {
+								is_subject = no
+								OR = {
+									tag = GER
+								}
+							}
+							PREV = {
+								add_to_faction = PREV
+							}
+						}
+					}
+				}
+				# Allies : Royaume-Uni + dominions / colonies, sans la France
+				if = {
+					limit = { country_exists = ENG ENG = { is_faction_leader = yes } }
+					ENG = {
+						dismantle_faction = yes
+						create_faction_from_template = faction_template_allies
+						if = {
+							limit = { has_dlc = "No Compromise, No Surrender" }
+							add_faction_goal_slot = { category = long_term value = 1 }
+						}
+						every_other_country = {
+							limit = {
+								is_subject = no
+								OR = {
+									tag = ENG
+									#tag = FRA
+									#tag = VIC
+									tag = CAN
+									tag = AST
+									tag = NZL
+									tag = SAF
+									tag = RAJ
+									tag = MAL
+									tag = JOR
+									tag = PAL
+									#tag = EGY
+									tag = KUW
+									tag = OMA
+									tag = UAE
+								}
+							}
+							PREV = {
+								add_to_faction = PREV
+							}
+						}
+					}
+				}
+				# Komintern : URSS, Mongolie, Tannou-Touva
+				if = {
+					limit = { country_exists = SOV SOV = { is_faction_leader = yes } }
+					SOV = {
+						dismantle_faction = yes
+						create_faction_from_template = faction_template_comintern
+						every_other_country = {
+							limit = {
+								is_subject = no
+								OR = {
+									tag = SOV
+									tag = TAN
+									tag = MON
+									tag = KAZ
+								}
+							}
+							PREV = {
+								add_to_faction = PREV
+							}
+						}
+					}
+				}
+				# Faction americaine au depart
+				if = {
+					limit = { country_exists = USA USA = { is_faction_leader = yes } }
+					USA = { 
+						dismantle_faction = yes
+						IF = {
+							limit = {
+								has_dlc = "No Compromise, No Surrender"
+							}
+							create_faction_from_template = faction_template_usa_commonwealth
+							every_other_country = {
+								limit = {
+									is_subject = no
+									OR = {
+										tag = USA
+										tag = PHI
+									}
+								}
+								PREV = {
+									add_to_faction = PREV
+								}
+							}
+						}
+					}
+				}
+				# Pas de faction japonaise au depart
+				if = {
+					limit = { country_exists = JAP JAP = { is_faction_leader = yes } }
+					JAP = { dismantle_faction = yes }
+				}
+				# Pas de faction chinoise au depart
+				if = {
+					limit = { country_exists = CHI CHI = { is_faction_leader = yes } }
+					CHI = { dismantle_faction = yes }
+				}
+				# Nettoyage du malus "Traitres a la faction" cree par la recomposition des factions
+				every_possible_country = {
+					every_possible_country = {
+						remove_opinion_modifier = { target = PREV modifier = faction_traitor }
+						remove_opinion_modifier = { target = PREV modifier = faction_traitor_trade }
+					}
+				}
+			}
+		}
+	}
+}
