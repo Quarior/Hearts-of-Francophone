@@ -71,6 +71,8 @@ every_possible_country = {
 		}
 	}
 	add_ideas = MIN_AI_disabled
+	# HoF : retient les pays qui n'existaient pas au depart (Slovaquie, Ukraine...) pour les reactiver s'ils apparaissent dans un camp
+	if = { limit = { exists = no } set_country_flag = HOF_desactive_inexistant_au_depart }
 	# Simuler on_add
 	if = {
 		limit = {

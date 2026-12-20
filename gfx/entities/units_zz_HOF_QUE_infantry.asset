@@ -1,0 +1,26 @@
+# Quebec : divisions d'infanterie aux couleurs du Quebec (Hearts of Francophone)
+# Utilise automatiquement par le Quebec (QUE_), et par le modele "Regiment Quebecois" du Canada (override_model)
+entity = {
+	clone = "commonwealth_gfx_infantry_entity"
+	name = "QUE_infantry_entity"
+	pdxmesh = "QUE_infantry_rifle_mesh"
+}
+
+entity = {
+	clone = "commonwealth_gfx_infantry_2_entity"
+	name = "QUE_infantry_2_entity"
+	pdxmesh = "QUE_infantry_mg_mesh"
+}
+
+entity = {
+	clone = "QUE_infantry_2_entity"
+	name = "QUE_infantry_3_entity"
+}
+
+# Bataillon "infanterie quebecoise" (sprite = quebec_infantry)
+entity = { clone = "QUE_infantry_entity"	name = "quebec_infantry_entity" }
+entity = { clone = "QUE_infantry_2_entity"	name = "quebec_infantry_2_entity" }
+entity = { clone = "QUE_infantry_3_entity"	name = "quebec_infantry_3_entity" }
+entity = { clone = "QUE_infantry_entity"	name = "commonwealth_gfx_quebec_infantry_entity" }
+entity = { clone = "QUE_infantry_2_entity"	name = "commonwealth_gfx_quebec_infantry_2_entity" }
+entity = { clone = "QUE_infantry_3_entity"	name = "commonwealth_gfx_quebec_infantry_3_entity" }

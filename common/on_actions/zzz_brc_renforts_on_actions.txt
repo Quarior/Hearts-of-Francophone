@@ -1,0 +1,131 @@
+# Hearts of Francophone - Battle Royale UNIQUEMENT (regle hearts_of_mod_game_mode_battle_royale)
+# 1) Armees de depart : les pays sans division recuperent celles du jeu de base, sinon 6 divisions d'infanterie (largeur 20)
+#    + 5 usines civiles et 5 militaires dans la capitale. Liberia : base ou 3 divisions + usines. Congo : 7 divisions + usines.
+# 2) Regle "Multijoueur" : chaque joueur humain est envoye sur un pays tire au sort au lendemain du lancement.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+				# Divisions de depart du jeu de base (si le pays n'en a aucune)
+				if = { limit = { country_exists = AFG AFG = { num_divisions < 1 } } AFG = { load_oob = "HOF_AH_AFG" } }
+				if = { limit = { country_exists = ARG ARG = { num_divisions < 1 } } ARG = { load_oob = "HOF_AH_ARG" } }
+				if = { limit = { country_exists = BOL BOL = { num_divisions < 1 } } BOL = { load_oob = "HOF_AH_BOL" } }
+				if = { limit = { country_exists = BUL BUL = { num_divisions < 1 } } BUL = { load_oob = "HOF_AH_BUL" } }
+				if = { limit = { country_exists = CHI CHI = { num_divisions < 1 } } CHI = { load_oob = "HOF_AH_CHI" } }
+				if = { limit = { country_exists = CHL CHL = { num_divisions < 1 } } CHL = { load_oob = "HOF_AH_CHL" } }
+				if = { limit = { country_exists = COG COG = { num_divisions < 1 } } COG = { load_oob = "HOF_AH_COG" } }
+				if = { limit = { country_exists = COL COL = { num_divisions < 1 } } COL = { load_oob = "HOF_AH_COL" } }
+				if = { limit = { country_exists = CUB CUB = { num_divisions < 1 } } CUB = { load_oob = "HOF_AH_CUB" } }
+				if = { limit = { country_exists = DOM DOM = { num_divisions < 1 } } DOM = { load_oob = "HOF_AH_DOM" } }
+				if = { limit = { country_exists = ECU ECU = { num_divisions < 1 } } ECU = { load_oob = "HOF_AH_ECU" } }
+				if = { limit = { country_exists = ELS ELS = { num_divisions < 1 } } ELS = { load_oob = "HOF_AH_ELS" } }
+				if = { limit = { country_exists = GUA GUA = { num_divisions < 1 } } GUA = { load_oob = "HOF_AH_GUA" } }
+				if = { limit = { country_exists = HAI HAI = { num_divisions < 1 } } HAI = { load_oob = "HOF_AH_HAI" } }
+				if = { limit = { country_exists = HON HON = { num_divisions < 1 } } HON = { load_oob = "HOF_AH_HON" } }
+				if = { limit = { country_exists = INS INS = { num_divisions < 1 } } INS = { load_oob = "HOF_AH_INS" } }
+				if = { limit = { country_exists = LIB LIB = { num_divisions < 1 } } LIB = { load_oob = "HOF_AH_LIB" } }
+				if = { limit = { country_exists = NEP NEP = { num_divisions < 1 } } NEP = { load_oob = "HOF_AH_NEP" } }
+				if = { limit = { country_exists = NIC NIC = { num_divisions < 1 } } NIC = { load_oob = "HOF_AH_NIC" } }
+				if = { limit = { country_exists = PAR PAR = { num_divisions < 1 } } PAR = { load_oob = "HOF_AH_PAR" } }
+				if = { limit = { country_exists = POR POR = { num_divisions < 1 } } POR = { load_oob = "HOF_AH_POR" } }
+				if = { limit = { country_exists = PRU PRU = { num_divisions < 1 } } PRU = { load_oob = "HOF_AH_PRU" } }
+				if = { limit = { country_exists = SAU SAU = { num_divisions < 1 } } SAU = { load_oob = "HOF_AH_SAU" } }
+				if = { limit = { country_exists = TIB TIB = { num_divisions < 1 } } TIB = { load_oob = "HOF_AH_TIB" } }
+				if = { limit = { country_exists = URG URG = { num_divisions < 1 } } URG = { load_oob = "HOF_AH_URG" } }
+				if = { limit = { country_exists = VEN VEN = { num_divisions < 1 } } VEN = { load_oob = "HOF_AH_VEN" } }
+				if = { limit = { country_exists = YEM YEM = { num_divisions < 1 } } YEM = { load_oob = "HOF_AH_YEM" } }
+				if = { limit = { country_exists = TUR TUR = { num_divisions < 1 } } TUR = { if = { limit = { has_dlc = "No Step Back" } load_oob = "TUR_1936_nsb" } else = { load_oob = "TUR_1936" } } }
+				if = { limit = { country_exists = IRQ IRQ = { num_divisions < 1 } } IRQ = { load_oob = "IRQ_1936" } }
+				if = { limit = { country_exists = ETH ETH = { num_divisions < 1 } } ETH = { if = { limit = { has_dlc = "By Blood Alone" } load_oob = "ETH_1936_bba" } else = { load_oob = "ETH_1936" } } }
+				set_global_flag = { flag = brc_renforts_attente value = 1 days = 2 }
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+					NOT = { has_global_flag = brc_renforts_faits }
+					NOT = { has_global_flag = brc_renforts_attente }
+				}
+				set_global_flag = brc_renforts_faits
+				# Liberia : armee de base (deja chargee) ou 3 divisions, + 5 usines civiles et 5 militaires
+				if = {
+					limit = { country_exists = LIB }
+					LIB = {
+						if = {
+							limit = { num_divisions < 1 }
+							brc_modele_infanterie = yes
+							brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+						}
+						brc_usines_capitale = yes
+						set_country_flag = brc_renfort_fait
+					}
+				}
+				# Congo : 7 divisions d'infanterie + 5 usines civiles et 5 militaires
+				if = {
+					limit = { country_exists = COG }
+					COG = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+						brc_usines_capitale = yes
+						set_country_flag = brc_renfort_fait
+					}
+				}
+				# Tous les autres pays encore sans division : 6 divisions + usines
+				every_country = {
+					limit = {
+						exists = yes
+						num_divisions < 1
+						num_of_controlled_states > 0
+						NOT = { has_country_flag = brc_renfort_fait }
+						NOT = { tag = ZZZ }
+					}
+					brc_modele_infanterie = yes
+					brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					brc_usines_capitale = yes
+					set_country_flag = brc_renfort_fait
+					log = "BRC : [This.GetTag] sans armee -> 6 divisions + 5 usines civiles et 5 militaires"
+				}
+			}
+			# Multijoueur : chaque joueur part sur un pays tire au sort (lendemain du lancement)
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+					has_game_rule = { rule = hearts_of_mod_br_multijoueur option = ENABLED }
+					NOT = { has_global_flag = brc_mj_tirage_fait }
+				}
+				set_global_flag = brc_mj_tirage_fait
+				# les pays de depart des joueurs ne seront pas tires
+				every_country = {
+					limit = { is_ai = no }
+					set_country_flag = brc_mj_pris
+				}
+				every_country = {
+					limit = {
+						is_ai = no
+						NOT = { has_country_flag = brc_mj_place }
+					}
+					save_event_target_as = brc_mj_joueur
+					random_country = {
+						limit = {
+							exists = yes
+							is_ai = yes
+							num_of_controlled_states > 0
+							NOT = { has_country_flag = brc_mj_pris }
+							NOT = { tag = ZZZ }
+						}
+						set_country_flag = brc_mj_pris
+						set_country_flag = brc_mj_place
+						change_tag_from = PREV # le joueur (pays de la boucle every_country)
+						log = "BRC multijoueur : [brc_mj_joueur.GetTag] -> [This.GetTag]"
+					}
+				}
+			}
+		}
+	}
+}

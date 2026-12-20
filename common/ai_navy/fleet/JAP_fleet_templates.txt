@@ -1,0 +1,47 @@
+JAP_dominance_fleet_1 = {
+	required_taskforces = {
+		JAP_KidoButai_1 = 1
+		JAP_PatrolDominanceForce_1 = 1
+		JAP_PatrolReconForce_1 = 6
+		JAP_NavalInvasionSupport_1 = 1
+	}	
+	optional_taskforces = {
+		JAP_StrikeForce_1 = 1
+		JAP_PatrolDominanceForce_1 = 1
+	}
+}
+
+JAP_raiding_fleet_2 = {
+	required_taskforces = {
+		JAP_ConvoyRaiding_1 = 4
+	}	
+	optional_taskforces = {
+		JAP_ConvoyRaiding_1 = 2
+	}
+}
+
+JAP_escort_fleet_3 = {
+	required_taskforces = {
+		JAP_ConvoyEscort_1 = 4
+	}
+	optional_taskforces = {
+		JAP_ConvoyEscort_1 = 2
+	}
+}
+
+JAP_minelaying_fleet_4 = {
+	optional_taskforces = {
+		JAP_MineLaying_1 = 1
+	}
+}
+
+# Hearts of Francophone : flotte principale avec l'IA amelioree (un seul groupe de frappe, patrouilles en destroyers)
+HOF_JAP_dominance_fleet = {
+	required_taskforces = {
+		HOF_JAP_StrikeForce_Unique = 1
+		HOF_JAP_PatrolDestroyers = 2
+	}
+	optional_taskforces = {
+		HOF_JAP_PatrolDestroyers = 4
+	}
+}

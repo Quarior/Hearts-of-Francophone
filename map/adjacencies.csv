@@ -1,14 +1,5 @@
 From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 
-10113;1194;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-10113;10013;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-12087;10013;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-4199;10013;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-4199;4097;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-7215;4097;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-12100;4097;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-12100;1111;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
-12100;989;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
 12857;7203;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
 12857;5046;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
 8111;5046;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
@@ -19,35 +10,6 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 8244;10948;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
 8244;5139;impassable;-1;-1;-1;-1;-1;;SPAIN-AFRICA;;;;
 
-11673;6734;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-11673;9686;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-9686;6921;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-6921;11675;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-11675;3892;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3892;11840;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3892;3725;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3892;920;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-877;920;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-877;6907;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-877;874;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-845;874;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-938;874;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-938;9770;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3969;9770;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3969;9839;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3969;9877;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-9877;3926;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-6902;3926;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-6902;3886;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-11851;3886;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-11851;3846;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-11851;9819;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3940;9819;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-3940;6884;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-12070;6884;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-9765;12070;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-6880;12070;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
-6941;874;impassable;-1;-1;-1;-1;-1;;SPAIN-PORTUGAL;;;;
 
 9853;9824;impassable;-1;-1;-1;-1;-1;;Spain-France;;;;
 9853;11779;impassable;-1;-1;-1;-1;-1;;Spain-France;;;;
@@ -71,17 +33,6 @@ From;To;Type;Through;start_x;start_y;stop_x;stop_y;adjacency_rule_name;Comment
 10094;4135;impassable;-1;-1;-1;-1;-1;;SPR-GIBRALTAR;;;;
 7153;4135;impassable;-1;-1;-1;-1;-1;;SPR-GIBRALTAR;;;;
 
-6826;1822;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-6826;4943;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-6826;5098;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-10793;5098;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-12855;5098;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-12855;829;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-78;829;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-78;10774;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-78;7953;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-12726;7953;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
-2089;7953;impassable;-1;-1;-1;-1;-1;;IRQ-PER;;;;
 
 11972;10763;impassable;-1;-1;-1;-1;-1;;CHINA-JAP;;;;
 11972;4325;impassable;-1;-1;-1;-1;-1;;CHINA-JAP;;;;

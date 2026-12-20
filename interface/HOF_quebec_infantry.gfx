@@ -1,0 +1,3 @@
+spriteTypes = {
+	spriteType = { name = "GFX_unit_quebec_infantry_icon_medium"	textureFile = "gfx/interface/counters/divisions_large/unit_infantry_icon.dds" noOfFrames = 2 }
+}

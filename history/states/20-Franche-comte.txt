@@ -11,6 +11,15 @@ state={
 	state_category = city
 
 	history={
+		victory_points = {
+			6786 1 # Saint-Étienne
+		}
+		victory_points = {
+			641 1 # Mâcon
+		}
+		victory_points = {
+			9728 5 # Orange
+		}
 		owner = FRA
 		victory_points = {
 			6613 10

@@ -1,0 +1,98 @@
+# Hearts of Francophone : IA amelioree de l'Allemagne (regle hearts_of_mod_better_ai_ger)
+# 0) Rester loin de la Royal Navy tant que la France n'a pas capitule OU que l'Italie n'est pas en guerre contre le Royaume-Uni depuis 15 jours
+#    (remplace AXIS_stay_away_from_the_royal_navy et AXIS_raid_from_brest du jeu de base ; securite : fin au 1er janvier 1942)
+# 1) Flotte active ensuite : la Kriegsmarine conteste la Manche et la mer du Nord
+# 2) Seelowe : en meme temps, l'Allemagne prepare l'invasion de la Grande-Bretagne
+HOF_GER_reste_loin_royal_navy = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		is_ai = yes
+		has_war_with = ENG
+		NOT = {
+			OR = {
+				date > 1942.1.1
+				AND = {
+					FRA = { has_capitulated = yes }
+					has_global_flag = { flag = HOF_ITA_en_guerre_ENG days > 15 }
+				}
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_avoid_region id = 18 value = 600 } # Manche
+	ai_strategy = { type = naval_avoid_region id = 16 value = 600 } # mer du Nord / autour du Royaume-Uni
+	ai_strategy = { type = naval_avoid_region id = 43 value = 600 } # approches occidentales
+	ai_strategy = { type = naval_avoid_region id = 45 value = 600 } # mer de Norvege
+	ai_strategy = { type = naval_avoid_region id = 42 value = 600 } # golfe de Gascogne
+}
+
+HOF_GER_flotte_active = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		is_ai = yes
+		has_war_with = ENG
+		OR = {
+			date > 1942.1.1
+			AND = {
+				FRA = { has_capitulated = yes }
+				has_global_flag = { flag = HOF_ITA_en_guerre_ENG days > 15 }
+			}
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = naval_dominance
+		id = 18 # Manche
+		value = 80
+	}
+	ai_strategy = {
+		type = naval_dominance
+		id = 16 # mer du Nord
+		value = 70
+	}
+	ai_strategy = {
+		type = naval_dominance
+		id = 173 # mer du Nord orientale
+		value = 70
+	}
+}
+
+HOF_GER_seelowe = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		is_ai = yes
+		has_war_with = ENG
+		FRA = { has_capitulated = yes }
+		ENG = { has_capitulated = no }
+		OR = {
+			date > 1942.1.1
+			has_global_flag = { flag = HOF_ITA_en_guerre_ENG days > 15 }
+		}
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = invade
+		id = ENG
+		value = 300
+	}
+	ai_strategy = {
+		type = naval_invasion_dominance_weight
+		value = 50
+	}
+	ai_strategy = {
+		type = invasion_unit_request
+		tag = ENG
+		value = 50
+	}
+	ai_strategy = {
+		type = naval_dominance
+		id = 18 # Manche
+		value = 95
+	}
+}

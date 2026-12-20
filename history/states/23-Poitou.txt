@@ -11,6 +11,12 @@ state={
 	}
 
 	history={
+		victory_points = {
+			595 5 # Angoulême
+		}
+		victory_points = {
+			629 1 # Poitiers
+		}
 		owner = FRA
 		victory_points = {
 			6657 5

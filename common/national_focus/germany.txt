@@ -9987,24 +9987,28 @@ focus_tree = {
 		available = {
 			has_war = no
 			is_subject = no
+			# HoF : aide a l'IA allemande en historique, conditions d'armee levees au 1er janvier 1937
 			IF = {
-				limit = { has_dlc = "Gotterdammerung" }
+				limit = { NOT = { AND = { date > 1936.12.31 HOF_GER_aide_ia_historique = yes } } }
+				IF = {
+					limit = { has_dlc = "Gotterdammerung" }
 
-				custom_trigger_tooltip = {
-					tooltip = GER_anschluss_army_trigger_tt
-					fighting_army_strength_ratio = {
-						tag = AUS
-						ratio > global.deployed_manpower_ratio_needed_for_anschluss
+					custom_trigger_tooltip = {
+						tooltip = GER_anschluss_army_trigger_tt
+						fighting_army_strength_ratio = {
+							tag = AUS
+							ratio > global.deployed_manpower_ratio_needed_for_anschluss
+						}
 					}
 				}
-			}
 
-			ELSE = {
-				has_army_manpower = { size > 499999 }
+				ELSE = {
+					has_army_manpower = { size > 499999 }
 				
-				custom_trigger_tooltip = {
-				 	tooltip = GER_anschluss_eq_trigger_tt
-				 	check_variable = { num_equipment_in_armies_k@infantry_equipment > 50 }
+					custom_trigger_tooltip = {
+					 	tooltip = GER_anschluss_eq_trigger_tt
+					 	check_variable = { num_equipment_in_armies_k@infantry_equipment > 50 }
+					}
 				}
 			}
 			
@@ -10902,7 +10906,11 @@ focus_tree = {
 
 		available = {
 			is_subject = no
-			has_army_manpower = { size > 724999 } #80 div
+			# HoF : condition levee pour l'IA allemande en historique au 1er janvier 1938
+			IF = {
+				limit = { NOT = { AND = { date > 1937.12.31 HOF_GER_aide_ia_historique = yes } } }
+				has_army_manpower = { size > 724999 } #80 div
+			}
 		}
 		
 		cancel = {
@@ -11286,7 +11294,11 @@ focus_tree = {
 		
 		available = { 
 			is_subject = no
-			has_army_manpower = { size > 749999 }
+			# HoF : condition levee pour l'IA allemande en historique au 1er janvier 1939
+			IF = {
+				limit = { NOT = { AND = { date > 1938.12.31 HOF_GER_aide_ia_historique = yes } } }
+				has_army_manpower = { size > 749999 }
+			}
 		}
 
 		search_filters = { FOCUS_FILTER_ANNEXATION FOCUS_FILTER_HISTORICAL }
@@ -16036,6 +16048,24 @@ focus_tree = {
 							type = annex_everything
 							target = PREV
 							expire = 0
+						}
+					}
+				}
+			}
+
+			# HoF : en partie historique, l'IA allemande declare la guerre tout de suite (elle n'ose plus attaquer sinon)
+			IF = {
+				limit = { HOF_GER_aide_ia_historique = yes }
+				every_country = {
+					limit = {
+						original_tag = SOV
+						exists = yes
+						NOT = { has_war_with = ROOT }
+					}
+					ROOT = {
+						declare_war_on = {
+							target = PREV
+							type = annex_everything
 						}
 					}
 				}

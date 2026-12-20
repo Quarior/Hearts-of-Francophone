@@ -7,6 +7,12 @@ state={
 	state_category = city
 
 	history={
+		victory_points = {
+			6572 1 # Lannion
+		}
+		victory_points = {
+			9525 1 # Saint-Brieuc
+		}
 		owner = FRA
 		victory_points = {
 			3552 20

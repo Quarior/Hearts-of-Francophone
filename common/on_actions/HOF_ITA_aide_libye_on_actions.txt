@@ -1,0 +1,184 @@
+# Hearts of Francophone : aide logistique (+ bonus IA amelioree, voir en bas) a l'Italie en Afrique du Nord (partie historique, Allemagne et Italie jouees par l'IA)
+# Quand l'Italie, dans la faction de l'Allemagne, entre en guerre contre la France ou le Royaume-Uni :
+#   ports niveau 10 a Tripoli (1149), Tobrouk (1130) et Mos Eisley (4057),
+#   aeroports niveau 10 a Tripoli (etat 448) et Benghazi (etat 1082), niveau 5 a El Agheila (etat 449),
+#   noeud logistique sur la province 10037 (Tripolitaine). Une seule fois par partie.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_aide_libye_faite }
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					country_exists = ITA
+					country_exists = GER
+					GER = { is_ai = yes }
+					ITA = {
+						is_ai = yes
+						is_in_faction_with = GER
+						OR = {
+							has_war_with = FRA
+							has_war_with = ENG
+						}
+					}
+				}
+				set_global_flag = HOF_ITA_aide_libye_faite
+				448 = {
+					if = {
+						limit = { is_controlled_by = ITA }
+						set_building_level = { type = naval_base level = 10 province = 1149 instant_build = yes }
+						set_building_level = { type = air_base level = 10 instant_build = yes }
+						set_building_level = { type = supply_node level = 1 province = 1149 instant_build = yes } # noeud logistique a Tripoli
+					}
+				}
+				451 = {
+					if = {
+						limit = { is_controlled_by = ITA }
+						set_building_level = { type = naval_base level = 10 province = 1130 instant_build = yes }
+					}
+				}
+				449 = {
+					if = {
+						limit = { is_controlled_by = ITA }
+						set_building_level = { type = naval_base level = 10 province = 4057 instant_build = yes }
+						set_building_level = { type = air_base level = 5 instant_build = yes }
+					}
+				}
+				1082 = {
+					if = {
+						limit = { is_controlled_by = ITA }
+						set_building_level = { type = air_base level = 10 instant_build = yes }
+						set_building_level = { type = naval_base level = 6 province = 11954 instant_build = yes } # port de Benghazi
+					}
+				}
+				661 = {
+					if = {
+						limit = { is_controlled_by = ITA }
+						set_building_level = { type = supply_node level = 1 province = 10037 instant_build = yes }
+					}
+				}
+			}
+			# Aide supplementaire si l'IA amelioree de l'Italie est activee (partie historique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_aide_guerre_faite }
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						OR = {
+							has_war_with = FRA
+							has_war_with = ENG
+						}
+					}
+				}
+				set_global_flag = HOF_ITA_aide_guerre_faite
+				ITA = {
+					add_equipment_to_stockpile = { type = convoy_1 amount = 500 }
+					add_timed_idea = { idea = HOF_ITA_entree_en_guerre days = 40 }
+					add_timed_idea = { idea = HOF_ITA_logistique_italienne days = 100 }
+					# 35 sous-marins (modele Calvi ameliore) a Naples
+					if = {
+						limit = { has_dlc = "Man the Guns" 117 = { is_controlled_by = ITA } } # 117 = etat de Naples
+						set_technology = { early_ship_hull_submarine = 1 basic_ship_hull_submarine = 1 basic_torpedo = 1 improved_ship_torpedo_launcher = 1 popup = no }
+						create_equipment_variant = {
+							name = "Classe Calvi II"
+							type = ship_hull_submarine_2
+							name_group = ITA_SS_HISTORICAL
+							parent_version = 0
+							modules = {
+								fixed_ship_torpedo_slot = ship_torpedo_sub_2
+								fixed_ship_engine_slot = sub_ship_engine_2
+								rear_1_custom_slot = ship_torpedo_sub_2
+							}
+						}
+						load_oob = "HOF_ITA_sous_marins"
+					}
+				}
+			}
+			# Sous-marins allemands si l'IA amelioree de l'Allemagne est activee (partie historique), a l'entree en guerre de l'Italie
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_sous_marins_faits }
+					has_dlc = "Man the Guns"
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = ITA
+					country_exists = GER
+					GER = { is_ai = yes }
+					63 = { is_controlled_by = GER } # etat de Stettin (province 6282)
+					ITA = {
+						is_in_faction_with = GER
+						OR = {
+							has_war_with = FRA
+							has_war_with = ENG
+						}
+					}
+				}
+				set_global_flag = HOF_GER_sous_marins_faits
+				GER = {
+					set_technology = { early_ship_hull_submarine = 1 basic_ship_hull_submarine = 1 improved_ship_hull_submarine = 1 basic_torpedo = 1 improved_ship_torpedo_launcher = 1 magnetic_detonator = 1 advanced_ship_torpedo_launcher = 1 basic_submarine_snorkel = 1 popup = no }
+					create_equipment_variant = {
+						name = "U-Boot Typ VIIC"
+						type = ship_hull_submarine_3
+						name_group = GER_SS_HISTORICAL
+						parent_version = 0
+						modules = {
+							fixed_ship_torpedo_slot = ship_torpedo_sub_3
+							fixed_ship_engine_slot = sub_ship_engine_3
+							front_1_custom_slot = ship_torpedo_sub_3
+							mid_1_custom_slot = ship_sub_snorkel_1
+							rear_1_custom_slot = ship_torpedo_sub_3
+						}
+					}
+					load_oob = "HOF_GER_sous_marins"
+				}
+			}
+			# Cuirasses Littorio ameliores le 1er janvier 1939 (IA amelioree de l'Italie, partie historique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_cuirasses_faits }
+					date > 1938.12.31
+					has_dlc = "Man the Guns"
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					country_exists = ITA
+					ITA = { is_ai = yes }
+					117 = { is_controlled_by = ITA } # etat de Naples (province 819)
+				}
+				set_global_flag = HOF_ITA_cuirasses_faits
+				ITA = {
+					set_technology = {
+						early_ship_hull_heavy = 1 basic_ship_hull_heavy = 1 improved_ship_hull_heavy = 1
+						early_ship_hull_cruiser = 1 basic_ship_hull_cruiser = 1 basic_cruiser_armor_scheme = 1 basic_heavy_armor_scheme = 1
+						basic_battery = 1 basic_heavy_shell = 1 basic_heavy_battery = 1 improved_heavy_battery = 1
+						basic_light_battery = 1 basic_light_shell = 1 improved_light_battery = 1 basic_dp_light_battery = 1
+						interwar_antiair = 1 electronic_mechanical_engineering = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						name = "Littorio Class II"
+						type = ship_hull_heavy_2
+						name_group = ITA_BB_HISTORICAL
+						parent_version = 0
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bb_2
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = ship_heavy_battery_3
+							mid_2_custom_slot = dp_ship_secondaries_2
+							rear_1_custom_slot = dp_ship_secondaries_2
+						}
+					}
+					load_oob = "HOF_ITA_cuirasses"
+				}
+			}
+		}
+	}
+}

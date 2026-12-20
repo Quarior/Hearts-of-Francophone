@@ -20,7 +20,7 @@
  MGM_magie_terrifiante:0 "Magie Terrifiante"
  MGM_magie_terrifiante_desc:0 "Transplanage, sortilèges impardonnables et Marque des Ténèbres : les Mangemorts frappent vite et fort."
  EMP_etoile_noire:0 "L'Étoile Noire"
- EMP_etoile_noire_desc:0 "La puissance de feu de l'Étoile Noire pulvérise le matériel ennemi.\n\n§YDestruction du matériel ennemi doublée (+100% d'attaque)§!"
+ EMP_etoile_noire_desc:0 "La puissance de feu de l'Étoile Noire pulvérise le matériel ennemi.\n\n§YDestruction du matériel ennemi accrue (+50% d'attaque)§!"
  EDN_culte_secte:0 "Culte de la Secte"
  EDN_culte_secte_desc:0 "Les fidèles d'Eden's Gate creusent leurs bunkers et ne lâchent rien, et la foi les protège des rigueurs de la marche."
  VCE_hype_gta6:0 "Hype de GTA 6"

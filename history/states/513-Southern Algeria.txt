@@ -7,6 +7,12 @@ state={
 	state_category = wasteland
 
 	history={
+		victory_points = {
+			4970 1 # Ouargla
+		}
+		victory_points = {
+			7008 5 # Tlemcen
+		}
 		owner = FRA
 		add_core_of = ALG
 		victory_points = {

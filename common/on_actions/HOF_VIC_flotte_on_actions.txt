@@ -1,0 +1,19 @@
+# Hearts of Francophone : quand la France de Vichy devient sujet de l'Allemagne, elle recoit une marine de base
+# (copie de la flotte sovietique de 1936, renommee en personnages historiques francais, a Marseille). Avec ou sans IA amelioree.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_VIC_flotte_faite }
+					has_dlc = "Man the Guns"
+					country_exists = VIC
+					VIC = { is_subject_of = GER }
+					21 = { is_controlled_by = VIC } # etat de Marseille
+				}
+				set_global_flag = HOF_VIC_flotte_faite
+				VIC = { load_oob = "HOF_VIC_flotte" }
+			}
+		}
+	}
+}

@@ -7,6 +7,9 @@ state = {
 	manpower = 907500
 
 	history = {
+		victory_points = {
+			6975 1 # Briançon
+		}
 
 		owner = FRA
 		add_core_of = OCC

@@ -11,6 +11,12 @@ state={
 	state_category = town
 
 	history={
+		victory_points = {
+			590 1 # Clermont-Ferrand
+		}
+		victory_points = {
+			6773 1 # Aurillac
+		}
 		owner = FRA
 		victory_points = {
 			3594 3 

@@ -1,0 +1,52 @@
+ENG_home_fleet = {
+	required_taskforces = {
+		ENG_StrikeForce_1 = 1
+		ENG_PatrolReconForce_1 = 3
+	}	
+	optional_taskforces = {
+		ENG_StrikeForce_1 = 1
+		ENG_PatrolReconForce_1 = 2
+	}
+}
+
+ENG_mediterranean_fleet = {
+	required_taskforces = {
+		ENG_StrikeForce_1 = 1
+		ENG_PatrolReconForce_1 = 3
+		ENG_NavalInvasionSupport_1 = 1
+	}	
+	optional_taskforces = {
+		ENG_PatrolDominanceForce_BC_1 = 1
+		ENG_PatrolReconForce_1 = 2
+	}
+}
+
+
+ENG_raiding_fleet_2 = {
+	required_taskforces = {
+		ENG_ConvoyRaiding_1 = 3
+	}	
+	optional_taskforces = {
+		ENG_ConvoyRaiding_1 = 4
+	}
+}
+
+ENG_escort_fleet_3 = {
+	required_taskforces = {
+		ENG_ConvoyEscort_1 = 6
+	}
+	optional_taskforces = {
+		ENG_ConvoyEscort_1 = 4
+	}
+}
+
+# Hearts of Francophone : flotte principale avec l'IA amelioree (un seul groupe de frappe, patrouilles en destroyers)
+HOF_ENG_dominance_fleet = {
+	required_taskforces = {
+		HOF_ENG_StrikeForce_Unique = 1
+		HOF_ENG_PatrolDestroyers = 2
+	}
+	optional_taskforces = {
+		HOF_ENG_PatrolDestroyers = 4
+	}
+}

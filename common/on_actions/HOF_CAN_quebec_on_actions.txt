@@ -1,0 +1,28 @@
+# Hearts of Francophone : le Canada debloque l'infanterie quebecoise et recoit le modele "Regiment Quebecois"
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = CAN }
+				CAN = {
+					set_technology = { HOF_quebec_infantry_tech = 1 popup = no }
+					division_template = {
+						name = "Régiment Québécois"
+						division_names_group = CAN_GAR_01
+						regiments = {
+							quebec_infantry = { x = 0 y = 0 }
+							quebec_infantry = { x = 0 y = 1 }
+							quebec_infantry = { x = 0 y = 2 }
+							quebec_infantry = { x = 1 y = 0 }
+							quebec_infantry = { x = 1 y = 1 }
+							quebec_infantry = { x = 1 y = 2 }
+							quebec_infantry = { x = 2 y = 0 }
+							quebec_infantry = { x = 2 y = 1 }
+							quebec_infantry = { x = 2 y = 2 }
+						}
+					}
+				}
+			}
+		}
+	}
+}

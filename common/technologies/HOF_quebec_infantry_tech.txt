@@ -1,0 +1,12 @@
+# Hearts of Francophone : technologie cachee qui debloque l'infanterie quebecoise (donnee au Canada au demarrage)
+technologies = {
+	HOF_quebec_infantry_tech = {
+		enable_subunits = {
+			quebec_infantry
+		}
+		allow = { always = no }
+		research_cost = 1
+		start_year = 1900
+		ai_will_do = { factor = 0 }
+	}
+}

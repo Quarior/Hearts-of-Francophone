@@ -1,0 +1,81 @@
+# Hearts of Francophone : aide a l'IA amelioree de l'Allemagne (partie historique)
+# Le 1er mars 1940 a Stettin (province 6282, etat 63) : cuirasse super-lourd "Le Fuhrer" (Classe H)
+# + 2 cuirasses "Der Kaiser" et "Das Boot" (Classe Bismarck II, meme modele que les Littorio Class II italiens)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_cuirasse_fait }
+					date > 1940.2.28
+					has_dlc = "Man the Guns"
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					GER = { is_ai = yes }
+					63 = { is_controlled_by = GER } # etat de Stettin
+				}
+				set_global_flag = HOF_GER_cuirasse_fait
+				GER = {
+					set_technology = {
+						ship_hull_super_heavy = 1
+						early_ship_hull_heavy = 1 basic_ship_hull_heavy = 1
+						basic_battery = 1 basic_heavy_battery = 1
+						basic_light_battery = 1 basic_light_shell = 1 improved_light_battery = 1 basic_dp_light_battery = 1 improved_dp_light_battery = 1
+						gw_artillery = 1 interwar_antiair = 1 electronic_mechanical_engineering = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						name = "Classe H"
+						type = ship_hull_super_heavy_1
+						name_group = GER_BB_HISTORICAL
+						parent_version = 0
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_shbb
+							front_1_custom_slot = ship_super_heavy_battery_1
+							front_2_custom_slot = ship_super_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = dp_ship_secondaries_3
+							mid_3_custom_slot = dp_ship_secondaries_3
+							rear_1_custom_slot = ship_super_heavy_battery_1
+							rear_2_custom_slot = dp_ship_secondaries_3
+						}
+					}
+					# Cuirasses (modele des Littorio Class II italiens)
+					set_technology = {
+						improved_ship_hull_heavy = 1
+						early_ship_hull_cruiser = 1 basic_ship_hull_cruiser = 1 basic_cruiser_armor_scheme = 1 basic_heavy_armor_scheme = 1
+						basic_heavy_shell = 1 improved_heavy_battery = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						name = "Classe Bismarck II"
+						type = ship_hull_heavy_2
+						name_group = GER_BB_HISTORICAL
+						parent_version = 0
+						modules = {
+							fixed_ship_battery_slot = ship_heavy_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_bb_2
+							front_1_custom_slot = ship_heavy_battery_3
+							mid_1_custom_slot = ship_heavy_battery_3
+							mid_2_custom_slot = dp_ship_secondaries_2
+							rear_1_custom_slot = dp_ship_secondaries_2
+						}
+					}
+					load_oob = "HOF_GER_cuirasse"
+				}
+			}
+		}
+	}
+}

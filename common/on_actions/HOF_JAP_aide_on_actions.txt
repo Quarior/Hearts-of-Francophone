@@ -1,0 +1,54 @@
+# Hearts of Francophone : aide a l'IA amelioree du Japon (partie historique)
+# Le 6 janvier 1941 : 3 cuirasses super-lourds a Kure/Hiroshima (province 1092, etat 529)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_cuirasses_faits }
+					date > 1941.1.5
+					has_dlc = "Man the Guns"
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					country_exists = JAP
+					JAP = { is_ai = yes }
+					529 = { is_controlled_by = JAP }
+				}
+				set_global_flag = HOF_JAP_cuirasses_faits
+				JAP = {
+					set_technology = {
+						ship_hull_super_heavy = 1
+						early_ship_hull_heavy = 1 basic_ship_hull_heavy = 1
+						basic_battery = 1 basic_heavy_battery = 1
+						basic_light_battery = 1 basic_light_shell = 1 improved_light_battery = 1 basic_dp_light_battery = 1 improved_dp_light_battery = 1
+						gw_artillery = 1 interwar_antiair = 1 electronic_mechanical_engineering = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						name = "Yamato Class II"
+						type = ship_hull_super_heavy_1
+						name_group = JAP_BB_HISTORICAL
+						parent_version = 0
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+							fixed_ship_radar_slot = empty
+							fixed_ship_engine_slot = heavy_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_shbb
+							front_1_custom_slot = ship_super_heavy_battery_1
+							front_2_custom_slot = ship_super_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = dp_ship_secondaries_3
+							mid_3_custom_slot = dp_ship_secondaries_3
+							rear_1_custom_slot = ship_super_heavy_battery_1
+							rear_2_custom_slot = dp_ship_secondaries_3
+						}
+					}
+					load_oob = "HOF_JAP_cuirasses"
+				}
+			}
+		}
+	}
+}

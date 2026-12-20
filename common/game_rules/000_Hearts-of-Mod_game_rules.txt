@@ -563,6 +563,23 @@ hearts_of_mod_game_mode_battle_royale = {
 	}
 }
 
+hearts_of_mod_br_multijoueur = {
+	name = "RULE_HEARTS_OF_MOD_BR_MULTIJOUEUR"
+	group = "RULE_GROUP_HOF_GAME_MODES"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
 hearts_of_mod_game_mode_draw = {
 	name = "RULE_HEARTS_OF_MOD_GAME_MODE_DRAW"
 	group = "RULE_GROUP_HOF_GAME_MODES"

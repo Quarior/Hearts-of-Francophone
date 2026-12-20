@@ -1,0 +1,28 @@
+# Hearts of Francophone : esprits caches d'aide a l'IA amelioree de l'Allemagne
+ideas = {
+	hidden_ideas = {
+		HOF_GER_seelowe = {
+			modifier = {
+				naval_invasion_capacity = 20
+				naval_invasion_planning_bonus_speed = 1
+				naval_invasion_penalty = -0.3
+			}
+		}
+		HOF_GER_grande_offensive = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.15
+				army_defence_factor = 0.15
+			}
+		}
+		HOF_GER_guerre_rapide = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				attrition = -0.25
+				supply_consumption_factor = -0.25
+			}
+		}
+	}
+}

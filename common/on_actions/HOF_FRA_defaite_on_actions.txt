@@ -1,0 +1,23 @@
+# Hearts of Francophone : quand la France capitule (partie historique, avec ou sans IA amelioree),
+# la France libre recoit l'esprit "Douloureuse Defaite" pendant 70 jours
+# (FFL si elle existe, et la France elle-meme si elle continue la guerre comme France libre)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_FRA_douloureuse_defaite_faite }
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					country_exists = FRA
+					FRA = { has_capitulated = yes }
+				}
+				set_global_flag = HOF_FRA_douloureuse_defaite_faite
+				if = {
+					limit = { country_exists = FFL }
+					FFL = { add_timed_idea = { idea = HOF_FRA_douloureuse_defaite days = 70 } }
+				}
+				FRA = { add_timed_idea = { idea = HOF_FRA_douloureuse_defaite days = 70 } }
+			}
+		}
+	}
+}

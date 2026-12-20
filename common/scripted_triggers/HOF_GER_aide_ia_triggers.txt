@@ -1,0 +1,7 @@
+# Hearts of Francophone : l'Allemagne est jouee par l'IA en partie historique
+# (sert a lever certaines conditions d'armee des focus Anschluss / Sudetes / sort de la Tchecoslovaquie a date fixe)
+HOF_GER_aide_ia_historique = {
+	is_ai = yes
+	original_tag = GER
+	NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+}

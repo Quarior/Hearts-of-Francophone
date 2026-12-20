@@ -13960,7 +13960,7 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 				date > 1941.4.1
@@ -14067,7 +14067,7 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 				date > 1941.4.1
@@ -15218,10 +15218,10 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
-				date > 1941.4.1
+				date > 1941.6.30
 			}
 			is_subject = no
 			IF = {
@@ -15905,7 +15905,7 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 				date > 1941.4.1
@@ -22724,7 +22724,7 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 				date > 1941.4.1
@@ -23080,7 +23080,7 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 				date > 1941.4.1
@@ -23191,7 +23191,7 @@ focus_tree = {
 		}
 
 		available = {
-			# HoF : en mode historique et si IA, pas avant le 1er avril 1941
+			# HoF : en mode historique et si IA, pas avant le 1er juillet 1941
 			if = {
 				limit = { is_ai = yes NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
 				date > 1941.4.1
