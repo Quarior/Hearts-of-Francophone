@@ -72,6 +72,23 @@ on_actions = {
 				}
 			}
 		}
+		# Si décolonisation mis, KAZ doit être indépendant
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = asia_colonization_status
+						option = ASIA_DECOLONIZED
+					}
+				}
+				SOV = {
+					set_autonomy = {
+						target = KAZ
+						autonomous_state = autonomy_free
+					}
+				}
+			}
+		}
 		# Si décolonisation mis, TAH doit être indépendant
 		effect = {
 			if = {
@@ -91,6 +108,93 @@ on_actions = {
 					set_autonomy = {
 						target = TAH
 						autonomous_state = autonomy_free
+					}
+				}
+			}
+		}
+		# Si non-historique de disponible, les factions sont reset comme en vanilla
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = {
+						rule = RULE_ALLOW_AHISTORICAL
+						option = AHISTORICAL_ENABLED
+					}
+				}
+				JAP = {
+					dismantle_faction = yes
+				}
+				CHI = {
+					dismantle_faction = yes
+				}
+				SOV = {
+					every_allied_country = {
+						limit = {
+							is_subject = no
+							NOT = {
+								tag = SOV
+								tag = TAN
+								tag = MON
+								tag = KAZ
+							}
+						}
+						PREV = {
+							remove_from_faction = PREV
+						}
+					}
+				}
+				USA = {
+					every_allied_country = {
+						limit = {
+							is_subject = no
+							NOT = {
+								tag = USA
+								tag = PHI
+							}
+						}
+						PREV = {
+							remove_from_faction = PREV
+						}
+					}
+				}
+				ENG = {
+					every_allied_country = {
+						limit = {
+							is_subject = no
+							NOT = {
+								tag = ENG
+								#tag = FRA
+								#tag = VIC
+								tag = CAN
+								tag = AST
+								tag = NZL
+								tag = SAF
+								tag = RAJ
+								tag = MAL
+								tag = JOR
+								tag = PAL
+								#tag = EGY
+								tag = KUW
+								tag = OMA
+								tag = UAE
+							}
+						}
+						PREV = {
+							remove_from_faction = PREV
+						}
+					}
+				}
+				GER = {
+					every_allied_country = {
+						limit = {
+							is_subject = no
+							NOT = {
+								tag = GER
+							}
+						}
+						PREV = {
+							remove_from_faction = PREV
+						}
 					}
 				}
 			}
