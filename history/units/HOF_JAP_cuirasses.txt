@@ -1,0 +1,14 @@
+# Hearts of Francophone : cuirasses super-lourds de renfort pour l'IA amelioree (JAP), charges par load_oob le 6 janvier 1941
+units = {
+	fleet = {
+		name = "Dai Kantai Kure"
+		naval_base = 1092
+		task_force = {
+			name = "Dai Kantai Kure"
+			location = 1092
+			ship = { name = "Yamonscooteur" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
+			ship = { name = "Yamabecane" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
+			ship = { name = "Yamamototo" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
+		}
+	}
+}

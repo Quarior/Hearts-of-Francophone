@@ -5,13 +5,25 @@ state = {
 	state_category = rural
 	
 	history = {
+		victory_points = {
+			983 1 # Chibougamau
+		}
+		victory_points = {
+			7435 5 # Saint Jérôme
+		}
+		victory_points = {
+			1341 5 # Mirabel
+		}
+		victory_points = {
+			10700 5 # St-Sauveur
+		}
 
 		owner = CAN
 		add_core_of = CAN
 		add_core_of = QUE
 
 		victory_points = {
-			7875 2 # Val-d'Or
+			7875 5 # Val-d'Or
 		}
 
 		buildings = {

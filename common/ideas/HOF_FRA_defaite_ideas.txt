@@ -1,0 +1,17 @@
+# Hearts of Francophone : esprit national de la France libre apres la capitulation de la France
+ideas = {
+	country = {
+		HOF_FRA_douloureuse_defaite = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			picture = FRA_down_marianne
+			modifier = {
+				army_speed_factor = -0.45
+				attrition = 0.35
+				army_attack_factor = -0.20
+				army_defence_factor = -0.20
+			}
+		}
+	}
+}

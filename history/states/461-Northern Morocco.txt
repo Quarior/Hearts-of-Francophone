@@ -7,6 +7,9 @@ state = {
 	state_category = rural
 	
 	history = {
+		victory_points = {
+			11987 5 # Fès
+		}
 
 		owner = FRA
 		add_core_of = MOR

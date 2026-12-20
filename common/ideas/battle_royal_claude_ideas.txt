@@ -92,7 +92,7 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = 1.0
+				army_attack_factor = 0.5
 			}
 		}
 		EDN_culte_secte = {

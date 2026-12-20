@@ -6,6 +6,9 @@ state = {
 	state_category = wasteland
 
 	history = {
+		victory_points = {
+			7908 5 # Ouarzazate
+		}
 
 		owner = FRA
 		add_core_of = MOR

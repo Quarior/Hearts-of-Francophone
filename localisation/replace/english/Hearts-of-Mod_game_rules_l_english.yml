@@ -75,9 +75,9 @@
 
     # Historical and ahistorical national focus visibility
     RULE_ALLOW_AHISTORICAL:0 "Enable Non-Historical"
-    RULE_OPTION_HISTORICAL_ONLY:0 "Historical focuses only"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Play Historical"
     RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Only historical national focuses are shown. Ahistorical focuses are hidden."
-    RULE_OPTION_AHISTORICAL_ENABLED:0 "Include ahistorical focuses"
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Play Non-Historical"
     RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Ahistorical national focuses are shown alongside historical focuses."
 
     
@@ -88,6 +88,9 @@
     RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Changes the map and places countries at war with one another to conquer the world."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Disables Battle Royale mode and keeps the normal course of the game."
+    RULE_HEARTS_OF_MOD_BR_MULTIJOUEUR:0 "Multiplayer option (tick IN ADDITION to the Battle Royale rule)"
+    RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_ENABLED_DESC:0 "Does nothing alone: the Battle Royale rule must also be enabled. At start, each player is moved to a random country, and opening wars start with the players' countries."
+    RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_DISABLED_DESC:0 "Each player keeps the country chosen in the lobby."
     RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Draw"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "At regular intervals, two countries belonging to enemy factions can access draw decisions to obtain rewards."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Disables the draw system and its reward decisions."

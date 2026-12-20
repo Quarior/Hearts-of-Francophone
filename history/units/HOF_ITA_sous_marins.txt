@@ -1,0 +1,46 @@
+# Hearts of Francophone : sous-marins de renfort pour l'IA (ITA), charges par load_oob a l'entree en guerre de l'Italie
+units = {
+	fleet = {
+		name = "Flottiglia Sommergibili Napoli"
+		naval_base = 819
+		task_force = {
+			name = "Flottiglia Sommergibili Napoli"
+			location = 819
+			ship = { name = "RSmg Margherita" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Marinara" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Napoletana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Quattro Formaggi" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Quattro Stagioni" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Capricciosa" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Diavola" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Calzone" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Romana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Siciliana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Prosciutto e Funghi" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Boscaiola" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Ortolana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Pescatora" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Bufalina" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Carbonara" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Tartufata" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Salsiccia e Friarielli" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Parmigiana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Frutti di Mare" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Montanara" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Mastunicola" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Cosacca" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Regina" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Contadina" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Vegetariana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Tonno e Cipolla" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Gorgonzola" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Pugliese" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Calabrese" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Marinara Bianca" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Burrata" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Bianca" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Rucola e Grana" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+			ship = { name = "RSmg Al Taglio" definition = submarine equipment = { ship_hull_submarine_2 = { amount = 1 owner = ITA version_name = "Classe Calvi II" } } }
+		}
+	}
+}

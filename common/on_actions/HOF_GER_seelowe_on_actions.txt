@@ -1,0 +1,64 @@
+# Hearts of Francophone : aide a l'invasion de la Grande-Bretagne (IA amelioree de l'Allemagne)
+# Une seule fois, au debut de la phase offensive (France capitulee + Italie en guerre contre le Royaume-Uni depuis 15 jours, ou 1er janvier 1942) : recherches de debarquement + esprit cache de 180 jours
+on_actions = {
+	on_daily = {
+		effect = {
+			# Date d'entree en guerre de l'Italie contre le Royaume-Uni (sert a la strategie navale allemande)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_en_guerre_ENG }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = ITA
+					ITA = { has_war_with = ENG }
+				}
+				set_global_flag = HOF_ITA_en_guerre_ENG
+			}
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_seelowe_aide_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					country_exists = FRA
+					FRA = { has_capitulated = yes }
+					OR = {
+						date > 1942.1.1
+						has_global_flag = { flag = HOF_ITA_en_guerre_ENG days > 15 }
+					}
+					GER = {
+						is_ai = yes
+						has_war_with = ENG
+					}
+				}
+				set_global_flag = HOF_GER_seelowe_aide_faite
+				GER = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						set_technology = { mtg_transport = 1 mtg_landing_craft = 1 popup = no }
+					}
+					else = {
+						set_technology = { transport = 1 landing_craft = 1 popup = no }
+					}
+					add_timed_idea = { idea = HOF_GER_seelowe days = 180 }
+				}
+			}
+			# Debut de la guerre contre l'URSS (IA amelioree de l'Allemagne) : esprits caches "Debut de la Grande Offensive" et "Guerre rapide"
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_barbarossa_aide_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					country_exists = SOV
+					GER = {
+						is_ai = yes
+						has_war_with = SOV
+					}
+				}
+				set_global_flag = HOF_GER_barbarossa_aide_faite
+				GER = {
+					add_timed_idea = { idea = HOF_GER_grande_offensive days = 50 }
+					add_timed_idea = { idea = HOF_GER_guerre_rapide days = 100 }
+				}
+			}
+		}
+	}
+}

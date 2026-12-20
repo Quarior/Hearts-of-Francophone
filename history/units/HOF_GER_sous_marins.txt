@@ -1,0 +1,61 @@
+# Hearts of Francophone : sous-marins de renfort pour l'IA (GER), charges par load_oob a l'entree en guerre de l'Italie
+units = {
+	fleet = {
+		name = "U-Boot-Flottille Stettin"
+		naval_base = 6282
+		task_force = {
+			name = "U-Boot-Flottille Stettin"
+			location = 6282
+			ship = { name = "U Erwin Rommel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Gerd von Rundstedt" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Erich von Manstein" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Walter Model" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Fedor von Bock" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Wilhelm Ritter von Leeb" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Albert Kesselring" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Ewald von Kleist" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Günther von Kluge" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Walther von Brauchitsch" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Wilhelm Keitel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Wilhelm List" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Maximilian von Weichs" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Ernst Busch" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Ferdinand Schörner" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Friedrich Paulus" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Erwin von Witzleben" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Walter von Reichenau" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Georg von Küchler" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Robert Ritter von Greim" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Hugo Sperrle" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Erhard Milch" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Heinz Guderian" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Hermann Hoth" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Erich Hoepner" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Georg-Hans Reinhardt" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Hasso von Manteuffel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Paul Hausser" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Sepp Dietrich" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Walther Wenck" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Gotthard Heinrici" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Lothar Rendulic" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Eduard Dietl" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kurt Student" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Alfred Jodl" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Franz Halder" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kurt Zeitzler" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Hans-Valentin Hube" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Wolfram von Richthofen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Johannes Blaskowitz" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Nikolaus von Falkenhorst" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Hans von Seeckt" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Werner von Fritsch" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Ludwig Beck" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Adolf Strauss" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Hermann Balck" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Walther Nehring" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Friedrich Dollmann" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Rudolf Schmidt" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Karl Strecker" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+}

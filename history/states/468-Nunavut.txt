@@ -10,6 +10,24 @@ state = {
 	}
 
 	history = {
+		victory_points = {
+			4422 5 # Gaspé
+		}
+		victory_points = {
+			7433 5 # Thetford Mines
+		}
+		victory_points = {
+			4417 5 # Drummondville
+		}
+		victory_points = {
+			1284 5 # Montmagny
+		}
+		victory_points = {
+			12291 5 # Rivière-du-Loup
+		}
+		victory_points = {
+			9601 5 # Joliette
+		}
 
 		owner = CAN
 		add_core_of = CAN
@@ -41,7 +59,7 @@ state = {
 			7289 2 # Granby
 		}
 		victory_points = {
-			7345 2 # Longueuil
+			7345 5 # Longueuil
 		}
 
 	}

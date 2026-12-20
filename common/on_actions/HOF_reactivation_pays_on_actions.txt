@@ -1,0 +1,37 @@
+# Hearts of Francophone : un pays qui n'existait pas au debut de la partie (donc marque "IA desactivee")
+# et qui apparait ensuite comme pays soumis ou membre d'une faction (Slovaquie, Ukraine, Tchequie fantoche...)
+# retrouve une IA normale : on retire l'esprit, le nom "desactive" et l'arbre vide.
+on_actions = {
+	on_weekly = {
+		effect = {
+			every_country = {
+				limit = {
+					has_country_flag = HOF_desactive_inexistant_au_depart
+					has_idea = MIN_AI_disabled
+					OR = {
+						is_subject = yes
+						is_in_faction = yes
+					}
+				}
+				remove_ideas = MIN_AI_disabled
+				if = {
+					limit = {
+						OR = {
+							has_cosmetic_tag = DISABLED_NATION_CT
+							has_cosmetic_tag = DISABLED_NATION_CT_GENERIC
+						}
+					}
+					drop_cosmetic_tag = yes
+				}
+				if = {
+					limit = { has_focus_tree = ai_disabled_focus }
+					load_focus_tree = {
+						tree = generic_focus
+						keep_completed = yes
+					}
+				}
+				clr_country_flag = HOF_desactive_inexistant_au_depart
+			}
+		}
+	}
+}

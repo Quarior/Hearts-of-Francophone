@@ -1,0 +1,47 @@
+GER_dominance_fleet_1 = {
+	required_taskforces = {
+		GER_StrikeForce_1 = 1
+		GER_PatrolDominanceForce_1 = 1
+		GER_PatrolReconForce_1 = 3
+	}	
+	optional_taskforces = {
+		GER_StrikeForce_1 = 1
+		GER_PatrolReconForce_1 = 3
+		GER_PatrolDominanceForce_1 = 3
+	}
+}
+
+GER_raiding_fleet_2 = {
+	required_taskforces = {
+		GER_ConvoyRaiding_1 = 5
+	}	
+	optional_taskforces = {
+		GER_ConvoyRaiding_1 = 4
+	}
+}
+
+GER_escort_fleet_3 = {
+	required_taskforces = {
+		GER_ConvoyEscort_1 = 1
+	}
+	optional_taskforces = {
+		GER_ConvoyEscort_1 = 1
+	}
+}
+
+GER_minelaying_fleet_4 = {
+	optional_taskforces = {
+		GER_MineLaying_1 = 1
+	}
+}
+
+# Hearts of Francophone : flotte principale avec l'IA amelioree (un seul groupe de frappe, patrouilles en destroyers)
+HOF_GER_dominance_fleet = {
+	required_taskforces = {
+		HOF_GER_StrikeForce_Unique = 1
+		HOF_GER_PatrolDestroyers = 2
+	}
+	optional_taskforces = {
+		HOF_GER_PatrolDestroyers = 4
+	}
+}

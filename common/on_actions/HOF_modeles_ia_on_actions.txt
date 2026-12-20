@@ -1,0 +1,782 @@
+# Hearts of Francophone : modeles d'equipement donnes a l'IA amelioree (regle hearts_of_mod_better_ai_<pays>)
+# Chasseur 1939 (petite cellule amelioree, moteur III, 3x 4 mitrailleuses lourdes, reservoirs, blindage, reservoirs auto-obturants)
+# donne le 1er du mois indique avec les recherches de ses composants et l'equipe de conception du pays
+on_actions = {
+	on_daily = {
+		effect = {
+			# ENG : 1er fevrier 1939, ENG_supermarine_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_chasseur_1939_fait }
+					date > 1939.1.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_chasseur_1939_fait
+				ENG = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Spitfire Mk. II"
+						type = small_plane_airframe_2
+						design_team = mio:ENG_supermarine_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# USA : 1er avril 1939, USA_north_american_aviation_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_chasseur_1939_fait }
+					date > 1939.3.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_chasseur_1939_fait
+				USA = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "NA-73"
+						type = small_plane_airframe_2
+						design_team = mio:USA_north_american_aviation_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# GER : 1er mai 1939, GER_messerschmitt_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_chasseur_1939_fait }
+					date > 1939.4.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					GER = { is_ai = yes }
+				}
+				set_global_flag = HOF_GER_chasseur_1939_fait
+				GER = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Bf 109 E"
+						type = small_plane_airframe_2
+						design_team = mio:GER_messerschmitt_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# FRA : 1er juin 1939, FRA_morane_saulnier_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_FRA_chasseur_1939_fait }
+					date > 1939.5.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_fra option = ENABLED }
+					country_exists = FRA
+					FRA = { is_ai = yes }
+				}
+				set_global_flag = HOF_FRA_chasseur_1939_fait
+				FRA = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "D.520"
+						type = small_plane_airframe_2
+						design_team = mio:FRA_morane_saulnier_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# ITA : 1er juillet 1939, ITA_macchi_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_chasseur_1939_fait }
+					date > 1939.6.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					country_exists = ITA
+					ITA = { is_ai = yes }
+				}
+				set_global_flag = HOF_ITA_chasseur_1939_fait
+				ITA = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "C.200 Saetta"
+						type = small_plane_airframe_2
+						design_team = mio:ITA_macchi_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# SOV : 1er septembre 1939, SOV_mig_design_bureau_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_SOV_chasseur_1939_fait }
+					date > 1939.8.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_sov option = ENABLED }
+					country_exists = SOV
+					SOV = { is_ai = yes }
+				}
+				set_global_flag = HOF_SOV_chasseur_1939_fait
+				SOV = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "MiG-1"
+						type = small_plane_airframe_2
+						design_team = mio:SOV_mig_design_bureau_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# JAP : 1er septembre 1939, JAP_aichi_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_chasseur_1939_fait }
+					date > 1939.8.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_chasseur_1939_fait
+				JAP = {
+					HOF_modele_chasseur_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Aichi Type 39"
+						type = small_plane_airframe_2
+						design_team = mio:JAP_aichi_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+							fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = armor_plate_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# ---- Appui aerien rapproche (AAR) 1939, un mois apres le chasseur ----
+			# Allies (ENG FRA USA) : 3 attaches de bombes lourdes + reservoirs ; Axe et URSS : 1 lourde + 2 legeres, 2 reservoirs, reservoirs auto-obturants
+			# ENG : 1er mars 1939, ENG_hawker_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_aar_1939_fait }
+					date > 1939.2.28
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_aar_1939_fait
+				ENG = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Typhoon"
+						type = small_plane_cas_airframe_2
+						design_team = mio:ENG_hawker_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_2 = heavy_bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = empty
+							special_type_slot_3 = empty
+						}
+					}
+				}
+			}
+			# USA : 1er mai 1939, USA_douglas_aircraft_company_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_aar_1939_fait }
+					date > 1939.4.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_aar_1939_fait
+				USA = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "A-24 Banshee"
+						type = small_plane_cas_airframe_2
+						design_team = mio:USA_douglas_aircraft_company_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_2 = heavy_bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = empty
+							special_type_slot_3 = empty
+						}
+					}
+				}
+			}
+			# GER : 1er juin 1939, GER_junkers_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_aar_1939_fait }
+					date > 1939.5.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					GER = { is_ai = yes }
+				}
+				set_global_flag = HOF_GER_aar_1939_fait
+				GER = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Ju 87 D"
+						type = small_plane_cas_airframe_2
+						design_team = mio:GER_junkers_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							fixed_auxiliary_weapon_slot_2 = bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# FRA : 1er juillet 1939, FRA_morane_saulnier_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_FRA_aar_1939_fait }
+					date > 1939.6.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_fra option = ENABLED }
+					country_exists = FRA
+					FRA = { is_ai = yes }
+				}
+				set_global_flag = HOF_FRA_aar_1939_fait
+				FRA = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Br.693"
+						type = small_plane_cas_airframe_2
+						design_team = mio:FRA_morane_saulnier_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_2 = heavy_bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = empty
+							special_type_slot_3 = empty
+						}
+					}
+				}
+			}
+			# ITA : 1er aout 1939, ITA_caproni_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_aar_1939_fait }
+					date > 1939.7.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					country_exists = ITA
+					ITA = { is_ai = yes }
+				}
+				set_global_flag = HOF_ITA_aar_1939_fait
+				ITA = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Ca.311"
+						type = small_plane_cas_airframe_2
+						design_team = mio:ITA_caproni_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							fixed_auxiliary_weapon_slot_2 = bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# SOV : 1er octobre 1939, SOV_mig_design_bureau_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_SOV_aar_1939_fait }
+					date > 1939.9.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_sov option = ENABLED }
+					country_exists = SOV
+					SOV = { is_ai = yes }
+				}
+				set_global_flag = HOF_SOV_aar_1939_fait
+				SOV = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Il-2"
+						type = small_plane_cas_airframe_2
+						design_team = mio:SOV_mig_design_bureau_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							fixed_auxiliary_weapon_slot_2 = bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# JAP : 1er octobre 1939, JAP_tachikawa_aircraft_company_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_aar_1939_fait }
+					date > 1939.9.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_aar_1939_fait
+				JAP = {
+					HOF_modele_aar_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Ki-36"
+						type = small_plane_cas_airframe_2
+						design_team = mio:JAP_tachikawa_aircraft_company_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = heavy_bomb_locks
+							fixed_auxiliary_weapon_slot_1 = bomb_locks
+							fixed_auxiliary_weapon_slot_2 = bomb_locks
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = self_sealing_fuel_tanks_small
+						}
+					}
+				}
+			}
+			# ---- Bombardier naval leger 1939, un mois apres l'AAR (meme modele pour tous) ----
+			# torpilles II, moteur III, 2 reservoirs, blindage
+			# ENG : 1er avril 1939, ENG_fairey_aviation_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_naval_1939_fait }
+					date > 1939.3.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_naval_1939_fait
+				ENG = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Albacore"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:ENG_fairey_aviation_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# USA : 1er juin 1939, USA_grumman_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_naval_1939_fait }
+					date > 1939.5.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_naval_1939_fait
+				USA = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "TBF Avenger"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:USA_grumman_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# GER : 1er juillet 1939, GER_fieseler_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_naval_1939_fait }
+					date > 1939.6.30
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					GER = { is_ai = yes }
+				}
+				set_global_flag = HOF_GER_naval_1939_fait
+				GER = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Fi 167"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:GER_fieseler_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# FRA : 1er aout 1939, FRA_levasseur_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_FRA_naval_1939_fait }
+					date > 1939.7.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_fra option = ENABLED }
+					country_exists = FRA
+					FRA = { is_ai = yes }
+				}
+				set_global_flag = HOF_FRA_naval_1939_fait
+				FRA = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "PL.108"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:FRA_levasseur_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# ITA : 1er septembre 1939, ITA_crda_cant_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_naval_1939_fait }
+					date > 1939.8.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					country_exists = ITA
+					ITA = { is_ai = yes }
+				}
+				set_global_flag = HOF_ITA_naval_1939_fait
+				ITA = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Cant Z.506"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:ITA_crda_cant_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# SOV : 1er novembre 1939, SOV_yakovlev_design_bureau_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_SOV_naval_1939_fait }
+					date > 1939.10.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_sov option = ENABLED }
+					country_exists = SOV
+					SOV = { is_ai = yes }
+				}
+				set_global_flag = HOF_SOV_naval_1939_fait
+				SOV = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Yak-T"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:SOV_yakovlev_design_bureau_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# JAP : 1er novembre 1939, JAP_yokosuka_organization
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_naval_1939_fait }
+					date > 1939.10.31
+					has_dlc = "By Blood Alone"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_naval_1939_fait
+				JAP = {
+					HOF_modele_naval_1939_technologies = yes
+					create_equipment_variant = {
+						name = "B4Y"
+						type = small_plane_naval_bomber_airframe_2
+						design_team = mio:JAP_yokosuka_organization
+						parent_version = 0
+						modules = {
+							fixed_main_weapon_slot = torpedo_mounting_2
+							fixed_auxiliary_weapon_slot_1 = empty
+							fixed_auxiliary_weapon_slot_2 = empty
+							engine_type_slot = engine_3_1x
+							special_type_slot_1 = fuel_tanks_small
+							special_type_slot_2 = fuel_tanks_small
+							special_type_slot_3 = armor_plate_small
+						}
+					}
+				}
+			}
+			# ---- Chars allemands, 1er fevrier 1939 ----
+			# Lourd "Tiger" (Henschel) et moyen "Panzer IV" (Daimler-Benz)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_chars_1939_faits }
+					date > 1939.1.31
+					has_dlc = "No Step Back"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					GER = { is_ai = yes }
+				}
+				set_global_flag = HOF_GER_chars_1939_faits
+				GER = {
+					HOF_GER_chars_1939_technologies = yes
+					create_equipment_variant = {
+						name = "Tiger"
+						type = heavy_tank_chassis_2
+						design_team = mio:GER_henschel_organization
+						parent_version = 0
+						modules = {
+							turret_type_slot = tank_heavy_three_man_tank_turret
+							main_armament_slot = tank_medium_cannon_2
+							special_type_slot_1 = secondary_turret_small_cannon
+							special_type_slot_2 = tank_radio_2
+							special_type_slot_3 = smoke_launchers
+							special_type_slot_4 = secondary_turret_small_cannon
+							suspension_type_slot = tank_torsion_bar_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_gasoline_engine
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 7
+							tank_nsb_armor_upgrade = 14
+						}
+					}
+					create_equipment_variant = {
+						name = "Panzer IV"
+						type = medium_tank_chassis_2
+						design_team = mio:GER_daimler_benz_organization
+						parent_version = 0
+						modules = {
+							turret_type_slot = tank_medium_three_man_tank_turret
+							main_armament_slot = tank_medium_howitzer_2
+							special_type_slot_1 = tank_radio_2
+							special_type_slot_2 = secondary_turret_small_cannon
+							special_type_slot_3 = smoke_launchers
+							special_type_slot_4 = smoke_launchers
+							suspension_type_slot = tank_interleaved_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_diesel_engine
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 7
+							tank_nsb_armor_upgrade = 10
+						}
+					}
+				}
+			}
+			# ---- Chars allemands, 1er janvier 1941 ----
+			# Lourd "Konigstiger" (Henschel) et moyen "Panther" (Daimler-Benz)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_chars_1941_faits }
+					date > 1940.12.31
+					has_dlc = "No Step Back"
+					has_dlc = "Arms Against Tyranny"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					GER = { is_ai = yes }
+				}
+				set_global_flag = HOF_GER_chars_1941_faits
+				GER = {
+					HOF_GER_chars_1941_technologies = yes
+					create_equipment_variant = {
+						name = "Koenigstiger"
+						type = heavy_tank_chassis_3
+						design_team = mio:GER_henschel_organization
+						parent_version = 0
+						modules = {
+							turret_type_slot = tank_heavy_three_man_tank_turret
+							main_armament_slot = tank_heavy_cannon_3
+							special_type_slot_1 = secondary_turret_small_cannon
+							special_type_slot_2 = stabilizer
+							special_type_slot_3 = tank_radio_3
+							special_type_slot_4 = secondary_turret_hmg
+							suspension_type_slot = tank_interleaved_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_gasoline_engine
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 9
+							tank_nsb_armor_upgrade = 20
+						}
+					}
+					create_equipment_variant = {
+						name = "Panther"
+						type = medium_tank_chassis_3
+						design_team = mio:GER_daimler_benz_organization
+						parent_version = 0
+						modules = {
+							turret_type_slot = tank_medium_three_man_tank_turret
+							main_armament_slot = tank_high_velocity_cannon_2
+							special_type_slot_1 = tank_radio_3
+							special_type_slot_2 = secondary_turret_small_cannon
+							special_type_slot_3 = stabilizer
+							special_type_slot_4 = secondary_turret_small_cannon
+							suspension_type_slot = tank_interleaved_suspension
+							armor_type_slot = tank_riveted_armor
+							engine_type_slot = tank_diesel_engine
+						}
+						upgrades = {
+							tank_nsb_engine_upgrade = 17
+							tank_nsb_armor_upgrade = 17
+						}
+					}
+				}
+			}
+		}
+	}
+}

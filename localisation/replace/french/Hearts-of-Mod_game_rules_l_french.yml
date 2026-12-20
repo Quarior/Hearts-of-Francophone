@@ -75,9 +75,9 @@
 
     # Affichage des objectifs nationaux historiques et non historiques
     RULE_ALLOW_AHISTORICAL:0 "Activer le Non-Historique"
-    RULE_OPTION_HISTORICAL_ONLY:0 "Objectifs historiques uniquement"
+    RULE_OPTION_HISTORICAL_ONLY:0 "Jouer en Historique"
     RULE_ALLOW_HISTORICAL_ONLY_DESC:0 "Seuls les objectifs nationaux historiques sont affichés. Les objectifs non historiques sont masqués."
-    RULE_OPTION_AHISTORICAL_ENABLED:0 "Inclure les objectifs non historiques"
+    RULE_OPTION_AHISTORICAL_ENABLED:0 "Jouer en Non-Historique"
     RULE_ALLOW_AHISTORICAL_ENABLED_DESC:0 "Les objectifs nationaux non historiques sont également affichés, en complément des objectifs historiques."
 
     
@@ -88,6 +88,9 @@
     RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Modifie la carte et place les pays en guerre les uns contre les autres afin de conquérir le monde."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Désactive le mode Battle Royale et conserve le déroulement normal de la partie."
+    RULE_HEARTS_OF_MOD_BR_MULTIJOUEUR:0 "Option Multijoueur (à cocher EN PLUS de la règle Battle Royale)"
+    RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_ENABLED_DESC:0 "Ne fait rien seule : il faut aussi activer la règle Battle Royale. Au lancement, chaque joueur est envoyé sur un pays tiré au sort, et les guerres d'ouverture commencent par les pays des joueurs."
+    RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_DISABLED_DESC:0 "Chaque joueur garde le pays choisi dans le salon."
     RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Tirage"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "À intervalles réguliers, deux pays appartenant à des factions ennemies peuvent accéder à des décisions de tirage pour obtenir des récompenses."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Désactive le système de tirages et ses décisions de récompense."

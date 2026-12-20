@@ -1,0 +1,14 @@
+# Hearts of Francophone : cuirasses de renfort (1 super-lourd + 2) pour l'IA amelioree (GER), charge par load_oob le 1er mars 1940
+units = {
+	fleet = {
+		name = "Kampfgruppe Stettin"
+		naval_base = 6282
+		task_force = {
+			name = "Kampfgruppe Stettin"
+			location = 6282
+			ship = { name = "Le Fuhrer" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = GER version_name = "Classe H" } } }
+			ship = { name = "Der Kaiser" definition = battleship equipment = { ship_hull_heavy_2 = { amount = 1 owner = GER version_name = "Classe Bismarck II" } } }
+			ship = { name = "Das Boot" definition = battleship equipment = { ship_hull_heavy_2 = { amount = 1 owner = GER version_name = "Classe Bismarck II" } } }
+		}
+	}
+}

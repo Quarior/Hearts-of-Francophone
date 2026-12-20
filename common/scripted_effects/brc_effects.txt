@@ -52,11 +52,37 @@ brc_verif_paliers = {
 		}
 		set_global_flag = brc_palier_A
 		set_global_flag = { flag = brc_attente_ouverture value = 1 days = 14 }
+		# Multijoueur : les pays des joueurs humains ouvrent en priorite
+		if = {
+			limit = {
+				has_game_rule = { rule = hearts_of_mod_br_multijoueur option = ENABLED }
+				any_country = { exists = yes is_ai = no has_war = no any_neighbor_country = { exists = yes } }
+			}
+			set_global_flag = brc_ouverture_humain
+			# Le joueur en paix qui a le PLUS de divisions ouvre (puis le suivant, etc.)
+			every_country = { clr_country_flag = brc_mj_plus_fort }
+			set_variable = { global.brc_mj_max_div = -1 }
+			every_country = {
+				limit = { exists = yes is_ai = no has_war = no any_neighbor_country = { exists = yes } }
+				set_temp_variable = { brc_mj_nb_div = num_divisions }
+				if = {
+					limit = { check_variable = { brc_mj_nb_div > global.brc_mj_max_div } }
+					set_variable = { global.brc_mj_max_div = brc_mj_nb_div }
+					every_country = { clr_country_flag = brc_mj_plus_fort }
+					set_country_flag = brc_mj_plus_fort
+				}
+			}
+		}
+		else = { clr_global_flag = brc_ouverture_humain }
 		random_country = {
 			limit = {
 				exists = yes
 				has_war = no
 				any_neighbor_country = { exists = yes }
+				OR = {
+					NOT = { has_global_flag = brc_ouverture_humain }
+					has_country_flag = brc_mj_plus_fort
+				}
 			}
 			save_global_event_target_as = brc_ouvreur_A
 			log = "BRC : [This.GetTag] ouvre le Battle Royale"
@@ -72,11 +98,37 @@ brc_verif_paliers = {
 			NOT = { has_global_flag = brc_attente_ouverture }
 		}
 		set_global_flag = { flag = brc_attente_ouverture value = 1 days = 14 }
+		# Multijoueur : les pays des joueurs humains ouvrent en priorite
+		if = {
+			limit = {
+				has_game_rule = { rule = hearts_of_mod_br_multijoueur option = ENABLED }
+				any_country = { exists = yes is_ai = no has_war = no any_neighbor_country = { exists = yes } }
+			}
+			set_global_flag = brc_ouverture_humain
+			# Le joueur en paix qui a le PLUS de divisions ouvre (puis le suivant, etc.)
+			every_country = { clr_country_flag = brc_mj_plus_fort }
+			set_variable = { global.brc_mj_max_div = -1 }
+			every_country = {
+				limit = { exists = yes is_ai = no has_war = no any_neighbor_country = { exists = yes } }
+				set_temp_variable = { brc_mj_nb_div = num_divisions }
+				if = {
+					limit = { check_variable = { brc_mj_nb_div > global.brc_mj_max_div } }
+					set_variable = { global.brc_mj_max_div = brc_mj_nb_div }
+					every_country = { clr_country_flag = brc_mj_plus_fort }
+					set_country_flag = brc_mj_plus_fort
+				}
+			}
+		}
+		else = { clr_global_flag = brc_ouverture_humain }
 		random_country = {
 			limit = {
 				exists = yes
 				has_war = no
 				any_neighbor_country = { exists = yes }
+				OR = {
+					NOT = { has_global_flag = brc_ouverture_humain }
+					has_country_flag = brc_mj_plus_fort
+				}
 			}
 			log = "BRC : [This.GetTag] declare la guerre a tous ses voisins (ouverture tous les 14 jours)"
 			brc_ouvrir_effet = yes

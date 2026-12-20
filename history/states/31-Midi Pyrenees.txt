@@ -4,6 +4,15 @@ state={
 	name="STATE_31"
 
 	history={
+		victory_points = {
+			11702 1 # Montauban
+		}
+		victory_points = {
+			12169 1 # Tarbes
+		}
+		victory_points = {
+			6931 1 # Ax-les-Thermes
+		}
 		owner = FRA
 		victory_points = {
 			6766 5 

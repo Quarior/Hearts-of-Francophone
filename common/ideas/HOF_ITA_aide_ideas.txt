@@ -1,0 +1,20 @@
+# Hearts of Francophone : esprits caches donnes a l'Italie IA (IA amelioree, partie historique) a son entree en guerre
+ideas = {
+	hidden_ideas = {
+		HOF_ITA_entree_en_guerre = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				army_attack_factor = 0.20
+				army_defence_factor = 0.20
+			}
+		}
+		HOF_ITA_logistique_italienne = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				attrition = -0.45
+			}
+		}
+	}
+}

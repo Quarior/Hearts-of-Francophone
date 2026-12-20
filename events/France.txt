@@ -551,7 +551,19 @@ country_event = {
 					can_create_factions = no
 					can_not_declare_war = yes
 				}
-				set_capital = { state = 26 }
+				# HoF : la capitale reste Vichy (etat 1084) ; sinon Auvergne
+				if = {
+					limit = { NOT = { owns_state = 1084 } 1084 = { CONTROLLER = { OR = { original_tag = FRA has_war_with = FRA } } } }
+					1084 = { add_core_of = VIC }
+					transfer_state = 1084
+				}
+				if = {
+					limit = { owns_state = 1084 }
+					set_capital = { state = 1084 }
+				}
+				else = {
+					set_capital = { state = 26 }
+				}
 				set_politics = {
 					ruling_party = fascism
 					elections_allowed = no
