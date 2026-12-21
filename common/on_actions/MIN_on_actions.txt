@@ -1106,7 +1106,7 @@ on_actions = {
             ZZZ = {
                 every_state = {
                     limit = {
-                        impassable = no
+                        impassable = yes
                     }
                     transfer_state_to = PREV
                     add_core_of = PREV
