@@ -1,0 +1,22 @@
+on_actions = {
+	on_daily_JOR = {
+		effect = {
+			# Some other scripted effects can add members directly, bypassing diplomacy.
+			if = {
+				limit = {
+					has_idea = JOR_british_guaranteed_non_alignment
+					is_guaranteed_by = ENG
+					is_in_faction = yes
+				}
+				leave_faction = yes
+			}
+			if = {
+				limit = {
+					has_country_flag = JOR_british_guarantee_pending
+					NOT = { country_exists = ENG }
+				}
+				clr_country_flag = JOR_british_guarantee_pending
+			}
+		}
+	}
+}

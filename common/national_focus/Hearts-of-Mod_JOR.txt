@@ -319,7 +319,7 @@ focus_tree = {
 		x = 32
 		y = 0
 		cost = 5
-		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
+		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans focus = JOR_abdullah_assassination }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
@@ -352,7 +352,7 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_emir_and_council }
 		available = { JOR_can_appoint_rikabi_prime_minister = yes }
 		completion_reward = {
@@ -370,11 +370,6 @@ focus_tree = {
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			OR = {
-				is_ai = no
-				is_historical_focus_on = no
-				date > 1938.8.23
-			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			OR = { has_government = neutrality has_government = democratic }
 			NOT = { has_completed_focus = JOR_rikabi_veterans }
@@ -395,20 +390,41 @@ focus_tree = {
 		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_preserve_neutrality focus = JOR_rikabi_veterans }
 		icon = GFX_focus_generic_british_trade
 		prerequisite = { focus = JOR_abu_al_huda_cabinet }
-		x = 31
+		x = 30
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
-			ENG = { exists = yes has_war = yes }
+			country_exists = ENG
 			NOT = { has_war_with = ENG }
 		}
 		ai_will_do = { factor = 24 }
 		completion_reward = {
 			add_war_support = 0.05
 			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 500 producer = ENG }
+			if = {
+				limit = {
+					NOT = { is_in_faction_with = ENG }
+					OR = { is_subject = no is_subject_of = ENG }
+					ENG = {
+						exists = yes
+						has_government = democratic
+						is_in_faction = yes
+						faction_leader = { NOT = { has_war_with = ROOT } }
+					}
+				}
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				ENG = { faction_leader = { add_to_faction = ROOT } }
+			}
+			if = {
+				limit = { is_in_faction_with = ENG }
+				clr_country_flag = JOR_break_with_allies
+			}
 			country_event = { id = hofr_jor.2 }
 		}
 	}
@@ -423,9 +439,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			OR = {
-				is_ai = no
-				is_historical_focus_on = no
-				date > 1944.9.1
+				HOFR_JOR_runs_historical_programmes = no
+				has_completed_focus = JOR_historical_arab_consultations
 			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
@@ -448,9 +463,8 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			OR = {
-				is_ai = no
-				is_historical_focus_on = no
-				date > 1945.2.14
+				HOFR_JOR_runs_historical_programmes = no
+				has_completed_focus = JOR_historical_league_negotiations
 			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
@@ -468,15 +482,14 @@ focus_tree = {
 		icon = GFX_focus_generic_treaty
 		prerequisite = { focus = JOR_found_arab_league }
 		prerequisite = { focus = JOR_back_london focus = JOR_preserve_neutrality }
-		x = 33
-		y = 4
+		x = 34
+		y = 5
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			OR = {
-				is_ai = no
-				is_historical_focus_on = no
-				date > 1946.2.14
+				HOFR_JOR_runs_historical_programmes = no
+				has_completed_focus = JOR_historical_london_delegation
 			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			has_government = neutrality
@@ -494,22 +507,23 @@ focus_tree = {
 	focus = {
 		id = JOR_proclaim_independence
 		icon = GFX_focus_generic_phoenix
-		x = 33
-		y = 5
+		x = 34
+		y = 6
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_prepare_london_treaty }
 		cancel_if_invalid = yes
 		available = {
+			OR = {
+				HOFR_JOR_runs_historical_programmes = no
+				has_completed_focus = JOR_historical_royal_proclamation
+			}
 			has_government = neutrality
 			has_country_flag = JOR_london_negotiations
 			OR = {
 				is_ai = no
-				is_historical_focus_on = no
-				AND = {
-					date > 1946.4.19
-					has_completed_focus = JOR_democratic_hashem_cabinet
-				}
+				HOFR_JOR_uses_historical_ai_path = no
+				has_completed_focus = JOR_democratic_hashem_cabinet
 			}
 			NOT = { has_country_flag = JOR_mufti_branch_committed }
 			country_exists = ENG
@@ -531,7 +545,7 @@ focus_tree = {
 	focus = {
 		id = JOR_independentist_bloc
 		icon = GFX_goal_generic_national_unity
-		x = 40
+		x = 52
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -539,7 +553,7 @@ focus_tree = {
 		available = {
 			has_government = neutrality
 		}
-		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 3 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			add_popularity = { ideology = democratic popularity = 0.10 }
 			add_political_power = 35
@@ -549,7 +563,7 @@ focus_tree = {
 	focus = {
 		id = JOR_constituent_assembly
 		icon = GFX_focus_generic_universal_suffrage
-		x = 40
+		x = 52
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -567,7 +581,7 @@ focus_tree = {
 	focus = {
 		id = JOR_elect_hashem
 		icon = GFX_focus_generic_election
-		x = 40
+		x = 52
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -594,7 +608,7 @@ focus_tree = {
 	focus = {
 		id = JOR_federal_congress
 		icon = GFX_focus_generic_freedom_council
-		x = 40
+		x = 52
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -613,7 +627,7 @@ focus_tree = {
 	focus = {
 		id = JOR_elect_hashim_kheir
 		icon = GFX_focus_ITA_democratic_leadership
-		x = 42
+		x = 54
 		y = 4
 		cost = 5
 		prerequisite = { focus = JOR_constitutional_crown focus = JOR_parliamentary_republic }
@@ -628,7 +642,7 @@ focus_tree = {
 	focus = {
 		id = JOR_workers_committees
 		icon = GFX_focus_generic_workers
-		x = 46
+		x = 58
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -636,7 +650,7 @@ focus_tree = {
 		available = {
 			has_government = neutrality
 		}
-		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 3 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			add_popularity = { ideology = communism popularity = 0.14 }
 			add_political_power = 35
@@ -646,7 +660,7 @@ focus_tree = {
 	focus = {
 		id = JOR_cross_border_unions
 		icon = GFX_focus_generic_workers_and_farmers_rise
-		x = 46
+		x = 58
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -664,7 +678,7 @@ focus_tree = {
 	focus = {
 		id = JOR_proclaim_peoples_government
 		icon = GFX_focus_generic_communist
-		x = 46
+		x = 58
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -691,7 +705,7 @@ focus_tree = {
 	focus = {
 		id = JOR_peoples_congress
 		icon = GFX_focus_generic_red_flags
-		x = 46
+		x = 58
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -710,7 +724,7 @@ focus_tree = {
 	focus = {
 		id = JOR_nationalist_directorate
 		icon = GFX_focus_generic_spread_fascism
-		x = 52
+		x = 64
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -718,7 +732,7 @@ focus_tree = {
 		available = {
 			has_government = neutrality
 		}
-		ai_will_do = { factor = 3 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 3 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			add_popularity = { ideology = fascism popularity = 0.12 }
 			add_political_power = 35
@@ -728,7 +742,7 @@ focus_tree = {
 	focus = {
 		id = JOR_mobilize_the_directorate
 		icon = GFX_focus_generic_fascist_troops
-		x = 52
+		x = 64
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -746,7 +760,7 @@ focus_tree = {
 	focus = {
 		id = JOR_install_abu_ghanimah
 		icon = GFX_focus_generic_fascist_propaganda
-		x = 52
+		x = 64
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -773,7 +787,7 @@ focus_tree = {
 	focus = {
 		id = JOR_regional_ultimatums
 		icon = GFX_goal_generic_territory_or_war
-		x = 52
+		x = 64
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -812,7 +826,7 @@ focus_tree = {
 		id = JOR_hashemite_diplomacy
 		icon = GFX_goal_generic_improve_relations
 		x = 31
-		y = 6
+		y = 7
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_proclaim_independence }
@@ -831,22 +845,22 @@ focus_tree = {
 	focus = {
 		id = JOR_regional_conference
 		icon = GFX_focus_generic_conference
-		x = 43
-		y = 6
+		x = 45
+		y = 8
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_hashemite_diplomacy focus = JOR_federal_congress focus = JOR_peoples_congress focus = JOR_regional_ultimatums focus = JOR_rikabi_congress }
 		mutually_exclusive = { focus = JOR_good_neighbor_policy }
 		available = { is_subject = no }
-		ai_will_do = { factor = 12 modifier = { factor = 0 is_historical_focus_on = yes has_government = neutrality } }
+		ai_will_do = { factor = 12 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes has_government = neutrality } }
 		completion_reward = { add_political_power = 35 }
 	}
 
 	focus = {
 		id = JOR_levant
 		icon = GFX_focus_generic_attack_syria
-		x = 40
-		y = 7
+		x = 42
+		y = 9
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_regional_conference }
@@ -868,8 +882,8 @@ focus_tree = {
 	focus = {
 		id = JOR_mesopotamia
 		icon = GFX_focus_generic_attack_iraq
-		x = 43
-		y = 7
+		x = 45
+		y = 9
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_regional_conference }
@@ -891,7 +905,7 @@ focus_tree = {
 		id = JOR_arabia_egypt
 		icon = GFX_focus_generic_influence_middle_east
 		x = 48
-		y = 7
+		y = 9
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_regional_conference }
@@ -912,8 +926,8 @@ focus_tree = {
 	focus = {
 		id = JOR_regional_union
 		icon = GFX_focus_generic_annex_country
-		x = 43
-		y = 8
+		x = 45
+		y = 10
 		cost = 7
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		prerequisite = { focus = JOR_levant }
@@ -1048,7 +1062,7 @@ focus_tree = {
 			has_government = neutrality
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 6 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = 50
@@ -1128,7 +1142,7 @@ focus_tree = {
 			NOT = { has_country_flag = JOR_rikabi_deceased }
 		}
 		search_filters = { FOCUS_FILTER_ARMY_XP }
-		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 6 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			if = {
 				limit = { NOT = { has_country_flag = JOR_rikabi_deceased } }
@@ -1147,7 +1161,7 @@ focus_tree = {
 	focus = {
 		id = JOR_constitutional_crown
 		icon = GFX_focus_generic_monarchy_2
-		x = 39
+		x = 51
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_elect_hashem }
@@ -1159,6 +1173,7 @@ focus_tree = {
 		ai_will_do = { factor = 8 }
 		completion_reward = {
 			add_ideas = JOR_limited_crown
+			add_ideas = JOR_abdullah_national_symbol
 			set_cosmetic_tag = JOR_constitutional_jordan
 		}
 	}
@@ -1166,7 +1181,7 @@ focus_tree = {
 	focus = {
 		id = JOR_parliamentary_republic
 		icon = GFX_focus_generic_vote
-		x = 41
+		x = 53
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_elect_hashem }
@@ -1186,7 +1201,7 @@ focus_tree = {
 	focus = {
 		id = JOR_agricultural_cooperatives
 		icon = GFX_focus_generic_modernizing_agriculture
-		x = 45
+		x = 57
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_proclaim_peoples_government }
@@ -1204,7 +1219,7 @@ focus_tree = {
 	focus = {
 		id = JOR_nationalize_workshops
 		icon = GFX_focus_generic_expropriate_industrialist
-		x = 47
+		x = 59
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_proclaim_peoples_government }
@@ -1222,7 +1237,7 @@ focus_tree = {
 	focus = {
 		id = JOR_directorate_reserves
 		icon = GFX_focus_generic_limited_social_mobilization
-		x = 51
+		x = 63
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_install_abu_ghanimah }
@@ -1241,7 +1256,7 @@ focus_tree = {
 	focus = {
 		id = JOR_state_procurement
 		icon = GFX_focus_generic_price_controls
-		x = 53
+		x = 65
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_install_abu_ghanimah }
@@ -1260,7 +1275,7 @@ focus_tree = {
 	focus = {
 		id = JOR_federal_economic_area
 		icon = GFX_focus_generic_monetary_union
-		x = 41
+		x = 53
 		y = 5
 		cost = 5
 		prerequisite = { focus = JOR_federal_congress }
@@ -1277,7 +1292,7 @@ focus_tree = {
 	focus = {
 		id = JOR_literacy_campaign
 		icon = GFX_focus_generic_education
-		x = 46
+		x = 58
 		y = 5
 		cost = 5
 		prerequisite = { focus = JOR_peoples_congress }
@@ -1294,7 +1309,7 @@ focus_tree = {
 	focus = {
 		id = JOR_directorate_armaments
 		icon = GFX_focus_generic_military_industry
-		x = 52
+		x = 64
 		y = 5
 		cost = 5
 		prerequisite = { focus = JOR_regional_ultimatums }
@@ -1319,7 +1334,7 @@ focus_tree = {
 		id = JOR_good_neighbor_policy
 		icon = GFX_focus_generic_world_peace
 		x = 33
-		y = 6
+		y = 8
 		cost = 5
 		prerequisite = { focus = JOR_hashemite_diplomacy focus = JOR_federal_congress focus = JOR_peoples_congress focus = JOR_regional_ultimatums focus = JOR_rikabi_sovereignty }
 		mutually_exclusive = { focus = JOR_regional_conference }
@@ -1327,7 +1342,7 @@ focus_tree = {
 			is_subject = no
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 12 modifier = { add = 30 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 12 modifier = { add = 30 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			add_political_power = 35
 		}
@@ -1337,7 +1352,7 @@ focus_tree = {
 		id = JOR_mashreq_dialogue
 		icon = GFX_focus_generic_anti_fascist_diplomacy
 		x = 29
-		y = 7
+		y = 9
 		cost = 5
 		prerequisite = { focus = JOR_good_neighbor_policy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1354,7 +1369,7 @@ focus_tree = {
 		id = JOR_anatolian_dialogue
 		icon = GFX_focus_generic_befriend_turkey
 		x = 31
-		y = 7
+		y = 9
 		cost = 5
 		prerequisite = { focus = JOR_good_neighbor_policy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1369,7 +1384,7 @@ focus_tree = {
 		id = JOR_peninsula_dialogue
 		icon = GFX_focus_generic_befriend_saudi_arabia
 		x = 33
-		y = 7
+		y = 9
 		cost = 5
 		prerequisite = { focus = JOR_good_neighbor_policy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1386,7 +1401,7 @@ focus_tree = {
 		id = JOR_egyptian_dialogue
 		icon = GFX_focus_generic_the_suez
 		x = 35
-		y = 7
+		y = 9
 		cost = 5
 		prerequisite = { focus = JOR_good_neighbor_policy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1401,7 +1416,7 @@ focus_tree = {
 		id = JOR_eastern_dialogue
 		icon = GFX_focus_generic_befriend_iran
 		x = 37
-		y = 7
+		y = 9
 		cost = 5
 		prerequisite = { focus = JOR_good_neighbor_policy }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1417,7 +1432,7 @@ focus_tree = {
 		id = JOR_aden_arbitration
 		icon = GFX_goal_generic_forceful_treaty
 		x = 33
-		y = 8
+		y = 10
 		cost = 5
 		prerequisite = { focus = JOR_peninsula_dialogue }
 		available = {
@@ -1451,7 +1466,7 @@ focus_tree = {
 	focus = {
 		id = JOR_rikabi_veterans
 		icon = GFX_focus_generic_advanced_military_studies
-		x = 58
+		x = 70
 		y = 0
 		cost = 5
 		mutually_exclusive = { focus = JOR_back_london focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_preserve_neutrality focus = JOR_emir_and_council focus = JOR_abdullah_assassination }
@@ -1460,7 +1475,7 @@ focus_tree = {
 			NOT = { has_country_flag = JOR_rikabi_deceased }
 		}
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 6 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 6 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		completion_reward = {
 			add_political_power = 50
 		}
@@ -1469,7 +1484,7 @@ focus_tree = {
 	focus = {
 		id = JOR_rikabi_government
 		icon = GFX_focus_generic_military_dictatorship
-		x = 58
+		x = 70
 		y = 1
 		cost = 5
 		prerequisite = { focus = JOR_rikabi_veterans }
@@ -1504,7 +1519,7 @@ focus_tree = {
 	focus = {
 		id = JOR_rikabi_sovereignty
 		icon = GFX_focus_generic_national_security
-		x = 58
+		x = 70
 		y = 2
 		cost = 5
 		prerequisite = { focus = JOR_rikabi_government }
@@ -1523,7 +1538,7 @@ focus_tree = {
 	focus = {
 		id = JOR_rikabi_levant
 		icon = GFX_focus_generic_attack_lebanon
-		x = 56
+		x = 68
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_rikabi_sovereignty }
@@ -1537,7 +1552,7 @@ focus_tree = {
 	focus = {
 		id = JOR_rikabi_africa
 		icon = GFX_focus_generic_africa_liberation
-		x = 60
+		x = 72
 		y = 3
 		cost = 5
 		prerequisite = { focus = JOR_rikabi_sovereignty }
@@ -1551,7 +1566,7 @@ focus_tree = {
 	focus = {
 		id = JOR_rikabi_congress
 		icon = GFX_focus_generic_commission
-		x = 58
+		x = 70
 		y = 4
 		cost = 5
 		prerequisite = { focus = JOR_rikabi_levant }
@@ -1573,7 +1588,7 @@ focus_tree = {
 		prerequisite = { focus = JOR_palestine_crisis }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 10 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 10 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		available = {
 			JOR_can_recognize_palestine = yes
 		}
@@ -1592,7 +1607,7 @@ focus_tree = {
 		prerequisite = { focus = JOR_palestinian_independence }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 12 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 12 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		available = {
 			is_subject = no
 			any_country = {
@@ -1612,7 +1627,7 @@ focus_tree = {
 	focus = {
 		id = JOR_support_levantine_revolt
 		icon = GFX_focus_generic_infiltration
-		x = 54
+		x = 66
 		y = 2
 		cost = 5
 		prerequisite = { focus = JOR_rikabi_government }
@@ -1638,7 +1653,7 @@ focus_tree = {
 		prerequisite = { focus = JOR_palestine_crisis }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		available = {
 			country_exists = ENG
 			NOT = { has_war_with = ENG }
@@ -1658,7 +1673,7 @@ focus_tree = {
 		prerequisite = { focus = JOR_palestine_crisis }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		available = {
 			country_exists = ENG
 			NOT = { has_war_with = ENG }
@@ -1672,13 +1687,13 @@ focus_tree = {
 	focus = {
 		id = JOR_integrate_the_levant
 		icon = GFX_focus_generic_subjugation
-		x = 54
+		x = 66
 		y = 4
 		cost = 5
 		prerequisite = { focus = JOR_support_levantine_revolt }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		available = {
 			is_subject = no
 			has_country_flag = JOR_levant_revolt_started
@@ -1717,9 +1732,8 @@ focus_tree = {
 		prerequisite = { focus = JOR_abu_al_huda_cabinet }
 		available = {
 			OR = {
-				is_ai = no
-				is_historical_focus_on = no
-				date > 1944.9.9
+				HOFR_JOR_runs_historical_programmes = no
+				has_completed_focus = JOR_alexandria_protocol
 			}
 			OR = { has_government = neutrality has_government = democratic }
 		}
@@ -1740,9 +1754,8 @@ focus_tree = {
 		prerequisite = { focus = JOR_democratic_rifai_cabinet }
 		available = {
 			OR = {
-				is_ai = no
-				is_historical_focus_on = no
-				date > 1945.4.13
+				HOFR_JOR_runs_historical_programmes = no
+				has_completed_focus = JOR_historical_cabinet_transition
 			}
 			OR = { has_government = neutrality has_government = democratic }
 		}
@@ -1755,13 +1768,13 @@ focus_tree = {
 	focus = {
 		id = JOR_abdullah_assassination
 		icon = GFX_focus_generic_conspiracy
-		x = 65
+		x = 76
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 4 modifier = { factor = 0 is_historical_focus_on = yes } }
-		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
+		ai_will_do = { factor = 4 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
+		mutually_exclusive = { focus = JOR_independentist_bloc focus = JOR_workers_committees focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans focus = JOR_emir_and_council }
 		available = {
 			has_government = neutrality
 			has_country_leader = { character = JOR_abdullah_bin_al_hussein ruling_only = yes }
@@ -1774,12 +1787,12 @@ focus_tree = {
 	focus = {
 		id = JOR_talal_interregnum
 		icon = GFX_focus_generic_royal_wedding
-		x = 65
+		x = 76
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_abdullah_assassination }
 		available = {
 			has_country_leader = { character = JOR_talal_bin_abdullah ruling_only = yes }
@@ -1793,12 +1806,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_takes_power
 		icon = GFX_focus_generic_islamic_propaganda
-		x = 65
+		x = 76
 		y = 2
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_talal_interregnum }
 		available = {
 			has_country_leader = { character = JOR_talal_bin_abdullah ruling_only = yes }
@@ -1811,12 +1824,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_palestine
 		icon = GFX_goal_generic_occupy_start_war
-		x = 62
+		x = 74
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_takes_power }
 		available = {
 			has_government = fascism
@@ -1834,12 +1847,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_arabia
 		icon = GFX_goal_generic_major_war
-		x = 64
+		x = 76
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_takes_power }
 		available = {
 			has_government = fascism
@@ -1857,12 +1870,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_yemen
 		icon = GFX_goal_generic_occupy_states_coastal
-		x = 66
+		x = 78
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_takes_power }
 		available = {
 			has_government = fascism
@@ -1880,12 +1893,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_oman
 		icon = GFX_goal_generic_occupy_states_ongoing_war
-		x = 68
+		x = 80
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_takes_power }
 		available = {
 			has_government = fascism
@@ -1903,12 +1916,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_axis_outreach
 		icon = GFX_goal_generic_dangerous_deal
-		x = 72
+		x = 82
 		y = 3
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_takes_power }
 		available = {
 			has_government = fascism
@@ -1926,12 +1939,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_axis_capital
 		icon = GFX_focus_generic_german_trade
-		x = 70
+		x = 80
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_axis_outreach }
 		available = {
 			has_government = fascism
@@ -1947,12 +1960,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_axis_membership
 		icon = GFX_goal_generic_military_sphere
-		x = 72
+		x = 82
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_axis_outreach }
 		available = {
 			has_government = fascism
@@ -1973,12 +1986,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_axis_military_aid
 		icon = GFX_goal_generic_axis_build_infantry
-		x = 74
+		x = 84
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_axis_outreach }
 		available = {
 			has_government = fascism
@@ -1994,12 +2007,12 @@ focus_tree = {
 	focus = {
 		id = JOR_mufti_palestinian_armored_corps
 		icon = GFX_focus_generic_tank_assault
-		x = 74
+		x = 83
 		y = 5
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 5 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_mufti_axis_military_aid }
 		available = {
 			has_government = fascism
@@ -2017,12 +2030,12 @@ focus_tree = {
 	focus = {
 		id = JOR_invite_grand_mufti
 		icon = GFX_focus_generic_sympathetic_judges
-		x = 55
+		x = 67
 		y = 1
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_nationalist_directorate focus = JOR_rikabi_veterans }
 		available = {
 			NOT = { has_country_leader = { character = JOR_mohammed_amin_al_husseini ruling_only = yes } }
@@ -2036,12 +2049,12 @@ focus_tree = {
 	focus = {
 		id = JOR_collectivize_agriculture
 		icon = GFX_focus_generic_land_redistribution
-		x = 44
+		x = 56
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_agricultural_cooperatives }
 		available = {
 			has_government = communism
@@ -2058,12 +2071,12 @@ focus_tree = {
 	focus = {
 		id = JOR_collectivize_industry
 		icon = GFX_focus_generic_communist_industry
-		x = 48
+		x = 60
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_nationalize_workshops }
 		available = {
 			has_government = communism
@@ -2077,12 +2090,12 @@ focus_tree = {
 	focus = {
 		id = JOR_cult_of_personality
 		icon = GFX_goal_generic_propaganda
-		x = 44
+		x = 56
 		y = 5
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_peoples_congress }
 		available = {
 			has_government = communism
@@ -2096,12 +2109,12 @@ focus_tree = {
 	focus = {
 		id = JOR_five_year_plan
 		icon = GFX_focus_generic_central_planning
-		x = 46
+		x = 58
 		y = 6
 		cost = 7
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_collectivize_agriculture }
 		prerequisite = { focus = JOR_collectivize_industry }
 		available = {
@@ -2116,12 +2129,12 @@ focus_tree = {
 	focus = {
 		id = JOR_apply_to_comintern
 		icon = GFX_focus_generic_join_comintern
-		x = 48
+		x = 60
 		y = 5
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_peoples_congress }
 		available = {
 			has_government = communism
@@ -2140,12 +2153,12 @@ focus_tree = {
 	focus = {
 		id = JOR_request_soviet_economic_advisors
 		icon = GFX_focus_generic_industrial_experts
-		x = 48
+		x = 60
 		y = 6
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_apply_to_comintern }
 		available = {
 			has_government = communism
@@ -2159,12 +2172,12 @@ focus_tree = {
 	focus = {
 		id = JOR_enter_saadabad
 		icon = GFX_goal_generic_alliance
-		x = 56
+		x = 68
 		y = 4
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_install_abu_ghanimah }
 		available = {
 			has_country_leader = { character = JOR_muhammad_subhi_abu_ghanimah ruling_only = yes }
@@ -2187,12 +2200,12 @@ focus_tree = {
 	focus = {
 		id = JOR_saadabad_council
 		icon = GFX_focus_generic_balkan_diplomacy
-		x = 56
+		x = 68
 		y = 5
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_enter_saadabad }
 		available = {
 			JOR_saadabad_pact_member = yes
@@ -2217,12 +2230,12 @@ focus_tree = {
 	focus = {
 		id = JOR_saadabad_transit
 		icon = GFX_focus_generic_reinforcing_the_supply_network
-		x = 54
+		x = 66
 		y = 6
 		cost = 5
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_saadabad_council }
 		available = {
 			JOR_saadabad_pact_member = yes
@@ -2240,12 +2253,12 @@ focus_tree = {
 	focus = {
 		id = JOR_saadabad_staff_talks
 		icon = GFX_focus_generic_military_mission
-		x = 58
+		x = 70
 		y = 6
 		cost = 5
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_saadabad_council }
 		available = {
 			JOR_saadabad_pact_member = yes
@@ -2260,12 +2273,12 @@ focus_tree = {
 	focus = {
 		id = JOR_saadabad_research
 		icon = GFX_goal_generic_scientific_exchange
-		x = 56
+		x = 68
 		y = 7
 		cost = 5
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		cancel_if_invalid = yes
-		ai_will_do = { factor = 7 modifier = { factor = 0 is_historical_focus_on = yes } }
+		ai_will_do = { factor = 7 modifier = { factor = 0 HOFR_JOR_uses_historical_ai_path = yes } }
 		prerequisite = { focus = JOR_saadabad_transit focus = JOR_saadabad_staff_talks }
 		available = {
 			JOR_saadabad_pact_member = yes
@@ -2378,16 +2391,106 @@ focus_tree = {
 	}
 
 	focus = {
-		id = JOR_return_to_allies
-		icon = GFX_focus_generic_approach_the_west
-		x = 39
-		y = 5
+		id = JOR_affirm_western_alignment
+		icon = GFX_focus_HOFR_JOR_affirm_western_alignment
+		x = -2
+		y = 1
+		relative_position_id = JOR_federal_congress
+		prerequisite = { focus = JOR_federal_congress }
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
-		ai_will_do = { factor = 5 }
-		prerequisite = { focus = JOR_federal_congress }
-		available = { has_government = democratic is_subject = no is_in_faction = no ENG = { is_faction_leader = yes has_government = democratic NOT = { has_war_with = ROOT } } }
-		completion_reward = { clr_country_flag = JOR_break_with_allies ENG = { add_to_faction = ROOT } }
+		cancel_if_invalid = yes
+		available = { HOFR_JOR_can_pursue_western_ties = yes }
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			remove_opinion_modifier = { target = ENG modifier = faction_traitor }
+			remove_opinion_modifier = { target = ENG modifier = faction_traitor_trade }
+			add_opinion_modifier = { target = ENG modifier = JOR_british_cooperation }
+			ENG = {
+				remove_opinion_modifier = { target = ROOT modifier = faction_traitor }
+				remove_opinion_modifier = { target = ROOT modifier = faction_traitor_trade }
+				add_opinion_modifier = { target = ROOT modifier = JOR_british_cooperation }
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_request_british_guarantee
+		icon = GFX_focus_HOFR_JOR_request_british_guarantee
+		x = 0
+		y = 1
+		relative_position_id = JOR_affirm_western_alignment
+		prerequisite = { focus = JOR_affirm_western_alignment }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		bypass = { has_completed_focus = JOR_return_to_allies }
+		available = {
+			HOFR_JOR_can_pursue_western_ties = yes
+			is_in_faction = no
+			ENG = { has_capitulated = no }
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			set_country_flag = JOR_british_guarantee_pending
+			ENG = { country_event = { id = hofr_jor_western.1 } }
+		}
+	}
+
+	focus = {
+		id = JOR_restore_british_subsidies
+		icon = GFX_focus_HOFR_JOR_restore_british_subsidies
+		x = 0
+		y = 1
+		relative_position_id = JOR_request_british_guarantee
+		prerequisite = { focus = JOR_request_british_guarantee }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = {
+			HOFR_JOR_can_pursue_western_ties = yes
+			NOT = { has_country_flag = JOR_british_guarantee_pending }
+		}
+		ai_will_do = { factor = 10 }
+		completion_reward = {
+			if = {
+				limit = { has_idea = JOR_british_subsidy }
+				remove_ideas = JOR_british_subsidy
+			}
+			if = {
+				limit = { NOT = { has_idea = JOR_revised_british_subsidy } }
+				add_ideas = JOR_revised_british_subsidy
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_return_to_allies
+		icon = GFX_focus_HOFR_JOR_return_to_allies
+		x = 0
+		y = 1
+		relative_position_id = JOR_restore_british_subsidies
+		prerequisite = { focus = JOR_restore_british_subsidies }
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		cancel_if_invalid = yes
+		available = {
+			HOFR_JOR_can_pursue_western_ties = yes
+			OR = { is_in_faction = no is_in_faction_with = ENG }
+			ENG = {
+				is_in_faction = yes
+				faction_leader = { NOT = { has_war_with = ROOT } }
+			}
+		}
+		ai_will_do = { factor = 8 }
+		completion_reward = {
+			remove_ideas = JOR_british_guaranteed_non_alignment
+			clr_country_flag = JOR_break_with_allies
+			if = {
+				limit = { NOT = { is_in_faction_with = ENG } }
+				ENG = { faction_leader = { add_to_faction = ROOT } }
+			}
+		}
 	}
 
 	focus = {
@@ -2556,6 +2659,57 @@ focus_tree = {
 	}
 
 	focus = {
+		id = JOR_survey_azraq_basin
+		icon = GFX_focus_HOFR_JOR_survey_azraq_basin
+		x = 0
+		y = 1
+		relative_position_id = JOR_industrial_research
+		prerequisite = { focus = JOR_industrial_research }
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		cancel_if_invalid = yes
+		available = { owns_state = 455 has_full_control_of_state = 455 }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_runs_historical_programmes = yes } }
+		completion_reward = {
+			add_tech_bonus = { name = JOR_survey_azraq_basin bonus = 0.25 uses = 1 category = industry }
+		}
+	}
+
+	focus = {
+		id = JOR_drill_azraq_test_wells
+		icon = GFX_focus_HOFR_JOR_drill_azraq_test_wells
+		x = 0
+		y = 1
+		relative_position_id = JOR_survey_azraq_basin
+		prerequisite = { focus = JOR_survey_azraq_basin }
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = { owns_state = 455 has_full_control_of_state = 455 }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_runs_historical_programmes = yes } }
+		completion_reward = {
+			add_resource = { type = oil amount = 1 state = 455 }
+		}
+	}
+
+	focus = {
+		id = JOR_develop_hamza_oil_field
+		icon = GFX_focus_HOFR_JOR_develop_hamza_oil_field
+		x = 0
+		y = 1
+		relative_position_id = JOR_drill_azraq_test_wells
+		prerequisite = { focus = JOR_drill_azraq_test_wells }
+		cost = 7
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		cancel_if_invalid = yes
+		available = { owns_state = 455 has_full_control_of_state = 455 }
+		ai_will_do = { factor = 5 modifier = { factor = 0 HOFR_JOR_runs_historical_programmes = yes } }
+		completion_reward = {
+			add_resource = { type = oil amount = 2 state = 455 }
+		}
+	}
+
+	focus = {
 		id = JOR_artillery_school
 		icon = GFX_goal_generic_army_artillery
 		x = 19
@@ -2575,5 +2729,207 @@ focus_tree = {
 		prerequisite = { focus = JOR_artillery_school }
 		ai_will_do = { factor = 5 }
 		completion_reward = { army_experience = 15 add_tech_bonus = { name = JOR_signals_corps bonus = 0.5 uses = 1 category = electronics } }
+	}
+
+	# Long-term projects for Jordan's historical AI
+	focus = {
+		id = JOR_historical_legion_reorganisation
+		icon = GFX_goal_generic_army_doctrines
+		x = 2
+		y = 2
+		relative_position_id = JOR_peakes_arab_legion
+		prerequisite = { focus = JOR_peakes_arab_legion }
+		cost = 25
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_abu_al_huda_cabinet
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			add_political_power = 15
+		}
+	}
+
+	focus = {
+		id = JOR_historical_wartime_industry
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 1
+		relative_position_id = JOR_levantine_markets
+		prerequisite = { focus = JOR_levantine_markets }
+		cost = 40
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_historical_legion_reorganisation
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 455 has_full_control_of_state = 455 }
+				455 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = JOR_historical_desert_logistics
+		icon = GFX_focus_generic_supply_line
+		x = 0
+		y = 1
+		relative_position_id = JOR_legion_supply_service
+		prerequisite = { focus = JOR_legion_supply_service }
+		cost = 40
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_historical_wartime_industry
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			army_experience = 10
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+		}
+	}
+
+	focus = {
+		id = JOR_historical_aviation_services
+		icon = GFX_goal_generic_build_airforce
+		x = 2
+		y = 1
+		relative_position_id = JOR_air_academy
+		prerequisite = { focus = JOR_air_academy }
+		cost = 40
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_historical_desert_logistics
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			air_experience = 20
+		}
+	}
+
+	focus = {
+		id = JOR_historical_maritime_logistics
+		icon = GFX_focus_generic_navy_research_bonus
+		x = 1
+		y = 1
+		relative_position_id = JOR_naval_academy
+		prerequisite = { focus = JOR_naval_academy }
+		cost = 40
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_historical_aviation_services
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			navy_experience = 20
+		}
+	}
+
+	focus = {
+		id = JOR_historical_arab_consultations
+		icon = GFX_focus_generic_conference
+		x = -1
+		y = 1
+		relative_position_id = JOR_abu_al_huda_cabinet
+		prerequisite = { focus = JOR_abu_al_huda_cabinet }
+		cost = 35.5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_historical_maritime_logistics
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 25
+			reduce_focus_completion_cost = { focus = JOR_democratic_rifai_cabinet cost = 27 }
+		}
+	}
+
+	focus = {
+		id = JOR_historical_league_negotiations
+		icon = GFX_goal_generic_improve_relations
+		x = 2
+		y = 1
+		relative_position_id = JOR_democratic_rifai_cabinet
+		prerequisite = { focus = JOR_democratic_rifai_cabinet }
+		cost = 7.6
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		allow_branch = { is_ai = yes }
+		available = {
+			HOFR_JOR_runs_historical_programmes = yes
+			has_completed_focus = JOR_historical_arab_consultations
+		}
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+			add_stability = 0.02
+		}
+	}
+
+	focus = {
+		id = JOR_historical_cabinet_transition
+		icon = GFX_focus_generic_improve_the_administration_2
+		x = 0
+		y = 1
+		relative_position_id = JOR_found_arab_league
+		prerequisite = { focus = JOR_found_arab_league }
+		cost = 3.3
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		allow_branch = { is_ai = yes }
+		available = { HOFR_JOR_runs_historical_programmes = yes }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 20
+		}
+	}
+
+	focus = {
+		id = JOR_historical_london_delegation
+		icon = GFX_focus_generic_diplomatic_treaty
+		x = -2
+		y = 1
+		relative_position_id = JOR_democratic_hashem_cabinet
+		prerequisite = { focus = JOR_democratic_hashem_cabinet }
+		cost = 28.9
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		allow_branch = { is_ai = yes }
+		available = { HOFR_JOR_runs_historical_programmes = yes }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_political_power = 35
+		}
+	}
+
+	focus = {
+		id = JOR_historical_royal_proclamation
+		icon = GFX_focus_generic_monarchy_1
+		x = -2
+		y = 1
+		relative_position_id = JOR_prepare_london_treaty
+		prerequisite = { focus = JOR_prepare_london_treaty }
+		cost = 4.2
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		allow_branch = { is_ai = yes }
+		available = { HOFR_JOR_runs_historical_programmes = yes }
+		ai_will_do = { factor = 1 }
+		completion_reward = {
+			add_stability = 0.03
+		}
 	}
 }
