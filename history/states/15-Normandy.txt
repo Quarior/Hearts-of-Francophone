@@ -32,6 +32,9 @@ state={
 		victory_points = {
 			9550 3 # Granville
 		}
+		victory_points = {
+			3549 5 # Évreux
+		}
 		buildings = {
 			infrastructure = 4
 			industrial_complex = 2
