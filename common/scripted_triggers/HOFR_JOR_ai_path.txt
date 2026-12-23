@@ -1,0 +1,18 @@
+HOFR_JOR_uses_historical_ai_path = {
+	OR = {
+		has_game_rule = { rule = JOR_ai_path option = historical }
+		AND = {
+			has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+			OR = {
+				is_historical_focus_on = yes
+				has_country_flag = HOFR_JOR_AI_RANDOM_HISTORICAL
+			}
+		}
+	}
+}
+
+HOFR_JOR_runs_historical_programmes = {
+	is_ai = yes
+	has_government = neutrality
+	HOFR_JOR_uses_historical_ai_path = yes
+}

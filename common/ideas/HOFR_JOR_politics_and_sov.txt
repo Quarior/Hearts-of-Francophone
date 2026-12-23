@@ -88,7 +88,7 @@ ideas = {
 		JOR_abdullah_national_symbol = {
 			picture = abdallah_i
 			allowed = { original_tag = JOR }
-			cancel = { always = yes }
+			traits = { popular_figurehead }
 		}
 	}
 }

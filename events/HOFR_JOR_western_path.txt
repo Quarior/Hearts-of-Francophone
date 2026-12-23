@@ -1,0 +1,60 @@
+add_namespace = hofr_jor_western
+
+country_event = {
+	id = hofr_jor_western.1
+	title = hofr_jor_western.1.t
+	desc = hofr_jor_western.1.d
+	picture = GFX_report_event_generic_sign_treaty1
+	is_triggered_only = yes
+
+	option = {
+		name = hofr_jor_western.1.a
+		trigger = {
+			NOT = { has_capitulated = yes }
+			FROM = {
+				has_country_flag = JOR_british_guarantee_pending
+				HOFR_JOR_can_pursue_western_ties = yes
+				is_in_faction = no
+			}
+		}
+		ai_chance = { factor = 85 }
+		if = {
+			limit = { NOT = { has_guaranteed = FROM } }
+			give_guarantee = FROM
+		}
+		FROM = {
+			clr_country_flag = JOR_british_guarantee_pending
+			add_ideas = JOR_british_guaranteed_non_alignment
+			country_event = { id = hofr_jor_western.2 }
+		}
+	}
+
+	option = {
+		name = hofr_jor_western.1.b
+		ai_chance = { factor = 15 }
+		FROM = {
+			clr_country_flag = JOR_british_guarantee_pending
+			country_event = { id = hofr_jor_western.3 }
+		}
+	}
+}
+
+country_event = {
+	id = hofr_jor_western.2
+	title = hofr_jor_western.2.t
+	desc = hofr_jor_western.2.d
+	picture = GFX_report_event_generic_sign_treaty2
+	is_triggered_only = yes
+
+	option = { name = hofr_jor_western.2.a }
+}
+
+country_event = {
+	id = hofr_jor_western.3
+	title = hofr_jor_western.3.t
+	desc = hofr_jor_western.3.d
+	picture = GFX_report_event_generic_read_write
+	is_triggered_only = yes
+
+	option = { name = hofr_jor_western.3.a }
+}
