@@ -2445,6 +2445,15 @@
 		y = 0
 
 		offset = {
+			x = 3
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
+
+		offset = {
 			x = -3
 			y = 0
 			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
@@ -4734,7 +4743,9 @@
 					}
 				}
 				NOT = {
+					has_completed_focus = FRA_leftist_rhetoric
 					has_completed_focus = FRA_invite_communist_ministers
+					has_completed_focus = FRA_right_wing_rhetoric
 					has_completed_focus = FRA_utilize_the_leagues
 				}
 			}
@@ -5984,11 +5995,23 @@
 		}
 	 	prerequisite = { focus = FRA_form_the_popular_front }
 		x = -3
+		offset = {
+			x = -1
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
 		y = 1
 		relative_position_id = FRA_form_the_popular_front
 		cost = 10
 		allow_branch = {
 			NOT = { has_dlc = "La Resistance" }
+			has_game_rule = {
+				rule = RULE_ALLOW_AHISTORICAL
+				option = AHISTORICAL_ENABLED
+			}
 			if = {
 				limit = {
 					has_game_rule = {
@@ -6139,6 +6162,15 @@
 		icon = GFX_focus_generic_strike_at_democracy2
 		x = 42
 		y = 0
+
+		offset = {
+			x = 3
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
 		
 		offset = {
 			x = -9
@@ -8368,6 +8400,10 @@
 		available_if_capitulated = yes
 		allow_branch = {
 			NOT = { has_dlc = "La Resistance" }
+			has_game_rule = {
+				rule = RULE_ALLOW_AHISTORICAL
+				option = AHISTORICAL_ENABLED
+			}
 			if = {
 				limit = {
 					has_game_rule = {
@@ -10477,6 +10513,15 @@
 		y = 0
 
 		offset = {
+			x = 9
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
+
+		offset = {
 			x = -16
 			y = 0
 			trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } # HoF : seulement en non historique
@@ -11134,6 +11179,15 @@
 		x = 9
 		y = 0
 		relative_position_id = FRA_naval_rearmament
+
+		offset = {
+			x = 3
+			trigger = {
+				NOT = {
+					has_dlc = "La Resistance"
+				}
+			}
+		}
 		
 		cost = 10
 		available_if_capitulated = yes
