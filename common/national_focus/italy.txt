@@ -21236,7 +21236,7 @@ focus_tree = {
 
 	focus = {
 		id = ITA_peace_preservation
-		icon = GFX_focus_generic_self_management
+		icon = GFX_focus_generic_the_council_of_europe # Modification Carliste
 		prerequisite = { focus = ITA_european_democracies }
 
 		x = -1
@@ -21318,6 +21318,43 @@ focus_tree = {
 				add_dynamic_modifier = { modifier = ITA_peace_keepers_of_europe }
 			}
 			custom_effect_tooltip = ITA_peace_preservation_ns_tt
+
+			# Modification Carliste : route europeenne (comme Belgique / Pays-Bas / Autriche / France)
+			custom_effect_tooltip = generic_skip_one_line_tt
+			IF = {
+				limit = {
+					is_faction_leader = yes
+				}
+				set_faction_name = BEL_european_union
+			}
+			ELSE_IF = {
+				limit = {
+					is_in_faction = yes
+					is_faction_leader = no
+				}
+				leave_faction = yes
+				custom_effect_tooltip = generic_skip_one_line_tt
+				create_faction_from_template = {
+					template = faction_template_european_unity
+					name = BEL_european_union
+					icon = GFX_faction_logo_eu
+				}
+			}
+			ELSE = {
+				create_faction_from_template = {
+					template = faction_template_european_unity
+					name = BEL_european_union
+					icon = GFX_faction_logo_eu
+				}
+			}
+
+			set_cosmetic_tag = european_union_leader
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = BEL_the_council_of_europe_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = BEL_european_community_tt
+
+			hidden_effect = { news_event = { id = mod_carliste_news.4 days = 1 } }
 		}
 	}
 

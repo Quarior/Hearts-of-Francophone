@@ -162,3 +162,63 @@ news_event = {
 		trigger = { original_tag = FRA }
 	}
 }
+
+# Actualite : formation de l'Union Republicaine Socialiste Europeenne
+news_event = {
+	id = mod_carliste_news.3
+	title = mod_carliste_news.3.t
+	desc = mod_carliste_news.3.d
+	picture = GFX_news_event_generic_rally2
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { # Vu par les autres pays
+		name = mod_carliste_news.3.a
+		trigger = { NOT = { tag = FROM } }
+	}
+	option = { # Vu par le fondateur
+		name = mod_carliste_news.3.b
+		trigger = { tag = FROM }
+	}
+}
+
+# Union europeenne italienne (focus ITA_peace_preservation)
+news_event = {
+	id = mod_carliste_news.4
+	title = mod_carliste_news.4.t
+	desc = mod_carliste_news.4.d
+	picture = GFX_news_event_generic_sign_treaty3
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { # Vu par le fondateur
+		name = mod_carliste_news.4.a
+		trigger = { tag = FROM }
+	}
+	option = { # Vu par les autres pays
+		name = mod_carliste_news.4.b
+		trigger = { NOT = { tag = FROM } }
+	}
+}
+
+# Union europeenne francaise (focus FRA_towards_european_union)
+news_event = {
+	id = mod_carliste_news.5
+	title = mod_carliste_news.5.t
+	desc = mod_carliste_news.5.d
+	picture = GFX_news_event_generic_sign_treaty3
+
+	major = yes
+	is_triggered_only = yes
+
+	option = { # Vu par le fondateur
+		name = mod_carliste_news.5.a
+		trigger = { tag = FROM }
+	}
+	option = { # Vu par les autres pays
+		name = mod_carliste_news.5.b
+		trigger = { NOT = { tag = FROM } }
+	}
+}
