@@ -1,0 +1,50 @@
+JOR_ai_path = {
+	name = HOFR_JOR_AI_PATH
+	group = RULE_GROUP_AI_BEHAVIOR
+	default = {
+		name = DEFAULT
+		text = HOFR_JOR_AI_PATH_DEFAULT
+		desc = HOFR_JOR_AI_PATH_DEFAULT_DESC
+		allow_achievements = yes
+	}
+	option = {
+		name = historical
+		text = HOFR_JOR_AI_PATH_HISTORICAL
+		desc = HOFR_JOR_AI_PATH_HISTORICAL_DESC
+	}
+	option = {
+		name = neutrality
+		text = HOFR_JOR_AI_PATH_NEUTRALITY
+		desc = HOFR_JOR_AI_PATH_NEUTRALITY_DESC
+	}
+	option = {
+		name = democratic_crown
+		text = HOFR_JOR_AI_PATH_DEMOCRATIC_CROWN
+		desc = HOFR_JOR_AI_PATH_DEMOCRATIC_CROWN_DESC
+	}
+	option = {
+		name = democratic_republic
+		text = HOFR_JOR_AI_PATH_DEMOCRATIC_REPUBLIC
+		desc = HOFR_JOR_AI_PATH_DEMOCRATIC_REPUBLIC_DESC
+	}
+	option = {
+		name = communist
+		text = HOFR_JOR_AI_PATH_COMMUNIST
+		desc = HOFR_JOR_AI_PATH_COMMUNIST_DESC
+	}
+	option = {
+		name = fascist
+		text = HOFR_JOR_AI_PATH_FASCIST
+		desc = HOFR_JOR_AI_PATH_FASCIST_DESC
+	}
+	option = {
+		name = rikabi
+		text = HOFR_JOR_AI_PATH_RIKABI
+		desc = HOFR_JOR_AI_PATH_RIKABI_DESC
+	}
+	option = {
+		name = mufti
+		text = HOFR_JOR_AI_PATH_MUFTI
+		desc = HOFR_JOR_AI_PATH_MUFTI_DESC
+	}
+}

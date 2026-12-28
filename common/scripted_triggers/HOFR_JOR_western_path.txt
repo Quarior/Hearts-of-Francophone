@@ -1,0 +1,9 @@
+HOFR_JOR_can_pursue_western_ties = {
+	has_government = democratic
+	is_subject = no
+	ENG = {
+		exists = yes
+		has_government = democratic
+		NOT = { has_war_with = PREV }
+	}
+}

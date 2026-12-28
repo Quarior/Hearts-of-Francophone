@@ -1,0 +1,571 @@
+# Jordan's political plans. Each cabinet route prioritises industrial, naval and air development.
+
+JOR_ai_historical = {
+	name = "JOR_ai_historical"
+	desc = "JOR_ai_historical_desc"
+	allowed = { original_tag = JOR }
+	enable = { HOFR_JOR_uses_historical_ai_path = yes }
+	abort = {
+		OR = {
+			NOT = { has_government = neutrality }
+			has_completed_focus = JOR_preserve_neutrality
+			has_country_flag = JOR_mufti_branch_committed
+		}
+	}
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_emir_and_council
+		JOR_emirate_budget
+		JOR_peakes_arab_legion
+		JOR_palestine_crisis
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_naval_staff
+		JOR_air_staff
+		JOR_coastal_fleet
+		JOR_fighter_program
+		JOR_naval_engineering
+		JOR_bomber_program
+		JOR_naval_training
+		JOR_air_training
+		JOR_escort_destroyers
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_aircraft_industry
+		JOR_levantine_markets
+		JOR_naval_academy
+		JOR_air_academy
+		JOR_lemir_et_le_conseil_legislatif
+		JOR_municipal_councils
+		JOR_hashim_public_works
+		JOR_abu_al_huda_cabinet
+		JOR_historical_legion_reorganisation
+		JOR_glubb_command
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_abdullah_figurehead
+		JOR_back_london
+		JOR_serve_with_britain
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_legion_cadres
+		JOR_historical_wartime_industry
+		JOR_artillery_school
+		JOR_signals_corps
+		JOR_historical_desert_logistics
+		JOR_rural_clinics
+		JOR_close_air_support
+		JOR_long_range_bombers
+		JOR_historical_aviation_services
+		JOR_submarine_flotilla
+		JOR_cruiser_designs
+		JOR_anti_submarine
+		JOR_historical_maritime_logistics
+		JOR_historical_arab_consultations
+		JOR_alexandria_protocol
+		JOR_democratic_rifai_cabinet
+		JOR_air_defense
+		JOR_maritime_patrol
+		JOR_historical_league_negotiations
+		JOR_found_arab_league
+		JOR_historical_cabinet_transition
+		JOR_democratic_hashem_cabinet
+		JOR_red_sea_fleet
+		JOR_air_supremacy
+		JOR_historical_london_delegation
+		JOR_prepare_london_treaty
+		JOR_historical_royal_proclamation
+		JOR_proclaim_independence
+		JOR_hashemite_diplomacy
+		JOR_good_neighbor_policy
+		JOR_mashreq_dialogue
+		JOR_egyptian_dialogue
+		JOR_peninsula_dialogue
+		JOR_anatolian_dialogue
+		JOR_eastern_dialogue
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_aden_arbitration = 0
+		JOR_army_arabization = 0
+		JOR_independentist_bloc = 0
+		JOR_nationalist_directorate = 0
+		JOR_palestinian_independence = 0
+		JOR_preserve_neutrality = 0
+		JOR_recall_rikabi = 0
+		JOR_regional_conference = 0
+		JOR_request_irq_from_britain = 0
+		JOR_request_kuw_from_britain = 0
+		JOR_rikabi_cabinet = 0
+		JOR_rikabi_veterans = 0
+		JOR_workers_committees = 0
+	}
+	ai_strategy = { type = befriend id = ENG value = 100 }
+}
+
+JOR_ai_neutrality = {
+	name = "JOR_ai_neutrality"
+	desc = "JOR_ai_neutrality_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = neutrality }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_NEUTRALITY
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_emir_and_council
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_naval_staff
+		JOR_air_staff
+		JOR_coastal_fleet
+		JOR_fighter_program
+		JOR_naval_engineering
+		JOR_bomber_program
+		JOR_naval_training
+		JOR_air_training
+		JOR_escort_destroyers
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_aircraft_industry
+		JOR_levantine_markets
+		JOR_abu_al_huda_cabinet
+		JOR_preserve_neutrality
+		JOR_alexandria_protocol
+		JOR_democratic_rifai_cabinet
+		JOR_found_arab_league
+		JOR_democratic_hashem_cabinet
+		JOR_prepare_london_treaty
+		JOR_proclaim_independence
+		JOR_hashemite_diplomacy
+		JOR_lemir_et_le_conseil_legislatif
+		JOR_municipal_councils
+		JOR_rural_clinics
+		JOR_hashim_public_works
+		JOR_abdullah_figurehead
+		JOR_good_neighbor_policy
+		JOR_mashreq_dialogue
+		JOR_egyptian_dialogue
+		JOR_peninsula_dialogue
+		JOR_anatolian_dialogue
+		JOR_eastern_dialogue
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_back_london = 0
+		JOR_independentist_bloc = 0
+		JOR_nationalist_directorate = 0
+		JOR_regional_conference = 0
+		JOR_rikabi_veterans = 0
+		JOR_workers_committees = 0
+	}
+	ai_strategy = { type = alliance id = ENG value = -100 }
+}
+
+JOR_ai_democratic_crown = {
+	name = "JOR_ai_democratic_crown"
+	desc = "JOR_ai_democratic_crown_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = democratic_crown }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_DEMOCRATIC_CROWN
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_independentist_bloc
+		JOR_constituent_assembly
+		JOR_elect_hashem
+		JOR_constitutional_crown
+		JOR_abdullah_figurehead
+		JOR_federal_congress
+		JOR_affirm_western_alignment
+		JOR_request_british_guarantee
+		JOR_restore_british_subsidies
+		JOR_return_to_allies
+		JOR_federal_economic_area
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_naval_staff
+		JOR_air_staff
+		JOR_coastal_fleet
+		JOR_fighter_program
+		JOR_naval_engineering
+		JOR_bomber_program
+		JOR_naval_training
+		JOR_air_training
+		JOR_escort_destroyers
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_aircraft_industry
+		JOR_levantine_markets
+		JOR_survey_azraq_basin
+		JOR_drill_azraq_test_wells
+		JOR_develop_hamza_oil_field
+		JOR_abu_al_huda_cabinet
+		JOR_democratic_rifai_cabinet
+		JOR_democratic_hashem_cabinet
+		JOR_good_neighbor_policy
+		JOR_mashreq_dialogue
+		JOR_egyptian_dialogue
+		JOR_peninsula_dialogue
+		JOR_anatolian_dialogue
+		JOR_eastern_dialogue
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_elect_hashim_kheir = 0
+		JOR_emir_and_council = 0
+		JOR_nationalist_directorate = 0
+		JOR_parliamentary_republic = 0
+		JOR_regional_conference = 0
+		JOR_rikabi_veterans = 0
+		JOR_workers_committees = 0
+	}
+	ai_strategy = { type = befriend id = ENG value = 100 }
+}
+
+JOR_ai_democratic_republic = {
+	name = "JOR_ai_democratic_republic"
+	desc = "JOR_ai_democratic_republic_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = democratic_republic }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_DEMOCRATIC_REPUBLIC
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_independentist_bloc
+		JOR_constituent_assembly
+		JOR_elect_hashem
+		JOR_parliamentary_republic
+		JOR_federal_congress
+		JOR_affirm_western_alignment
+		JOR_request_british_guarantee
+		JOR_restore_british_subsidies
+		JOR_return_to_allies
+		JOR_federal_economic_area
+		JOR_elect_hashim_kheir
+		JOR_good_neighbor_policy
+		JOR_mashreq_dialogue
+		JOR_egyptian_dialogue
+		JOR_peninsula_dialogue
+		JOR_anatolian_dialogue
+		JOR_eastern_dialogue
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_levantine_markets
+		JOR_survey_azraq_basin
+		JOR_drill_azraq_test_wells
+		JOR_develop_hamza_oil_field
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_abu_al_huda_cabinet = 0
+		JOR_constitutional_crown = 0
+		JOR_democratic_hashem_cabinet = 0
+		JOR_democratic_rifai_cabinet = 0
+		JOR_emir_and_council = 0
+		JOR_nationalist_directorate = 0
+		JOR_regional_conference = 0
+		JOR_rikabi_veterans = 0
+		JOR_workers_committees = 0
+	}
+	ai_strategy = { type = befriend id = ENG value = 100 }
+}
+
+JOR_ai_communist = {
+	name = "JOR_ai_communist"
+	desc = "JOR_ai_communist_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = communist }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_COMMUNIST
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_workers_committees
+		JOR_cross_border_unions
+		JOR_proclaim_peoples_government
+		JOR_agricultural_cooperatives
+		JOR_nationalize_workshops
+		JOR_peoples_congress
+		JOR_apply_to_comintern
+		JOR_request_soviet_economic_advisors
+		JOR_collectivize_agriculture
+		JOR_collectivize_industry
+		JOR_five_year_plan
+		JOR_literacy_campaign
+		JOR_cult_of_personality
+		JOR_regional_conference
+		JOR_levant
+		JOR_mesopotamia
+		JOR_arabia_egypt
+		JOR_regional_union
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_levantine_markets
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_emir_and_council = 0
+		JOR_good_neighbor_policy = 0
+		JOR_independentist_bloc = 0
+		JOR_nationalist_directorate = 0
+		JOR_rikabi_veterans = 0
+	}
+	ai_strategy = { type = befriend id = SOV value = 100 }
+}
+
+JOR_ai_fascist = {
+	name = "JOR_ai_fascist"
+	desc = "JOR_ai_fascist_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = fascist }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_FASCIST
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_nationalist_directorate
+		JOR_mobilize_the_directorate
+		JOR_install_abu_ghanimah
+		JOR_state_procurement
+		JOR_regional_ultimatums
+		JOR_directorate_armaments
+		JOR_enter_saadabad
+		JOR_saadabad_council
+		JOR_saadabad_transit
+		JOR_saadabad_staff_talks
+		JOR_saadabad_research
+		JOR_invite_grand_mufti
+		JOR_regional_conference
+		JOR_levant
+		JOR_mesopotamia
+		JOR_arabia_egypt
+		JOR_regional_union
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_levantine_markets
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_directorate_reserves = 0
+		JOR_emir_and_council = 0
+		JOR_good_neighbor_policy = 0
+		JOR_independentist_bloc = 0
+		JOR_rikabi_veterans = 0
+		JOR_workers_committees = 0
+	}
+}
+
+JOR_ai_rikabi = {
+	name = "JOR_ai_rikabi"
+	desc = "JOR_ai_rikabi_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = rikabi }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_RIKABI
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_rikabi_veterans
+		JOR_rikabi_government
+		JOR_rikabi_sovereignty
+		JOR_rikabi_levant
+		JOR_support_levantine_revolt
+		JOR_integrate_the_levant
+		JOR_rikabi_africa
+		JOR_rikabi_congress
+		JOR_regional_conference
+		JOR_levant
+		JOR_mesopotamia
+		JOR_arabia_egypt
+		JOR_regional_union
+		JOR_army_arabization
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_levantine_markets
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_abdullah_assassination = 0
+		JOR_emir_and_council = 0
+		JOR_good_neighbor_policy = 0
+		JOR_independentist_bloc = 0
+		JOR_nationalist_directorate = 0
+		JOR_workers_committees = 0
+	}
+}
+
+JOR_ai_mufti = {
+	name = "JOR_ai_mufti"
+	desc = "JOR_ai_mufti_desc"
+	allowed = { original_tag = JOR }
+	enable = {
+		OR = {
+			has_game_rule = { rule = JOR_ai_path option = mufti }
+			AND = {
+				has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+				is_historical_focus_on = no
+				has_country_flag = HOFR_JOR_AI_RANDOM_MUFTI
+			}
+		}
+	}
+	abort = { always = no }
+	weight = { factor = 1 }
+	ai_national_focuses = {
+		JOR_abdullah_assassination
+		JOR_talal_interregnum
+		JOR_mufti_takes_power
+		JOR_mufti_axis_outreach
+		JOR_mufti_axis_membership
+		JOR_mufti_axis_capital
+		JOR_mufti_axis_military_aid
+		JOR_mufti_palestinian_armored_corps
+		JOR_mufti_palestine
+		JOR_mufti_arabia
+		JOR_mufti_yemen
+		JOR_mufti_oman
+		JOR_emirate_budget
+		JOR_russeifa_phosphates
+		JOR_hejaz_railway
+		JOR_northern_granaries
+		JOR_amman_zarqa_workshops
+		JOR_industrial_tools
+		JOR_industrial_research
+		JOR_levantine_markets
+		JOR_peakes_arab_legion
+		JOR_desert_patrols
+		JOR_officer_school
+		JOR_glubb_command
+		JOR_motorized_squadrons
+		JOR_legion_supply_service
+		JOR_artillery_school
+		JOR_signals_corps
+	}
+	focus_factors = {
+		JOR_emir_and_council = 0
+		JOR_independentist_bloc = 0
+		JOR_nationalist_directorate = 0
+		JOR_rikabi_veterans = 0
+		JOR_workers_committees = 0
+	}
+	ai_strategy = { type = befriend id = GER value = 100 }
+}

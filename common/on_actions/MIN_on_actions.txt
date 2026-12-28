@@ -38,8 +38,16 @@ on_actions = {
                     }
                     annex_country = { target = PAL transfer_troops = no }
                     454 = { add_compliance = 70 }
-                    annex_country = { target = JOR transfer_troops = no }
-                    455 = { add_compliance = 70 }
+                    if = {
+                        limit = {
+                            has_game_rule = {
+                                rule = hearts_of_mod_new_focus_jor
+                                option = DISABLED
+                            }
+                        }
+                        annex_country = { target = JOR transfer_troops = no }
+                        455 = { add_compliance = 70 }
+                    }
                     annex_country = { target = KUW transfer_troops = no }
                     656 = { add_compliance = 70 }
                     annex_country = { target = OMA transfer_troops = no }
@@ -47,8 +55,16 @@ on_actions = {
                     1015 = { add_compliance = 70 }
                     294 = { add_compliance = 70 }
                     1016 = { add_compliance = 70 }
-                    annex_country = { target = UAE transfer_troops = no }
-                    658 = { add_compliance = 70 }
+                    if = {
+                        limit = {
+                            has_game_rule = {
+                                rule = hearts_of_mod_new_focus_uae
+                                option = DISABLED
+                            }
+                        }
+                        annex_country = { target = UAE transfer_troops = no }
+                        658 = { add_compliance = 70 }
+                    }
                 }
                 if = {
                     limit = {
@@ -228,8 +244,16 @@ on_actions = {
                         }
                         NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
-                    annex_country = { target = TAH transfer_troops = no }
-                    641 = { add_compliance = 70 }
+                    if = {
+                        limit = {
+                            has_game_rule = {
+                                rule = hearts_of_mod_new_focus_tah
+                                option = DISABLED
+                            }
+                        }
+                        annex_country = { target = TAH transfer_troops = no }
+                        641 = { add_compliance = 70 }
+                    }
                 }
                 
                 if = { # HoF : explication gameplay France, seulement si la France est jouee
@@ -1104,9 +1128,7 @@ on_actions = {
             ZZZ = {
                 every_state = {
                     limit = {
-                        OR = {
-                            region = 127
-                        }
+                        impassable = yes
                     }
                     transfer_state_to = PREV
                     add_core_of = PREV

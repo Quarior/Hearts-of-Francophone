@@ -1,0 +1,33 @@
+# set_temp_variable = {
+# 	HoF_loser_country = FROM
+# }
+# set_temp_variable = {
+# 	HoF_winner_country = ROOT
+# }
+HoF_force_peace_effect = {
+	random_country = {
+		limit = {
+			NOT = {
+				tag = var:HoF_loser_country
+			}
+			has_war_with = var:HoF_loser_country
+			if = {
+				limit = {
+					var:HoF_winner_country = {
+						has_war_with = var:HoF_loser_country
+					}
+				}
+				tag = var:HoF_winner_country
+			}
+			else = {
+				always = yes
+			}
+		}
+		start_peace_conference = {
+			tag = var:HoF_loser_country
+			score_factor = 0
+			winner_scope = ALL
+			loser_scope = LIMITED
+		}
+	}
+}

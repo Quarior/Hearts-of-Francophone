@@ -1,0 +1,66 @@
+HOFR_JOR_choose_random_ai_path = {
+	if = {
+		limit = {
+			is_ai = yes
+			is_historical_focus_on = no
+			has_game_rule = { rule = JOR_ai_path option = DEFAULT }
+			NOT = { has_country_flag = HOFR_JOR_AI_PATH_ROLLED }
+		}
+		set_country_flag = HOFR_JOR_AI_PATH_ROLLED
+
+		# Respect a political branch already chosen in an existing save.
+		if = {
+			limit = { has_completed_focus = JOR_abdullah_assassination }
+			set_country_flag = HOFR_JOR_AI_RANDOM_MUFTI
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_preserve_neutrality }
+			set_country_flag = HOFR_JOR_AI_RANDOM_NEUTRALITY
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_emir_and_council }
+			set_country_flag = HOFR_JOR_AI_RANDOM_HISTORICAL
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_parliamentary_republic }
+			set_country_flag = HOFR_JOR_AI_RANDOM_DEMOCRATIC_REPUBLIC
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_independentist_bloc }
+			set_country_flag = HOFR_JOR_AI_RANDOM_DEMOCRATIC_CROWN
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_workers_committees }
+			set_country_flag = HOFR_JOR_AI_RANDOM_COMMUNIST
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_nationalist_directorate }
+			set_country_flag = HOFR_JOR_AI_RANDOM_FASCIST
+		}
+		else_if = {
+			limit = { has_completed_focus = JOR_rikabi_veterans }
+			set_country_flag = HOFR_JOR_AI_RANDOM_RIKABI
+		}
+		else = {
+			random_list = {
+				30 = { set_country_flag = HOFR_JOR_AI_RANDOM_HISTORICAL }
+				15 = { set_country_flag = HOFR_JOR_AI_RANDOM_NEUTRALITY }
+				15 = { set_country_flag = HOFR_JOR_AI_RANDOM_DEMOCRATIC_CROWN }
+				10 = { set_country_flag = HOFR_JOR_AI_RANDOM_DEMOCRATIC_REPUBLIC }
+				10 = { set_country_flag = HOFR_JOR_AI_RANDOM_COMMUNIST }
+				8 = { set_country_flag = HOFR_JOR_AI_RANDOM_FASCIST }
+				7 = {
+					modifier = { factor = 0 has_country_flag = JOR_rikabi_deceased }
+					set_country_flag = HOFR_JOR_AI_RANDOM_RIKABI
+				}
+				5 = {
+					modifier = {
+						factor = 0
+						NOT = { has_country_leader = { character = JOR_abdullah_bin_al_hussein ruling_only = yes } }
+					}
+					set_country_flag = HOFR_JOR_AI_RANDOM_MUFTI
+				}
+			}
+		}
+	}
+}

@@ -5,6 +5,7 @@ ideas = {
 			allowed = { original_tag = JOR }
 			modifier = {
 				political_power_gain = 0.05
+				consumer_goods_factor = -0.15
 			}
 		}
 
@@ -13,7 +14,7 @@ ideas = {
 			allowed = { original_tag = JOR }
 			modifier = {
 				political_power_gain = 0.10
-				consumer_goods_factor = -0.05
+				consumer_goods_factor = -0.25
 			}
 		}
 
@@ -21,6 +22,7 @@ ideas = {
 			picture = jor_cabinet_hashem
 			allowed = { original_tag = JOR }
 			modifier = {
+				political_power_gain = 0.10
 				stability_factor = 0.15
 			}
 		}
@@ -38,7 +40,7 @@ ideas = {
 			picture = jor_cabinet_al_rifai
 			allowed = { original_tag = JOR }
 			modifier = {
-				political_power_gain = 0.05
+				political_power_gain = 0.1
 				stability_factor = 0.02
 				trade_opinion_factor = 0.25
 				improve_relations_maintain_cost_factor = -0.25
@@ -61,6 +63,7 @@ ideas = {
 			modifier = {
 				political_power_gain = 0.10
 				stability_factor = 0.15
+				autonomy_gain = 0.5
 			}
 		}
 

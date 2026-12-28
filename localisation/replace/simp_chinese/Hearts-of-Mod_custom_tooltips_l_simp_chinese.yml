@@ -1,10 +1,13 @@
 ﻿l_simp_chinese:
- is_fired: "被解雇" #NT!
- is_fired_NOT: "没有被解雇" #NT!
- is_arrested: "被捕" #NT!
- is_arrested_NOT: "没有被捕" #NT!
- is_killed: "被杀" #NT!
- is_killed_NOT: "没有被杀" #NT!
- is_stalked: "被跟踪" #NT!
- is_stalked_NOT: "没有被跟踪" #NT!
- is_state_spain_tt: "是西班牙的一个州" #NT!
+    is_fired: "被解雇" #NT!
+    is_fired_NOT: "没有被解雇" #NT!
+    is_arrested: "被捕" #NT!
+    is_arrested_NOT: "没有被捕" #NT!
+    is_killed: "被杀" #NT!
+    is_killed_NOT: "没有被杀" #NT!
+    is_stalked: "被跟踪" #NT!
+    is_stalked_NOT: "没有被跟踪" #NT!
+    is_state_spain_tt: "是西班牙的一个州" #NT!
+
+    all_highlight_states_tt: "§Y所有高亮状态§!" #NT!
+    every_highlight_states_tt: "§Y每个突出显示的状态§!" #NT!

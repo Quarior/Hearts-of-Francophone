@@ -1,0 +1,15 @@
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { country_exists = JOR }
+				JOR = { HOFR_JOR_choose_random_ai_path = yes }
+			}
+		}
+	}
+
+	# Initialise the route when installing the patch on an existing save.
+	on_weekly_JOR = {
+		effect = { HOFR_JOR_choose_random_ai_path = yes }
+	}
+}
