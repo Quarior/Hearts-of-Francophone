@@ -13,7 +13,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {desert_fox guerilla_fighter}
 			skill=2
 			attack_skill=2
@@ -23,7 +23,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_coeur_pirate = {
+	FRA_coeur_pirate = {
 		name = FRA_coeur_pirate
 		gender = female
 		portraits = {
@@ -37,7 +37,7 @@ characters = {
 			}
 		}
 		navy_leader={
-		
+			
 			traits = {seawolf torpedo_expert}
 			skill=2
 			attack_skill=3
@@ -47,7 +47,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_emmanuel_macron = {
+	FRA_emmanuel_macron = {
 		name = FRA_emmanuel_macron
 		gender = male
 		portraits = {
@@ -61,7 +61,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {trait_cautious organizer}
 			skill=3
 			attack_skill=2
@@ -71,7 +71,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_jacques_bellec = {
+	FRA_jacques_bellec = {
 		name = FRA_jacques_bellec
 		gender = male
 		portraits = {
@@ -85,7 +85,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {harsh_leader infantry_leader}
 			skill=2
 			attack_skill=2
@@ -95,7 +95,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_johnny_hallyday = {
+	FRA_johnny_hallyday = {
 		name = FRA_johnny_hallyday
 		gender = male
 		portraits = {
@@ -109,7 +109,7 @@ characters = {
 			}
 		}
 		navy_leader={
-		
+			
 			traits = {bold ironside big_guns_expert}
 			skill=3
 			attack_skill=3
@@ -119,7 +119,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_joueur_du_grenier = {
+	FRA_joueur_du_grenier = {
 		name = FRA_joueur_du_grenier
 		gender = male
 		portraits = {
@@ -133,7 +133,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = { ranger trait_engineer}
 			skill=2
 			attack_skill=2
@@ -143,7 +143,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_lilou_therval = {
+	FRA_lilou_therval = {
 		name = FRA_lilou_therval
 		gender = female
 		portraits = {
@@ -157,7 +157,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {cavalry_leader expert_improviser}
 			skill=3
 			attack_skill=1
@@ -167,7 +167,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_rivenzi_france = {
+	FRA_rivenzi_france = {
 		name = FRA_rivenzi_france
 		gender = male
 		portraits = {
@@ -181,7 +181,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {commando camouflage_expert}
 			skill=2
 			attack_skill=2
@@ -191,7 +191,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_teo_legrand = {
+	FRA_teo_legrand = {
 		name = FRA_teo_legrand
 		gender = male
 		portraits = {
@@ -205,7 +205,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {brilliant_strategist hill_fighter}
 			skill=2
 			attack_skill=2
@@ -215,7 +215,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-    FRA_zita_hauteville = {
+	FRA_zita_hauteville = {
 		name = FRA_zita_hauteville
 		gender = male
 		portraits = {
@@ -229,7 +229,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {adaptable}
 			skill=2
 			attack_skill=1
@@ -239,7 +239,7 @@ characters = {
 			legacy_id=0
 		}
 	}
-     FRA_ousmane_dembele = {
+	FRA_ousmane_dembele = {
 		name = FRA_ousmane_dembele
 		gender = male
 		portraits = {
@@ -253,7 +253,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = {panzer_leader trait_reckless}
 			skill=3
 			attack_skill=2
@@ -277,7 +277,7 @@ characters = {
 	# 		}
 	# 	}
 	# 	corps_commander={
-		
+	
 	# 		traits = { brilliant_strategist infantry_leader }
 	# 		skill=2
 	# 		attack_skill=1
@@ -301,7 +301,7 @@ characters = {
 			}
 		}
 		corps_commander={
-		
+			
 			traits = { trait_mountaineer naval_invader}
 			skill=2
 			attack_skill=2
@@ -311,4 +311,27 @@ characters = {
 			legacy_id=0
 		}
 	}
+
+	FRA_quarior = {
+		name = FRA_quarior
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FRA_quarior_large
+				small = GFX_idea_FRA_quarior_small
+			}
+			army = {
+				large = GFX_portrait_FRA_quarior_large
+				small = GFX_idea_FRA_quarior_small
+			}
+		}
+		corps_commander={
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
 	}
+}
