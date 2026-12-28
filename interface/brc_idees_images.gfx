@@ -351,4 +351,8 @@ spriteTypes = {
 		name = "GFX_idea_brc_idee_frosties"
 		texturefile = "gfx/interface/ideas/brc_idee_frosties.dds"
 	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_savoir_crane_rouge"
+		texturefile = "gfx/interface/ideas/brc_idee_savoir_crane_rouge.dds"
+	}
 }

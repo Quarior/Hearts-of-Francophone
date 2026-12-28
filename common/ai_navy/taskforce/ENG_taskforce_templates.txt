@@ -160,9 +160,7 @@ ENG_ConvoyEscort_1 = {
 	}
 	
 	optimal_composition = {
-		light_cruiser = {
-			amount = 1
-		}
+		# HoF : plus de croiseur leger (ils ne servent qu'au groupe de frappe et aux patrouilles lourdes)
 		destroyer = {
 			amount = 12
 		}
@@ -189,11 +187,7 @@ ENG_MineLaying_1 = {
 			amount = 4
 			role = 4
 		}
-		
-		light_cruiser = {
-			amount = 1
-			role = 4
-		}
+		# HoF : plus de croiseur leger (ils ne servent qu'au groupe de frappe et aux patrouilles lourdes)
 	}
 }
 
@@ -220,19 +214,19 @@ HOF_ENG_StrikeForce_Unique = {
 	}
 	optimal_composition = {
 		carrier = {
-			amount = 35
+			amount = 10
 		}
 		battleship = {
-			amount = 35
+			amount = 18
 		}
 		battle_cruiser = {
-			amount = 35
+			amount = 15
 		}
 		heavy_cruiser = {
-			amount = 35
+			amount = 25
 		}
 		light_cruiser = {
-			amount = 50
+			amount = 40
 		}
 		destroyer = {
 			amount = 75
@@ -257,6 +251,28 @@ HOF_ENG_PatrolDestroyers = {
 	optimal_composition = {
 		destroyer = {
 			amount = 5
+		}
+	}
+}
+
+# Hearts of Francophone : patrouilles lourdes (IA amelioree) - suprematie navale avec des gros navires
+HOF_ENG_PatrolHeavy = {
+	allowed = {
+		original_tag = ENG
+		has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		light_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {	# HoF : croiseurs legers seuls (les destroyers partent tous dans le groupe de frappe, l IA attendait des destroyers et laissait les croiseurs au port)
+		light_cruiser = {
+			amount = 3
 		}
 	}
 }

@@ -119,6 +119,7 @@ form_european_union_category = {
 		}
 
 		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : seulement en non historique
 
 			is_major = yes
 
@@ -468,6 +469,7 @@ form_european_union_category = {
 		}
 
 		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : seulement en non historique
 
 			is_major = yes
 

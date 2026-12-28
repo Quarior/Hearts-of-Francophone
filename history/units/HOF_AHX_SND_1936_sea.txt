@@ -1,0 +1,63 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de SND_1936_sea, sans modeles de division)
+units = {
+	
+	division = {
+		name = "Jinan Jingbei" 
+		location = 1069 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	division = {
+		name = "Jinan Jingbei" 
+		location = 1069 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	division = {
+		name = "Yantai Jingbei" 
+		location = 1104 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	division = {
+		name = "Yantai Jingbei" 
+		location = 1104 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	division = {
+		name = "Linyi Jingbei" 
+		location = 4181 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	division = {
+		name = "Weihaiwei Jingbei" 
+		location = 4205 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	division = {
+		name = "Jinan Jingbei" 
+		location = 1069 
+		division_template = "Sanjiao Jun"		
+		start_equipment_factor = 0.1
+
+	}
+	
+	
+	division = {
+		name = "1. Shandong Qibing Jun" 
+		location = 1069 
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.1
+
+	}
+
+}

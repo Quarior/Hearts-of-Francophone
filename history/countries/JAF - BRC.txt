@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = JAF_genie_desert
 
-recruit_character = JAF_jafar
+recruit_character = JAF_jafar
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = JAF_brc_hc_cas
+recruit_character = JAF_brc_hc_cuir
+recruit_character = JAF_brc_hc_inf
+recruit_character = JAF_brc_hc_regr
+recruit_character = JAF_brc_hc_blind
+recruit_character = JAF_brc_chef_org
+recruit_character = JAF_brc_chef_def
+recruit_character = JAF_brc_marine_man
+recruit_character = JAF_brc_marine_raid
+recruit_character = JAF_brc_air_ref
+recruit_character = JAF_brc_air_sol
+recruit_character = JAF_brc_th_mil
+recruit_character = JAF_brc_th_nav
+recruit_character = JAF_brc_th_air
+recruit_character = JAF_brc_industrie
+recruit_character = JAF_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_JAF_SAF_le_bachelor

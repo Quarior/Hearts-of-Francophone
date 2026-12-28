@@ -1,0 +1,214 @@
+# Battle Royal - COR : copie de la flotte francaise (fromages, alcools et specialites corses)
+units= {
+
+	fleet = {
+		name = "Flotte corse 1"
+		naval_base = 3838 
+		task_force = {				
+			name = "Escadre 1"			
+			location = 3838 
+			ship = { name = "Brocciu" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = FRA } } }
+			ship = { name = "Tomme Corse" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = FRA } } }
+		}
+		task_force = {				
+			name = "Escadre 2"			
+			location = 3838 
+			ship = { name = "Niolo" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Venachese" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Calinzana" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Bastelicaccia" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+	}
+		
+	fleet = {
+		name = "Flotte corse 2"
+		naval_base = 3838 
+		task_force = {
+			name = "Escadre 3"
+			location = 3838 
+			ship = { name = "Sartinesu" definition = carrier equipment = { carrier_1 = { amount = 1 owner = FRA } } 
+			}
+			ship = { name = "Fromage de Brebis" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Fromage de Chevre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Fleur du Maquis" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Pietra" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Cap Corse Mattei" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Myrte" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Liqueur de Myrte" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Muscat du Cap Corse" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Patrimonio" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Ajaccio Rouge" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Vin Corse" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Eau de Vie de Chataigne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Liqueur de Chataigne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Cedratine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Rappu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Biere Colomba" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+		}				
+		task_force = {				
+			name = "Escadre 4"			
+			location = 3838 
+			ship = { name = "Biere Serena" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Torra" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Figatellu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Lonzu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Coppa" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Prisuttu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Salamu" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Panzetta" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+	}
+
+	fleet = {
+		name = "Flotte corse 3"			
+		naval_base = 3838 
+		task_force = {				
+			name = "Escadre 5"			
+			location = 3838 
+			ship = { name = "Fiadone" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA } } }       
+			ship = { name = "Canistrelli" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA } } }		
+			ship = { name = "Falculelle" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = FRA } }	}	
+			ship = { name = "Imbrucciata" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Fritelli" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Pulenda" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Farine de Chataigne" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Miel du Maquis" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Clementine Corse" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Cedrat" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Huile d Olive" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Civet de Sanglier" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Veau aux Olives" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Aziminu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Stufatu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Sanglier" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Chataigne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Maquis" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Polyphonie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+		}				
+		task_force = {				
+			name = "Escadre 6"			
+			location = 3838 
+			ship = { name = "Tete de Maure" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Camembert" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Roquefort" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Comte" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Reblochon" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Brie de Meaux" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Munster" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Beaufort" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+		task_force = {				
+			name = "Escadre 7"			
+			location = 3838 
+			ship = { name = "Cantal" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Saint-Nectaire" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Morbier" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Tomme de Savoie" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Raclette" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Emmental" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Bleu d Auvergne" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Pont-l Eveque" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Livarot" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Maroilles" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+	}
+
+	fleet = {
+		name = "Flotte corse 4"			
+		naval_base = 3838 
+		task_force = {				
+			name = "Escadre 8"			
+			location = 3838 
+			ship = { name = "Epoisses" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Mont d Or" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Fourme d Ambert" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Ossau-Iraty" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Crottin de Chavignol" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Saint-Marcellin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Chaource" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Langres" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Abondance" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Salers" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Laguiole" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Neufchatel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Mimolette" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Tete de Moine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Rhum" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Whisky" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Cognac" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Armagnac" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+		}				
+		task_force = {				
+			name = "Escadre 9"			
+			location = 3838 
+			ship = { name = "Calvados" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Pastis" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Champagne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Chartreuse" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Absinthe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Kir" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Picon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Suze" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Genepi" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Marc de Bourgogne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Poire Williams" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+		}				
+		task_force = {				
+			name = "Escadre 10"			
+			location = 3838 
+			ship = { name = "Kirsch" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Mirabelle" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Pineau" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+		}
+		task_force = {				
+			name = "Escadre 11" 			
+			location = 3838 
+			ship = { name = "Floc" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Lillet" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Banyuls" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Bordeaux" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Bourgogne" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Sancerre" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Chablis" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Beaujolais" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Muscadet" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Cidre" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Pommeau" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Cremant" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Brocciu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Tomme Corse II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+		task_force = {				
+			name = "Escadre 12"			
+			location = 3838 
+			ship = { name = "Niolo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Venachese II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Calinzana II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Bastelicaccia II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Sartinesu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Fromage de Brebis II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Fromage de Chevre II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Fleur du Maquis II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Pietra II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Cap Corse Mattei II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+		task_force = {				
+			name = "Escadre 13"			
+			location = 3838 
+			ship = { name = "Myrte II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Liqueur de Myrte II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Muscat du Cap Corse II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+	}
+
+	fleet = {
+		name = "Flotte corse 5"
+		naval_base = 3838 
+		task_force = {
+			name = "Escadre 14"
+			location = 3838 
+			ship = { name = "Patrimonio II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Ajaccio Rouge II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+		}
+	}
+}

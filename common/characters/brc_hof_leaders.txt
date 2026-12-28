@@ -6279,4 +6279,1126 @@ characters = {
 			legacy_id=0
 		}
 	}
+	#### OUE ####
+	BRC_HOF_OUE_SAF_thibault_bambini = {
+		name = SAF_thibault_bambini
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SAF_thibault_bambini_large
+				small = GFX_idea_SAF_thibault_bambini_small
+			}
+			army = {
+				large = GFX_portrait_SAF_thibault_bambini_large
+				small = GFX_idea_SAF_thibault_bambini_small
+			}
+		}
+		corps_commander={
+			traits = {brilliant_strategist adaptable}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_OUE_AST_joel_edgerton = {
+		name = AST_joel_edgerton
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_AST_joel_edgerton_large
+				small = GFX_idea_AST_joel_edgerton_small
+			}
+			army = {
+				large = GFX_portrait_AST_joel_edgerton_large
+				small = GFX_idea_AST_joel_edgerton_small
+			}
+		}
+		corps_commander={
+			traits = {adaptable}
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+		}
+	}
+	BRC_HOF_OUE_SPR_pedro_gonzalez = {
+		name = SPR_pedro_gonzalez
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SPR_pedro_gonzalez_large
+				small = GFX_idea_SPR_pedro_gonzalez_small
+			}
+			army = {
+				large = GFX_portrait_SPR_pedro_gonzalez_large
+				small = GFX_idea_SPR_pedro_gonzalez_small
+			}
+		}
+		corps_commander={
+			traits = {hill_fighter trickster}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_OUE_ITA_ornella_muti = {
+		name = ITA_ornella_muti
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_ornella_muti_large
+				small = GFX_idea_ITA_ornella_muti_small
+			}
+			army = {
+				large = GFX_portrait_ITA_ornella_muti_large
+				small = GFX_idea_ITA_ornella_muti_small
+			}
+		}
+		corps_commander={
+			traits = {trait_reckless trait_engineer}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_OUE_CAN_john_nolan = {
+		name = CAN_john_nolan
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CAN_john_nolan_large
+				small = GFX_idea_CAN_john_nolan_small
+			}
+			army = {
+				large = GFX_portrait_CAN_john_nolan_large
+				small = GFX_idea_CAN_john_nolan_small
+			}
+		}
+		corps_commander={
+			traits = {panzer_leader trait_cautious}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_OUE_GER_angela_krieg = {
+		name = GER_angela_krieg
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_angela_krieg_large
+				small = GFX_idea_GER_angela_krieg_small
+			}
+			army = {
+				large = GFX_portrait_GER_angela_krieg_large
+				small = GFX_idea_GER_angela_krieg_small
+			}
+		}
+		navy_leader={
+			traits = {seawolf blue_water_expert}
+			skill=2
+			attack_skill=4
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=3
+			legacy_id=0
+		}
+	}
+	BRC_HOF_OUE_HUN_han_solo = {
+		name = HUN_han_solo
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HUN_han_solo_large
+				small = GFX_idea_HUN_han_solo_small
+			}
+			army = {
+				large = GFX_portrait_HUN_han_solo_large
+				small = GFX_idea_HUN_han_solo_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert ironside superior_tactician bold blue_water_expert green_water_expert cruiser_captain}
+			skill=6
+			attack_skill=7
+			defense_skill=5
+			planning_skill=4
+			logistics_skill=5
+			legacy_id=0
+		}
+	}
+	#### WAD ####
+	BRC_HOF_WAD_SAF_nelson_mandela = {
+		name = SAF_nelson_mandela
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SAF_nelson_mandela_large
+				small = GFX_idea_SAF_nelson_mandela_small
+			}
+			army = {
+				large = GFX_portrait_SAF_nelson_mandela_large
+				small = GFX_idea_SAF_nelson_mandela_small
+			}
+		}
+		corps_commander={
+			traits = {cavalry_leader desert_fox}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_WAD_BRA_morena_baccarin = {
+		name = BRA_morena_baccarin
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BRA_morena_baccarin_large
+				small = GFX_idea_BRA_morena_baccarin_small
+			}
+			army = {
+				large = GFX_portrait_BRA_morena_baccarin_large
+				small = GFX_idea_BRA_morena_baccarin_small
+			}
+		}
+		corps_commander={
+			traits = {trickster infantry_officer}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_WAD_SOV_roza_shanina = {
+		name = SOV_roza_shanina
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SOV_roza_shanina_large
+				small = GFX_idea_SOV_roza_shanina_small
+			}
+			army = {
+				large = GFX_portrait_SOV_roza_shanina_large
+				small = GFX_idea_SOV_roza_shanina_small
+			}
+		}
+		corps_commander={
+			traits = {urban_assault_specialist ambusher}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_WAD_FIN_howard_langston = {
+		name = FIN_howard_langston
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FIN_howard_langston_large
+				small = GFX_idea_FIN_howard_langston_small
+			}
+			army = {
+				large = GFX_portrait_FIN_howard_langston_large
+				small = GFX_idea_FIN_howard_langston_small
+			}
+		}
+		corps_commander={
+			traits = {urban_assault_specialist trait_reckless}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_WAD_BRA_neymar_jr = {
+		name = BRA_neymar_jr
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BRA_neymar_jr_large
+				small = GFX_idea_BRA_neymar_jr_small
+			}
+			army = {
+				large = GFX_portrait_BRA_neymar_jr_large
+				small = GFX_idea_BRA_neymar_jr_small
+			}
+		}
+		corps_commander={
+			traits = { panzer_leader trait_reckless}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_WAD_MAN_jane_zhang = {
+		name = MAN_jane_zhang
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MAN_jane_zhang_large
+				small = GFX_idea_MAN_jane_zhang_small
+			}
+			army = {
+				large = GFX_portrait_MAN_jane_zhang_large
+				small = GFX_idea_MAN_jane_zhang_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert ironside superior_tactician bold blue_water_expert}
+			skill=3
+			attack_skill=6
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_WAD_RAJ_prince_de_bombay = {
+		name = RAJ_prince_de_bombay
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_RAJ_prince_de_bombay_large
+				small = GFX_idea_RAJ_prince_de_bombay_small
+			}
+			army = {
+				large = GFX_portrait_RAJ_prince_de_bombay_large
+				small = GFX_idea_RAJ_prince_de_bombay_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert ironside superior_tactician bold blue_water_expert}
+			skill=5
+			attack_skill=4
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=4
+			legacy_id=0
+		}
+	}
+	#### DDP ####
+	BRC_HOF_DDP_ENG_hercule_poiroit = {
+		name = ENG_hercule_poiroit
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ENG_hercule_poiroit_large
+				small = GFX_idea_ENG_hercule_poiroit_small
+			}
+			army = {
+				large = GFX_portrait_ENG_hercule_poiroit_large
+				small = GFX_idea_ENG_hercule_poiroit_small
+			}
+		}
+		corps_commander={
+			traits = {war_hero organizer}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_DDP_SOV_vitali_makarov = {
+		name = SOV_vitali_makarov
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SOV_vitali_makarov_large
+				small = GFX_idea_SOV_vitali_makarov_small
+			}
+			army = {
+				large = GFX_portrait_SOV_vitali_makarov_large
+				small = GFX_idea_SOV_vitali_makarov_small
+			}
+		}
+		corps_commander={
+			traits = {camouflage_expert brilliant_strategist}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_DDP_ITA_roberto_benigni = {
+		name = ITA_roberto_benigni
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_roberto_benigni_large
+				small = GFX_idea_ITA_roberto_benigni_small
+			}
+			army = {
+				large = GFX_portrait_ITA_roberto_benigni_large
+				small = GFX_idea_ITA_roberto_benigni_small
+			}
+		}
+		corps_commander={
+			traits = {commando camouflage_expert}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_DDP_ITA_zendaya_coleman = {
+		name = ITA_zendaya_coleman
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ITA_zendaya_coleman_large
+				small = GFX_idea_ITA_zendaya_coleman_small
+			}
+			army = {
+				large = GFX_portrait_ITA_zendaya_coleman_large
+				small = GFX_idea_ITA_zendaya_coleman_small
+			}
+		}
+		corps_commander={
+			traits = {organizer guerilla_fighter}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_DDP_FRA_zita_hauteville = {
+		name = FRA_zita_hauteville
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FRA_zita_hauteville_large
+				small = GFX_idea_FRA_zita_hauteville_small
+			}
+			army = {
+				large = GFX_portrait_FRA_zita_hauteville_large
+				small = GFX_idea_FRA_zita_hauteville_small
+			}
+		}
+		corps_commander={
+			traits = {adaptable}
+			skill=2
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+		}
+	}
+	BRC_HOF_DDP_JAP_geisha_zhang = {
+		name = JAP_geisha_zhang
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_JAP_geisha_zhang_large
+				small = GFX_idea_JAP_geisha_zhang_small
+			}
+			army = {
+				large = GFX_portrait_JAP_geisha_zhang_large
+				small = GFX_idea_JAP_geisha_zhang_small
+			}
+		}
+		navy_leader={
+			traits = {superior_tactician ironside battleship_adherent blue_water_expert}
+			skill=4
+			attack_skill=3
+			defense_skill=4
+			planning_skill=4
+			logistics_skill=5
+			legacy_id=0
+		}
+	}
+	BRC_HOF_DDP_YUG_eragon_speleers = {
+		name = YUG_eragon_speleers
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_YUG_eragon_speleers_large
+				small = GFX_idea_YUG_eragon_speleers_small
+			}
+			army = {
+				large = GFX_portrait_YUG_eragon_speleers_large
+				small = GFX_idea_YUG_eragon_speleers_small
+			}
+		}
+		navy_leader={
+			traits = {seawolf spotter bold torpedo_expert green_water_expert}
+			skill=4
+			attack_skill=4
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=5
+			legacy_id=0
+		}
+	}
+	#### HDR ####
+	BRC_HOF_HDR_BUL_morgane_berry = {
+		name = BUL_morgane_berry
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BUL_morgane_berry_large
+				small = GFX_idea_BUL_morgane_berry_small
+			}
+			army = {
+				large = GFX_portrait_BUL_morgane_berry_large
+				small = GFX_idea_BUL_morgane_berry_small
+			}
+		}
+		corps_commander={
+			traits = {trickster}
+			skill=2
+			attack_skill=1
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_HDR_FRA_emmanuel_macron = {
+		name = FRA_emmanuel_macron
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FRA_emmanuel_macron_large
+				small = GFX_idea_FRA_emmanuel_macron_small
+			}
+			army = {
+				large = GFX_portrait_FRA_emmanuel_macron_large
+				small = GFX_idea_FRA_emmanuel_macron_small
+			}
+		}
+		corps_commander={
+			traits = {trait_cautious organizer}
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_HDR_FRA_general_tanker = {
+		name = FRA_general_tanker
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/FRA_general_tanker.dds"
+			}
+		}
+		corps_commander = {
+			traits = { armor_officer naval_invader }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	BRC_HOF_HDR_GER_claus_von_stauffenberg = {
+		name = GER_claus_von_stauffenberg
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_claus_von_stauffenberg_large
+				small = GFX_idea_GER_claus_von_stauffenberg_small
+			}
+			army = {
+				large = GFX_portrait_GER_claus_von_stauffenberg_large
+				small = GFX_idea_GER_claus_von_stauffenberg_small
+			}
+		}
+		corps_commander={
+			traits = {brilliant_strategist adaptable}
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+		}
+	}
+	BRC_HOF_HDR_USA_Taylor_Swift = {
+		name = USA_Taylor_Swift
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_USA_Taylor_Swift_large
+				small = GFX_idea_USA_Taylor_Swift_small
+			}
+			army = {
+				large = GFX_portrait_USA_Taylor_Swift_large
+				small = GFX_idea_USA_Taylor_Swift_small
+			}
+		}
+		corps_commander={
+			traits = {brilliant_strategist trait_engineer}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_HDR_HUN_han_solo = {
+		name = HUN_han_solo
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HUN_han_solo_large
+				small = GFX_idea_HUN_han_solo_small
+			}
+			army = {
+				large = GFX_portrait_HUN_han_solo_large
+				small = GFX_idea_HUN_han_solo_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert ironside superior_tactician bold blue_water_expert green_water_expert cruiser_captain}
+			skill=6
+			attack_skill=7
+			defense_skill=5
+			planning_skill=4
+			logistics_skill=5
+			legacy_id=0
+		}
+	}
+	BRC_HOF_HDR_SAF_gary_player = {
+		name = SAF_gary_player
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SAF_gary_player_large
+				small = GFX_idea_SAF_gary_player_small
+			}
+			army = {
+				large = GFX_portrait_SAF_gary_player_large
+				small = GFX_idea_SAF_gary_player_small
+			}
+		}
+		navy_leader={
+			traits = {superior_tactician ironside bold battleship_adherent green_water_expert spotter}
+			skill=3
+			attack_skill=4
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=3
+			legacy_id=0
+		}
+	}
+	#### LEV ####
+	BRC_HOF_LEV_BUL_alexandre_astier = {
+		name = BUL_alexandre_astier
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BUL_alexandre_astier_large
+				small = GFX_idea_BUL_alexandre_astier_small
+			}
+			army = {
+				large = GFX_portrait_BUL_alexandre_astier_large
+				small = GFX_idea_BUL_alexandre_astier_small
+			}
+		}
+		corps_commander={
+			traits = {infantry_leader}
+			skill=1
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+		}
+	}
+	BRC_HOF_LEV_AST_sydney_sweeney = {
+		name = AST_sydney_sweeney
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_AST_sydney_sweeney_large
+				small = GFX_idea_AST_sydney_sweeney_small
+			}
+			army = {
+				large = GFX_portrait_AST_sydney_sweeney_large
+				small = GFX_idea_AST_sydney_sweeney_small
+			}
+		}
+		corps_commander={
+			traits = {media_personality guerilla_fighter}
+			skill=1
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_LEV_SPR_sergent_garcia = {
+		name = SPR_sergent_garcia
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SPR_sergent_garcia_large
+				small = GFX_idea_SPR_sergent_garcia_small
+			}
+			army = {
+				large = GFX_portrait_SPR_sergent_garcia_large
+				small = GFX_idea_SPR_sergent_garcia_small
+			}
+		}
+		corps_commander={
+			traits = {cavalry_leader desert_fox}
+			skill=3
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_LEV_CAN_justin_trudeau = {
+		name = CAN_justin_trudeau
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CAN_justin_trudeau_large
+				small = GFX_idea_CAN_justin_trudeau_small
+			}
+			army = {
+				large = GFX_portrait_CAN_justin_trudeau_large
+				small = GFX_idea_CAN_justin_trudeau_small
+			}
+		}
+		corps_commander={
+			traits = {naval_invader bearer_of_artillery}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_LEV_AST_margot_robbie = {
+		name = AST_margot_robbie
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_AST_margot_robbie_large
+				small = GFX_idea_AST_margot_robbie_small
+			}
+			army = {
+				large = GFX_portrait_AST_margot_robbie_large
+				small = GFX_idea_AST_margot_robbie_small
+			}
+		}
+		corps_commander={
+			traits = {desert_fox brilliant_strategist}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_LEV_FIN_lotta_hintsa = {
+		name = FIN_lotta_hintsa
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FIN_lotta_hintsa_large
+				small = GFX_idea_FIN_lotta_hintsa_small
+			}
+			army = {
+				large = GFX_portrait_FIN_lotta_hintsa_large
+				small = GFX_idea_FIN_lotta_hintsa_small
+			}
+		}
+		navy_leader={
+			traits = {arctic_water_expert cruiser_captain ironside}
+			skill=2
+			attack_skill=3
+			defense_skill=3
+			planning_skill=2
+			logistics_skill=4
+			legacy_id=0
+		}
+	}
+	BRC_HOF_LEV_MAN_jane_zhang = {
+		name = MAN_jane_zhang
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MAN_jane_zhang_large
+				small = GFX_idea_MAN_jane_zhang_small
+			}
+			army = {
+				large = GFX_portrait_MAN_jane_zhang_large
+				small = GFX_idea_MAN_jane_zhang_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert ironside superior_tactician bold blue_water_expert}
+			skill=3
+			attack_skill=6
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	#### MDR ####
+	BRC_HOF_MDR_KAZ_aruzhan_jazilbekova = {
+		name = KAZ_aruzhan_jazilbekova
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_KAZ_aruzhan_jazilbekova_large
+				small = GFX_idea_KAZ_aruzhan_jazilbekova_small
+			}
+			army = {
+				large = GFX_portrait_KAZ_aruzhan_jazilbekova_large
+				small = GFX_idea_KAZ_aruzhan_jazilbekova_small
+			}
+		}
+		corps_commander={
+			traits = { trait_engineer organizer brave}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_MDR_FRA_general_serieux = {
+		name = FRA_general_serieux
+		portraits = {
+			army = {
+				large = "gfx/leaders/HOF/FRA_general_serieux.dds"
+			}
+		}
+		corps_commander = {
+			traits = { brilliant_strategist brave }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			legacy_id = -1
+		}
+	}
+	BRC_HOF_MDR_ROM_compte_dracula = {
+		name = ROM_compte_dracula
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ROM_compte_dracula_large
+				small = GFX_idea_ROM_compte_dracula_small
+			}
+			army = {
+				large = GFX_portrait_ROM_compte_dracula_large
+				small = GFX_idea_ROM_compte_dracula_small
+			}
+		}
+		corps_commander={
+			traits = {urban_assault_specialist organizer}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_MDR_ROM_albus_dumbledore = {
+		name = ROM_albus_dumbledore
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ROM_albus_dumbledore_large
+				small = GFX_idea_ROM_albus_dumbledore_small
+			}
+			army = {
+				large = GFX_portrait_ROM_albus_dumbledore_large
+				small = GFX_idea_ROM_albus_dumbledore_small
+			}
+		}
+		corps_commander={
+			traits = {organizer brilliant_strategist}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_MDR_CAN_ariane_lachance = {
+		name = CAN_ariane_lachance
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CAN_ariane_lachance_large
+				small = GFX_idea_CAN_ariane_lachance_small
+			}
+			army = {
+				large = GFX_portrait_CAN_ariane_lachance_large
+				small = GFX_idea_CAN_ariane_lachance_small
+			}
+		}
+		corps_commander={
+			traits = {brilliant_strategist hill_fighter}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_MDR_KAZ_volodymyr_zelensky = {
+		name = KAZ_volodymyr_zelensky
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_KAZ_volodymyr_zelensky_large
+				small = GFX_idea_KAZ_volodymyr_zelensky_small
+			}
+			army = {
+				large = GFX_portrait_KAZ_volodymyr_zelensky_large
+				small = GFX_idea_KAZ_volodymyr_zelensky_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert ironside superior_tactician bold blue_water_expert green_water_expert cruiser_captain}
+			skill=6
+			attack_skill=8
+			defense_skill=7
+			planning_skill=6
+			logistics_skill=6
+			legacy_id=0
+		}
+	}
+	BRC_HOF_MDR_USA_joe_biden = {
+		name = USA_joe_biden
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_USA_joe_biden_large
+				small = GFX_idea_USA_joe_biden_small
+			}
+			army = {
+				large = GFX_portrait_USA_joe_biden_large
+				small = GFX_idea_USA_joe_biden_small
+			}
+		}
+		navy_leader={
+			traits = {big_guns_expert loading_drill_master smoke_screen_expert spotter}
+			skill=4
+			attack_skill=3
+			defense_skill=3
+			planning_skill=4
+			logistics_skill=3
+			legacy_id=0
+		}
+	}
+	#### AGL ####
+	BRC_HOF_AGL_FRA_lilou_therval = {
+		name = FRA_lilou_therval
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_FRA_lilou_therval_large
+				small = GFX_idea_FRA_lilou_therval_small
+			}
+			army = {
+				large = GFX_portrait_FRA_lilou_therval_large
+				small = GFX_idea_FRA_lilou_therval_small
+			}
+		}
+		corps_commander={
+			traits = {cavalry_leader expert_improviser}
+			skill=3
+			attack_skill=1
+			defense_skill=1
+			planning_skill=1
+			logistics_skill=1
+			legacy_id=0
+		}
+	}
+	BRC_HOF_AGL_HUN_daenerys_targaryen = {
+		name = HUN_daenerys_targaryen
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HUN_daenerys_targaryen_large
+				small = GFX_idea_HUN_daenerys_targaryen_small
+			}
+			army = {
+				large = GFX_portrait_HUN_daenerys_targaryen_large
+				small = GFX_idea_HUN_daenerys_targaryen_small
+			}
+		}
+		corps_commander={
+			traits = {urban_assault_specialist guerilla_fighter}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_AGL_CAN_ariane_lachance = {
+		name = CAN_ariane_lachance
+		gender = female
+		portraits = {
+			civilian = {
+				large = GFX_portrait_CAN_ariane_lachance_large
+				small = GFX_idea_CAN_ariane_lachance_small
+			}
+			army = {
+				large = GFX_portrait_CAN_ariane_lachance_large
+				small = GFX_idea_CAN_ariane_lachance_small
+			}
+		}
+		corps_commander={
+			traits = {brilliant_strategist hill_fighter}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_AGL_BUL_cate_blanchett = {
+		name = BUL_cate_blanchett
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_BUL_cate_blanchett_large
+				small = GFX_idea_BUL_cate_blanchett_small
+			}
+			army = {
+				large = GFX_portrait_BUL_cate_blanchett_large
+				small = GFX_idea_BUL_cate_blanchett_small
+			}
+		}
+		corps_commander={
+			traits = {brilliant_strategist hill_fighter}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_AGL_GER_hans_landa = {
+		name = GER_hans_landa
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_hans_landa_large
+				small = GFX_idea_GER_hans_landa_small
+			}
+			army = {
+				large = GFX_portrait_GER_hans_landa_large
+				small = GFX_idea_GER_hans_landa_small
+			}
+		}
+		corps_commander={
+			traits = {urban_assault_specialist trait_engineer}
+			skill=2
+			attack_skill=2
+			defense_skill=2
+			planning_skill=2
+			logistics_skill=2
+			legacy_id=0
+		}
+	}
+	BRC_HOF_AGL_GER_angela_krieg = {
+		name = GER_angela_krieg
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_GER_angela_krieg_large
+				small = GFX_idea_GER_angela_krieg_small
+			}
+			army = {
+				large = GFX_portrait_GER_angela_krieg_large
+				small = GFX_idea_GER_angela_krieg_small
+			}
+		}
+		navy_leader={
+			traits = {seawolf blue_water_expert}
+			skill=2
+			attack_skill=4
+			defense_skill=2
+			planning_skill=1
+			logistics_skill=3
+			legacy_id=0
+		}
+	}
+	BRC_HOF_AGL_SOV_vasili_borodin = {
+		name = SOV_vasili_borodin
+		gender = male
+		portraits = {
+			civilian = {
+				large = GFX_portrait_SOV_vasili_borodin_large
+				small = GFX_idea_SOV_vasili_borodin_small
+			}
+			army = {
+				large = GFX_portrait_SOV_vasili_borodin_large
+				small = GFX_idea_SOV_vasili_borodin_small
+			}
+		}
+		navy_leader={
+			traits = {green_water_expert cruiser_captain destroyer_leader bold spotter}
+			skill=2
+			attack_skill=3
+			defense_skill=3
+			planning_skill=3
+			logistics_skill=4
+			legacy_id=0
+		}
+	}
 }

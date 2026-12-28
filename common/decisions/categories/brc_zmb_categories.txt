@@ -1,0 +1,13 @@
+# Battle Royale - Gerer la crise du Docteur Zomboss (joueurs seulement pour l instant)
+brc_zmb_crise = {
+	icon = generic_operation
+	# Tout en haut de la liste des decisions
+	priority = 1000
+	allowed = { always = yes }
+	visible = {
+		has_global_flag = brc_zmb_crise_ouverte
+		is_ai = no
+		NOT = { tag = ZMB }
+		ZMB = { exists = yes }
+	}
+}

@@ -48,5 +48,18 @@ HOF_ENG_dominance_fleet = {
 	}
 	optional_taskforces = {
 		HOF_ENG_PatrolDestroyers = 4
+		HOF_ENG_PatrolHeavy = 7
+	}
+}
+
+# Hearts of Francophone : flotte de patrouille lourde a part (IA amelioree)
+# Permet a l'IA d'organiser les croiseurs/destroyers en trop (ou livres dans un autre port) en patrouilles lourdes,
+# sans passer par la flotte principale
+HOF_ENG_patrol_fleet = {
+	required_taskforces = {
+		HOF_ENG_PatrolHeavy = 1
+	}
+	optional_taskforces = {
+		HOF_ENG_PatrolHeavy = 7
 	}
 }

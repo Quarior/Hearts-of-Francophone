@@ -1,6 +1,6 @@
 brc_categorie_battle_royale = {
 	# Mission automatique : se lance des que le joueur controle son pays (tire au sort en Dingooo,
-	# ou choisi apres le mode spectateur en Normale) et envoie le texte d'atterrissage 1 jour plus tard.
+	# ou choisi apres le mode spectateur en Normale, ou tire au sort en Multijoueur) et envoie le texte d'atterrissage 1 jour plus tard.
 	brc_mission_atterrissage = {
 		icon = generic_operation
 		allowed = { always = yes }
@@ -8,6 +8,7 @@ brc_categorie_battle_royale = {
 			NOT = { has_country_flag = brc_lore_vu }
 			OR = {
 				has_country_flag = brc_joueur_dingooo
+				has_country_flag = brc_joueur_mj
 				AND = {
 					has_global_flag = brc_difficulte_normale
 					NOT = { has_global_flag = brc_lore_fini }

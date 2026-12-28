@@ -1,0 +1,56 @@
+add_namespace = ddt_alea
+
+# Evenements relais caches : ils sont declenches par le moteur du jeu (mean_time_to_happen)
+# et non par une on_action, pour que les tirages au sort soient vraiment aleatoires.
+
+# Relais du message de bienvenue (et donc de tous les tirages du Defi du Tirage qui suivent)
+country_event = {
+	id = ddt_alea.1
+	hidden = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = ddt_bienvenue_attente
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		clr_country_flag = ddt_bienvenue_attente
+		random_list = { 50 = { } 50 = { } }
+		country_event = { id = ddt.60 }	# d'abord le choix Solo / En ligne
+	}
+}
+
+# Relais du choix du personnage qui se presente
+country_event = {
+	id = ddt_alea.2
+	hidden = yes
+	trigger = {
+		is_ai = no
+		has_country_flag = ddt_rencontre_due
+	}
+	mean_time_to_happen = { days = 1 }
+	immediate = {
+		clr_country_flag = ddt_rencontre_due
+		random_list = {
+			20 = {
+				modifier = { factor = 0 has_country_flag = ddt_rencontre_sabrina }
+				country_event = { id = ddt_equipe.1 }
+			}
+			20 = {
+				modifier = { factor = 0 has_country_flag = ddt_rencontre_agent626 }
+				country_event = { id = ddt_equipe.2 }
+			}
+			20 = {
+				modifier = { factor = 0 has_country_flag = ddt_rencontre_stephane }
+				country_event = { id = ddt_equipe.3 }
+			}
+			20 = {
+				modifier = { factor = 0 has_country_flag = ddt_rencontre_judith }
+				country_event = { id = ddt_equipe.4 }
+			}
+			20 = {
+				modifier = { factor = 0 has_country_flag = ddt_rencontre_caid }
+				country_event = { id = ddt_equipe.5 }
+			}
+		}
+	}
+}

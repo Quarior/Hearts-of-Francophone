@@ -1,0 +1,148 @@
+# HoF - Battle Royale : noeuds logistiques supplementaires (Afrique, Moyen-Orient, Iran, Sicile, Amerique du Sud et centrale, Oceanie, Asie, URSS) + 1 port au Manitoba
+# Construits instantanement au lancement de la partie. Uniquement si la regle Battle Royale est activee.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+					NOT = { has_global_flag = brc_noeuds_logistiques_faits }
+				}
+				set_global_flag = brc_noeuds_logistiques_faits
+				884 = { add_building_construction = { type = supply_node level = 1 province = 2096 instant_build = yes } } # Upper Nile
+				887 = { add_building_construction = { type = supply_node level = 1 province = 10857 instant_build = yes } } # South Darfur
+				771 = { add_building_construction = { type = supply_node level = 1 province = 1846 instant_build = yes } } # Zambia
+				546 = { add_building_construction = { type = supply_node level = 1 province = 8201 instant_build = yes } } # Tanganyika
+				895 = { add_building_construction = { type = supply_node level = 1 province = 8136 instant_build = yes } } # Kavango
+				892 = { add_building_construction = { type = supply_node level = 1 province = 10966 instant_build = yes } } # South West Angola
+				540 = { add_building_construction = { type = supply_node level = 1 province = 13371 instant_build = yes } } # Angola
+				889 = { add_building_construction = { type = supply_node level = 1 province = 1968 instant_build = yes } } # Elisabethville
+				538 = { add_building_construction = { type = supply_node level = 1 province = 7931 instant_build = yes } } # Cameroun
+				772 = { add_building_construction = { type = supply_node level = 1 province = 3109 instant_build = yes } } # Middle Congo
+				773 = { add_building_construction = { type = supply_node level = 1 province = 11194 instant_build = yes } } # Cameroon
+				660 = { add_building_construction = { type = supply_node level = 1 province = 5084 instant_build = yes } } # Equatorial Africa
+				774 = { add_building_construction = { type = supply_node level = 1 province = 1473 instant_build = yes } } # Chad
+				901 = { add_building_construction = { type = supply_node level = 1 province = 10820 instant_build = yes } } # Borno
+				898 = { add_building_construction = { type = supply_node level = 1 province = 7930 instant_build = yes } } # Gao
+				778 = { add_building_construction = { type = supply_node level = 1 province = 10836 instant_build = yes } } # Upper Volta
+				780 = { add_building_construction = { type = supply_node level = 1 province = 5039 instant_build = yes } } # Guinea
+				557 = { add_building_construction = { type = supply_node level = 1 province = 5077 instant_build = yes } } # Mauritania
+				298 = { add_building_construction = { type = supply_node level = 1 province = 8006 instant_build = yes } } # Liberia
+				513 = { add_building_construction = { type = supply_node level = 1 province = 7008 instant_build = yes } } # Southern Algeria
+				513 = { add_building_construction = { type = supply_node level = 1 province = 9960 instant_build = yes } } # Southern Algeria
+				665 = { add_building_construction = { type = supply_node level = 1 province = 1105 instant_build = yes } } # Gabes
+				661 = { add_building_construction = { type = supply_node level = 1 province = 4117 instant_build = yes } } # Tripolitania
+				854 = { add_building_construction = { type = supply_node level = 1 province = 10901 instant_build = yes } } # Jawf
+				858 = { add_building_construction = { type = supply_node level = 1 province = 12768 instant_build = yes } } # Najiran
+				856 = { add_building_construction = { type = supply_node level = 1 province = 5037 instant_build = yes } } # Asir-Makkah
+				658 = { add_building_construction = { type = supply_node level = 1 province = 8108 instant_build = yes } } # Arab UK 1
+				1010 = { add_building_construction = { type = supply_node level = 1 province = 1631 instant_build = yes } } # Al Anbar
+				1000 = { add_building_construction = { type = supply_node level = 1 province = 1896 instant_build = yes } } # East Azerbaijan
+				1001 = { add_building_construction = { type = supply_node level = 1 province = 4943 instant_build = yes } } # Kurdistan
+				416 = { add_building_construction = { type = supply_node level = 1 province = 5029 instant_build = yes } } # Razavi Khorasan
+				414 = { add_building_construction = { type = supply_node level = 1 province = 12809 instant_build = yes } } # Kerman
+				115 = { add_building_construction = { type = supply_node level = 1 province = 1009 instant_build = yes } } # Sicily
+				# --- Amerique du Sud et centrale ---
+				960 = { add_building_construction = { type = supply_node level = 1 province = 12928 instant_build = yes } } # San Juan
+				512 = { add_building_construction = { type = supply_node level = 1 province = 2199 instant_build = yes } } # Patagonia
+				504 = { add_building_construction = { type = supply_node level = 1 province = 8224 instant_build = yes } } # Iguacu
+				280 = { add_building_construction = { type = supply_node level = 1 province = 11010 instant_build = yes } } # Brazil
+				942 = { add_building_construction = { type = supply_node level = 1 province = 12939 instant_build = yes } } # Rondonia
+				495 = { add_building_construction = { type = supply_node level = 1 province = 13357 instant_build = yes } } # Amazonas
+				938 = { add_building_construction = { type = supply_node level = 1 province = 10956 instant_build = yes } } # Para
+				940 = { add_building_construction = { type = supply_node level = 1 province = 13279 instant_build = yes } } # Acre
+				495 = { add_building_construction = { type = supply_node level = 1 province = 13322 instant_build = yes } } # Amazonas
+				941 = { add_building_construction = { type = supply_node level = 1 province = 13281 instant_build = yes } } # Tocantins
+				939 = { add_building_construction = { type = supply_node level = 1 province = 13276 instant_build = yes } } # Amapa
+				969 = { add_building_construction = { type = supply_node level = 1 province = 13340 instant_build = yes } } # Rio Branco
+				495 = { add_building_construction = { type = supply_node level = 1 province = 13345 instant_build = yes } } # Amazonas
+				495 = { add_building_construction = { type = supply_node level = 1 province = 13083 instant_build = yes } } # Amazonas
+				688 = { add_building_construction = { type = supply_node level = 1 province = 2195 instant_build = yes } } # Chaco Boreal
+				487 = { add_building_construction = { type = supply_node level = 1 province = 12973 instant_build = yes } } # Amazonas (Perou)
+				494 = { add_building_construction = { type = supply_node level = 1 province = 5166 instant_build = yes } } # Ucayali
+				491 = { add_building_construction = { type = supply_node level = 1 province = 5162 instant_build = yes } } # Loreto
+				491 = { add_building_construction = { type = supply_node level = 1 province = 13291 instant_build = yes } } # Loreto
+				490 = { add_building_construction = { type = supply_node level = 1 province = 8149 instant_build = yes } } # Pastaza
+				488 = { add_building_construction = { type = supply_node level = 1 province = 8050 instant_build = yes } } # Bolivar
+				489 = { add_building_construction = { type = supply_node level = 1 province = 2052 instant_build = yes } } # Monagas
+				493 = { add_building_construction = { type = supply_node level = 1 province = 12703 instant_build = yes } } # La Libertad
+				493 = { add_building_construction = { type = supply_node level = 1 province = 4969 instant_build = yes } } # La Libertad
+				317 = { add_building_construction = { type = supply_node level = 1 province = 2075 instant_build = yes } } # Nicaragua
+				# --- Oceanie, Asie du Sud-Est, Chine, Mongolie, URSS ---
+				486 = { add_building_construction = { type = supply_node level = 1 province = 10792 instant_build = yes } } # Meta
+				872 = { add_building_construction = { type = supply_node level = 1 province = 1514 instant_build = yes } } # North Queensland
+				870 = { add_building_construction = { type = supply_node level = 1 province = 2201 instant_build = yes } } # Pilbara-Kimberley
+				522 = { add_building_construction = { type = supply_node level = 1 province = 1511 instant_build = yes } } # Western Australia
+				871 = { add_building_construction = { type = supply_node level = 1 province = 12948 instant_build = yes } } # Esperence-Goldfields
+				873 = { add_building_construction = { type = supply_node level = 1 province = 2221 instant_build = yes } } # Channel Country
+				521 = { add_building_construction = { type = supply_node level = 1 province = 4632 instant_build = yes } } # Queensland
+				523 = { add_building_construction = { type = supply_node level = 1 province = 12484 instant_build = yes } } # New Guinea
+				1057 = { add_building_construction = { type = supply_node level = 1 province = 4593 instant_build = yes } } # Dutch Southern New Guinea
+				1049 = { add_building_construction = { type = supply_node level = 1 province = 1332 instant_build = yes } } # Medan and Riouw
+				1048 = { add_building_construction = { type = supply_node level = 1 province = 10382 instant_build = yes } } # Padang
+				1049 = { add_building_construction = { type = supply_node level = 1 province = 12302 instant_build = yes } } # Medan and Riouw
+				673 = { add_building_construction = { type = supply_node level = 1 province = 12330 instant_build = yes } } # Sulawesi
+				1055 = { add_building_construction = { type = supply_node level = 1 province = 12225 instant_build = yes } } # Eastern Kalimantan
+				1055 = { add_building_construction = { type = supply_node level = 1 province = 12110 instant_build = yes } } # Eastern Kalimantan
+				333 = { add_building_construction = { type = supply_node level = 1 province = 2117 instant_build = yes } } # British Borneo
+				1063 = { add_building_construction = { type = supply_node level = 1 province = 7399 instant_build = yes } } # Pahang
+				289 = { add_building_construction = { type = supply_node level = 1 province = 4388 instant_build = yes } } # Western Siam
+				289 = { add_building_construction = { type = supply_node level = 1 province = 4566 instant_build = yes } } # Western Siam
+				868 = { add_building_construction = { type = supply_node level = 1 province = 10425 instant_build = yes } } # Isan
+				741 = { add_building_construction = { type = supply_node level = 1 province = 12475 instant_build = yes } } # Cambodia
+				670 = { add_building_construction = { type = supply_node level = 1 province = 1464 instant_build = yes } } # Laos
+				671 = { add_building_construction = { type = supply_node level = 1 province = 4529 instant_build = yes } } # Annam
+				994 = { add_building_construction = { type = supply_node level = 1 province = 1385 instant_build = yes } } # Tenasserim
+				993 = { add_building_construction = { type = supply_node level = 1 province = 4175 instant_build = yes } } # Kentung and Yawnghwe
+				288 = { add_building_construction = { type = supply_node level = 1 province = 3999 instant_build = yes } } # Magwe
+				325 = { add_building_construction = { type = supply_node level = 1 province = 1522 instant_build = yes } } # Yunnan
+				747 = { add_building_construction = { type = supply_node level = 1 province = 7965 instant_build = yes } } # Dali Bai
+				430 = { add_building_construction = { type = supply_node level = 1 province = 10389 instant_build = yes } } # Bangladesh
+				323 = { add_building_construction = { type = supply_node level = 1 province = 7374 instant_build = yes } } # Nepal
+				758 = { add_building_construction = { type = supply_node level = 1 province = 5094 instant_build = yes } } # Ngari
+				601 = { add_building_construction = { type = supply_node level = 1 province = 10856 instant_build = yes } } # China 1
+				605 = { add_building_construction = { type = supply_node level = 1 province = 11865 instant_build = yes } } # China 5
+				1041 = { add_building_construction = { type = supply_node level = 1 province = 4925 instant_build = yes } } # Chengdu
+				752 = { add_building_construction = { type = supply_node level = 1 province = 7988 instant_build = yes } } # Chamdo
+				603 = { add_building_construction = { type = supply_node level = 1 province = 7577 instant_build = yes } } # China 3
+				602 = { add_building_construction = { type = supply_node level = 1 province = 12350 instant_build = yes } } # China 2
+				607 = { add_building_construction = { type = supply_node level = 1 province = 4144 instant_build = yes } } # China 7
+				598 = { add_building_construction = { type = supply_node level = 1 province = 7142 instant_build = yes } } # Jiansu
+				595 = { add_building_construction = { type = supply_node level = 1 province = 1094 instant_build = yes } } # Fujian
+				328 = { add_building_construction = { type = supply_node level = 1 province = 3949 instant_build = yes } } # Manchukuo
+				717 = { add_building_construction = { type = supply_node level = 1 province = 944 instant_build = yes } } # Chuho
+				755 = { add_building_construction = { type = supply_node level = 1 province = 12890 instant_build = yes } } # Haixi
+				604 = { add_building_construction = { type = supply_node level = 1 province = 8037 instant_build = yes } } # China 4
+				283 = { add_building_construction = { type = supply_node level = 1 province = 531 instant_build = yes } } # China
+				283 = { add_building_construction = { type = supply_node level = 1 province = 2022 instant_build = yes } } # China
+				615 = { add_building_construction = { type = supply_node level = 1 province = 1034 instant_build = yes } } # Shanxi
+				615 = { add_building_construction = { type = supply_node level = 1 province = 10507 instant_build = yes } } # Shanxi
+				746 = { add_building_construction = { type = supply_node level = 1 province = 4960 instant_build = yes } } # Ordos
+				616 = { add_building_construction = { type = supply_node level = 1 province = 5031 instant_build = yes } } # China 14
+				756 = { add_building_construction = { type = supply_node level = 1 province = 5076 instant_build = yes } } # Jiuquan
+				1038 = { add_building_construction = { type = supply_node level = 1 province = 4181 instant_build = yes } } # Jinan
+				614 = { add_building_construction = { type = supply_node level = 1 province = 11996 instant_build = yes } } # China 13
+				715 = { add_building_construction = { type = supply_node level = 1 province = 3978 instant_build = yes } } # Liaoning
+				714 = { add_building_construction = { type = supply_node level = 1 province = 7832 instant_build = yes } } # Heilungkiang
+				717 = { add_building_construction = { type = supply_node level = 1 province = 12443 instant_build = yes } } # Chuho
+				761 = { add_building_construction = { type = supply_node level = 1 province = 1776 instant_build = yes } } # Hulunbuir
+				330 = { add_building_construction = { type = supply_node level = 1 province = 10623 instant_build = yes } } # Mongolia
+				819 = { add_building_construction = { type = supply_node level = 1 province = 4873 instant_build = yes } } # Dornod
+				817 = { add_building_construction = { type = supply_node level = 1 province = 12541 instant_build = yes } } # Gobi
+				818 = { add_building_construction = { type = supply_node level = 1 province = 1774 instant_build = yes } } # Khovd
+				760 = { add_building_construction = { type = supply_node level = 1 province = 1838 instant_build = yes } } # Dabancheng
+				329 = { add_building_construction = { type = supply_node level = 1 province = 7819 instant_build = yes } } # Tannu Tuva
+				655 = { add_building_construction = { type = supply_node level = 1 province = 1755 instant_build = yes } } # North Sakhalin
+				408 = { add_building_construction = { type = supply_node level = 1 province = 11626 instant_build = yes } } # Vladivostok
+				561 = { add_building_construction = { type = supply_node level = 1 province = 7851 instant_build = yes } } # TS 3
+				563 = { add_building_construction = { type = supply_node level = 1 province = 12507 instant_build = yes } } # TS 5
+				262 = { add_building_construction = { type = supply_node level = 1 province = 6177 instant_build = yes } } # Torzhok
+				398 = { add_building_construction = { type = supply_node level = 1 province = 12659 instant_build = yes } } # Perm
+				577 = { add_building_construction = { type = supply_node level = 1 province = 4817 instant_build = yes } } # Siberia 4
+				1040 = { add_building_construction = { type = supply_node level = 1 province = 4783 instant_build = yes } } # Alxa (Ejin Banner)
+				# --- Port (base navale) ---
+				867 = { add_building_construction = { type = naval_base level = 1 province = 7185 instant_build = yes } } # Northern Manitoba
+			}
+		}
+	}
+}

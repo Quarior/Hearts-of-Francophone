@@ -1,0 +1,186 @@
+# Zhannamodiff : eyalets du Caucase, ajoutes a la categorie Reformer l'Empire ottoman
+form_ottoman_empire_category = {
+
+	ott_restore_the_eyalet_of_childir = { # Géorgie + Abkhazie
+
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 231
+				state = 826
+			}
+		}
+
+		on_map_mode = decision_view_only
+
+		allowed = {
+			original_tag = TUR
+			has_dlc = "Battle for the Bosporus"
+		}
+
+		available = {
+			is_subject = no
+			OR = {
+				has_country_leader = {
+					character = TUR_abdulmejid_ii
+					ruling_only = yes
+				}
+				has_country_leader = {
+					character = TUR_durrushehvar_i
+					ruling_only = yes
+				}
+			}
+			controls_state = 231
+			controls_state = 826
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			original_tag = TUR
+			NOT = { has_global_flag = ZH_ottoman_childir_flag }
+			OR = { has_completed_focus = TUR_reclaiming_our_lost_empire_ZH has_completed_focus = TUR_reclaiming_our_lost_empire }
+		}
+
+		complete_effect = {
+			231 = { add_core_of = ROOT }
+			826 = { add_core_of = ROOT }
+			hidden_effect = {
+				set_global_flag = ZH_ottoman_childir_flag
+			}
+		}
+
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	ott_restore_the_eyalets_of_revan_and_shirvan = { # Arménie + Bakou
+
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 230
+				state = 229
+			}
+		}
+
+		on_map_mode = decision_view_only
+
+		allowed = {
+			original_tag = TUR
+			has_dlc = "Battle for the Bosporus"
+		}
+
+		available = {
+			is_subject = no
+			OR = {
+				has_country_leader = {
+					character = TUR_abdulmejid_ii
+					ruling_only = yes
+				}
+				has_country_leader = {
+					character = TUR_durrushehvar_i
+					ruling_only = yes
+				}
+			}
+			controls_state = 230
+			controls_state = 229
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			original_tag = TUR
+			NOT = { has_global_flag = ZH_ottoman_shirvan_flag }
+			OR = { has_completed_focus = TUR_reclaiming_our_lost_empire_ZH has_completed_focus = TUR_reclaiming_our_lost_empire }
+		}
+
+		complete_effect = {
+			230 = { add_core_of = ROOT }
+			229 = { add_core_of = ROOT }
+			hidden_effect = {
+				set_global_flag = ZH_ottoman_shirvan_flag
+			}
+		}
+
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+
+	ott_restore_the_eyalet_of_derbent = { # Caucase du Nord
+
+		icon = generic_form_nation
+
+		highlight_states = {
+			highlight_state_targets = {
+				state = 232
+				state = 233
+				state = 821
+				state = 827
+				state = 828
+			}
+		}
+
+		on_map_mode = decision_view_only
+
+		allowed = {
+			original_tag = TUR
+			has_dlc = "Battle for the Bosporus"
+		}
+
+		available = {
+			is_subject = no
+			OR = {
+				has_country_leader = {
+					character = TUR_abdulmejid_ii
+					ruling_only = yes
+				}
+				has_country_leader = {
+					character = TUR_durrushehvar_i
+					ruling_only = yes
+				}
+			}
+			controls_state = 232
+			controls_state = 233
+			controls_state = 821
+			controls_state = 827
+			controls_state = 828
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			original_tag = TUR
+			NOT = { has_global_flag = ZH_ottoman_derbent_flag }
+			OR = { has_completed_focus = TUR_reclaiming_our_lost_empire_ZH has_completed_focus = TUR_reclaiming_our_lost_empire }
+		}
+
+		complete_effect = {
+			232 = { add_core_of = ROOT }
+			233 = { add_core_of = ROOT }
+			821 = { add_core_of = ROOT }
+			827 = { add_core_of = ROOT }
+			828 = { add_core_of = ROOT }
+			hidden_effect = {
+				set_global_flag = ZH_ottoman_derbent_flag
+			}
+		}
+
+		ai_will_do = {
+			factor = 200
+			modifier = {
+				factor = 0
+				is_historical_focus_on = yes
+			}
+		}
+	}
+}

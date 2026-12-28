@@ -1,0 +1,65 @@
+# Battle Royale - Dr. Zomboss : etats mentaux (un seul a la fois)
+ideas = {
+	country = {
+		brc_zmb_calme = {
+			picture = brc_idee_zmb_calme
+			allowed = { always = no }
+			removal_cost = -1
+		}
+		brc_zmb_standard = {
+			picture = brc_idee_zmb_standart
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
+				army_speed_factor = 0.1
+			}
+		}
+		brc_zmb_agressif = {
+			picture = brc_idee_zmb_agressif
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.2
+				army_defence_factor = 0.2
+				army_speed_factor = 0.25
+			}
+		}
+		brc_zmb_extremement_agressif = {
+			picture = brc_idee_zmb_enerve
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.3
+				army_defence_factor = 0.3
+				army_speed_factor = 0.35
+				ai_focus_aggressive_factor = 0.3
+			}
+		}
+		brc_zmb_folie_meurtriere = {
+			picture = brc_idee_zmb_folie
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.5
+				army_defence_factor = 0.5
+				army_speed_factor = 0.6
+				ai_focus_aggressive_factor = 1.0
+			}
+		}
+	}
+	# Esprit masque : les zombies n ont pas faim (pleines lunes coupees de la capitale)
+	hidden_ideas = {
+		brc_zmb_pas_faim = {
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				out_of_supply_factor = -0.9
+				no_supply_grace = 720
+				supply_consumption_factor = -0.5
+				attrition = -0.5
+			}
+		}
+	}
+}

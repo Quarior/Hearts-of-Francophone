@@ -5,7 +5,8 @@ add_namespace = brc_loot
 news_event = {
 	id = brc_loot.1
 	title = brc_loot.1.t
-	desc = brc_loot.1.d
+	desc = { trigger = { has_global_flag = brc_loot_mj_commun } text = brc_loot.1.d_mj }
+	desc = { trigger = { NOT = { has_global_flag = brc_loot_mj_commun } } text = brc_loot.1.d }
 	picture = GFX_brc_loot_news_commun
 	major = yes
 	is_triggered_only = yes

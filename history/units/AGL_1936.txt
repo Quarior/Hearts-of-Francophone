@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Troupeau de l Age de Glace"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Troupeau de l Age de Glace"
+		location = 3075
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Troupeau de l Age de Glace"
+		location = 140
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Troupeau de l Age de Glace"
+		location = 180
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Troupeau de l Age de Glace"
+		location = 312
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Troupeau de l Age de Glace"
+		location = 3080
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Troupeau de l Age de Glace"
+		location = 3092
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Troupeau de l Age de Glace"
+		location = 3130
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Troupeau de l Age de Glace"
+		location = 3168
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Troupeau de l Age de Glace"
+		location = 3338
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Troupeau de l Age de Glace"
+		location = 6102
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Troupeau de l Age de Glace"
+		location = 6105
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Troupeau de l Age de Glace"
+		location = 9041
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Troupeau de l Age de Glace"
+		location = 9248
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Troupeau de l Age de Glace"
+		location = 11038
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Troupeau de l Age de Glace"
+		location = 11171
+		division_template = "Troupeau de l Age de Glace"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

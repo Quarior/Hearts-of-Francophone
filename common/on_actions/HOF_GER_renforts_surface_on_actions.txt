@@ -1,0 +1,62 @@
+# Hearts of Francophone : renforts navals de surface pour l'Allemagne (IA amelioree, partie historique classique)
+# 10 decembre 1938 a Wilhelmshaven (province 241) : 15 croiseurs legers "B Klasse" et 20 destroyers "D Klasse"
+# (pour former les patrouilles lourdes et tenir la suprematie en mer du Nord / Norvege)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_renforts_surface_faits }
+					date > 1938.12.9
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					GER = { is_ai = yes }
+					56 = { is_controlled_by = GER } # etat de Weser-Ems (Wilhelmshaven, province 241)
+				}
+				set_global_flag = HOF_GER_renforts_surface_faits
+				GER = {
+					create_equipment_variant = {
+						name = "B Klasse"
+						type = ship_hull_cruiser_2
+						name_group = GER_CL_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_2
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = ship_sonar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_2
+							fixed_ship_armor_slot = ship_armor_cruiser_1
+							front_1_custom_slot = ship_light_battery_2
+							mid_1_custom_slot = dp_ship_secondaries_2
+							mid_2_custom_slot = dp_ship_secondaries_2
+							rear_1_custom_slot = ship_anti_air_2
+						}
+					}
+					create_equipment_variant = {
+						name = "D Klasse"
+						type = ship_hull_light_2
+						name_group = GER_DD_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = ship_sonar_2
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							fixed_ship_engine_slot = light_ship_engine_2
+							mid_1_custom_slot = ship_anti_air_2
+							rear_1_custom_slot = ship_light_battery_3
+						}
+					}
+					load_oob = "HOF_GER_renforts_surface"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,664 @@
+# Hearts of Francophone : logistique de l'Est (IA amelioree de l'Allemagne, partie historique classique)
+# Comme pour l'Italie en Afrique du Nord : pour chaque case tenue au moins 15 jours d'affilee par l'Axe
+# (l'Allemagne ou un pays de sa faction), construction instantanee :
+#   ports niveau 3 a Sotchi (9663) et Soukhoum (11617), noeud logistique sur les 26 autres cases.
+# Une seule fois par case ; si la case est perdue avant 15 jours, le compteur repart a zero.
+# on_daily tourne pour chaque pays : le script ne s'execute que dans celui de l'Allemagne (tag = GER).
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					is_ai = yes
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+				}
+				# Sotchi (etat 233) : port niveau 3
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_9663_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 9663
+								any_country = { is_in_faction_with = GER controls_province = 9663 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_9663_tient } } set_global_flag = HOF_GER_log_9663_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_9663_tient }
+						clr_global_flag = HOF_GER_log_9663_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_9663_tient days > 14 } }
+						set_global_flag = HOF_GER_log_9663_fait
+						clr_global_flag = HOF_GER_log_9663_tient
+						233 = { set_building_level = { type = naval_base level = 3 province = 9663 instant_build = yes } }
+					}
+				}
+				# Soukhoum (etat 826) : port niveau 3
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11617_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11617
+								any_country = { is_in_faction_with = GER controls_province = 11617 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11617_tient } } set_global_flag = HOF_GER_log_11617_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11617_tient }
+						clr_global_flag = HOF_GER_log_11617_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11617_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11617_fait
+						clr_global_flag = HOF_GER_log_11617_tient
+						826 = { set_building_level = { type = naval_base level = 3 province = 11617 instant_build = yes } }
+					}
+				}
+				# Salsk (etat 238) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_775_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 775
+								any_country = { is_in_faction_with = GER controls_province = 775 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_775_tient } } set_global_flag = HOF_GER_log_775_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_775_tient }
+						clr_global_flag = HOF_GER_log_775_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_775_tient days > 14 } }
+						set_global_flag = HOF_GER_log_775_fait
+						clr_global_flag = HOF_GER_log_775_tient
+						238 = { set_building_level = { type = supply_node level = 1 province = 775 instant_build = yes } }
+					}
+				}
+				# Stavropol (etat 235) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11696_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11696
+								any_country = { is_in_faction_with = GER controls_province = 11696 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11696_tient } } set_global_flag = HOF_GER_log_11696_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11696_tient }
+						clr_global_flag = HOF_GER_log_11696_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11696_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11696_fait
+						clr_global_flag = HOF_GER_log_11696_tient
+						235 = { set_building_level = { type = supply_node level = 1 province = 11696 instant_build = yes } }
+					}
+				}
+				# case 6765 (etat 238) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6765_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6765
+								any_country = { is_in_faction_with = GER controls_province = 6765 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6765_tient } } set_global_flag = HOF_GER_log_6765_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6765_tient }
+						clr_global_flag = HOF_GER_log_6765_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6765_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6765_fait
+						clr_global_flag = HOF_GER_log_6765_tient
+						238 = { set_building_level = { type = supply_node level = 1 province = 6765 instant_build = yes } }
+					}
+				}
+				# Millerovo (etat 245) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11476_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11476
+								any_country = { is_in_faction_with = GER controls_province = 11476 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11476_tient } } set_global_flag = HOF_GER_log_11476_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11476_tient }
+						clr_global_flag = HOF_GER_log_11476_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11476_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11476_fait
+						clr_global_flag = HOF_GER_log_11476_tient
+						245 = { set_building_level = { type = supply_node level = 1 province = 11476 instant_build = yes } }
+					}
+				}
+				# case 6528 (etat 265) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6528_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6528
+								any_country = { is_in_faction_with = GER controls_province = 6528 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6528_tient } } set_global_flag = HOF_GER_log_6528_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6528_tient }
+						clr_global_flag = HOF_GER_log_6528_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6528_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6528_fait
+						clr_global_flag = HOF_GER_log_6528_tient
+						265 = { set_building_level = { type = supply_node level = 1 province = 6528 instant_build = yes } }
+					}
+				}
+				# case 6382 (etat 255) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6382_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6382
+								any_country = { is_in_faction_with = GER controls_province = 6382 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6382_tient } } set_global_flag = HOF_GER_log_6382_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6382_tient }
+						clr_global_flag = HOF_GER_log_6382_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6382_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6382_fait
+						clr_global_flag = HOF_GER_log_6382_tient
+						255 = { set_building_level = { type = supply_node level = 1 province = 6382 instant_build = yes } }
+					}
+				}
+				# case 11363 (etat 254) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11363_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11363
+								any_country = { is_in_faction_with = GER controls_province = 11363 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11363_tient } } set_global_flag = HOF_GER_log_11363_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11363_tient }
+						clr_global_flag = HOF_GER_log_11363_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11363_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11363_fait
+						clr_global_flag = HOF_GER_log_11363_tient
+						254 = { set_building_level = { type = supply_node level = 1 province = 11363 instant_build = yes } }
+					}
+				}
+				# case 214 (etat 253) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_214_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 214
+								any_country = { is_in_faction_with = GER controls_province = 214 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_214_tient } } set_global_flag = HOF_GER_log_214_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_214_tient }
+						clr_global_flag = HOF_GER_log_214_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_214_tient days > 14 } }
+						set_global_flag = HOF_GER_log_214_fait
+						clr_global_flag = HOF_GER_log_214_tient
+						253 = { set_building_level = { type = supply_node level = 1 province = 214 instant_build = yes } }
+					}
+				}
+				# Ivanovo (etat 253) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6269_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6269
+								any_country = { is_in_faction_with = GER controls_province = 6269 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6269_tient } } set_global_flag = HOF_GER_log_6269_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6269_tient }
+						clr_global_flag = HOF_GER_log_6269_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6269_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6269_fait
+						clr_global_flag = HOF_GER_log_6269_tient
+						253 = { set_building_level = { type = supply_node level = 1 province = 6269 instant_build = yes } }
+					}
+				}
+				# case 143 (etat 351) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_143_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 143
+								any_country = { is_in_faction_with = GER controls_province = 143 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_143_tient } } set_global_flag = HOF_GER_log_143_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_143_tient }
+						clr_global_flag = HOF_GER_log_143_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_143_tient days > 14 } }
+						set_global_flag = HOF_GER_log_143_fait
+						clr_global_flag = HOF_GER_log_143_tient
+						351 = { set_building_level = { type = supply_node level = 1 province = 143 instant_build = yes } }
+					}
+				}
+				# case 72 (etat 879) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_72_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 72
+								any_country = { is_in_faction_with = GER controls_province = 72 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_72_tient } } set_global_flag = HOF_GER_log_72_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_72_tient }
+						clr_global_flag = HOF_GER_log_72_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_72_tient days > 14 } }
+						set_global_flag = HOF_GER_log_72_fait
+						clr_global_flag = HOF_GER_log_72_tient
+						879 = { set_building_level = { type = supply_node level = 1 province = 72 instant_build = yes } }
+					}
+				}
+				# case 11175 (etat 215) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11175_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11175
+								any_country = { is_in_faction_with = GER controls_province = 11175 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11175_tient } } set_global_flag = HOF_GER_log_11175_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11175_tient }
+						clr_global_flag = HOF_GER_log_11175_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11175_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11175_fait
+						clr_global_flag = HOF_GER_log_11175_tient
+						215 = { set_building_level = { type = supply_node level = 1 province = 11175 instant_build = yes } }
+					}
+				}
+				# case 6181 (etat 213) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6181_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6181
+								any_country = { is_in_faction_with = GER controls_province = 6181 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6181_tient } } set_global_flag = HOF_GER_log_6181_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6181_tient }
+						clr_global_flag = HOF_GER_log_6181_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6181_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6181_fait
+						clr_global_flag = HOF_GER_log_6181_tient
+						213 = { set_building_level = { type = supply_node level = 1 province = 6181 instant_build = yes } }
+					}
+				}
+				# case 685 (etat 827) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_685_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 685
+								any_country = { is_in_faction_with = GER controls_province = 685 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_685_tient } } set_global_flag = HOF_GER_log_685_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_685_tient }
+						clr_global_flag = HOF_GER_log_685_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_685_tient days > 14 } }
+						set_global_flag = HOF_GER_log_685_fait
+						clr_global_flag = HOF_GER_log_685_tient
+						827 = { set_building_level = { type = supply_node level = 1 province = 685 instant_build = yes } }
+					}
+				}
+				# case 533 (etat 245) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_533_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 533
+								any_country = { is_in_faction_with = GER controls_province = 533 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_533_tient } } set_global_flag = HOF_GER_log_533_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_533_tient }
+						clr_global_flag = HOF_GER_log_533_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_533_tient days > 14 } }
+						set_global_flag = HOF_GER_log_533_fait
+						clr_global_flag = HOF_GER_log_533_tient
+						245 = { set_building_level = { type = supply_node level = 1 province = 533 instant_build = yes } }
+					}
+				}
+				# case 9594 (etat 237) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_9594_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 9594
+								any_country = { is_in_faction_with = GER controls_province = 9594 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_9594_tient } } set_global_flag = HOF_GER_log_9594_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_9594_tient }
+						clr_global_flag = HOF_GER_log_9594_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_9594_tient days > 14 } }
+						set_global_flag = HOF_GER_log_9594_fait
+						clr_global_flag = HOF_GER_log_9594_tient
+						237 = { set_building_level = { type = supply_node level = 1 province = 9594 instant_build = yes } }
+					}
+				}
+				# case 6748 (etat 232) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6748_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6748
+								any_country = { is_in_faction_with = GER controls_province = 6748 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6748_tient } } set_global_flag = HOF_GER_log_6748_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6748_tient }
+						clr_global_flag = HOF_GER_log_6748_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6748_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6748_fait
+						clr_global_flag = HOF_GER_log_6748_tient
+						232 = { set_building_level = { type = supply_node level = 1 province = 6748 instant_build = yes } }
+					}
+				}
+				# case 73 (etat 400) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_73_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 73
+								any_country = { is_in_faction_with = GER controls_province = 73 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_73_tient } } set_global_flag = HOF_GER_log_73_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_73_tient }
+						clr_global_flag = HOF_GER_log_73_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_73_tient days > 14 } }
+						set_global_flag = HOF_GER_log_73_fait
+						clr_global_flag = HOF_GER_log_73_tient
+						400 = { set_building_level = { type = supply_node level = 1 province = 73 instant_build = yes } }
+					}
+				}
+				# case 6374 (etat 252) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6374_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6374
+								any_country = { is_in_faction_with = GER controls_province = 6374 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6374_tient } } set_global_flag = HOF_GER_log_6374_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6374_tient }
+						clr_global_flag = HOF_GER_log_6374_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6374_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6374_fait
+						clr_global_flag = HOF_GER_log_6374_tient
+						252 = { set_building_level = { type = supply_node level = 1 province = 6374 instant_build = yes } }
+					}
+				}
+				# case 3276 (etat 250) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_3276_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 3276
+								any_country = { is_in_faction_with = GER controls_province = 3276 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_3276_tient } } set_global_flag = HOF_GER_log_3276_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_3276_tient }
+						clr_global_flag = HOF_GER_log_3276_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_3276_tient days > 14 } }
+						set_global_flag = HOF_GER_log_3276_fait
+						clr_global_flag = HOF_GER_log_3276_tient
+						250 = { set_building_level = { type = supply_node level = 1 province = 3276 instant_build = yes } }
+					}
+				}
+				# case 11482 (etat 407) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11482_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11482
+								any_country = { is_in_faction_with = GER controls_province = 11482 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11482_tient } } set_global_flag = HOF_GER_log_11482_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11482_tient }
+						clr_global_flag = HOF_GER_log_11482_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11482_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11482_fait
+						clr_global_flag = HOF_GER_log_11482_tient
+						407 = { set_building_level = { type = supply_node level = 1 province = 11482 instant_build = yes } }
+					}
+				}
+				# case 4283 (etat 651) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_4283_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 4283
+								any_country = { is_in_faction_with = GER controls_province = 4283 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_4283_tient } } set_global_flag = HOF_GER_log_4283_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_4283_tient }
+						clr_global_flag = HOF_GER_log_4283_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_4283_tient days > 14 } }
+						set_global_flag = HOF_GER_log_4283_fait
+						clr_global_flag = HOF_GER_log_4283_tient
+						651 = { set_building_level = { type = supply_node level = 1 province = 4283 instant_build = yes } }
+					}
+				}
+				# case 9293 (etat 399) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_9293_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 9293
+								any_country = { is_in_faction_with = GER controls_province = 9293 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_9293_tient } } set_global_flag = HOF_GER_log_9293_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_9293_tient }
+						clr_global_flag = HOF_GER_log_9293_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_9293_tient days > 14 } }
+						set_global_flag = HOF_GER_log_9293_fait
+						clr_global_flag = HOF_GER_log_9293_tient
+						399 = { set_building_level = { type = supply_node level = 1 province = 9293 instant_build = yes } }
+					}
+				}
+				# case 6016 (etat 262) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_6016_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 6016
+								any_country = { is_in_faction_with = GER controls_province = 6016 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_6016_tient } } set_global_flag = HOF_GER_log_6016_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_6016_tient }
+						clr_global_flag = HOF_GER_log_6016_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_6016_tient days > 14 } }
+						set_global_flag = HOF_GER_log_6016_fait
+						clr_global_flag = HOF_GER_log_6016_tient
+						262 = { set_building_level = { type = supply_node level = 1 province = 6016 instant_build = yes } }
+					}
+				}
+				# case 4326 (etat 398) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_4326_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 4326
+								any_country = { is_in_faction_with = GER controls_province = 4326 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_4326_tient } } set_global_flag = HOF_GER_log_4326_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_4326_tient }
+						clr_global_flag = HOF_GER_log_4326_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_4326_tient days > 14 } }
+						set_global_flag = HOF_GER_log_4326_fait
+						clr_global_flag = HOF_GER_log_4326_tient
+						398 = { set_building_level = { type = supply_node level = 1 province = 4326 instant_build = yes } }
+					}
+				}
+				# case 11591 (etat 406) : noeud logistique
+				if = {
+					limit = { NOT = { has_global_flag = HOF_GER_log_11591_fait } }
+					if = {
+						limit = {
+							OR = {
+								controls_province = 11591
+								any_country = { is_in_faction_with = GER controls_province = 11591 }
+							}
+						}
+						if = { limit = { NOT = { has_global_flag = HOF_GER_log_11591_tient } } set_global_flag = HOF_GER_log_11591_tient }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_GER_log_11591_tient }
+						clr_global_flag = HOF_GER_log_11591_tient
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_GER_log_11591_tient days > 14 } }
+						set_global_flag = HOF_GER_log_11591_fait
+						clr_global_flag = HOF_GER_log_11591_tient
+						406 = { set_building_level = { type = supply_node level = 1 province = 11591 instant_build = yes } }
+					}
+				}
+			}
+		}
+	}
+}

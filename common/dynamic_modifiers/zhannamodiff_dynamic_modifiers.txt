@@ -1,0 +1,76 @@
+# Zhannamodiff : modificateurs dynamiques
+
+# Gloire de Sa'dabad : copie exacte des bonus du pacte de Sa'dabad (memes variables), ce qui les double pour la Turquie
+ZH_TUR_glory_of_saadabad = {
+	# actif tant que la Turquie beneficie du pacte de Sa'dabad
+	enable = { has_dynamic_modifier = { modifier = SSB_saadabad_pact } }
+	icon = GFX_idea_tur_golden_age_of_the_wolf
+	production_speed_infrastructure_factor = SSB_production_speed_infrastructure_factor
+	trade_opinion_factor = SSB_trade_opinion_factor
+	production_speed_arms_factory_factor = SSB_production_speed_arms_factory_factor
+	war_support_factor = SSB_war_support_factor
+	stability_factor = SSB_stability_factor
+	experience_gain_army = SSB_experience_gain_army
+	experience_gain_air = SSB_experience_gain_air
+	experience_gain_navy = SSB_experience_gain_navy
+	country_resource_oil = SSB_country_resource_oil
+	country_resource_chromium = SSB_country_resource_chromium
+	army_defence_against_major_factor = SSB_army_defence_against_major_factor
+	army_defence_against_minor_factor = SSB_army_defence_against_minor_factor
+	conscription_factor = SSB_conscription_factor
+	intelligence_agency_defense = SSB_intelligence_agency_defense
+	production_factory_efficiency_gain_factor = SSB_production_factory_efficiency_gain_factor
+	production_factory_max_efficiency_factor = SSB_production_factory_max_efficiency_factor
+
+	acclimatization_hot_climate_gain_factor = SSB_acclimatization_hot_climate_gain_factor
+	heat_attrition_factor = SSB_heat_attrition_factor
+	special_forces_cap = SSB_special_forces_cap
+	local_resources_factor = SSB_local_resources_factor
+
+	justify_war_goal_time = SSB_justify_war_goal_time
+	opinion_gain_monthly = SSB_opinion_gain_monthly
+	annex_cost_factor = SSB_annex_cost_factor
+	political_power_factor = SSB_political_power_factor
+
+	agency_upgrade_time = SSB_agency_upgrade_time
+}
+
+# Credit retrouve : annule le malus de l'esprit Financement des investissements (focus Solder la dette ottomane)
+ZH_TUR_restored_credit = {
+	enable = { has_idea = TUR_investment_financing_spirit }
+	icon = GFX_idea_generic_foreign_capital
+	consumer_goods_factor = -0.10
+	production_speed_buildings_factor = 0.10
+}
+
+# Renaissance turque : esprit national evolutif. Chaque focus de l'arbre militaire augmente les variables ZH_ren_*.
+ZH_TUR_turkish_renaissance = {
+	icon = GFX_idea_tur_coordinated_balkan_armed_forces
+	army_org_factor = ZH_ren_org
+	training_time_army_factor = ZH_ren_training
+	army_attack_factor = ZH_ren_attack
+	navy_org_factor = ZH_ren_navy_org
+	industrial_capacity_dockyard = ZH_ren_dockyard
+	air_attack_factor = ZH_ren_air_attack
+	air_defence_factor = ZH_ren_air_defence
+	static_anti_air_damage_factor = ZH_ren_static_aa
+	enemy_army_bonus_air_superiority_factor = ZH_ren_enemy_air_sup
+	army_defence_factor = ZH_ren_defence
+	army_artillery_attack_factor = ZH_ren_artillery
+}
+
+# Forces armees turques : version finale de la Renaissance turque (meme bonus, nouveau nom), donnee par le focus Forces armees turques
+ZH_TUR_turkish_armed_forces = {
+	icon = GFX_idea_tur_coordinated_balkan_armed_forces
+	army_org_factor = ZH_ren_org
+	training_time_army_factor = ZH_ren_training
+	army_attack_factor = ZH_ren_attack
+	navy_org_factor = ZH_ren_navy_org
+	industrial_capacity_dockyard = ZH_ren_dockyard
+	air_attack_factor = ZH_ren_air_attack
+	air_defence_factor = ZH_ren_air_defence
+	static_anti_air_damage_factor = ZH_ren_static_aa
+	enemy_army_bonus_air_superiority_factor = ZH_ren_enemy_air_sup
+	army_defence_factor = ZH_ren_defence
+	army_artillery_attack_factor = ZH_ren_artillery
+}

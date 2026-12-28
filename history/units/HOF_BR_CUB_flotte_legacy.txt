@@ -1,0 +1,353 @@
+# Battle Royal - CUB : copie de la flotte anglaise (noms d alcools)
+units = {
+	fleet = {
+		name = "Flotte de Cuba 1"
+		naval_base = 7622 
+		task_force = {
+			name = "Escadre 1"
+			location = 7622 
+			ship = { name = "Rhum" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Whisky" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Nelson Class" } } }
+			ship = { name = "Vodka" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Nelson Class" } } }
+			ship = { name = "Tequila" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mezcal" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gin" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cognac" pride_of_the_fleet = yes definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG version_name = "Admiral Class" } } }
+			ship = { name = "Armagnac" definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Calvados" definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Absinthe" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Pastis" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ricard" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+			ship = { name = "Champagne" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+			ship = { name = "Mojito" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Daiquiri" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cuba Libre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Pina Colada" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Margarita" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bourbon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Scotch" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sake" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Soju" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grappa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Limoncello" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ouzo" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Raki" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } } 						
+			ship = { name = "Sangria" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Porto" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Madere" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Xeres" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Vermouth" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Martini" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Negroni" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }							
+		}				
+		task_force = {				
+			name = "Escadre 2"			
+			location = 7622 
+			ship = { name = "Spritz" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }
+			ship = { name = "Kir Royal" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }
+			ship = { name = "Chartreuse" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Benedictine" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cointreau" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grand Marnier" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Amaretto" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sambuca" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Jagermeister" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Kahlua" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Baileys" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Escadre 3"			
+			location = 7622 
+			ship = { name = "Get 27" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } }
+				
+			}
+			ship = { name = "Manzana" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }			
+			ship = { name = "Picon" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }					
+			ship = { name = "Suze" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Pisco" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cachaca" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Caipirinha" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }		
+			ship = { name = "Aquavit" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Slivovitz" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Palinka" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Tokaji" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Hydromel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }				
+			ship = { name = "Cidre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Poire Williams" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Kirsch" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }		
+		}
+		task_force = {
+			name = "Escadre 4"
+			location = 7622 
+			ship = { name = "Mirabelle" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Genievre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bloody Mary" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Long Island" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Old Fashioned" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Manhattan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cosmopolitan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mai Tai" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}				
+		task_force = {
+			name = "Escadre 5"
+			location = 7622 
+			ship = { name = "Zombie" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sex on the Beach" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tequila Sunrise" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Blue Lagoon" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Moscow Mule" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Dark and Stormy" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Escadre 6"
+			location = 7622 
+			ship = { name = "Ti Punch" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Planteur" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Punch Coco" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Escadre 7"
+			location = 7622 
+			ship = { name = "Rhum Arrange" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Guinness" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Biere Blonde" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Biere Brune" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Stout" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Porter" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "IPA" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Lambic" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Kriek" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Gueuze" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Chouchen" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Arak" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Baijiu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Shochu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Umeshu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Metaxa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+		}
+		task_force = {
+			name = "Escadre 8"
+			location = 7622 
+			ship = { name = "Brandy" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Marc" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Eau de Vie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mescal Dorado" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Rhum Ambre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Rhum Blanc" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Vin Rouge" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}
+		task_force = {
+			name = "Escadre 9"
+			location = 7622 
+			ship = { name = "Vin Blanc" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Rose" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Beaujolais" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bordeaux" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bourgogne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Muscadet" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sancerre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Chablis" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Lillet" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Campari" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Aperol" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Fernet" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ratafia" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Floc" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Escadre 10"
+			location = 7622 
+			ship = { name = "Pineau" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Banyuls" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Muscat" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Marsala" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Chianti" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Prosecco" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cava" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Riesling" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gewurztraminer" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sherry" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Grog" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Hot Toddy" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Escadre 11"
+			location = 7622 
+			ship = { name = "Irish Coffee" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Vin Chaud" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Sidecar" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Gimlet" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "White Russian" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Black Russian" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Paloma" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Caipiroska" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Escadre 12"
+			location = 7622 
+			ship = { name = "Bellini" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Mimosa" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Tom Collins" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gin Fizz" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Pink Lady" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Rhum II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Whisky II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Vodka II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tequila II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mezcal II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gin II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte de Cuba 2"
+		naval_base = 7622 
+		task_force = {
+			name = "Escadre 13"
+			location = 7622 
+			ship = { name = "Cognac II" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Armagnac II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }			
+			ship = { name = "Calvados II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }			
+			ship = { name = "Absinthe II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }				
+			ship = { name = "Pastis II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Ricard II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Champagne II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }		
+			ship = { name = "Mojito II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Amphion Class" } } }	
+			ship = { name = "Daiquiri II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Amphion Class" } } }
+			ship = { name = "Cuba Libre II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Pina Colada II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Margarita II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Bourbon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Scotch II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Sake II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Soju II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Grappa II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Limoncello II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Ouzo II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Raki II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }			
+			ship = { name = "Sangria II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Porto II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Madere II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Xeres II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Vermouth II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Martini II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Negroni II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Spritz II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Kir Royal II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }											
+			ship = { name = "Chartreuse II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Benedictine II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Cointreau II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Grand Marnier II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }											
+			ship = { name = "Amaretto II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Sambuca II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Jagermeister II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Kahlua II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Baileys II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Get 27 II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Manzana II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Picon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Suze II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+		}				
+		task_force = {				
+			name = "Escadre 14"			
+			location = 7622 
+			ship = { name = "Pisco II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Cachaca II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Caipirinha II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }	
+			ship = { name = "Aquavit II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Slivovitz II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Palinka II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Tokaji II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Hydromel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }			
+		}				
+	}
+				
+	fleet = {
+		name = "Flotte de Cuba 3"
+		naval_base = 7622 
+		task_force = {				
+			name = "Escadre 15"
+			location = 7622  
+			ship = { name = "Cidre II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Poire Williams II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Kirsch II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+		}				
+		task_force = {				
+			name = "Escadre 16"
+			location = 7622 
+			ship = { name = "Mirabelle II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }	
+			ship = { name = "Genievre II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bloody Mary II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Long Island II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Old Fashioned II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}
+		task_force = {				
+			name = "Escadre 17"
+			location = 7622 
+			ship = { name = "Manhattan II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }		
+			ship = { name = "Cosmopolitan II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Mai Tai II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }	
+		}				
+		task_force = {				
+			name = "Escadre 18"			
+			location = 7622 
+			ship = { name = "Zombie II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Sex on the Beach II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+		}
+	}
+
+	fleet = {
+		name = "Flotte de Cuba 4"
+		naval_base = 7622 
+		task_force = {				
+			name = "Escadre 19"
+			location = 7622 
+			ship = { name = "Tequila Sunrise II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Blue Lagoon II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Moscow Mule II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+		}				
+		task_force = {				
+			name = "Escadre 20"
+			location = 7622 
+			ship = { name = "Dark and Stormy II" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Ti Punch II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Planteur II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Punch Coco II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } }	}
+			ship = { name = "Rhum Arrange II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Guinness II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Biere Blonde II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Biere Brune II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Stout II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Porter II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+		}				
+		task_force = {				
+			name = "Escadre 21"
+			location = 7622 
+			ship = { name = "IPA II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }		
+			ship = { name = "Lambic II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }		
+		}				
+		task_force = {				
+			name = "Escadre 22"			
+			location = 7622 
+			ship = { name = "Kriek II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Gueuze II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Chouchen II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Arak II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Baijiu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Shochu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Umeshu II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Metaxa II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Brandy II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Marc II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Eau de Vie II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Mescal Dorado II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Rhum Ambre II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+		}				
+	}
+}

@@ -1,0 +1,63 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de XSM_1936_sea, sans modeles de division)
+units = {
+	division = { 
+		name = "Yushu Jingbei"
+		location = 8018 
+		division_template = "Juntuán"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		name = "Dulan Jingbei"
+		location = 10750 
+		division_template = "Juntuán"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		name = "Labrang Jingbei"
+		location = 11448 
+		division_template = "Juntuán"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = {
+		name = "Xining Jingbei" 
+		location = 12732 
+		division_template = "Juntuán"		
+		start_equipment_factor = 0.3
+
+	}
+	division = {
+		name = "1st South Qinghai Guard Brigade" 
+		location = 8018 
+		division_template = "Juntuán Reformed"		
+		start_equipment_factor = 0.3
+		officer = {
+			name = XSM_ma_biao
+		}
+
+	}
+	division = { 
+		name = "100th Cavalry Brigade"
+		location = 8018 
+		division_template = "Qibing Jun"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+		officer = {
+			name = XSM_ma_pu
+		}
+
+	}
+	division = { 
+		name = "101st Cavalry Brigade"
+		location = 12732 
+		division_template = "Qibing Jun"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+}

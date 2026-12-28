@@ -32,7 +32,7 @@ JOR_decolonization_agenda = {
 		ai_will_do = { factor = 6 }
 		complete_effect = {
 			FROM = {
-				set_country_flag = { flag = JOR_middle_east_decolonization_pending days = 30 }
+				set_country_flag = { flag = JOR_middle_east_decolonization_pending value = 1 days = 30 }
 				country_event = { id = hofr_jor_rikabi.10 }
 			}
 		}
@@ -82,7 +82,7 @@ JOR_decolonization_agenda = {
 		ai_will_do = { factor = 6 }
 		complete_effect = {
 			FROM = {
-				set_country_flag = { flag = JOR_africa_decolonization_pending days = 30 }
+				set_country_flag = { flag = JOR_africa_decolonization_pending value = 1 days = 30 }
 				country_event = { id = hofr_jor_rikabi.11 }
 			}
 		}

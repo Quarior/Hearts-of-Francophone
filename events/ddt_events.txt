@@ -412,10 +412,28 @@ country_event = {
 				limit = { has_country_flag = ddt_tour_joueur }
 				clr_country_flag = ddt_tour_joueur
 				ddt_compteur_joueur_80 = yes
-				ddt_remplir_roue_bleue = yes
+				# En ligne : les pays des joueurs sans equipe passent en premier
 				if = {
-					limit = { check_variable = { ddt_n > 2 } }
-					country_event = { id = ddt.41 }
+					limit = {
+						has_global_flag = ddt_mode_en_ligne
+						any_other_country = { ddt_eligible_humain = yes }
+					}
+					ddt_remplir_roue_humains = yes
+				}
+				else = {
+					ddt_remplir_roue_bleue = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							check_variable = { ddt_n > 2 }
+							AND = {
+								has_global_flag = ddt_mode_en_ligne
+								check_variable = { ddt_n > 0 }
+							}
+						}
+					}
+					ddt_envoyer_roue = yes
 				}
 			}
 			else = {
@@ -434,10 +452,28 @@ country_event = {
 				limit = { has_country_flag = ddt_tour_joueur }
 				clr_country_flag = ddt_tour_joueur
 				ddt_compteur_joueur_80 = yes
-				ddt_remplir_roue_rouge = yes
+				# En ligne : les pays des joueurs sans equipe passent en premier
 				if = {
-					limit = { check_variable = { ddt_n > 2 } }
-					country_event = { id = ddt.41 }
+					limit = {
+						has_global_flag = ddt_mode_en_ligne
+						any_other_country = { ddt_eligible_humain = yes }
+					}
+					ddt_remplir_roue_humains = yes
+				}
+				else = {
+					ddt_remplir_roue_rouge = yes
+				}
+				if = {
+					limit = {
+						OR = {
+							check_variable = { ddt_n > 2 }
+							AND = {
+								has_global_flag = ddt_mode_en_ligne
+								check_variable = { ddt_n > 0 }
+							}
+						}
+					}
+					ddt_envoyer_roue = yes
 				}
 			}
 			else = {
@@ -458,28 +494,35 @@ country_event = {
 	id = ddt.41
 	title = ddt.41.t
 	desc = {
+		text = ddt.41.d.humains
+		trigger = { event_target:ddt_roue_fort = { is_ai = no } }
+	}
+	desc = {
 		text = ddt.41.d
-		trigger = { OR = { event_target:ddt_roue_fort = { ddt_pays_majeur = yes } event_target:ddt_roue_normal = { ddt_pays_majeur = yes } event_target:ddt_roue_doux = { ddt_pays_majeur = yes } } }
+		trigger = { event_target:ddt_roue_fort = { is_ai = yes } OR = { event_target:ddt_roue_fort = { ddt_pays_majeur = yes } event_target:ddt_roue_normal = { ddt_pays_majeur = yes } event_target:ddt_roue_doux = { ddt_pays_majeur = yes } } }
 	}
 	desc = {
 		text = ddt.41.d.normal
-		trigger = { NOT = { OR = { event_target:ddt_roue_fort = { ddt_pays_majeur = yes } event_target:ddt_roue_normal = { ddt_pays_majeur = yes } event_target:ddt_roue_doux = { ddt_pays_majeur = yes } } } }
+		trigger = { event_target:ddt_roue_fort = { is_ai = yes } NOT = { OR = { event_target:ddt_roue_fort = { ddt_pays_majeur = yes } event_target:ddt_roue_normal = { ddt_pays_majeur = yes } event_target:ddt_roue_doux = { ddt_pays_majeur = yes } } } }
 	}
 	picture = GFX_ddt_roue
 	is_triggered_only = yes
 
 	option = {
 		name = ddt.41.a
+		trigger = { has_event_target = ddt_roue_fort }
 		hidden_effect = { event_target:ddt_roue_fort = { save_event_target_as = ddt_gagnant } country_event = { id = ddt.42 days = 1 } }
 	}
 
 	option = {
 		name = ddt.41.b
+		trigger = { has_event_target = ddt_roue_normal }
 		hidden_effect = { event_target:ddt_roue_normal = { save_event_target_as = ddt_gagnant } country_event = { id = ddt.42 days = 1 } }
 	}
 
 	option = {
 		name = ddt.41.c
+		trigger = { has_event_target = ddt_roue_doux }
 		hidden_effect = { event_target:ddt_roue_doux = { save_event_target_as = ddt_gagnant } country_event = { id = ddt.42 days = 1 } }
 	}
 }
@@ -506,20 +549,28 @@ country_event = {
 news_event = {
 	id = ddt.43
 	title = {
+		text = ddt.43.t.humain
+		trigger = { event_target:ddt_gagnant = { is_ai = no } }
+	}
+	title = {
 		text = ddt.43.t.clutch
-		trigger = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } }
+		trigger = { event_target:ddt_gagnant = { is_ai = yes ddt_pays_majeur = yes } }
 	}
 	title = {
 		text = ddt.43.t.normal
-		trigger = { NOT = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } } }
+		trigger = { event_target:ddt_gagnant = { is_ai = yes NOT = { ddt_pays_majeur = yes } } }
+	}
+	desc = {
+		text = ddt.43.d.humain
+		trigger = { event_target:ddt_gagnant = { is_ai = no } }
 	}
 	desc = {
 		text = ddt.43.d.clutch
-		trigger = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } }
+		trigger = { event_target:ddt_gagnant = { is_ai = yes ddt_pays_majeur = yes } }
 	}
 	desc = {
 		text = ddt.43.d.normal
-		trigger = { NOT = { event_target:ddt_gagnant = { ddt_pays_majeur = yes } } }
+		trigger = { event_target:ddt_gagnant = { is_ai = yes NOT = { ddt_pays_majeur = yes } } }
 	}
 	picture = GFX_ddt_news_allie
 	is_triggered_only = yes
@@ -684,5 +735,259 @@ country_event = {
 
 	immediate = {
 		ddt_controle_factions = yes
+	}
+}
+
+# 60) Tout premier evenement : choix du mode (Solo / En ligne), puis le choix du tirage (ddt.1)
+country_event = {
+	id = ddt.60
+	title = ddt.60.t
+	desc = ddt.60.d
+	picture = GFX_ddt_bon_match
+	is_triggered_only = yes
+
+	# Le premier joueur qui repond fixe le mode pour toute la partie
+	option = {
+		name = ddt.60.a
+		hidden_effect = {
+			if = {
+				limit = { has_global_flag = ddt_mode_en_ligne }
+				country_event = { id = ddt.70 }
+			}
+			else = {
+				set_global_flag = ddt_mode_solo
+				set_country_flag = ddt_mode_solo
+				country_event = { id = ddt.1 }
+			}
+		}
+	}
+
+	option = {
+		name = ddt.60.b
+		hidden_effect = {
+			if = {
+				limit = { has_global_flag = ddt_mode_solo }
+				set_country_flag = ddt_mode_solo
+				country_event = { id = ddt.1 }
+			}
+			else = {
+				set_global_flag = ddt_mode_en_ligne
+				country_event = { id = ddt.70 }
+			}
+		}
+	}
+}
+
+# 61) World News : Drapeau Orange ! (une equipe est en guerre, mais pas encore contre l equipe adverse)
+# ROOT = le membre d equipe en guerre
+news_event = {
+	id = ddt.61
+	title = ddt.61.t
+	desc = {
+		text = ddt.61.d_bleue
+		trigger = { has_faction_template = ddt_faction_bleue }
+	}
+	desc = {
+		text = ddt.61.d_rouge
+		trigger = { has_faction_template = ddt_faction_rouge }
+	}
+	picture = GFX_ddt_news_drapeau_orange
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ddt.61.a
+	}
+}
+
+# 62) World News : Drapeau Rouge !! (les deux equipes entrent en guerre l une contre l autre)
+# ROOT = l attaquant, FROM = le defenseur
+news_event = {
+	id = ddt.62
+	title = ddt.62.t
+	desc = ddt.62.d
+	picture = GFX_ddt_news_drapeau_rouge
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = ddt.62.a
+	}
+}
+
+# ===================== MODE EN LIGNE =====================
+
+# 70) En ligne : garder son pays ou en tirer un au hasard (tirage simple, pas de choix d equipe)
+country_event = {
+	id = ddt.70
+	title = ddt.70.t
+	desc = ddt.70.d
+	picture = GFX_ddt_en_ligne
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.70.a
+		hidden_effect = { ddt_lancer_en_ligne = yes }
+	}
+
+	option = {
+		name = ddt.70.b
+		hidden_effect = { ddt_pays_aleatoire_en_ligne = yes }
+	}
+}
+
+# 71) Cache : designation du 1er capitaine (couleur au hasard) parmi les joueurs
+country_event = {
+	id = ddt.71
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		# Des joueurs n ont pas encore choisi leur pays : on les attend (10 jours maximum)
+		if = {
+			limit = {
+				any_country = {
+					is_ai = no
+					NOT = { has_country_flag = ddt_joueur }
+				}
+				NOT = { check_variable = { global.ddt_attente_capitaines > 9 } }
+			}
+			add_to_variable = { global.ddt_attente_capitaines = 1 }
+			country_event = { id = ddt.71 days = 1 }
+		}
+		else = {
+			random_list = {
+				50 = {
+					set_global_flag = ddt_premier_capitaine_bleue
+					random_country = {
+						limit = { ddt_eligible_humain = yes }
+						ddt_nommer_capitaine_bleue = yes
+					}
+					every_country = {
+						limit = { is_ai = no }
+						country_event = { id = ddt.72 }
+					}
+				}
+				50 = {
+					random_country = {
+						limit = { ddt_eligible_humain = yes }
+						ddt_nommer_capitaine_rouge = yes
+					}
+					every_country = {
+						limit = { is_ai = no }
+						country_event = { id = ddt.73 }
+					}
+				}
+			}
+			country_event = { id = ddt.74 days = 1 }
+		}
+	}
+}
+
+# 72) L equipe bleue sera representee ici
+country_event = {
+	id = ddt.72
+	title = ddt.72.t
+	desc = {
+		text = ddt.72.d
+		trigger = { event_target:ddt_capitaine_bleue = { is_ai = no } }
+	}
+	desc = {
+		text = ddt.72.d.ia
+		trigger = { event_target:ddt_capitaine_bleue = { is_ai = yes } }
+	}
+	picture = GFX_ddt_parachutiste
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.72.a
+	}
+}
+
+# 73) L equipe rouge sera representee ici
+country_event = {
+	id = ddt.73
+	title = ddt.73.t
+	desc = {
+		text = ddt.73.d
+		trigger = { event_target:ddt_capitaine_rouge = { is_ai = no } }
+	}
+	desc = {
+		text = ddt.73.d.ia
+		trigger = { event_target:ddt_capitaine_rouge = { is_ai = yes } }
+	}
+	picture = GFX_ddt_parachutiste
+	is_triggered_only = yes
+
+	option = {
+		name = ddt.73.a
+	}
+}
+
+# 74) Cache, 1 jour apres : capitaine de l equipe adverse (un autre joueur, sinon une IA)
+#     puis poignee de main (10 jours) et pile ou face pour un capitaine au hasard (20 jours)
+country_event = {
+	id = ddt.74
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		if = {
+			limit = { has_global_flag = ddt_premier_capitaine_bleue }
+			if = {
+				limit = { any_country = { ddt_eligible_humain = yes } }
+				random_country = {
+					limit = { ddt_eligible_humain = yes }
+					ddt_nommer_capitaine_rouge = yes
+				}
+			}
+			else = {
+				ddt_choisir_base_rouge = yes
+				event_target:ddt_base_rouge = {
+					set_country_flag = ddt_capitaine
+					save_global_event_target_as = ddt_capitaine_rouge
+				}
+			}
+			every_country = {
+				limit = { is_ai = no }
+				country_event = { id = ddt.73 }
+			}
+		}
+		else = {
+			if = {
+				limit = { any_country = { ddt_eligible_humain = yes } }
+				random_country = {
+					limit = { ddt_eligible_humain = yes }
+					ddt_nommer_capitaine_bleue = yes
+				}
+			}
+			else = {
+				ddt_choisir_base_bleue = yes
+				event_target:ddt_base_bleue = {
+					set_country_flag = ddt_capitaine
+					save_global_event_target_as = ddt_capitaine_bleue
+				}
+			}
+			every_country = {
+				limit = { is_ai = no }
+				country_event = { id = ddt.72 }
+			}
+		}
+		# Le bon match : chaque capitaine humain
+		every_country = {
+			limit = {
+				is_ai = no
+				has_country_flag = ddt_capitaine
+			}
+			news_event = { id = ddt.22 days = 10 }
+		}
+		# Pile ou face : accorde a un capitaine humain au hasard
+		random_country = {
+			limit = {
+				is_ai = no
+				has_country_flag = ddt_capitaine
+			}
+			news_event = { id = ddt.24 days = 20 }
+		}
 	}
 }

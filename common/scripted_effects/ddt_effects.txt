@@ -58,7 +58,6 @@ ddt_rejoindre_bleue = {
 # Debut de partie dans l'equipe bleue. Scope = pays final du joueur
 ddt_lancer_bleue = {
 	set_country_flag = ddt_joueur
-	ddt_activer_nation = yes
 	set_country_flag = ddt_membre
 	set_country_flag = ddt_equipe_bleue
 	# Un sujet ne peut pas choisir sa faction : il devient independant
@@ -72,6 +71,7 @@ ddt_lancer_bleue = {
 			}
 		}
 	}
+	ddt_activer_nation = yes
 	ddt_rejoindre_bleue = yes
 	country_event = { id = ddt.20 days = 5 }
 	news_event = { id = ddt.24 days = 20 }
@@ -173,7 +173,6 @@ ddt_rejoindre_rouge = {
 # Debut de partie dans l'equipe rouge. Scope = pays final du joueur
 ddt_lancer_rouge = {
 	set_country_flag = ddt_joueur
-	ddt_activer_nation = yes
 	set_country_flag = ddt_membre
 	set_country_flag = ddt_equipe_rouge
 	# Un sujet ne peut pas choisir sa faction : il devient independant
@@ -187,6 +186,7 @@ ddt_lancer_rouge = {
 			}
 		}
 	}
+	ddt_activer_nation = yes
 	ddt_rejoindre_rouge = yes
 	country_event = { id = ddt.20 days = 5 }
 	news_event = { id = ddt.24 days = 20 }
@@ -247,9 +247,9 @@ ddt_choisir_base_bleue = {
 			set_global_flag = ddt_base_bleue_choisie
 			set_country_flag = ddt_base_bleue
 			save_global_event_target_as = ddt_base_bleue
-			ddt_activer_nation = yes
 			set_country_flag = ddt_membre
 			set_country_flag = ddt_equipe_bleue
+			ddt_activer_nation = yes
 			ddt_rejoindre_bleue = yes
 			ddt_notifier = yes
 		}
@@ -272,9 +272,9 @@ ddt_choisir_base_bleue = {
 			set_global_flag = ddt_base_bleue_choisie
 			set_country_flag = ddt_base_bleue
 			save_global_event_target_as = ddt_base_bleue
-			ddt_activer_nation = yes
 			set_country_flag = ddt_membre
 			set_country_flag = ddt_equipe_bleue
+			ddt_activer_nation = yes
 			ddt_rejoindre_bleue = yes
 			ddt_notifier = yes
 		}
@@ -300,9 +300,9 @@ ddt_choisir_base_rouge = {
 			set_global_flag = ddt_base_rouge_choisie
 			set_country_flag = ddt_base_rouge
 			save_global_event_target_as = ddt_base_rouge
-			ddt_activer_nation = yes
 			set_country_flag = ddt_membre
 			set_country_flag = ddt_equipe_rouge
+			ddt_activer_nation = yes
 			ddt_rejoindre_rouge = yes
 			ddt_notifier = yes
 		}
@@ -325,12 +325,141 @@ ddt_choisir_base_rouge = {
 			set_global_flag = ddt_base_rouge_choisie
 			set_country_flag = ddt_base_rouge
 			save_global_event_target_as = ddt_base_rouge
-			ddt_activer_nation = yes
 			set_country_flag = ddt_membre
 			set_country_flag = ddt_equipe_rouge
+			ddt_activer_nation = yes
 			ddt_rejoindre_rouge = yes
 			ddt_notifier = yes
 		}
 	}
 }
 
+# ===================== MODE EN LIGNE =====================
+
+# Debut de partie en ligne (tirage simple, pas d equipe). Scope = pays final du joueur
+ddt_lancer_en_ligne = {
+	set_country_flag = ddt_joueur
+	set_country_flag = ddt_tirage_simple
+	set_country_flag = ddt_mode_en_ligne
+	if = {
+		limit = { is_subject = yes }
+		save_event_target_as = ddt_sujet
+		OVERLORD = {
+			set_autonomy = {
+				target = event_target:ddt_sujet
+				autonomous_state = autonomy_free
+			}
+		}
+	}
+	# Le premier joueur pret programme la designation des capitaines
+	if = {
+		limit = { NOT = { has_global_flag = ddt_capitaines_programmes } }
+		set_global_flag = ddt_capitaines_programmes
+		country_event = { id = ddt.71 days = 3 }
+	}
+}
+
+# Tire un pays au hasard pour le joueur (ROOT) en mode en ligne
+ddt_pays_aleatoire_en_ligne = {
+	random_other_country = {
+		limit = {
+			exists = yes
+			is_ai = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			is_subject = no
+			has_capitulated = no
+			num_of_controlled_states > 0
+			NOT = { has_country_flag = ddt_joueur }
+			NOT = { has_country_flag = ddt_base_bleue }
+			NOT = { has_country_flag = ddt_base_rouge }
+		}
+		ROOT = { clr_country_flag = ddt_mode_en_ligne }
+		ddt_lancer_en_ligne = yes
+		# TOUJOURS EN DERNIER : le jeu perd le scope apres change_tag_from, rien ne s'execute ensuite
+		change_tag_from = ROOT
+	}
+}
+
+# Nomme le capitaine de l equipe bleue (scope = pays du capitaine)
+ddt_nommer_capitaine_bleue = {
+	set_country_flag = ddt_capitaine
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_bleue
+	set_country_flag = ddt_base_bleue
+	set_global_flag = ddt_base_bleue_choisie
+	save_global_event_target_as = ddt_base_bleue
+	save_global_event_target_as = ddt_capitaine_bleue
+	ddt_activer_nation = yes
+	ddt_rejoindre_bleue = yes
+}
+
+# Nomme le capitaine de l equipe rouge (scope = pays du capitaine)
+ddt_nommer_capitaine_rouge = {
+	set_country_flag = ddt_capitaine
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_rouge
+	set_country_flag = ddt_base_rouge
+	set_global_flag = ddt_base_rouge_choisie
+	save_global_event_target_as = ddt_base_rouge
+	save_global_event_target_as = ddt_capitaine_rouge
+	ddt_activer_nation = yes
+	ddt_rejoindre_rouge = yes
+}
+
+# Envoie la roue (deja remplie) au bon joueur. Scope = capitaine dont c est le tour
+# En ligne : la roue passe a tour de role a chaque joueur humain de l equipe
+ddt_envoyer_roue = {
+	if = {
+		limit = { has_global_flag = ddt_mode_en_ligne }
+		# Tous les joueurs de l equipe ont deja eu la roue : nouveau tour
+		if = {
+			limit = {
+				NOT = {
+					any_country = {
+						ddt_humain_meme_equipe = yes
+						NOT = { has_country_flag = ddt_roue_eue }
+					}
+				}
+			}
+			every_country = {
+				limit = { ddt_humain_meme_equipe = yes }
+				clr_country_flag = ddt_roue_eue
+			}
+		}
+		random_country = {
+			limit = {
+				ddt_humain_meme_equipe = yes
+				NOT = { has_country_flag = ddt_roue_eue }
+			}
+			set_country_flag = ddt_roue_eue
+			country_event = { id = ddt.41 }
+		}
+	}
+	else = {
+		country_event = { id = ddt.41 }
+	}
+}
+
+# Roue en ligne : tant qu il reste des joueurs sans equipe, la roue ne contient qu eux (1 a 3 cases)
+ddt_remplir_roue_humains = {
+	set_temp_variable = { ddt_n = 0 }
+	random_other_country = {
+		limit = { ddt_eligible_humain = yes }
+		set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+		save_event_target_as = ddt_roue_fort
+		add_to_temp_variable = { ddt_n = 1 }
+	}
+	random_other_country = {
+		limit = { ddt_eligible_humain = yes }
+		set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+		save_event_target_as = ddt_roue_normal
+		add_to_temp_variable = { ddt_n = 1 }
+	}
+	random_other_country = {
+		limit = { ddt_eligible_humain = yes }
+		set_country_flag = { flag = ddt_sur_roue value = 1 days = 45 }
+		save_event_target_as = ddt_roue_doux
+		add_to_temp_variable = { ddt_n = 1 }
+	}
+}

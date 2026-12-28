@@ -34,6 +34,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_middle_east
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = PAL transfer_troops = no }
                     454 = { add_compliance = 70 }
@@ -72,6 +73,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_malaysia
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = MAL transfer_troops = no }
                     1061 = { add_compliance = 70 }
@@ -89,6 +91,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_azores
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     transfer_state = 698
                     698 = { add_compliance = 70 }
@@ -100,6 +103,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_iraq
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = IRQ transfer_troops = no }
                     1010 = { add_compliance = 70 }
@@ -144,6 +148,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_burma
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = BRM transfer_troops = no }
                     add_state_core = 998
@@ -176,6 +181,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_new_zealand
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = NZL transfer_troops = no }
                     add_state_core = 1081
@@ -211,7 +217,7 @@ on_actions = {
             FRA = {
                 # Ideas
                 add_ideas = MIN_peacetime_training
-                add_ideas = FRA_hold_maginot
+                if = { limit = { has_game_rule = { rule = hearts_of_mod_auto_decisions_bonus option = ENABLED } } add_ideas = FRA_hold_maginot } # HoF : seulement avec la regle "Decisions d'annexion automatique"
                 
                 if = {
                     limit = {
@@ -220,6 +226,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_middle_east
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = SYR transfer_troops = no }
                     799 = { add_compliance = 70 }
@@ -235,6 +242,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_tahiti
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     if = {
                         limit = {
@@ -248,8 +256,16 @@ on_actions = {
                     }
                 }
                 
-                country_event = { 
-                    id = france.36
+                if = { # HoF : explication gameplay France, seulement si la France est jouee
+                    limit = {
+                        is_ai = no
+                        NOT = { # HoF : pas en Battle Royale, Tirage ni partie non-historique
+                        	has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+                        	has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+                        	has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+                        }
+                    }
+                    news_event = { id = france.36 } # HoF : c'est un news_event (country_event ne l'affichait pas)
                 }
                 
                 774 = {
@@ -307,6 +323,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_congo
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = COG transfer_troops = no }
                     538 = { add_compliance = 70 }
@@ -328,6 +345,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_panama
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = PAN transfer_troops = no }
                     304 = { add_compliance = 70 }
@@ -470,6 +488,7 @@ on_actions = {
                             rule = hearts_of_mod_annex_ethiopia
                             option = ENABLED
                         }
+                        NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                     }
                     annex_country = { target = ETH transfer_troops = no }
                     842 = { add_compliance = 20 }
@@ -990,6 +1009,7 @@ on_actions = {
                         rule = hearts_of_mod_annex_china
                         option = ENABLED
                     }
+                    NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                 }
                 CHI = {
                     annex_country = { target = SND transfer_troops = no }
@@ -1057,6 +1077,7 @@ on_actions = {
                         rule = hearts_of_mod_annex_spanish_morocco
                         option = ENABLED
                     }
+                    NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = aucune annexion
                 }
                 RIF = {
                     transfer_state = 290
@@ -1067,6 +1088,7 @@ on_actions = {
                                 rule = hearts_of_mod_disabled_nations
                                 option = ENABLED
                             }
+                            NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }	# HoF : non historique = pays en noir actives
                         }
                         add_ideas = MIN_AI_disabled
                     }
@@ -1117,14 +1139,13 @@ on_actions = {
         effect = {
             if = {
                 limit = {
-                    NOT = {
-                        tag = ZZZ
-                    }
+                    # HoF : pas de "tag" ici, on_startup n a pas de pays (erreur Invalid Scope, le bloc ne tournait jamais)
                     OR = {
                         has_game_rule = {
                             rule = hearts_of_mod_disabled_nations
                             option = DISABLED
                         }
+                        has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique = pays en noir actives
                         has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
                     }
                 }
@@ -1290,50 +1311,7 @@ on_actions = {
                     random_hours = 4
                 }
             }
-            IF = {
-                limit = {
-                    original_tag = FRA
-                    date > 1936.06.30
-                }
-                country_event = {
-                    id = france.105
-                    hours = 2
-                    random_hours = 4
-                }
-            }
-            IF = {
-                limit = {
-                    original_tag = FRA
-                    date > 1937.06.30
-                }
-                country_event = {
-                    id = france.102
-                    hours = 2
-                    random_hours = 4
-                }
-            }
-            IF = {
-                limit = {
-                    original_tag = FRA
-                    date > 1937.12.31
-                }
-                country_event = {
-                    id = france.103
-                    hours = 2
-                    random_hours = 4
-                }
-            }
-            IF = {
-                limit = {
-                    original_tag = FRA
-                    date > 1938.06.30
-                }
-                country_event = {
-                    id = france.104
-                    hours = 2
-                    random_hours = 4
-                }
-            }
+            # HoF : les 4 evenements "Rearmement" de la France (france.102 a 105, +10 usines militaires chacun) ont ete retires
             # Formation en temps de paix : rendue au debut du mois a tout pays en paix, joueur ou IA
             # (on_monthly s'execute pour chaque pays : ROOT = le pays)
             if = {
@@ -1442,6 +1420,7 @@ on_actions = {
                     NOT = {
                         has_global_flag = ALLIES_pls_wake_up
                     }
+                    has_game_rule = { rule = hearts_of_mod_auto_decisions_bonus option = ENABLED } # HoF : seulement avec la regle "Decisions d'annexion automatique"
                     tag = JAP
                     FROM = {
                         OR = {
@@ -1505,9 +1484,7 @@ on_actions = {
                 GER = { 
                     add_ideas = GER_start_WW2
                 }
-                FRA = { 
-                    add_ideas = FRA_start_WW2
-                }
+                if = { limit = { has_game_rule = { rule = hearts_of_mod_auto_decisions_bonus option = ENABLED } } FRA = { add_ideas = FRA_start_WW2 } } # HoF : seulement avec la regle "Decisions d'annexion automatique"
             }
         }
     }
@@ -1517,11 +1494,19 @@ on_actions = {
                 limit = {
                     FROM = { tag = FRA }
                     FROM.FROM = { is_core_of = FRA }
-                    OR ={  AND ={  FRA = { surrender_progress > 0.32 NOT = { controls_state = 30 } } }	FRA = { surrender_progress	> 0.5	}	 }
+                    OR = { # HoF : Paris (16) perdu, ou plus de 65 % de capitulation
+                        FRA = { NOT = { controls_state = 16 } }
+                        FRA = { surrender_progress > 0.65 }
+                    }
                     NOT = { FRA = { has_country_flag = france_tp} }
                     # Mode Tirage : la France garde son armee (la France libre n'est dans aucune equipe)
                     NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+                    # Battle Royale : la France garde son armee (la France libre est annexee par la France)
+                    NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+                    # Partie non-historique : pas de transfert (la France libre est annexee par la France)
+                    NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
                 }
+                FRA = { news_event = { id = hof_fra_demission.2 days = 1 } } # HoF : "Petain ordonne l'arret des combats !"
                 FRA = { 
                     set_country_flag = france_tp
                     transfer_units_fraction = {

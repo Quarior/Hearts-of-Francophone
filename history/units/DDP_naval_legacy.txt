@@ -1,0 +1,410 @@
+# Battle Royal Claude - DDP : copie de la flotte ENG (noms personnalises)
+units = {
+	##### NAVAL UNITS #####
+	### HOME COMMAND ###
+	fleet = {
+		name = "Flotte de Deadpool 1"
+		naval_base = 1652
+		task_force = {
+			name = "Home Fleet"
+			location = 1652
+			ship = { name = "Deadpool" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Wade Wilson" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Nelson Class" } } }
+			ship = { name = "Wolverine" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Nelson Class" } } }
+			ship = { name = "Logan" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cable" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Domino" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Colossus" pride_of_the_fleet = yes definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG version_name = "Admiral Class" } } }
+			ship = { name = "Negasonic" definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Yukio" definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Vanessa" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Dopinder" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Blind Al" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+			ship = { name = "Weasel" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+			ship = { name = "Peter Wisdom" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Spider-Man" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			### 6th Destroyer Flotilla
+			ship = { name = "Iron Man" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			# Destroyer Division 11
+			ship = { name = "Captain America" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Thor" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Hulk" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Black Widow" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 12
+			ship = { name = "Hawkeye" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ant-Man" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "La Guepe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Doctor Strange" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			### 8th Destroyer Flotilla
+			ship = { name = "Black Panther" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 15
+			ship = { name = "Captain Marvel" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } } 						# to RCN as Qu'Appelle, 1943	
+			ship = { name = "Vision" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Scarlet Witch" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Falcon" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 16
+			ship = { name = "Winter Soldier" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "War Machine" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Star-Lord" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gamora" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }							# to RCN as Saskatchewan, 1943	
+		}				
+		task_force = {				
+			name = "Reserve Fleet"			
+			location = 1652
+			ship = { name = "Drax" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }
+			ship = { name = "Rocket" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }
+			ship = { name = "Groot" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mantis" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Nebula" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Yondu" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Reserve Destroyer Division
+			ship = { name = "Nick Fury" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Maria Hill" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Phil Coulson" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Shang-Chi" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Moon Knight" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Channel Force"			
+			location = 1652
+			ship = { name = "She-Hulk" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } }
+				
+			}
+			ship = { name = "Ms Marvel" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }			
+			ship = { name = "Kate Bishop" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }					
+			ship = { name = "Yelena Belova" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Daredevil" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Elektra" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# 5th Destroyer Flotilla
+			ship = { name = "Punisher" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }		# to RCN as Assiniboine, 1939
+			# Destroyer Division 9
+			ship = { name = "Jessica Jones" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Luke Cage" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Iron Fist" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Blade" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			# Destroyer Division 10
+			ship = { name = "Ghost Rider" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }				
+			ship = { name = "Silver Surfer" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Mister Fantastique" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "La Femme Invisible" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }		
+		}
+		task_force = {
+			name = "Humber Force"
+			location = 1652
+			### 7th Destroyer Flotilla
+			# Destroyer Division 13
+			ship = { name = "La Torche Humaine" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "La Chose" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Professeur X" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Cyclope" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			# Destroyer Division 14
+			ship = { name = "Jean Grey" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tornade" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Malicia" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gambit" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}				
+		task_force = {
+			name = "Northern Patrol"
+			location = 1652
+			# 7th Cruiser Squadron
+			ship = { name = "Diablo" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Iceberg" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# 12th Cruiser Squadron
+			ship = { name = "Le Fauve" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Angel" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Psylocke" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Kitty Pryde" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Rosyth Escort Force"
+			location = 1652
+			# Rosyth Destroyer Division
+			ship = { name = "Jubile" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bishop" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "X-23" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Nore Fleet"
+			location = 1652
+			ship = { name = "Mystique" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Magneto" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Nore Destroyer Division
+			ship = { name = "Thanos" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Loki" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ultron" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Venom" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Carnage" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			### 14th Destroyer Flotilla
+			ship = { name = "Miles Morales" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			# Destroyer Division 27
+			ship = { name = "Spider-Gwen" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Squirrel Girl" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Howard le Canard" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Nova" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			# Destroyer Division 28
+			ship = { name = "Adam Warlock" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Hercule" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Namor" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Sentry" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+		}
+		task_force = {
+			name = "Portsmouth Fleet"
+			location = 1652
+			ship = { name = "Wonder Man" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			### 9th Destroyer Flotilla
+			# Destroyer Division 17
+			ship = { name = "Tigra" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Cavalier Noir" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Echo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "America Chavez" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 18
+			ship = { name = "Wong" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Okoye" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}
+		task_force = {
+			name = "Western Approaches Fleet"
+			location = 1652
+			# Western Approaches Destroyer Division
+			ship = { name = "Shuri" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Nakia" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "M Baku" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Valkyrie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Korg" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# 11th Destroyer Flotilla
+			ship = { name = "Heimdall" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 21
+			ship = { name = "Sif" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Odin" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Frigga" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Happy Hogan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 22
+			ship = { name = "Pepper Potts" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tante May" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ned Leeds" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "MJ" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "North Atlantic Fleet"
+			location = 1652
+			ship = { name = "Agent Carter" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bucky" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sam Wilson" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			# 13th Destroyer Flotilla
+			ship = { name = "Kang" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 25
+			ship = { name = "Galactus" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Uatu" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Deadpool II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Wade Wilson II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 26
+			ship = { name = "Wolverine II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Logan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Cable II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Domino II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "2nd Submarine Flotilla"
+			location = 1652
+			# Submarine Division 21
+			ship = { name = "Colossus II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Negasonic II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Yukio II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Vanessa II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Dopinder II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			# Submarine Division 22
+			ship = { name = "Blind Al II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Weasel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Peter Wisdom II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "5th Submarine Flotilla"
+			location = 1652
+			# Submarine Division 51
+			ship = { name = "Spider-Man II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Iron Man II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			# Submarine Division 52
+			ship = { name = "Captain America II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Thor II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Hulk II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Black Widow II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Hawkeye II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ant-Man II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "La Guepe II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Doctor Strange II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Black Panther II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+		}
+	}
+
+	### MEDITERRANIAN FLEET ###			
+	fleet = {
+		name = "Flotte de Deadpool 2"
+		naval_base = 1652
+		task_force = {
+			name = "Mediterranean Fleet"
+			location = 1652
+			ship = { name = "Captain Marvel II" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Vision II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }			
+			ship = { name = "Scarlet Witch II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }			
+			ship = { name = "Falcon II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }				
+			ship = { name = "Winter Soldier II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "War Machine II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Star-Lord II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }		
+			ship = { name = "Gamora II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Amphion Class" } } }	
+			ship = { name = "Drax II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Amphion Class" } } }
+			ship = { name = "Rocket II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Groot II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Mantis II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			### 1st Destroyer Flotilla
+			ship = { name = "Nebula II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			# Destroyer Division 1
+			ship = { name = "Yondu II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Restigouche, 1938
+			ship = { name = "Nick Fury II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Ottawa, 1938	
+			ship = { name = "Maria Hill II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as St Laurent, 1937
+			ship = { name = "Phil Coulson II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Fraser, 1937
+			# Destroyer Division 2
+			ship = { name = "Shang-Chi II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Moon Knight II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "She-Hulk II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }			
+			### 2nd Destroyer Flotilla
+			# Destroyer Division 3
+			ship = { name = "Ms Marvel II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Kate Bishop II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Yelena Belova II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Daredevil II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			### 3rd Destroyer Flotilla
+			ship = { name = "Elektra II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			# Destroyer Division 5
+			ship = { name = "Punisher II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Jessica Jones II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Luke Cage II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Iron Fist II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }											# to RCN as Gatineau, 1943	
+			# Destroyer Division 6
+			ship = { name = "Blade II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Ghost Rider II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Silver Surfer II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Mister Fantastique II" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }											# to GRE as Navarinon, 1944
+			### 4th Destroyer Flotilla
+			ship = { name = "La Femme Invisible II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			# Destroyer Division 7
+			ship = { name = "La Torche Humaine II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Kootenay, 1943
+			ship = { name = "La Chose II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Professeur X II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Cyclope II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			# Destroyer Division 8
+			ship = { name = "Jean Grey II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Tornade II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Malicia II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Gambit II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Margaree, 1940	
+		}				
+		task_force = {				
+			name = "1st Submarine Flotilla"			
+			location = 1652
+			# Submarine Division 11
+			ship = { name = "Diablo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Iceberg II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Le Fauve II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }	
+			ship = { name = "Angel II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Psylocke II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			# Submarine Division 12
+			ship = { name = "Kitty Pryde II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Jubile II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Bishop II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }			
+		}				
+	}
+				
+	### NORTH AND SOUTH AMERICAS ###			
+	fleet = {
+		name = "Flotte de Deadpool 3"
+		naval_base = 1652
+		task_force = {				
+			name = "America and West Indies Fleet"
+			location = 1652
+			ship = { name = "X-23 II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Mystique II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Magneto II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+		}				
+		task_force = {				
+			name = "South Atlantic Fleet"
+			location = 1652
+			ship = { name = "Thanos II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }	
+			ship = { name = "Loki II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 4
+			ship = { name = "Ultron II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Venom II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Carnage II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}
+		task_force = {				
+			name = "South America Squadron"
+			location = 1652
+			ship = { name = "Miles Morales II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }		
+			ship = { name = "Spider-Gwen II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Squirrel Girl II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }	
+		}				
+		task_force = {				
+			name = "3rd Submarine Flotilla"			
+			location = 1652
+			# Submarine Division 71
+			ship = { name = "Howard le Canard II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Nova II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+		}
+	}
+
+	### FAR EAST ###			
+	fleet = {
+		name = "Flotte de Deadpool 4"
+		naval_base = 1652
+		task_force = {				
+			name = "East Indies Fleet"
+			location = 1652
+			ship = { name = "Adam Warlock II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Hercule II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Namor II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+		}				
+		task_force = {				
+			name = "China Fleet"
+			location = 1652
+			ship = { name = "Sentry II" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Wonder Man II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Tigra II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Le Cavalier Noir II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } }	}
+			ship = { name = "Echo II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "America Chavez II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Singapore & Hong Kong Division
+			ship = { name = "Wong II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Okoye II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Shuri II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Nakia II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+		}				
+		task_force = {				
+			name = "New Zealand Division"
+			location = 1652
+			ship = { name = "M Baku II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }		# to RNZN 1941
+			ship = { name = "Valkyrie II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }		# to RNZN 1941
+		}				
+		task_force = {				
+			name = "4th Submarine Flotilla"			
+			location = 1652
+			# Submarine Division 41
+			ship = { name = "Korg II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Heimdall II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Sif II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Odin II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Frigga II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			# Submarine Division 42
+			ship = { name = "Happy Hogan II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Pepper Potts II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Tante May II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Ned Leeds II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "MJ II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Agent Carter II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Bucky II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Sam Wilson II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+		}				
+	}
+}

@@ -1,0 +1,100 @@
+# Zhannamodiff : effets scriptes turcs
+
+# Bilad el-Cham : repartition des territoires recuperes (scope : la Turquie)
+ZH_TUR_bilad_distribute = {
+	if = {
+		limit = {
+			country_exists = IRQ
+			IRQ = { is_subject_of = ROOT }
+		}
+		every_owned_state = {
+			limit = { has_state_flag = ZH_bilad_state }
+			add_core_of = IRQ
+			IRQ = { transfer_state = PREV }
+		}
+	}
+	else_if = {
+		limit = {
+			country_exists = IRQ
+			NOT = { has_country_flag = ZH_bilad_iraq_asked }
+		}
+		set_country_flag = ZH_bilad_iraq_asked
+		IRQ = { country_event = { id = zh_turkey.5 days = 1 } }
+	}
+	# sinon : la Turquie garde les territoires, sans cores
+}
+
+# Bilad el-Cham : cession des regions demandees par le pays qui accepte (scope : le pays qui cede)
+ZH_TUR_bilad_cede_states = {
+	every_state = {
+		limit = {
+			OR = {
+				state = 454
+				state = 455
+				state = 554
+				state = 656
+				state = 553
+			}
+			OR = {
+				is_owned_by = ROOT
+				owner = { is_subject_of = ROOT }
+			}
+		}
+		set_state_flag = ZH_bilad_state
+		event_target:ZH_bilad_claimant = { transfer_state = PREV }
+	}
+}
+
+# Vehbi Koc : passe au niveau superieur (a appeler dans chaque focus lie a Koc Ticaret)
+ZH_TUR_upgrade_vehbi_koc = {
+	custom_effect_tooltip = ZH_TUR_upgrade_vehbi_koc_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { ZH_vehbi_koc_level = 1 } }
+			remove_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_1 }
+			add_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_2 }
+			set_variable = { ZH_vehbi_koc_level = 2 }
+		}
+		else_if = {
+			limit = { check_variable = { ZH_vehbi_koc_level = 2 } }
+			remove_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_2 }
+			add_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_3 }
+			set_variable = { ZH_vehbi_koc_level = 3 }
+		}
+	}
+}
+
+# Vehbi Koc : passe directement au niveau 3 (focus Koc Holding)
+ZH_TUR_max_vehbi_koc = {
+	custom_effect_tooltip = ZH_TUR_max_vehbi_koc_tt
+	hidden_effect = {
+		if = {
+			limit = { check_variable = { ZH_vehbi_koc_level = 1 } }
+			remove_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_1 }
+			add_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_3 }
+		}
+		else_if = {
+			limit = { check_variable = { ZH_vehbi_koc_level = 2 } }
+			remove_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_2 }
+			add_trait = { character = TUR_vehbi_koc slot = political_advisor trait = ZH_vehbi_koc_3 }
+		}
+		set_variable = { ZH_vehbi_koc_level = 3 }
+	}
+}
+
+# Focus Koc (L'essor de Koc Ticaret, Koc Holding, Une economie au service de la nation) :
+# le premier fait debloque Vehbi Koc (niveau 1), chacun des suivants lui ajoute un niveau
+ZH_TUR_koc_focus_step = {
+	# Vehbi Koc est recrute au depart dans history/countries/TUR - Turkey.txt (cache jusqu'au focus)
+	if = {
+		limit = { NOT = { has_country_flag = ZH_vehbi_koc_unlocked } }
+		custom_effect_tooltip = ZH_TUR_unlock_vehbi_koc_tt
+		hidden_effect = {
+			set_country_flag = ZH_vehbi_koc_unlocked
+			set_variable = { ZH_vehbi_koc_level = 1 }
+		}
+	}
+	else = {
+		ZH_TUR_upgrade_vehbi_koc = yes
+	}
+}

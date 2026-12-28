@@ -1,0 +1,233 @@
+# Tableau de l equipe : une ligne par membre (non cliquable, affichage seulement)
+ddt_equipe_categorie = {
+	ddt_equipe_ligne_sabrina = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { always = yes }
+		available = { hidden_trigger = { always = no } }
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+	}
+	ddt_equipe_ligne_agent626 = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { always = yes }
+		available = { hidden_trigger = { always = no } }
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+	}
+	ddt_equipe_ligne_stephane = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { always = yes }
+		available = { hidden_trigger = { always = no } }
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+	}
+	ddt_equipe_ligne_judith = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { always = yes }
+		available = { hidden_trigger = { always = no } }
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+	}
+	ddt_equipe_ligne_caid = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { always = yes }
+		available = { hidden_trigger = { always = no } }
+		fire_only_once = no
+		ai_will_do = { factor = 0 }
+	}
+}
+
+# Missions de Sabrina
+ddt_missions_sabrina_categorie = {
+	ddt_sabrina_importer = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { has_country_flag = ddt_rencontre_sabrina }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_sabrina NOT = { has_country_flag = ddt_mission_sabrina } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_sabrina NOT = { has_country_flag = ddt_prison_sabrina } }
+		}
+		fire_only_once = no
+		days_remove = 140
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { ddt_jours_sabrina = 140 }
+				set_variable = { ddt_sabrina_base = 20 }
+				set_country_flag = ddt_sabrina_type_import
+				set_country_flag = ddt_mission_sabrina
+				scoped_sound_effect = "DDT_VOIX_SABRINA"	# voix de l agent (une des 5 au hasard)
+				hidden_effect = {
+					set_variable_to_random = { var = ddt_sabrina_recit min = 0 max = 4 integer = yes }
+					country_event = { id = ddt_equipe.10 }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_sabrina_fin_mission = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_sabrina_export_mineur = {
+		icon = generic_operation
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_mineur_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_mineur_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_sabrina }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_sabrina NOT = { has_country_flag = ddt_mission_sabrina } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_sabrina NOT = { has_country_flag = ddt_prison_sabrina } }
+		}
+		fire_only_once = no
+		days_remove = 45
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { ddt_jours_sabrina = 45 }
+				set_variable = { ddt_sabrina_base = 20 }
+				set_country_flag = ddt_mission_sabrina
+				scoped_sound_effect = "DDT_VOIX_SABRINA"	# voix de l agent (une des 5 au hasard)
+				hidden_effect = {
+					FROM = {
+						set_country_flag = ddt_destination_sabrina
+						save_global_event_target_as = ddt_dest_sabrina
+					}
+					set_variable_to_random = { var = ddt_sabrina_recit min = 0 max = 4 integer = yes }
+					country_event = { id = ddt_equipe.24 }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_sabrina_fin_mission = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_sabrina_export_majeur = {
+		icon = generic_operation
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_majeur_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_majeur_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_sabrina }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_sabrina NOT = { has_country_flag = ddt_mission_sabrina } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_sabrina NOT = { has_country_flag = ddt_prison_sabrina } }
+		}
+		fire_only_once = no
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				set_variable = { ddt_jours_sabrina = 90 }
+				set_variable = { ddt_sabrina_base = 20 }
+				set_country_flag = ddt_mission_sabrina
+				scoped_sound_effect = "DDT_VOIX_SABRINA"	# voix de l agent (une des 5 au hasard)
+				hidden_effect = {
+					FROM = {
+						set_country_flag = ddt_destination_sabrina
+						save_global_event_target_as = ddt_dest_sabrina
+					}
+					set_variable_to_random = { var = ddt_sabrina_recit min = 0 max = 4 integer = yes }
+					country_event = { id = ddt_equipe.24 }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_sabrina_fin_mission = yes } }
+		ai_will_do = { factor = 0 }
+	}
+}
+
+# Missions de Judith
+ddt_missions_judith_categorie = {
+	ddt_judith_progres = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { has_country_flag = ddt_rencontre_judith }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_judith NOT = { has_country_flag = ddt_mission_judith } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_psychiatrie_judith NOT = { has_country_flag = ddt_psychiatrie_judith } }
+		}
+		fire_only_once = no
+		days_remove = 70
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = ddt_mission_judith
+				set_country_flag = ddt_judith_type_progres
+				set_variable = { ddt_jours_judith = 70 }
+				scoped_sound_effect = "DDT_VOIX_JUDITH"	# voix de l agent (une des 5 au hasard)
+				hidden_effect = {
+					set_variable_to_random = { var = ddt_judith_recit min = 0 max = 5 integer = yes }
+					country_event = { id = ddt_equipe.30 }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_judith_fin_mission = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_judith_cloner = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { has_country_flag = ddt_rencontre_judith }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_judith NOT = { has_country_flag = ddt_mission_judith } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_psychiatrie_judith NOT = { has_country_flag = ddt_psychiatrie_judith } }
+		}
+		fire_only_once = no
+		days_remove = 100
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = ddt_mission_judith
+				set_country_flag = ddt_judith_type_cloner
+				set_variable = { ddt_jours_judith = 100 }
+				set_variable = { ddt_judith_ressource_mission = ddt_judith_ressource }
+				scoped_sound_effect = "DDT_VOIX_JUDITH"	# voix de l agent (une des 5 au hasard)
+				hidden_effect = {
+					set_variable_to_random = { var = ddt_judith_recit min = 0 max = 5 integer = yes }
+					country_event = { id = ddt_equipe.30 }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_judith_fin_mission = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_judith_recherche = {
+		icon = generic_operation
+		allowed = { always = yes }
+		visible = { has_country_flag = ddt_rencontre_judith }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_judith NOT = { has_country_flag = ddt_mission_judith } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_psychiatrie_judith NOT = { has_country_flag = ddt_psychiatrie_judith } }
+		}
+		fire_only_once = no
+		days_remove = 120
+		complete_effect = {
+			hidden_effect = {
+				set_country_flag = ddt_mission_judith
+				set_country_flag = ddt_judith_type_recherche
+				set_variable = { ddt_jours_judith = 120 }
+				scoped_sound_effect = "DDT_VOIX_JUDITH"	# voix de l agent (une des 5 au hasard)
+				hidden_effect = {
+					set_variable_to_random = { var = ddt_judith_recit min = 0 max = 5 integer = yes }
+					country_event = { id = ddt_equipe.30 }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_judith_fin_mission = yes } }
+		ai_will_do = { factor = 0 }
+	}
+}

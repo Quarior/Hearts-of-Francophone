@@ -1,0 +1,213 @@
+# Battle Royal Claude - skins des 7 pays supplementaires (copies des skins des pays indiques)
+
+# ---- OUE (comme VCE) : ASTR ----
+entity = { clone = "AST_ranger_battalion_entity" name = "OUE_infantry_entity" }
+entity = { clone = "AST_ranger_battalion_entity" name = "OUE_infantry_entity_snow" }
+entity = { clone = "AST_ranger_battalion_entity" name = "OUE_infantry_entity_desert" }
+entity = { clone = "AST_ranger_battalion_2_entity" name = "OUE_infantry_2_entity" }
+entity = { clone = "AST_ranger_battalion_2_entity" name = "OUE_infantry_2_entity_snow" }
+entity = { clone = "AST_ranger_battalion_2_entity" name = "OUE_infantry_2_entity_desert" }
+entity = { clone = "AST_ranger_battalion_entity" name = "OUE_infantry_3_entity" }
+entity = { clone = "AST_ranger_battalion_entity" name = "OUE_infantry_3_entity_snow" }
+entity = { clone = "AST_ranger_battalion_entity" name = "OUE_infantry_3_entity_desert" }
+
+# ---- OUE (comme VCE) : avions AST (21) ----
+entity = { clone = "AST_CAS_equipment_1_entity" name = "OUE_CAS_equipment_1_entity" }
+entity = { clone = "AST_CAS_equipment_3_entity" name = "OUE_CAS_equipment_3_entity" }
+entity = { clone = "AST_fighter_equipment_0_entity" name = "OUE_fighter_equipment_0_entity" }
+entity = { clone = "AST_fighter_equipment_1_entity" name = "OUE_fighter_equipment_1_entity" }
+entity = { clone = "AST_fighter_equipment_3_entity" name = "OUE_fighter_equipment_3_entity" }
+entity = { clone = "AST_heavy_fighter_equipment_1_entity" name = "OUE_heavy_fighter_equipment_1_entity" }
+entity = { clone = "AST_heavy_fighter_equipment_2_entity" name = "OUE_heavy_fighter_equipment_2_entity" }
+entity = { clone = "AST_heavy_fighter_equipment_3_entity" name = "OUE_heavy_fighter_equipment_3_entity" }
+entity = { clone = "AST_jet_plane_entity" name = "OUE_jet_plane_entity" }
+entity = { clone = "AST_medium_jet_plane_entity" name = "OUE_medium_jet_plane_entity" }
+entity = { clone = "AST_nav_bomber_equipment_1_entity" name = "OUE_nav_bomber_equipment_1_entity" }
+entity = { clone = "AST_nav_bomber_equipment_2_entity" name = "OUE_nav_bomber_equipment_2_entity" }
+entity = { clone = "AST_nav_bomber_equipment_3_entity" name = "OUE_nav_bomber_equipment_3_entity" }
+entity = { clone = "AST_strat_bomber_equipment_1_entity" name = "OUE_strat_bomber_equipment_1_entity" }
+entity = { clone = "AST_strat_bomber_equipment_2_entity" name = "OUE_strat_bomber_equipment_2_entity" }
+entity = { clone = "AST_strat_bomber_equipment_3_entity" name = "OUE_strat_bomber_equipment_3_entity" }
+entity = { clone = "AST_tac_bomber_equipment_0_entity" name = "OUE_tac_bomber_equipment_0_entity" }
+entity = { clone = "AST_tac_bomber_equipment_1_entity" name = "OUE_tac_bomber_equipment_1_entity" }
+entity = { clone = "AST_tac_bomber_equipment_2_entity" name = "OUE_tac_bomber_equipment_2_entity" }
+entity = { clone = "AST_tac_bomber_equipment_3_entity" name = "OUE_tac_bomber_equipment_3_entity" }
+entity = { clone = "AST_transport_plane_equipment_entity" name = "OUE_transport_plane_equipment_entity" }
+
+# ---- WAD (comme CRT) : RAJ ----
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "WAD_infantry_entity" }
+entity = { clone = "RAJ_infantry_alt_0_entity" name = "WAD_infantry_entity_snow" }
+entity = { clone = "RAJ_infantry_alt_0_entity_desert" name = "WAD_infantry_entity_desert" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "WAD_infantry_2_entity" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity" name = "WAD_infantry_2_entity_snow" }
+entity = { clone = "RAJ_infantry_2_alt_0_entity_desert" name = "WAD_infantry_2_entity_desert" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "WAD_infantry_3_entity" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity" name = "WAD_infantry_3_entity_snow" }
+entity = { clone = "RAJ_infantry_3_alt_0_entity_desert" name = "WAD_infantry_3_entity_desert" }
+
+# ---- WAD (comme CRT) : avions RAJ (6) ----
+entity = { clone = "RAJ_fighter_equipment_entity" name = "WAD_fighter_equipment_entity" }
+entity = { clone = "RAJ_heavy_plane_entity" name = "WAD_heavy_plane_entity" }
+entity = { clone = "RAJ_light_plane_entity" name = "WAD_light_plane_entity" }
+entity = { clone = "RAJ_medium_plane_entity" name = "WAD_medium_plane_entity" }
+entity = { clone = "RAJ_strat_bomber_equipment_entity" name = "WAD_strat_bomber_equipment_entity" }
+entity = { clone = "RAJ_tac_bomber_equipment_entity" name = "WAD_tac_bomber_equipment_entity" }
+
+# ---- DDP (comme LAN) : Z13 ----
+entity = { clone = "GER_infantry_entity" name = "DDP_infantry_entity" pdxmesh = "BRC_Z13_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "DDP_infantry_entity_snow" pdxmesh = "BRC_Z13_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "DDP_infantry_entity_desert" pdxmesh = "BRC_Z13_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "DDP_infantry_2_entity" pdxmesh = "BRC_Z13_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "DDP_infantry_2_entity_snow" pdxmesh = "BRC_Z13_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "DDP_infantry_2_entity_desert" pdxmesh = "BRC_Z13_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "DDP_infantry_3_entity" pdxmesh = "BRC_Z13_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "DDP_infantry_3_entity_snow" pdxmesh = "BRC_Z13_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "DDP_infantry_3_entity_desert" pdxmesh = "BRC_Z13_GER_infantry_mg_2_mesh" }
+
+# ---- DDP (comme LAN) : avions GER (16) ----
+entity = { clone = "GER_heavy_plane_2_entity" name = "DDP_heavy_plane_2_entity" }
+entity = { clone = "GER_heavy_plane_entity" name = "DDP_heavy_plane_entity" }
+entity = { clone = "GER_jet_plane_entity" name = "DDP_jet_plane_entity" }
+entity = { clone = "GER_light_jet_fighter_entity" name = "DDP_light_jet_fighter_entity" }
+entity = { clone = "GER_light_plane_4_entity" name = "DDP_light_plane_4_entity" }
+entity = { clone = "GER_light_plane_entity" name = "DDP_light_plane_entity" }
+entity = { clone = "GER_medium_jet_plane_1_entity" name = "DDP_medium_jet_plane_1_entity" }
+entity = { clone = "GER_medium_plane_1_entity" name = "DDP_medium_plane_1_entity" }
+entity = { clone = "GER_medium_plane_2_entity" name = "DDP_medium_plane_2_entity" }
+entity = { clone = "GER_medium_plane_entity" name = "DDP_medium_plane_entity" }
+entity = { clone = "GER_mothership_entity" name = "DDP_mothership_entity" }
+entity = { clone = "GER_nuclear_missile_equipment_2_entity" name = "DDP_nuclear_missile_equipment_2_entity" }
+entity = { clone = "GER_rocket_plane_1_entity" name = "DDP_rocket_plane_1_entity" }
+entity = { clone = "GER_scout_plane_entity" name = "DDP_scout_plane_entity" }
+entity = { clone = "GER_strat_bomber_intercontinental_alt_0_entity" name = "DDP_strat_bomber_intercontinental_alt_0_entity" }
+entity = { clone = "GER_strat_bomber_intercontinental_entity" name = "DDP_strat_bomber_intercontinental_entity" }
+
+# ---- HDR (comme HLD) : Z06 ----
+entity = { clone = "GER_infantry_entity" name = "HDR_infantry_entity" pdxmesh = "BRC_Z06_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "HDR_infantry_entity_snow" pdxmesh = "BRC_Z06_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_entity" name = "HDR_infantry_entity_desert" pdxmesh = "BRC_Z06_GER_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "HDR_infantry_2_entity" pdxmesh = "BRC_Z06_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "HDR_infantry_2_entity_snow" pdxmesh = "BRC_Z06_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_2_entity" name = "HDR_infantry_2_entity_desert" pdxmesh = "BRC_Z06_GER_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "HDR_infantry_3_entity" pdxmesh = "BRC_Z06_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "HDR_infantry_3_entity_snow" pdxmesh = "BRC_Z06_GER_infantry_mg_2_mesh" }
+entity = { clone = "GER_infantry_3_entity" name = "HDR_infantry_3_entity_desert" pdxmesh = "BRC_Z06_GER_infantry_mg_2_mesh" }
+
+# ---- HDR (comme HLD) : avions GER (16) ----
+entity = { clone = "GER_heavy_plane_2_entity" name = "HDR_heavy_plane_2_entity" }
+entity = { clone = "GER_heavy_plane_entity" name = "HDR_heavy_plane_entity" }
+entity = { clone = "GER_jet_plane_entity" name = "HDR_jet_plane_entity" }
+entity = { clone = "GER_light_jet_fighter_entity" name = "HDR_light_jet_fighter_entity" }
+entity = { clone = "GER_light_plane_4_entity" name = "HDR_light_plane_4_entity" }
+entity = { clone = "GER_light_plane_entity" name = "HDR_light_plane_entity" }
+entity = { clone = "GER_medium_jet_plane_1_entity" name = "HDR_medium_jet_plane_1_entity" }
+entity = { clone = "GER_medium_plane_1_entity" name = "HDR_medium_plane_1_entity" }
+entity = { clone = "GER_medium_plane_2_entity" name = "HDR_medium_plane_2_entity" }
+entity = { clone = "GER_medium_plane_entity" name = "HDR_medium_plane_entity" }
+entity = { clone = "GER_mothership_entity" name = "HDR_mothership_entity" }
+entity = { clone = "GER_nuclear_missile_equipment_2_entity" name = "HDR_nuclear_missile_equipment_2_entity" }
+entity = { clone = "GER_rocket_plane_1_entity" name = "HDR_rocket_plane_1_entity" }
+entity = { clone = "GER_scout_plane_entity" name = "HDR_scout_plane_entity" }
+entity = { clone = "GER_strat_bomber_intercontinental_alt_0_entity" name = "HDR_strat_bomber_intercontinental_alt_0_entity" }
+entity = { clone = "GER_strat_bomber_intercontinental_entity" name = "HDR_strat_bomber_intercontinental_entity" }
+
+# ---- MDR (comme MGM) : Z02 ----
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_entity" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_entity_snow" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_entity_desert" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_2_entity" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_2_entity_snow" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_2_entity_desert" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_3_entity" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_3_entity_snow" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+entity = { clone = "GRE_infantry_entity" name = "MDR_infantry_3_entity_desert" pdxmesh = "BRC_Z02_bfb_GRE_infantry_rifle_mesh" }
+
+# ---- MDR (comme MGM) : avions GRE (54) ----
+entity = { clone = "GRE_GREATER_GREECE_communism_heavy_plane_entity" name = "MDR_GREATER_GREECE_communism_heavy_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_communism_light_plane_entity" name = "MDR_GREATER_GREECE_communism_light_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_communism_medium_plane_entity" name = "MDR_GREATER_GREECE_communism_medium_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_democratic_heavy_plane_entity" name = "MDR_GREATER_GREECE_democratic_heavy_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_democratic_light_plane_entity" name = "MDR_GREATER_GREECE_democratic_light_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_democratic_medium_plane_entity" name = "MDR_GREATER_GREECE_democratic_medium_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_fascism_heavy_plane_entity" name = "MDR_GREATER_GREECE_fascism_heavy_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_fascism_light_plane_entity" name = "MDR_GREATER_GREECE_fascism_light_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_fascism_medium_plane_entity" name = "MDR_GREATER_GREECE_fascism_medium_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_neutrality_heavy_plane_entity" name = "MDR_GREATER_GREECE_neutrality_heavy_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_neutrality_light_plane_entity" name = "MDR_GREATER_GREECE_neutrality_light_plane_entity" }
+entity = { clone = "GRE_GREATER_GREECE_neutrality_medium_plane_entity" name = "MDR_GREATER_GREECE_neutrality_medium_plane_entity" }
+entity = { clone = "GRE_byz_republic_heavy_plane_entity" name = "MDR_byz_republic_heavy_plane_entity" }
+entity = { clone = "GRE_byz_republic_light_plane_entity" name = "MDR_byz_republic_light_plane_entity" }
+entity = { clone = "GRE_byz_republic_medium_plane_entity" name = "MDR_byz_republic_medium_plane_entity" }
+entity = { clone = "GRE_com_independent_communism_heavy_plane_entity" name = "MDR_com_independent_communism_heavy_plane_entity" }
+entity = { clone = "GRE_com_independent_communism_light_plane_entity" name = "MDR_com_independent_communism_light_plane_entity" }
+entity = { clone = "GRE_com_independent_communism_medium_plane_entity" name = "MDR_com_independent_communism_medium_plane_entity" }
+entity = { clone = "GRE_com_independent_democratic_heavy_plane_entity" name = "MDR_com_independent_democratic_heavy_plane_entity" }
+entity = { clone = "GRE_com_independent_democratic_light_plane_entity" name = "MDR_com_independent_democratic_light_plane_entity" }
+entity = { clone = "GRE_com_independent_democratic_medium_plane_entity" name = "MDR_com_independent_democratic_medium_plane_entity" }
+entity = { clone = "GRE_com_independent_fascism_heavy_plane_entity" name = "MDR_com_independent_fascism_heavy_plane_entity" }
+entity = { clone = "GRE_com_independent_fascism_light_plane_entity" name = "MDR_com_independent_fascism_light_plane_entity" }
+entity = { clone = "GRE_com_independent_fascism_medium_plane_entity" name = "MDR_com_independent_fascism_medium_plane_entity" }
+entity = { clone = "GRE_com_independent_neutrality_heavy_plane_entity" name = "MDR_com_independent_neutrality_heavy_plane_entity" }
+entity = { clone = "GRE_com_independent_neutrality_light_plane_entity" name = "MDR_com_independent_neutrality_light_plane_entity" }
+entity = { clone = "GRE_com_independent_neutrality_medium_plane_entity" name = "MDR_com_independent_neutrality_medium_plane_entity" }
+entity = { clone = "GRE_communism_heavy_plane_entity" name = "MDR_communism_heavy_plane_entity" }
+entity = { clone = "GRE_communism_light_plane_entity" name = "MDR_communism_light_plane_entity" }
+entity = { clone = "GRE_communism_medium_plane_entity" name = "MDR_communism_medium_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_communism_heavy_plane_entity" name = "MDR_dem_monarchy_communism_heavy_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_communism_light_plane_entity" name = "MDR_dem_monarchy_communism_light_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_communism_medium_plane_entity" name = "MDR_dem_monarchy_communism_medium_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_democratic_heavy_plane_entity" name = "MDR_dem_monarchy_democratic_heavy_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_democratic_light_plane_entity" name = "MDR_dem_monarchy_democratic_light_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_democratic_medium_plane_entity" name = "MDR_dem_monarchy_democratic_medium_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_fascism_heavy_plane_entity" name = "MDR_dem_monarchy_fascism_heavy_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_fascism_light_plane_entity" name = "MDR_dem_monarchy_fascism_light_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_fascism_medium_plane_entity" name = "MDR_dem_monarchy_fascism_medium_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_neutrality_heavy_plane_entity" name = "MDR_dem_monarchy_neutrality_heavy_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_neutrality_light_plane_entity" name = "MDR_dem_monarchy_neutrality_light_plane_entity" }
+entity = { clone = "GRE_dem_monarchy_neutrality_medium_plane_entity" name = "MDR_dem_monarchy_neutrality_medium_plane_entity" }
+entity = { clone = "GRE_democratic_heavy_plane_entity" name = "MDR_democratic_heavy_plane_entity" }
+entity = { clone = "GRE_democratic_light_plane_entity" name = "MDR_democratic_light_plane_entity" }
+entity = { clone = "GRE_democratic_medium_plane_entity" name = "MDR_democratic_medium_plane_entity" }
+entity = { clone = "GRE_fascism_heavy_plane_entity" name = "MDR_fascism_heavy_plane_entity" }
+entity = { clone = "GRE_fascism_light_plane_entity" name = "MDR_fascism_light_plane_entity" }
+entity = { clone = "GRE_fascism_medium_plane_entity" name = "MDR_fascism_medium_plane_entity" }
+entity = { clone = "GRE_neutrality_heavy_plane_entity" name = "MDR_neutrality_heavy_plane_entity" }
+entity = { clone = "GRE_neutrality_light_plane_entity" name = "MDR_neutrality_light_plane_entity" }
+entity = { clone = "GRE_neutrality_medium_plane_entity" name = "MDR_neutrality_medium_plane_entity" }
+entity = { clone = "GRE_stalinist_heavy_plane_entity" name = "MDR_stalinist_heavy_plane_entity" }
+entity = { clone = "GRE_stalinist_light_plane_entity" name = "MDR_stalinist_light_plane_entity" }
+entity = { clone = "GRE_stalinist_medium_plane_entity" name = "MDR_stalinist_medium_plane_entity" }
+
+# ---- AGL (comme MTM) : Z14 ----
+entity = { clone = "FRA_infantry_entity" name = "AGL_infantry_entity" pdxmesh = "BRC_Z14_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_entity" name = "AGL_infantry_entity_snow" pdxmesh = "BRC_Z14_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_entity" name = "AGL_infantry_entity_desert" pdxmesh = "BRC_Z14_FRA_infantry_rifle_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "AGL_infantry_2_entity" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "AGL_infantry_2_entity_snow" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_2_entity" name = "AGL_infantry_2_entity_desert" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "AGL_infantry_3_entity" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "AGL_infantry_3_entity_snow" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+entity = { clone = "FRA_infantry_3_entity" name = "AGL_infantry_3_entity_desert" pdxmesh = "BRC_Z14_FRA_infantry_mg_mesh" }
+
+# ---- AGL (comme MTM) : avions FRA (10) ----
+entity = { clone = "FRA_heavy_plane_entity" name = "AGL_heavy_plane_entity" }
+entity = { clone = "FRA_light_plane_1_entity" name = "AGL_light_plane_1_entity" }
+entity = { clone = "FRA_light_plane_2_entity" name = "AGL_light_plane_2_entity" }
+entity = { clone = "FRA_light_plane_3_entity" name = "AGL_light_plane_3_entity" }
+entity = { clone = "FRA_light_plane_entity" name = "AGL_light_plane_entity" }
+entity = { clone = "FRA_medium_plane_1_entity" name = "AGL_medium_plane_1_entity" }
+entity = { clone = "FRA_medium_plane_2_entity" name = "AGL_medium_plane_2_entity" }
+entity = { clone = "FRA_medium_plane_entity" name = "AGL_medium_plane_entity" }
+entity = { clone = "FRA_scout_plane_entity" name = "AGL_scout_plane_entity" }
+entity = { clone = "FRA_strat_bomber_intercontinental_entity" name = "AGL_strat_bomber_intercontinental_entity" }
+
+# ---- LEV : Quebec en jaune ----
+entity = { clone = "commonwealth_gfx_infantry_entity" name = "LEV_infantry_entity" pdxmesh = "BRC_LEV_infantry_rifle_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_entity" name = "LEV_infantry_entity_snow" pdxmesh = "BRC_LEV_infantry_rifle_snow_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_entity" name = "LEV_infantry_entity_desert" pdxmesh = "BRC_LEV_infantry_rifle_desert_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_2_entity" name = "LEV_infantry_2_entity" pdxmesh = "BRC_LEV_infantry_mg_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_2_entity" name = "LEV_infantry_2_entity_snow" pdxmesh = "BRC_LEV_infantry_mg_snow_mesh" }
+entity = { clone = "commonwealth_gfx_infantry_2_entity" name = "LEV_infantry_2_entity_desert" pdxmesh = "BRC_LEV_infantry_mg_desert_mesh" }
+entity = { clone = "LEV_infantry_2_entity" name = "LEV_infantry_3_entity" }
+entity = { clone = "LEV_infantry_2_entity_snow" name = "LEV_infantry_3_entity_snow" }
+entity = { clone = "LEV_infantry_2_entity_desert" name = "LEV_infantry_3_entity_desert" }

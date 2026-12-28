@@ -1,0 +1,13 @@
+cmd_ordre_front_actif = {
+	has_game_rule = { rule = cmd_commandement_equipe option = ENABLED }
+	OR = {
+		has_country_flag = cmd_front_europe_ouest
+		has_country_flag = cmd_front_afrique_nord
+		has_country_flag = cmd_front_afrique_est
+		has_country_flag = cmd_front_balkans
+		has_country_flag = cmd_front_front_est
+		has_country_flag = cmd_front_moyen_orient
+		has_country_flag = cmd_front_asie
+		has_country_flag = cmd_front_pacifique
+	}
+}

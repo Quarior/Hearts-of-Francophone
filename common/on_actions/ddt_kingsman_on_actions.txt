@@ -1,0 +1,51 @@
+# Defi du Tirage : Agent Kingsman
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = { is_ai = no has_country_flag = ddt_mission_agent626 }
+					subtract_from_variable = { ddt_jours_agent626 = 1 }
+					if = { limit = { check_variable = { ddt_jours_agent626 < 0 } } set_variable = { ddt_jours_agent626 = 0 } }
+				}
+				# Prison : compte a rebours, puis evasion deguise en gardien
+				if = {
+					limit = { is_ai = no has_country_flag = ddt_prison_agent626 }
+					subtract_from_variable = { ddt_jours_prison_agent626 = 1 }
+					if = {
+						limit = { check_variable = { ddt_jours_prison_agent626 < 0.5 } }
+						ddt_kingsman_liberer = yes
+						set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+						clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+						country_event = { id = ddt_equipe.43 }
+					}
+				}
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				# Pays vise par "Comploter" : nouveau tirage tous les 45 jours (ou si le pays vise n est plus valable)
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_joueur
+						NOT = { any_country = { has_country_flag = ddt_destination_kingsman } }
+						OR = {
+							NOT = { has_global_flag = ddt_complot_attente }
+							NOT = { any_country = { has_country_flag = ddt_cible_complot_bleue ddt_kingsman_cible_complot_bleue = yes } }
+							NOT = { any_country = { has_country_flag = ddt_cible_complot_rouge ddt_kingsman_cible_complot_rouge = yes } }
+							NOT = { any_country = { has_country_flag = ddt_cible_troubles_bleue ddt_kingsman_cible_troubles_bleue = yes } }
+							NOT = { any_country = { has_country_flag = ddt_cible_troubles_rouge ddt_kingsman_cible_troubles_rouge = yes } }
+						}
+					}
+					set_global_flag = { flag = ddt_complot_attente value = 1 days = 45 }
+					ddt_kingsman_cibles_tirer = yes
+				}
+			}
+		}
+	}
+}

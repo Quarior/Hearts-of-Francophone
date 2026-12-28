@@ -1,0 +1,78 @@
+# Hearts of Francophone : aide aerienne a l'Allemagne (IA amelioree de l'Allemagne, partie historique classique)
+# 24 mars 1939 : si l'Angleterre est jouee par un joueur et l'Allemagne par l'IA :
+# +1200 chasseurs "Bf 109 E" et +500 appuis aeriens "Ju 87 D" en reserve (les modeles 1940 crees pour l'Allemagne).
+# Ces modeles ne sont normalement crees que le 1er mai / 1er juin 1939 : s'ils n'existent pas encore,
+# on les cree ici (memes composants, memes recherches) et le script des modeles ne les recree pas.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : une seule fois, dans l'Allemagne
+					NOT = { has_global_flag = HOF_GER_aviation_1939_faite }
+					date > 1939.3.23
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					is_ai = yes
+					country_exists = ENG
+					ENG = { is_ai = no }
+				}
+				set_global_flag = HOF_GER_aviation_1939_faite
+				if = {
+					limit = {
+						has_dlc = "By Blood Alone"
+						has_dlc = "Arms Against Tyranny"
+					}
+					# Chasseur "Bf 109 E" (cree en avance si besoin)
+					if = {
+						limit = { NOT = { has_global_flag = HOF_GER_chasseur_1939_fait } }
+						set_global_flag = HOF_GER_chasseur_1939_fait
+						HOF_modele_chasseur_1939_technologies = yes
+						create_equipment_variant = {
+							name = "Bf 109 E"
+							type = small_plane_airframe_2
+							design_team = mio:GER_messerschmitt_organization
+							parent_version = 0
+							modules = {
+								fixed_main_weapon_slot = heavy_mg_4x
+								fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+								fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+								engine_type_slot = engine_3_1x
+								special_type_slot_1 = fuel_tanks_small
+								special_type_slot_2 = armor_plate_small
+								special_type_slot_3 = self_sealing_fuel_tanks_small
+							}
+						}
+					}
+					# Appui aerien "Ju 87 D" (cree en avance si besoin)
+					if = {
+						limit = { NOT = { has_global_flag = HOF_GER_aar_1939_fait } }
+						set_global_flag = HOF_GER_aar_1939_fait
+						HOF_modele_aar_1939_technologies = yes
+						create_equipment_variant = {
+							name = "Ju 87 D"
+							type = small_plane_cas_airframe_2
+							design_team = mio:GER_junkers_organization
+							parent_version = 0
+							modules = {
+								fixed_main_weapon_slot = heavy_bomb_locks
+								fixed_auxiliary_weapon_slot_1 = bomb_locks
+								fixed_auxiliary_weapon_slot_2 = bomb_locks
+								engine_type_slot = engine_3_1x
+								special_type_slot_1 = fuel_tanks_small
+								special_type_slot_2 = fuel_tanks_small
+								special_type_slot_3 = self_sealing_fuel_tanks_small
+							}
+						}
+					}
+					add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 1200 producer = GER variant_name = "Bf 109 E" }
+					add_equipment_to_stockpile = { type = small_plane_cas_airframe_2 amount = 500 producer = GER variant_name = "Ju 87 D" }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 1200 producer = GER }
+					add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 500 producer = GER }
+				}
+			}
+		}
+	}
+}

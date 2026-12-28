@@ -9,6 +9,7 @@ units = {
 			ship = { name = "Yamonscooteur" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
 			ship = { name = "Yamabecane" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
 			ship = { name = "Yamamototo" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
+			ship = { name = "Yamamob" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = JAP version_name = "Yamato Class II" } } }
 		}
 	}
 }

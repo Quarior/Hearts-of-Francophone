@@ -1,4 +1,4 @@
-﻿focus_tree = {
+focus_tree = {
 	id = french_focus
 	
 	country = {
@@ -296,7 +296,12 @@
 				}
 			}
 		}
-		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			# HoF : cachee avec sa branche (FRA_arms_1), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			}
+		}
 	}
 	focus = {
 		id = FRA_arms_3
@@ -436,7 +441,12 @@
 				}
 			}
 		}
-		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			# HoF : cachee avec sa branche (FRA_arms_1), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			}
+		}
 	}
 	focus = {
 		id = FRA_arms_4
@@ -576,7 +586,12 @@
 				}
 			}
 		}
-		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }
+		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			# HoF : cachee avec sa branche (FRA_arms_1), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			}
+		}
 	}
 	focus = {
 		id = FRA_devalue_the_franc
@@ -2559,6 +2574,20 @@
 					has_completed_focus = FRA_review_foreign_policy
 				}
 			}
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
 		}
 
 		prerequisite = { focus = FRA_form_the_popular_front }
@@ -2612,6 +2641,39 @@
 
 	focus = {
 		id = FRA_strengthen_the_unions
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_demand_territory
 		x = -1
 		y = 1
@@ -2646,6 +2708,39 @@
 
 	focus = {
 		id = FRA_celebrate_the_commune
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_propaganda
 		x = -1
 		y = 4
@@ -2675,6 +2770,39 @@
 
 	focus = {
 		id = FRA_womens_suffrage
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_generic_treaty
 		x = 1
 		y = 1
@@ -2709,6 +2837,39 @@
 
 	focus = {
 		id = FRA_legal_equality
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_major_alliance
 		x = 1
 		y = 4
@@ -2743,6 +2904,39 @@
 
 	focus = {
 		id = FRA_industrial_collectivization
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 0
 		y = 2
@@ -2804,6 +2998,39 @@
 
 	focus = {
 		id = FRA_agricultural_collectivization
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_prc_agrarian_socialism
 		x = 0
 		y = 3
@@ -2844,6 +3071,39 @@
 
 	focus = {
 		id = FRA_force_the_issue
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_demand_sudetenland
 		x = 1
 		y = 1
@@ -2894,6 +3154,39 @@
 
 	focus = {
 		id = FRA_reconciliation
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_improve_relations
 		x = -2
 		y = 1
@@ -2929,6 +3222,39 @@
 
 	focus = {
 		id = FRA_constitutional_convention
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_generic_treaty
 		x = 0
 		y = 1
@@ -2962,6 +3288,39 @@
 
 	focus = {
 		id = FRA_anti_fascist_coalition
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_military_deal
 		x = -1
 		y = 2
@@ -3061,6 +3420,39 @@
 
 	focus = {
 		id = FRA_invite_anti_fascist_emigrants
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_national_unity
 		x = -1
 		y = 3
@@ -3094,6 +3486,39 @@
 
 	focus = {
 		id = FRA_reconnect_to_the_balkans
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_military_sphere
 		x = -1
 		y = 4
@@ -3178,6 +3603,39 @@
 
 	focus = {
 		id = FRA_pre_empt_the_fascist_attack
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_focus_fra_fascist_threat
 		x = 0
 		y = 5
@@ -3256,6 +3714,39 @@
 
 	focus = {
 		id = FRA_loyalty_to_moscow
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_support_communism
 		x = 2
 		y = 2
@@ -3321,6 +3812,39 @@
 
 	focus = {
 		id = FRA_league_of_french_bolshevist_volunteers
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_YUG_pan_slavic_congress
 		x = 0
 		y = 1
@@ -3354,6 +3878,39 @@
 
 	focus = {
 		id = FRA_host_the_german_exiles
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_generic_self_management
 		x = 0
 		y = 2
@@ -3395,6 +3952,39 @@
 
 	focus = {
 		id = FRA_revolution_to_the_utmost
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_focus_fra_revolution_utmost
 		x = 2
 		y = 1
@@ -3429,6 +4019,39 @@
 
 	focus = {
 		id = FRA_destroy_the_counter_revolution
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_secret_weapon
 		x = 0
 		y = 1
@@ -3468,6 +4091,39 @@
 
 	focus = {
 		id = FRA_revolutionary_zeal
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_war_with_comintern
 		x = 3
 		y = 1
@@ -3507,6 +4163,39 @@
 
 	focus = {
 		id = FRA_loyalty_to_the_cause
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_demand_territory
 		x = 1
 		y = 2
@@ -3599,6 +4288,39 @@
 
 	focus = {
 		id = FRA_carry_the_revolution_north
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_position_armies
 		x = 0
 		y = 1
@@ -3647,6 +4369,39 @@
 
 	focus = {
 		id = FRA_carry_the_revolution_west
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_territory_or_war
 		x = -1
 		y = 1
@@ -3700,6 +4455,39 @@
 
 	focus = {
 		id = FRA_carry_the_revolution_east
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 1
 		y = 1
@@ -3750,6 +4538,39 @@
 
 	focus = {
 		id = FRA_carry_the_revolution_south
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_major_war
 		x = 0
 		y = 2
@@ -3803,6 +4624,39 @@
 
 	focus = {
 		id = FRA_egalite_liberte_solidarite
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_invite_communist_ministers), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+		}
 		icon = GFX_focus_focus_fra_liberte_egalite_solidarite
 		x = 0
 		y = 3
@@ -3836,6 +4690,22 @@
 
 	focus = {
 		id = FRA_reform_the_labour_laws
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_production
 		x = 0
@@ -3876,6 +4746,22 @@
 
 	focus = {
 		id = FRA_nationalize_key_industry
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 0
@@ -3937,6 +4823,22 @@
 
 	focus = {
 		id = FRA_reorganize_the_aviation_industry
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		cost = 5
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_air_production
@@ -4025,6 +4927,22 @@
 
 	focus = {
 		id = FRA_form_the_state_arsenals
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		cost = 5
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construct_mil_factory
@@ -4160,6 +5078,22 @@
 
 	focus = {
 		id = FRA_general_work_council
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		available_if_capitulated = yes
 		icon = GFX_goal_generic_construction
 		x = 0
@@ -4210,6 +5144,22 @@
 
 	focus = {
 		id = FRA_dirigisme
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_focus_generic_the_giant_wakes
 		x = -1
@@ -4244,6 +5194,22 @@
 
 	focus = {
 		id = FRA_national_champions
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		available_if_capitulated = yes
 		icon = GFX_focus_generic_industry_3
 		x = 1
@@ -4422,6 +5388,22 @@
 
 	focus = {
 		id = FRA_ban_the_leagues
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_forceful_treaty
 		x = 1
@@ -4878,7 +5860,23 @@
 	}
 	focus = {
 		id = FRA_support_the_finns
-		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		} # Hearts of Francophone : regle non historique
 		icon = GFX_focus_invite_finland
 		x = 2
 		y = 1
@@ -4925,7 +5923,23 @@
 	}
 	focus = {
 		id = FRA_confirm_eastern_commitments
-		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		} # Hearts of Francophone : regle non historique
 		icon = GFX_goal_tripartite_pact
 		x = -2
 		y = 2
@@ -4988,6 +6002,27 @@
 	}
 	focus = {
 		id = FRA_strengthen_the_little_entente
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_generic_little_entente
 		x = -1
 		y = 1
@@ -5137,6 +6172,27 @@
 	}
 	focus = {
 		id = FRA_invite_yugoslavia
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_invite_yugoslavia
 		available = { 
 			is_subject = no 
@@ -5167,6 +6223,27 @@
 
 	focus = {
 		id = FRA_invite_romania
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_invite_romania
 		available = { 
 			is_subject = no 
@@ -5196,6 +6273,27 @@
 	}
 	focus = {
 		id = FRA_invest_in_our_weaker_allies
+		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# HoF : version historique (non historique = FRA_invest_in_our_weaker_allies_ZH, Petite Entente de Zhannamodiff)
 		icon = GFX_goal_generic_build_tank
 		x = 0
 		y = 1
@@ -5267,8 +6365,200 @@
 			}
 		}
 	}
+
+	focus = {
+		id = FRA_invest_in_our_weaker_allies_ZH
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# Zhannamodiff : Petite Entente reorganisee (non historique)
+		icon = GFX_goal_generic_build_tank
+		x = 0
+		y = 1
+
+		prerequisite = {
+			focus = FRA_towards_european_union
+		}
+		relative_position_id = FRA_towards_european_union
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				is_in_faction = yes
+				any_allied_country = {
+					custom_trigger_tooltip = {
+						tooltip = FRA_invest_in_our_weaker_allies_trigger_tt
+						check_variable = { num_of_military_factories < FRA.num_of_military_factories }
+					}
+				}
+			}
+			else = {
+				is_in_faction = yes
+				any_other_country = {
+					is_in_faction_with = ROOT
+					custom_trigger_tooltip = {
+						tooltip = FRA_invest_in_our_weaker_allies_trigger_tt
+						check_variable = { num_of_military_factories < FRA.num_of_military_factories }
+					}
+				}
+			}
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			every_other_country = {
+				limit = {
+					is_in_faction_with = ROOT
+					NOT = { is_subject_of = ROOT }
+					check_variable = { num_of_military_factories < FRA.num_of_military_factories }
+				}
+				random_owned_state = {
+					limit = {
+						is_core_of = PREV
+						free_building_slots = {
+							building = industrial_complex
+							size > 1
+							include_locked = yes
+						}
+					}
+					add_extra_state_shared_building_slots = 2
+					add_building_construction = {
+						type = arms_factory
+						level = 2
+						instant_build = yes
+					}
+				}
+			}
+		}
+	}
+
+	# Zhannamodiff / Modification Carliste : vers une federation europeenne (non historique uniquement)
+	# Modification Carliste : vers une federation europeenne (branche Petite Entente)
+	focus = {
+		id = FRA_towards_european_union
+		icon = GFX_focus_generic_the_council_of_europe
+		x = 0
+		y = 3
+		prerequisite = {
+			focus = FRA_invite_romania
+		}
+		prerequisite = {
+			focus = FRA_join_the_ententes_ZH
+		}
+		relative_position_id = FRA_strengthen_the_little_entente
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# HoF : seulement en non historique
+
+		available = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			is_subject = no
+		}
+
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			# Modification Carliste : meme fonctionnement que la route europeenne belge / neerlandaise / autrichienne
+			IF = {
+				limit = {
+					is_faction_leader = yes
+				}
+				set_faction_name = BEL_european_union
+			}
+			ELSE_IF = {
+				limit = {
+					is_in_faction = yes
+					is_faction_leader = no
+				}
+				leave_faction = yes
+				custom_effect_tooltip = generic_skip_one_line_tt
+				create_faction_from_template = {
+					template = faction_template_european_unity
+					name = BEL_european_union
+					icon = GFX_faction_logo_eu
+				}
+			}
+			ELSE = {
+				create_faction_from_template = {
+					template = faction_template_european_unity
+					name = BEL_european_union
+					icon = GFX_faction_logo_eu
+				}
+			}
+
+			set_cosmetic_tag = european_union_leader
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = BEL_the_council_of_europe_tt
+			custom_effect_tooltip = generic_skip_one_line_tt
+			custom_effect_tooltip = BEL_european_community_tt
+
+			hidden_effect = { news_event = { id = mod_carliste_news.5 days = 1 } }
+		}
+
+		search_filters = { FOCUS_FILTER_POLITICAL }
+	}
 	focus = {
 		id = FRA_coordinate_rearmament
+		offset = { x = 1 y = 1 trigger = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } }	# Zhannamodiff : position non historique
 		icon = GFX_goal_generic_position_armies
 		x = 0
 		y = 1
@@ -5288,10 +6578,29 @@
 					has_completed_focus = FRA_utilize_the_leagues
 				}
 			}
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
 		}
 
 		prerequisite = {
-			focus = FRA_invest_in_our_weaker_allies
+			focus = FRA_invest_in_our_weaker_allies_ZH
 		}
 		relative_position_id = FRA_invest_in_our_weaker_allies
 		cost = 10
@@ -5345,6 +6654,27 @@
 	}
 	focus = {
 		id = FRA_foreign_guest_workers
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_generic_manpower
 		x = 3
 		y = 1
@@ -5377,6 +6707,27 @@
 	}
 	focus = {
 		id = FRA_join_the_ententes
+		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# HoF : version historique (non historique = FRA_join_the_ententes_ZH, Petite Entente de Zhannamodiff)
 		icon = GFX_focus_chi_british_cooperation
 		x = 1
 		y = 1
@@ -5433,8 +6784,91 @@
 			}
 		}
 	}
+
+	focus = {
+		id = FRA_join_the_ententes_ZH
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# Zhannamodiff : Petite Entente reorganisee (non historique)
+		icon = GFX_focus_chi_british_cooperation
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = FRA_revive_the_franco_polish_alliance_ZH
+		}
+		relative_position_id = FRA_revive_the_franco_polish_alliance_ZH
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			is_subject = no
+			is_faction_leader = yes
+			ENG = {
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		# Modification Carliste : si le Royaume-Uni n'existe plus (ou est deja avec nous), le focus est passe
+		bypass = {
+			OR = {
+				NOT = { country_exists = ENG }
+				ENG = { is_in_faction_with = ROOT }
+			}
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			# Modification Carliste : simple invitation du Royaume-Uni dans notre faction
+			ENG = { country_event = generic.5 }
+		}
+	}
 	focus = {
 		id = FRA_revive_the_franco_polish_alliance
+		allow_branch = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# HoF : version historique (non historique = FRA_revive_the_franco_polish_alliance_ZH, Petite Entente de Zhannamodiff)
 		icon = GFX_focus_generic_polish_deal
 		x = 1
 		y = 1
@@ -5475,8 +6909,89 @@
 			}
 		}
 	}
+
+	focus = {
+		id = FRA_revive_the_franco_polish_alliance_ZH
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_confirm_eastern_commitments), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}	# Zhannamodiff : Petite Entente reorganisee (non historique)
+		icon = GFX_focus_generic_polish_deal
+		x = 0
+		y = 2
+		prerequisite = {
+			focus = FRA_strengthen_the_little_entente
+		}
+		relative_position_id = FRA_confirm_eastern_commitments
+		cost = 10
+
+		ai_will_do = {
+			factor = 1
+		}
+
+		available = {
+			country_exists = POL
+			NOT = { has_war_with = POL }
+			is_subject = no
+		}
+		
+		bypass = {
+
+		}
+
+		cancel_if_invalid = yes
+		continue_if_invalid = no
+		available_if_capitulated = no
+
+		completion_reward = {
+			if = {
+				limit = {
+					is_faction_leader = yes
+				}
+				POL = { country_event = generic.5 }
+			}
+			else = {
+				give_guarantee = POL
+				custom_effect_tooltip = FRA_revive_the_franco_polish_alliance_tt
+			}
+		}
+	}
 	focus = {
 		id = FRA_buy_time
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		}
 		cost = 5
 		offset = { x = -4 y = -1 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_neutrality_focus
@@ -5552,6 +7067,23 @@
 	}
 	focus = {
 		id = FRA_strengthen_government_support
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		}
 		cost = 5
 		offset = { x = -2 y = -2 trigger = { NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } } } # HoF : position du mod en mode historique
 		icon = GFX_goal_generic_demand_territory
@@ -5583,6 +7115,23 @@
 
 	focus = {
 		id = FRA_defensive_strategems
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_fortify_city
 		available = {
 			custom_trigger_tooltip = {
@@ -5610,7 +7159,23 @@
 	}
 	focus = {
 		id = FRA_go_with_britain
-		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		} # Hearts of Francophone : regle non historique
 		icon = GFX_focus_chi_british_cooperation
 		available = {
 			is_subject = no
@@ -5663,6 +7228,27 @@
 	}
 	focus = {
 		id = FRA_arms_purchases_in_the_us
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_go_with_britain), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_goal_generic_build_tank
 		x = 0
 		y = 1
@@ -5696,7 +7282,23 @@
 	}
 	focus = {
 		id = FRA_france_leads
-		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Hearts of Francophone : regle non historique
+		allow_branch = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+		} # Hearts of Francophone : regle non historique
 		icon = GFX_goal_generic_demand_territory
 		x = 2
 		y = 1
@@ -5731,6 +7333,27 @@
 	}
 	focus = {
 		id = FRA_concessions_to_italy
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_france_leads), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_befriend_italy
 		x = 0
 		y = 1
@@ -5843,6 +7466,27 @@
 	}
 	focus = {
 		id = FRA_ratify_the_stresa_front
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_france_leads), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_focus_fra_ratify_stresa
 		x = 0
 		y = 1
@@ -5945,6 +7589,27 @@
 	}
 	focus = {
 		id = FRA_franco_soviet_treaty
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_review_foreign_policy), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_invite_communist_ministers
+							has_completed_focus = FRA_utilize_the_leagues
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_france_leads), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+			}
+		}
 		icon = GFX_focus_chi_mission_to_the_soviet_union
 		x = 2
 		y = 1
@@ -6023,6 +7688,20 @@
 					has_completed_focus = FRA_revive_the_national_bloc
 				}
 			}
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
 		}
 		available_if_capitulated = yes
 
@@ -6067,6 +7746,37 @@
 
 	focus = {
 		id = FRA_national_mobilization
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_leftist_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_allies_build_infantry
 	 	available = {
 	 		OR = {
@@ -6095,6 +7805,37 @@
 
 	focus = {
 		id = FRA_join_comintern
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_leftist_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		icon = GFX_goal_support_communism
 		mutually_exclusive = { focus = FRA_humanite_unie }
 	 	available = {
@@ -6133,6 +7874,37 @@
 
 	focus = {
 		id = FRA_humanite_unie
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_form_the_popular_front), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_leftist_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_revive_the_national_bloc
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_dangerous_deal
 		mutually_exclusive = { focus = FRA_join_comintern }
 	 	available = {
@@ -6244,6 +8016,22 @@
 	}	
 	focus = {
 		id = FRA_laissez_faire
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_consumer_goods
 		x = -1
@@ -6285,6 +8073,22 @@
 	}
 	focus = {
 		id = FRA_protect_the_rights_of_man
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_demand_territory
 		x = 0
@@ -6319,6 +8123,22 @@
 	}
 	focus = {
 		id = FRA_freedom_front
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_national_unity
 		x = 0
 		y = 1
@@ -6367,6 +8187,22 @@
 	}	
 	focus = {
 		id = FRA_stimulate_the_dynamic_market
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_construct_civilian
 		x = 1
 		y = 1
@@ -6400,6 +8236,22 @@
 	}
 	focus = {
 		id = FRA_agricultural_protectionism
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_defence
 		x = 1
@@ -6435,6 +8287,22 @@
 	}
 	focus = {
 		id = FRA_economic_devolution
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_positive_trade_relations
 		x = 0
@@ -6502,6 +8370,22 @@
 
 	focus = {
 		id = FRA_promote_entrepeneurship
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_generic_propaganda
 		x = 0
@@ -6536,6 +8420,22 @@
 
 	focus = {
 		id = FRA_ban_communism
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		cost = 5
 		icon = GFX_goal_anti_comintern_pact
 		x = -3
@@ -6622,6 +8522,20 @@
 					has_completed_focus = FRA_review_foreign_policy
 				}
 			}
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
 		}
 
 		prerequisite = {
@@ -6697,6 +8611,37 @@
 				NOT = { has_completed_focus = FRA_review_foreign_policy }
 				NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
 			}
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
 		}
 
 		prerequisite = {
@@ -6760,6 +8705,55 @@
 
 	focus = {
 		id = FRA_destroy_decadence
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_rom_parties_end
 		x = -4
 		y = 1
@@ -6793,6 +8787,55 @@
 
 	focus = {
 		id = FRA_integralism
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_generic_diplomatic_treaty
 		x = -2
 		y = 1
@@ -6828,6 +8871,55 @@
 
 	focus = {
 		id = FRA_work
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_construction2
 		x = -2
 		y = 1
@@ -6865,6 +8957,55 @@
 
 	focus = {
 		id = FRA_family
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_generic_support_the_left_right
 		x = 0
 		y = 1
@@ -6902,6 +9043,55 @@
 
 	focus = {
 		id = FRA_fatherland
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_generic_military_mission
 		x = 2
 		y = 1
@@ -6939,6 +9129,55 @@
 
 	focus = {
 		id = FRA_political_unity
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_intelligence_exchange
 		x = 0
 		y = 1
@@ -6974,6 +9213,55 @@
 
 	focus = {
 		id = FRA_diplomatic_freedom
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_renounce_the_treaty_of_trianon
 		x = 4
 		y = 1
@@ -7054,6 +9342,55 @@
 
 	focus = {
 		id = FRA_latin_entente
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_dangerous_deal
 		x = -2
 		y = 1
@@ -7130,6 +9467,55 @@
 
 	focus = {
 		id = FRA_reach_out_to_spain
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_improve_relations
 		x = -1
 		y = 1
@@ -7243,6 +9629,55 @@
 
 	focus = {
 		id = FRA_invite_portugal
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_generic_befriend_portugal
 		x = 0
 		y = 1
@@ -7307,6 +9742,55 @@
 
 	focus = {
 		id = FRA_compensate_italy
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_position_armies
 		x = 1
 		y = 1
@@ -7359,6 +9843,55 @@
 
 	focus = {
 		id = FRA_intervention_in_greece
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 0
 		y = 1
@@ -7440,6 +9973,55 @@
 
 	focus = {
 		id = FRA_the_congress_of_paris
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_military_deal
 		x = 1
 		y = 1
@@ -7482,6 +10064,55 @@
 
 	focus = {
 		id = FRA_the_natural_borders_of_france
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_focus_fra_border
 		x = 0
 		y = 1
@@ -7582,6 +10213,55 @@
 
 	focus = {
 		id = FRA_towards_a_new_europe
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_tripartite_pact
 		x = 2
 		y = 1
@@ -7634,6 +10314,55 @@
 
 	focus = {
 		id = FRA_establish_spheres_of_influence
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_more_territorial_claims
 		x = 0
 		y = 1
@@ -7696,6 +10425,55 @@
 
 	focus = {
 		id = FRA_split_belgium
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_territory_or_war
 		x = -1
 		y = 1
@@ -7743,6 +10521,55 @@
 	}
 	focus = {
 		id = FRA_align_belgium
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_forceful_treaty
 		x = 1
 		y = 1
@@ -7795,6 +10622,55 @@
 
 	focus = {
 		id = FRA_grow_the_empire
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_political_pressure
 		x = -1
 		y = 1
@@ -8107,6 +10983,55 @@
 
 	focus = {
 		id = FRA_bring_home_quebec
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_focus_attack_canada
 
 		x = 0
@@ -8176,6 +11101,55 @@
 
 	focus = {
 		id = FRA_expand_to_the_suez
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_occupy_states_coastal
 		x = 1
 		y = 2
@@ -8340,6 +11314,55 @@
 
 	focus = {
 		id = FRA_dominate_the_middle_east
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_national_regeneration), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = { has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_the_council_of_rambouillet }
+					}
+			}
+		}
 		icon = GFX_goal_generic_attack_allies
 		x = 0
 		y = 1
@@ -8415,6 +11438,20 @@
 					has_completed_focus = FRA_form_the_popular_front
 				}
 			}
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
 		} 
 		ai_will_do = {
 			factor = 1
@@ -8457,6 +11494,37 @@
 	
 	focus = {
 		id = FRA_army_of_aggression
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_right_wing_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 	 	available = {
 	 		OR = {
@@ -8497,6 +11565,37 @@
 
 	focus = {
 		id = FRA_france_first
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_right_wing_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_attack_allies
 	 	mutually_exclusive = { focus = FRA_join_germany focus = FRA_woo_italy }
 	 	available = {
@@ -8518,6 +11617,37 @@
 
 	focus = {
 		id = FRA_woo_italy
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_right_wing_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_tripartite_pact
 	 	mutually_exclusive = { focus = FRA_join_germany focus = FRA_france_first}
 	 	available = {
@@ -8765,6 +11895,37 @@
 
 	focus = {
 		id = FRA_dismantle_the_democracies
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_right_wing_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_generic_major_war
 	 	available = {
 	 		is_puppet = no
@@ -8803,6 +11964,37 @@
 
 	focus = {
 		id = FRA_join_germany
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_right_wing_rhetoric), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				NOT = { has_dlc = "La Resistance" }
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+		}
 		icon = GFX_goal_support_fascism
 	 	mutually_exclusive = { focus = FRA_woo_italy focus = FRA_france_first}
 	 	available = {
@@ -8874,6 +12066,37 @@
 				NOT = { has_completed_focus = FRA_review_foreign_policy }
 				NOT = {	has_completed_focus = FRA_national_regeneration }
 			}
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
 		}
 
 		prerequisite = {
@@ -8920,6 +12143,55 @@
 
 	focus = {
 		id = FRA_revise_the_constitution
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_generic_treaty
 		x = 0
 		y = 1
@@ -8953,6 +12225,55 @@
 
 	focus = {
 		id = FRA_repeal_the_law_of_exile
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_renounce_the_treaty_of_trianon
 		x = 0
 		y = 1
@@ -9001,6 +12322,55 @@
 
 	focus = {
 		id = FRA_orleanist_restoration
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_focus_fra_orleans_restoration
 		x = -6
 		y = 1
@@ -9077,6 +12447,55 @@
 	}
 	focus = {
 		id = FRA_guarantee_the_constitution
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_goal_generic_military_sphere
 		x = -1
 		y = 1
@@ -9109,6 +12528,55 @@
 	}
 	focus = {
 		id = FRA_the_first_citizen_of_the_state
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_generic_military_mission
 		x = 1
 		y = 1
@@ -9141,6 +12609,55 @@
 	}
 	focus = {
 		id = FRA_counter_action
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_goal_tfv_saf_anti_colonialist_crusade
 		x = 1
 		y = 1
@@ -9174,6 +12691,55 @@
 	}
 	focus = {
 		id = FRA_no_further_humiliations
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_generic_support_the_left_right
 		x = -2
 		y = 1
@@ -9266,6 +12832,55 @@
 	}
 	focus = {
 		id = FRA_slum_clearing
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_goal_generic_construction
 		x = 0
 		y = 1
@@ -9308,6 +12923,55 @@
 	}
 	focus = {
 		id = FRA_public_welfare
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_goal_generic_consumer_goods
 		x = 0
 		y = 1
@@ -9340,6 +13004,55 @@
 	}
 	focus = {
 		id = FRA_the_legitimate_heir
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		cost = 10
 		icon = GFX_focus_rom_royal_dictatorship
 		x = 0
@@ -9412,6 +13125,55 @@
 	}
 	focus = {
 		id = FRA_secure_the_crown_of_spain
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		cost = 10
 		icon = GFX_goal_generic_position_armies
 		x = 0
@@ -9470,6 +13232,55 @@
 	}
 	focus = {
 		id = FRA_unite_the_crowns
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		cost = 10
 		icon = GFX_goal_generic_demand_territory
 		x = 0
@@ -9708,6 +13519,55 @@
 	}
 	focus = {
 		id = FRA_two_countries_two_crowns
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		prerequisite = { focus = FRA_unite_the_crowns focus = FRA_secure_the_crown_of_spain }
 		cost = 10
 		icon = GFX_goal_tripartite_pact
@@ -9887,6 +13747,55 @@
 
 	focus = {
 		id = FRA_proclaim_the_third_empire
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_focus_fra_third_empire
 		x = 6
 		y = 1
@@ -9999,7 +13908,56 @@
 		}
 	}
 	focus = {
-		id = FRA_avenge_waterloo #you now have ABBA stuck in your head for the rest of the day
+		id = FRA_avenge_waterloo
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		} #you now have ABBA stuck in your head for the rest of the day
 		icon = GFX_focus_attack_britain
 		x = 0
 		y = 1
@@ -10078,6 +14036,55 @@
 	}
 	focus = {
 		id = FRA_reorganize_the_dutch
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_CZE_german_puppet
 		x = 2
 		y = 1
@@ -10136,6 +14143,55 @@
 	}
 	focus = {
 		id = FRA_retribution_for_sedan
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_attack_germany
 		x = 0
 		y = 1
@@ -10176,6 +14232,55 @@
 	}
 	focus = {
 		id = FRA_disunite_germany
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_goal_generic_occupy_states_ongoing_war
 		x = 2
 		y = 1
@@ -10434,6 +14539,55 @@
 	}
 	focus = {
 		id = FRA_return_to_borodino
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_attack_soviet
 		x = 0
 		y = 1
@@ -10470,6 +14624,55 @@
 	}
 	focus = {
 		id = FRA_je_suis_la_deluge
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_fra_le_deluge
 		x = 0
 		y = 1
@@ -11406,6 +15609,55 @@
 	#####################################################
 	focus = {
 		id = FRA_found_the_academia_vazquez_de_mella
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			num_of_factories > 50
 		}
@@ -11428,6 +15680,55 @@
 
 	focus = {
 		id = FRA_restore_the_empire
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -11511,6 +15812,55 @@
 
 	focus = {
 		id = FRA_strengthen_the_empire
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -11576,6 +15926,55 @@
 
 	focus = {
 		id = FRA_the_crusade_against_democracy
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -11604,6 +16003,55 @@
 
 	focus = {
 		id = FRA_expand_the_requetes
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -11671,6 +16119,55 @@
 
 	focus = {
 		id = FRA_defenders_of_catholicism
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -11738,6 +16235,55 @@
 
 	focus = {
 		id = FRA_militarize_the_masses
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -11805,6 +16351,55 @@
 
 	focus = {
 		id = FRA_battle_rites
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -11873,6 +16468,55 @@
 
 	focus = {
 		id = FRA_cultivate_fanaticism
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			custom_trigger_tooltip = {
 			    tooltip = SPA_the_crusade_against_democracy_timer_tt
@@ -11908,6 +16552,55 @@
 
 	focus = {
 		id = FRA_press_the_gibraltar_claim
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -11934,6 +16627,55 @@
 
 	focus = {
 		id = FRA_restore_the_iberian_union
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -11955,6 +16697,55 @@
 
 	focus = {
 		id = FRA_absorb_the_portuguese_empire
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 			
 		}
@@ -11991,6 +16782,55 @@
 
 	focus = {
 		id = FRA_the_war_of_vengeance
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -12028,6 +16868,55 @@
 
 	focus = {
 		id = FRA_retake_the_spanish_netherlands
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -12063,6 +16952,55 @@
 
 	focus = {
 		id = FRA_a_fleet_worthy_of_a_king
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -12137,6 +17075,55 @@
 
 	focus = {
 		id = FRA_rebuild_the_battlefleet
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -12164,6 +17151,55 @@
 
 	focus = {
 		id = FRA_imperial_security
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		available = {
 		}
 		bypass = {
@@ -12197,6 +17233,55 @@
 
 	focus = {
 		id = FRA_prosperity_and_glory
+		allow_branch = {
+			# HoF : cachee avec sa branche (FRA_revive_the_national_bloc), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_utilize_the_leagues), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {
+							has_completed_focus = FRA_form_the_popular_front
+							has_completed_focus = FRA_review_foreign_policy
+						}
+					}
+			}
+			# HoF : cachee avec sa branche (FRA_the_council_of_rambouillet), sinon elle reste affichee et se melange au reste de l arbre
+			AND = {
+				has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					has_dlc = "La Resistance"
+					if = {
+						limit = {
+							has_game_rule = {
+								rule = obsolete_focus_branches_visibility
+								option = HIDE
+							}
+						}
+						NOT = {	has_completed_focus = FRA_form_the_popular_front }
+						NOT = { has_completed_focus = FRA_review_foreign_policy }
+						NOT = {	has_completed_focus = FRA_national_regeneration }
+					}
+			}
+		}
 		icon = GFX_focus_FRA_prosperity_and_glory
 		x = -1
 		y = 6

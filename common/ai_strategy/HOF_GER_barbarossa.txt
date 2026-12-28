@@ -1,0 +1,58 @@
+# Hearts of Francophone : Barbarossa avec l'IA amelioree de l'Allemagne (regle hearts_of_mod_better_ai_ger)
+# Remplace GER_blitzkrieg_russia_soft du jeu de base (desactive dans GER.txt quand la regle est active)
+# Compteur global.HOF_GER_barba_jours : jours depuis le debut de la guerre contre l'URSS (HOF_GER_seelowe_on_actions.txt)
+# Priorite 95 : la prudence du premier hiver (200) et la pause en URSS du jeu de base (100) restent plus fortes
+
+# 1) Choc initial : offensive continue pendant les 50 premiers jours (duree du bonus "Debut de la Grande Offensive")
+HOF_GER_barbarossa_choc = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = SOV
+		SOV = { has_capitulated = no }
+		has_global_flag = HOF_GER_barbarossa_aide_faite
+		check_variable = { global.HOF_GER_barba_jours < 50 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.5
+		priority = 95
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+}
+
+# 2) Ensuite : vagues de 30 jours d'attaque puis 10 jours de pause (au lieu de 20/20)
+HOF_GER_barbarossa_vagues = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = SOV
+		SOV = { has_capitulated = no }
+		has_global_flag = HOF_GER_barbarossa_aide_faite
+		check_variable = { global.HOF_GER_barba_jours > 49 }
+		set_temp_variable = { hof_cycle = global.HOF_GER_barba_jours }
+		subtract_from_temp_variable = { hof_cycle = 50 }
+		modulo_temp_variable = { hof_cycle = 40 }
+		check_variable = { hof_cycle < 30 }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.5
+		priority = 95
+		ordertype = front
+		execution_type = rush_weak
+		execute_order = yes
+	}
+}

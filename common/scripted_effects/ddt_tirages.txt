@@ -153,7 +153,10 @@ ddt_resultat_roue_bleue = {
 	event_target:ddt_roue_doux = { clr_country_flag = ddt_sur_roue }
 	# Secours : le pays gagne n'est plus disponible (annexe entre-temps...)
 	if = {
-		limit = { NOT = { event_target:ddt_gagnant = { ddt_eligible_bleue = yes } } }
+		limit = {
+			NOT = { event_target:ddt_gagnant = { ddt_eligible_bleue = yes } }
+			NOT = { event_target:ddt_gagnant = { ddt_eligible_humain = yes } }
+		}
 		random_other_country = {
 			limit = { ddt_eligible_bleue = yes }
 			save_event_target_as = ddt_gagnant
@@ -373,7 +376,10 @@ ddt_resultat_roue_rouge = {
 	event_target:ddt_roue_doux = { clr_country_flag = ddt_sur_roue }
 	# Secours : le pays gagne n'est plus disponible (annexe entre-temps...)
 	if = {
-		limit = { NOT = { event_target:ddt_gagnant = { ddt_eligible_rouge = yes } } }
+		limit = {
+			NOT = { event_target:ddt_gagnant = { ddt_eligible_rouge = yes } }
+			NOT = { event_target:ddt_gagnant = { ddt_eligible_humain = yes } }
+		}
 		random_other_country = {
 			limit = { ddt_eligible_rouge = yes }
 			save_event_target_as = ddt_gagnant

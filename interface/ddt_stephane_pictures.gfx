@@ -1,0 +1,14 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ddt_equipe_stephane_niveau"
+		texturefile = "gfx/event_pictures/ddt_equipe_stephane_niveau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_stephane_oral"
+		texturefile = "gfx/event_pictures/ddt_equipe_stephane_oral.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_stephane_greve"
+		texturefile = "gfx/event_pictures/ddt_equipe_stephane_greve.dds"
+	}
+}

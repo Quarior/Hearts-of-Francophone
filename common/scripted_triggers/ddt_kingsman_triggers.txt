@@ -1,0 +1,65 @@
+# Defi du Tirage : Agent Kingsman
+# Pays que l equipe bleue peut viser avec "Comploter avec un gouvernement etranger" :
+# pas dans notre alliance, pas le chef de l equipe adverse, jamais un pays joue par un joueur
+ddt_kingsman_cible_complot_bleue = {
+	exists = yes
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	NOT = { has_idea = MIN_AI_disabled }
+	is_ai = yes
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_country_flag = ddt_joueur }
+	NOT = { has_faction_template = ddt_faction_bleue }
+	NOT = { AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_bleue } }
+	NOT = { AND = { is_faction_leader = yes has_faction_template = ddt_faction_rouge } }
+	NOT = { has_country_flag = ddt_base_rouge }
+}
+ddt_kingsman_cible_complot_rouge = {
+	exists = yes
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	NOT = { has_idea = MIN_AI_disabled }
+	is_ai = yes
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_country_flag = ddt_joueur }
+	NOT = { has_faction_template = ddt_faction_rouge }
+	NOT = { AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_rouge } }
+	NOT = { AND = { is_faction_leader = yes has_faction_template = ddt_faction_bleue } }
+	NOT = { has_country_flag = ddt_base_bleue }
+}
+
+# Pays que l equipe bleue peut viser avec "Fomenter des troubles interieurs" :
+# pas dans notre alliance, pas le chef de l equipe adverse, au moins deux etats, pas deja en guerre civile
+ddt_kingsman_cible_troubles_bleue = {
+	exists = yes
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	NOT = { has_idea = MIN_AI_disabled }
+	is_subject = no
+	has_capitulated = no
+	has_civil_war = no
+	num_of_controlled_states > 1
+	NOT = { has_faction_template = ddt_faction_bleue }
+	NOT = { AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_bleue } }
+	NOT = { AND = { is_faction_leader = yes has_faction_template = ddt_faction_rouge } }
+	NOT = { has_country_flag = ddt_base_rouge }
+}
+
+# Pays que l equipe rouge peut viser avec "Fomenter des troubles interieurs" :
+# pas dans notre alliance, pas le chef de l equipe adverse, au moins deux etats, pas deja en guerre civile
+ddt_kingsman_cible_troubles_rouge = {
+	exists = yes
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	NOT = { has_idea = MIN_AI_disabled }
+	is_subject = no
+	has_capitulated = no
+	has_civil_war = no
+	num_of_controlled_states > 1
+	NOT = { has_faction_template = ddt_faction_rouge }
+	NOT = { AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_rouge } }
+	NOT = { AND = { is_faction_leader = yes has_faction_template = ddt_faction_bleue } }
+	NOT = { has_country_flag = ddt_base_bleue }
+}

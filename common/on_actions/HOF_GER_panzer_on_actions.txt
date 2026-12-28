@@ -1,0 +1,163 @@
+# Hearts of Francophone : IA amelioree de l'Allemagne (partie historique)
+# 1er avril 1941, juste avant Barbarossa : 14 divisions "Chars lourds 1940 A" pleines, equipees et entrainees a Gleiwitz
+# (province 11467, etat 67) si l'etat est controle par l'Allemagne. Chars : les modeles allemands de 1941 (Panther, Koenigstiger).
+# Soutien regimentaire non inclus (syntaxe inconnue). Soutien divisionnaire : recherches donnees avant la creation du modele.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_panzer_gleiwitz_faites }
+					date > 1941.3.31
+					has_dlc = "No Step Back"
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					GER = { is_ai = yes }
+					67 = { is_controlled_by = GER } # Haute-Silesie (Gleiwitz, province 11467)
+				}
+				set_global_flag = HOF_GER_panzer_gleiwitz_faites
+				GER = {
+					set_technology = {
+						motorised_infantry = 1 mechanised_infantry = 1
+						tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1
+						popup = no
+					}
+					division_template = {
+						name = "Chars lourds 1940 A"
+						is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+						regiments = {
+							mechanized = { x = 0 y = 0 }
+							mechanized = { x = 0 y = 1 }
+							mechanized = { x = 0 y = 2 }
+							mechanized = { x = 0 y = 3 }
+							mechanized = { x = 0 y = 4 }
+							mechanized = { x = 1 y = 0 }
+							mechanized = { x = 1 y = 1 }
+							mechanized = { x = 1 y = 2 }
+							medium_armor = { x = 2 y = 0 }
+							medium_armor = { x = 2 y = 1 }
+							medium_armor = { x = 2 y = 2 }
+							heavy_armor = { x = 2 y = 3 }
+							heavy_armor = { x = 2 y = 4 }
+							heavy_armor = { x = 3 y = 0 }
+							heavy_armor = { x = 3 y = 1 }
+							heavy_armor = { x = 3 y = 2 }
+							heavy_armor = { x = 4 y = 0 }
+							heavy_armor = { x = 4 y = 1 }
+							heavy_armor = { x = 4 y = 2 }
+						}
+						support = {
+							field_hospital = { x = 0 y = 0 }
+							light_tank_recon = { x = 0 y = 1 }
+							engineer = { x = 0 y = 2 }
+							armored_signal = { x = 0 y = 3 }
+							anti_air = { x = 0 y = 4 }
+						}
+					}
+				}
+				67 = {
+					create_unit = { division = "name = \"1. Panzer-Division Erika\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"2. Panzer-Division Sarah\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"3. Panzer-Division Eva\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"4. Panzer-Division Marina\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"5. Panzer-Division Anna\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"6. Panzer-Division Sonia\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"7. Panzer-Division Amélia\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"8. Panzer-Division Elisa\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"9. Panzer-Division Maude\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"10. Panzer-Division Christina\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"11. Panzer-Division Mahé\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"12. Panzer-Division Mathilde\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"13. Panzer-Division Marilou\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"14. Panzer-Division Laurine\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+				}
+			}
+			# 8 mars 1942 : +25 divisions blindees "Chars lourds 1940 A" chevronnees a Gleiwitz (Panzer-Division + abonnes)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_panzer_waffen_faites }
+					date > 1942.3.7
+					has_dlc = "No Step Back"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					GER = { is_ai = yes }
+					67 = { is_controlled_by = GER } # Haute-Silesie (Gleiwitz, province 11467)
+				}
+				set_global_flag = HOF_GER_panzer_waffen_faites
+				# Si les divisions de Gleiwitz ne sont jamais venues, le modele "Chars lourds 1940 A" n'existe pas encore : on le cree
+				if = {
+					limit = { GER = { NOT = { has_template = "Chars lourds 1940 A" } } }
+					GER = {
+						set_technology = {
+							motorised_infantry = 1 mechanised_infantry = 1
+							tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1
+							popup = no
+						}
+						division_template = {
+							name = "Chars lourds 1940 A"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								mechanized = { x = 0 y = 3 }
+								mechanized = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								field_hospital = { x = 0 y = 0 }
+								light_tank_recon = { x = 0 y = 1 }
+								engineer = { x = 0 y = 2 }
+								armored_signal = { x = 0 y = 3 }
+								anti_air = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				67 = {
+					create_unit = { division = "name = \"Panzer-Division Sarge\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Xiwan\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Quarior\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Zhanna\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Minao\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Emilie\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Sowkorn\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Jenhig\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Darkchigau\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Liisa\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Ambre\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Shelly\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Christophe\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Magniez\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Lucas Suisse\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Abaddon\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division UOP35\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Clef\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Gondor\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Victoria\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Cadian\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division CobraThibok\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Thyno\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Atlante\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+					create_unit = { division = "name = \"Panzer-Division Matt78\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.8 start_equipment_factor = 1.0" owner = GER prioritize_location = 11467 }
+				}
+			}
+		}
+	}
+}

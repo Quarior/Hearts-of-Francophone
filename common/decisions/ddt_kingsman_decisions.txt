@@ -1,0 +1,237 @@
+# Missions de l Agent Kingsman
+ddt_missions_agent626_categorie = {
+	ddt_kingsman_complot = {
+		icon = generic_operation
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_complot_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_complot_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_agent626 }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_agent626 NOT = { has_country_flag = ddt_mission_agent626 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_agent626 NOT = { has_country_flag = ddt_prison_agent626 } }
+		}
+		fire_only_once = no
+		days_remove = 300
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_AGENT626"	# voix de l agent (une des 5 au hasard)
+				set_variable = { ddt_jours_agent626 = 300 }
+				set_country_flag = ddt_mission_agent626
+				hidden_effect = {
+					FROM = { set_country_flag = ddt_destination_kingsman }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_kingsman_fin_complot = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_troubles = {
+		icon = generic_civil_support
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_troubles_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_troubles_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_agent626 }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_agent626 NOT = { has_country_flag = ddt_mission_agent626 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_agent626 NOT = { has_country_flag = ddt_prison_agent626 } }
+		}
+		fire_only_once = no
+		days_remove = 210
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_AGENT626"	# voix de l agent (une des 5 au hasard)
+				set_variable = { ddt_jours_agent626 = 210 }
+				set_country_flag = ddt_mission_agent626
+				hidden_effect = {
+					FROM = { set_country_flag = ddt_destination_kingsman }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_kingsman_fin_troubles = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_liberer_sabrina = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_agent626
+			has_country_flag = ddt_prison_sabrina
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_agent626 NOT = { has_country_flag = ddt_mission_agent626 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_agent626 NOT = { has_country_flag = ddt_prison_agent626 } }
+		}
+		fire_only_once = no
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_AGENT626"	# voix de l agent (une des 5 au hasard)
+				set_variable = { ddt_jours_agent626 = 60 }
+				set_country_flag = ddt_mission_agent626
+				set_country_flag = ddt_kingsman_lib_sabrina
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_kingsman_fin_liberation = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_liberer_judith = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_agent626
+			has_country_flag = ddt_psychiatrie_judith
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_agent626 NOT = { has_country_flag = ddt_mission_agent626 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_agent626 NOT = { has_country_flag = ddt_prison_agent626 } }
+		}
+		fire_only_once = no
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_AGENT626"	# voix de l agent (une des 5 au hasard)
+				set_variable = { ddt_jours_agent626 = 60 }
+				set_country_flag = ddt_mission_agent626
+				set_country_flag = ddt_kingsman_lib_judith
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_kingsman_fin_liberation = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_liberer_caid = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_agent626
+			has_country_flag = ddt_prison_caid
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_agent626 NOT = { has_country_flag = ddt_mission_agent626 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_agent626 NOT = { has_country_flag = ddt_prison_agent626 } }
+		}
+		fire_only_once = no
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_AGENT626"	# voix de l agent (une des 5 au hasard)
+				set_variable = { ddt_jours_agent626 = 60 }
+				set_country_flag = ddt_mission_agent626
+				set_country_flag = ddt_kingsman_lib_caid
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_kingsman_fin_liberation = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_caution_200 = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_prison_agent626
+			check_variable = { ddt_kingsman_caution = 200 }
+		}
+		cost = 200
+		fire_only_once = no
+		complete_effect = {
+			ddt_kingsman_liberer = yes
+			hidden_effect = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 10 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 9 }
+				country_event = { id = ddt_equipe.44 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_caution_300 = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_prison_agent626
+			check_variable = { ddt_kingsman_caution = 300 }
+		}
+		cost = 300
+		fire_only_once = no
+		complete_effect = {
+			ddt_kingsman_liberer = yes
+			hidden_effect = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 10 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 9 }
+				country_event = { id = ddt_equipe.44 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_caution_400 = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_prison_agent626
+			check_variable = { ddt_kingsman_caution = 400 }
+		}
+		cost = 400
+		fire_only_once = no
+		complete_effect = {
+			ddt_kingsman_liberer = yes
+			hidden_effect = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 10 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 9 }
+				country_event = { id = ddt_equipe.44 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_caution_450 = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_prison_agent626
+			check_variable = { ddt_kingsman_caution = 450 }
+		}
+		cost = 450
+		fire_only_once = no
+		complete_effect = {
+			ddt_kingsman_liberer = yes
+			hidden_effect = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 10 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 9 }
+				country_event = { id = ddt_equipe.44 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+	ddt_kingsman_caution_500 = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_prison_agent626
+			check_variable = { ddt_kingsman_caution = 500 }
+		}
+		cost = 500
+		fire_only_once = no
+		complete_effect = {
+			ddt_kingsman_liberer = yes
+			hidden_effect = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 10 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 9 }
+				country_event = { id = ddt_equipe.44 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

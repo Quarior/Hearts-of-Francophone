@@ -1,0 +1,155 @@
+ideas = {
+	country = {
+		# Zhannamodiff : Le Rail anatolien (focus Le rail anatolien)
+		ZH_TUR_anatolian_rail = {
+			picture = ZH_TUR_anatolian_rail
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.15
+				production_speed_infrastructure_factor = 0.15
+			}
+		}
+
+		# Zhannamodiff : La porte de l'Egee (focus Izmir, porte de l'Egee)
+		ZH_TUR_gateway_of_the_aegean = {
+			picture = ZH_TUR_gateway_of_the_aegean
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.2
+			}
+		}
+
+		# Zhannamodiff : Koc Ticaret (focus L'essor de Koc Ticaret, avant Koc Holding)
+		ZH_TUR_koc_ticaret_spirit = {
+			picture = tur_koc_ticaret_as
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+
+		# Zhannamodiff : Koc Holding (focus Koc Holding, sans L'essor de Koc Ticaret)
+		ZH_TUR_koc_holding_partial = {
+			picture = tur_koc_ticaret_as
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_max_efficiency_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		# Zhannamodiff : Koc Holding global (les deux focus faits)
+		ZH_TUR_koc_holding = {
+			picture = tur_koc_ticaret_as
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_max_efficiency_factor = 0.10
+				industrial_capacity_factory = 0.05
+			}
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+
+		# Zhannamodiff : Renouveau manufacturier (Relever les manufactures, 1 an)
+		ZH_TUR_manufacturing_revival = {
+			picture = generic_production_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+
+		# Zhannamodiff : Les soieries de Bursa (Les filatures de Bursa)
+		ZH_TUR_bursa_silk = {
+			picture = generic_license_production
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.10
+			}
+		}
+
+		# Zhannamodiff : Le Grand Bazar (Le Grand Bazar renait)
+		ZH_TUR_grand_bazaar = {
+			picture = generic_foreign_capital
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+			}
+		}
+
+		# Zhannamodiff : Les fourneaux de la Tophane (temporaire)
+		ZH_TUR_tophane_furnaces = {
+			picture = generic_artillery_regiments
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.10
+			}
+		}
+
+		# Zhannamodiff : L'industrie de guerre nationale
+		ZH_TUR_national_war_industry = {
+			picture = generic_war_preparation
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.10
+				conversion_cost_civ_to_mil_factor = -0.10
+			}
+		}
+
+		# Zhannamodiff : Lois economiques a moitie prix (temporaire)
+		ZH_TUR_mobilisation_discount = {
+			picture = generic_production_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				economy_cost_factor = -0.50
+			}
+		}
+
+		# Zhannamodiff : Une economie au service de la nation
+		ZH_TUR_nation_service_economy = {
+			picture = generic_goods_red_bonus
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+			}
+		}
+
+		# Zhannamodiff : L'Age d'or retrouve
+		ZH_TUR_golden_age_restored = {
+			picture = tur_koc_ticaret_as
+			allowed = { original_tag = TUR }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.15
+				production_factory_max_efficiency_factor = 0.10
+				industrial_capacity_factory = 0.10
+				production_speed_buildings_factor = 0.10
+				stability_factor = 0.05
+			}
+			equipment_bonus = {
+				motorized_equipment = {
+					build_cost_ic = -0.1 instant = yes
+				}
+			}
+		}
+	}
+}

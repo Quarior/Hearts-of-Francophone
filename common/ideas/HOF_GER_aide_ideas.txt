@@ -16,6 +16,15 @@ ideas = {
 				army_defence_factor = 0.15
 			}
 		}
+		# Coup de grace contre l'URSS (1943, Moscou tenue) : 150 jours
+		HOF_GER_coup_de_grace = {
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			modifier = {
+				supply_consumption_factor = -0.20
+				attrition = -0.25
+			}
+		}
 		HOF_GER_guerre_rapide = {
 			allowed = { always = no }
 			allowed_civil_war = { always = yes }

@@ -1,0 +1,75 @@
+# Hearts of Francophone : news mondiale "Petain ordonne l'arret des combats !" (partie historique)
+add_namespace = hof_fra_demission
+
+
+# Lancee au moment ou la France perd son armee au profit de la France libre (Paris perdu ou 65 % de capitulation),
+# voir on_state_control_changed dans MIN_on_actions.txt (partie historique uniquement)
+news_event = {
+	id = hof_fra_demission.2
+	title = hof_fra_demission.2.t
+	desc = hof_fra_demission.2.d
+	picture = GFX_news_event_hof_fra_petain
+
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = no # HoF : une seule fois via les flags des scripts (sinon un test console bloque la vraie news)
+
+	option = { # France
+		name = hof_fra_demission.2.b
+		trigger = {
+			OR = {
+				tag = FRA
+				tag = FFL
+			}
+		}
+	}
+	option = { # Axe
+		name = hof_fra_demission.2.a
+		trigger = {
+			NOT = { tag = FRA }
+			NOT = { tag = FFL }
+			OR = {
+				tag = GER
+				is_in_faction_with = GER
+			}
+		}
+	}
+	option = { # Reste du monde
+		name = hof_fra_demission.2.c
+		trigger = {
+			NOT = { tag = FRA }
+			NOT = { tag = FFL }
+			NOT = { tag = GER }
+			NOT = { is_in_faction_with = GER }
+		}
+	}
+}
+
+# Lancee 3 jours apres la decision "Continuer le combat" (FRA_continue_the_fight, _generic_decisions.txt)
+news_event = {
+	id = hof_fra_demission.3
+	title = hof_fra_demission.3.t
+	desc = hof_fra_demission.3.d
+	picture = GFX_news_event_hof_fra_combat_continue
+
+	major = yes
+	is_triggered_only = yes
+	fire_only_once = no # HoF : une seule fois (la decision ne se prend qu'une fois)
+
+	option = { # Axe
+		name = hof_fra_demission.3.a
+		trigger = {
+			OR = {
+				tag = GER
+				is_in_faction_with = GER
+			}
+		}
+	}
+	option = { # Reste du monde
+		name = hof_fra_demission.3.b
+		trigger = {
+			NOT = { tag = GER }
+			NOT = { is_in_faction_with = GER }
+		}
+	}
+}

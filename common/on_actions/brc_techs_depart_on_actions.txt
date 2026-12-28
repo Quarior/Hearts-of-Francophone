@@ -1,0 +1,29 @@
+# HoF - Battle Royale : recherches de depart pour TOUS les pays (pays du mod, pays de base, pays liberes)
+# - au lancement (apres la mise en place du Battle Royale, ce fichier est lu apres battle_royal_claude_on_actions.txt)
+# - puis chaque jour pour les pays qui apparaissent en cours de partie (liberation, menaces...)
+# Uniquement si la regle Battle Royale est activee.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+				every_country = {
+					limit = { NOT = { has_country_flag = brc_techs_depart_faites } }
+					brc_techs_depart = yes
+				}
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_country_flag = brc_techs_depart_faites }
+					exists = yes
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+				}
+				brc_techs_depart = yes
+			}
+		}
+	}
+}

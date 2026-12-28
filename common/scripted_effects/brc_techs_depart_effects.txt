@@ -1,0 +1,142 @@
+# HoF - Battle Royale : recherches donnees a TOUS les pays au depart (et aux pays qui apparaissent en cours de partie)
+# Appele par common/on_actions/brc_techs_depart_on_actions.txt, uniquement si la regle Battle Royale est activee.
+brc_techs_depart = {
+	set_country_flag = brc_techs_depart_faites
+	# Esprit national "Battle Royal" (jusqu'au 1er janvier 1939)
+	if = {
+		limit = { date < 1939.1.1 NOT = { has_idea = brc_battle_royal_idee } }
+		add_ideas = brc_battle_royal_idee
+	}
+	# Maitrise des doctrines : environ +20 par mois en terrestre, naval et aerien, jusqu'au 1er janvier 1939
+	# (duree arrondie par semestre pour les pays qui apparaissent en cours de partie, sans depasser 1939)
+	if = {
+		limit = { date < 1936.1.2 }
+		add_daily_mastery = { amount = 0.67 days = 1096 name = brc_battle_royal_idee folder = land }
+		add_daily_mastery = { amount = 0.67 days = 1096 name = brc_battle_royal_idee folder = naval }
+		add_daily_mastery = { amount = 0.67 days = 1096 name = brc_battle_royal_idee folder = air }
+	}
+	else_if = {
+		limit = { date < 1936.7.1 }
+		add_daily_mastery = { amount = 0.67 days = 914 name = brc_battle_royal_idee folder = land }
+		add_daily_mastery = { amount = 0.67 days = 914 name = brc_battle_royal_idee folder = naval }
+		add_daily_mastery = { amount = 0.67 days = 914 name = brc_battle_royal_idee folder = air }
+	}
+	else_if = {
+		limit = { date < 1937.1.1 }
+		add_daily_mastery = { amount = 0.67 days = 731 name = brc_battle_royal_idee folder = land }
+		add_daily_mastery = { amount = 0.67 days = 731 name = brc_battle_royal_idee folder = naval }
+		add_daily_mastery = { amount = 0.67 days = 731 name = brc_battle_royal_idee folder = air }
+	}
+	else_if = {
+		limit = { date < 1937.7.1 }
+		add_daily_mastery = { amount = 0.67 days = 549 name = brc_battle_royal_idee folder = land }
+		add_daily_mastery = { amount = 0.67 days = 549 name = brc_battle_royal_idee folder = naval }
+		add_daily_mastery = { amount = 0.67 days = 549 name = brc_battle_royal_idee folder = air }
+	}
+	else_if = {
+		limit = { date < 1938.1.1 }
+		add_daily_mastery = { amount = 0.67 days = 365 name = brc_battle_royal_idee folder = land }
+		add_daily_mastery = { amount = 0.67 days = 365 name = brc_battle_royal_idee folder = naval }
+		add_daily_mastery = { amount = 0.67 days = 365 name = brc_battle_royal_idee folder = air }
+	}
+	else_if = {
+		limit = { date < 1938.7.1 }
+		add_daily_mastery = { amount = 0.67 days = 184 name = brc_battle_royal_idee folder = land }
+		add_daily_mastery = { amount = 0.67 days = 184 name = brc_battle_royal_idee folder = naval }
+		add_daily_mastery = { amount = 0.67 days = 184 name = brc_battle_royal_idee folder = air }
+	}
+	set_technology = {
+		popup = no
+		# Infanterie : fusil 1936
+		infantry_weapons = 1
+		infantry_weapons1 = 1
+		# Camions (motorise, pas le primitif)
+		tech_trucks = 1
+		motorised_infantry = 1
+		# Materiel de soutien, genie 1, reconnaissance 1
+		tech_support = 1
+		tech_engineers = 1
+		tech_recon = 1
+		# Train (le tout premier)
+		basic_train = 1
+		# Artillerie, anti-aerien et anti-char de l'entre-deux-guerres
+		gw_artillery = 1
+		interwar_artillery = 1
+		interwar_antiair = 1
+		interwar_antitank = 1
+		# Fortification basique, stockage de carburant, essence synthetique
+		basic_fortification_tech = 1
+		fuel_silos = 1
+		synth_oil_experiments = 1
+	}
+	# Chars
+	if = {
+		limit = { has_dlc = "No Step Back" }
+		set_technology = {
+			popup = no
+			gwtank_chassis = 1
+			basic_light_tank_chassis = 1
+			basic_heavy_tank_chassis = 1
+			armor_tech_1 = 1
+			engine_tech_1 = 1
+		}
+	}
+	else = {
+		set_technology = {
+			popup = no
+			gwtank = 1
+			basic_light_tank = 1
+			basic_heavy_tank = 1
+		}
+	}
+	# Marine : premier modele de chaque navire, transport 1, torpille, artillerie de marine
+	if = {
+		limit = { has_dlc = "Man the Guns" }
+		set_technology = {
+			popup = no
+			early_ship_hull_light = 1
+			early_ship_hull_cruiser = 1
+			early_ship_hull_heavy = 1
+			early_ship_hull_carrier = 1
+			early_ship_hull_submarine = 1
+			mtg_transport = 1
+			basic_torpedo = 1
+			basic_battery = 1
+		}
+	}
+	else = {
+		set_technology = {
+			popup = no
+			early_destroyer = 1
+			early_light_cruiser = 1
+			early_heavy_cruiser = 1
+			early_battleship = 1
+			early_carrier = 1
+			early_submarine = 1
+			transport = 1
+		}
+	}
+	# Aviation : cellules de l'entre-deux-guerres, bombes, mitrailleuse legere, torpille aerienne, moteur 1, construction aerienne
+	if = {
+		limit = { has_dlc = "By Blood Alone" }
+		set_technology = {
+			popup = no
+			iw_small_airframe = 1
+			iw_medium_airframe = 1
+			iw_large_airframe = 1
+			early_bombs = 1
+			aa_lmg = 1
+			air_torpedoe_1 = 1
+			engines_1 = 1
+			aircraft_construction = 1
+		}
+	}
+	else = {
+		set_technology = {
+			popup = no
+			early_fighter = 1
+			cv_early_fighter = 1
+			early_bomber = 1
+		}
+	}
+}

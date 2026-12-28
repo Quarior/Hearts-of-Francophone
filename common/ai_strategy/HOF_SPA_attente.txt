@@ -1,0 +1,49 @@
+# Hearts of Francophone : l'Espagne nationaliste attend l'Italie (partie historique classique, avec ou sans IA amelioree)
+# Tant que l'Italie n'est pas entree en guerre contre la France ou l'Angleterre, l'Espagne nationaliste (IA)
+# ne rejoint pas les guerres de l'Axe, refuse les appels aux armes et ne declare pas la guerre aux Allies.
+# Le drapeau HOF_ITA_entree_en_guerre est pose dans common/on_actions/HOF_SPA_attente_on_actions.txt
+HOF_SPA_attendre_l_italie = {
+	allowed = {
+		OR = {
+			original_tag = SPR
+			original_tag = SPA
+		}
+	}
+	enable = {
+		HOF_partie_histo_classique = yes
+		NOT = { has_government = communism }
+		NOT = { has_government = democratic }
+		is_ai = yes
+		NOT = { has_global_flag = HOF_ITA_entree_en_guerre }
+	}
+	abort_when_not_enabled = yes
+
+	# Ne pas chercher a rejoindre l'Axe (faction) avant l'entree en guerre de l'Italie
+	ai_strategy = { type = alliance id = GER value = -1000 }
+	ai_strategy = { type = alliance id = ITA value = -1000 }
+	ai_strategy = { type = diplo_action_desire id = GER value = -9999 target = join_allies }
+	ai_strategy = { type = diplo_action_desire id = ITA value = -9999 target = join_allies }
+	ai_strategy = { type = diplo_action_acceptance id = GER value = -9999 target = call_allies }
+	ai_strategy = { type = diplo_action_acceptance id = ITA value = -9999 target = call_allies }
+	ai_strategy = { type = diplo_action_desire id = ENG value = -9999 target = declare_war }
+	ai_strategy = { type = diplo_action_desire id = FRA value = -9999 target = declare_war }
+}
+
+# L'Allemagne et l'Italie (IA) n'invitent pas l'Espagne nationaliste dans l'Axe avant l'entree en guerre de l'Italie
+HOF_AXE_pas_d_espagne_avant_l_italie = {
+	allowed = {
+		OR = {
+			original_tag = GER
+			original_tag = ITA
+		}
+	}
+	enable = {
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		NOT = { has_global_flag = HOF_ITA_entree_en_guerre }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = alliance id = SPR value = -1000 }
+	ai_strategy = { type = alliance id = SPA value = -1000 }
+}

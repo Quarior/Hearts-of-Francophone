@@ -1,0 +1,15 @@
+# Defi du Tirage : Stephane le coach
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = { is_ai = no has_country_flag = ddt_mission_stephane }
+					subtract_from_variable = { ddt_jours_stephane = 1 }
+					if = { limit = { check_variable = { ddt_jours_stephane < 0 } } set_variable = { ddt_jours_stephane = 0 } }
+				}
+			}
+		}
+	}
+}

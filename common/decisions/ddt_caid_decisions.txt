@@ -1,0 +1,99 @@
+# Missions du Caid
+ddt_missions_caid_categorie = {
+	ddt_caid_sabotage = {
+		icon = generic_industry
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_sabotage_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_sabotage_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_caid }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_caid NOT = { has_country_flag = ddt_mission_caid } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_caid NOT = { has_country_flag = ddt_prison_caid } }
+		}
+		fire_only_once = no
+		days_remove = 140
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_CAID"	# voix du Caid (une des 5 au hasard)
+				set_variable = { ddt_jours_caid = 140 }
+				set_country_flag = ddt_mission_caid
+				hidden_effect = {
+					FROM = { set_country_flag = ddt_destination_caid }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_caid_fin_sabotage = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_caid_plans = {
+		icon = generic_break_treaty
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_plans_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_plans_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_caid }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_caid NOT = { has_country_flag = ddt_mission_caid } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_caid NOT = { has_country_flag = ddt_prison_caid } }
+		}
+		fire_only_once = no
+		days_remove = 200
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_CAID"	# voix du Caid (une des 5 au hasard)
+				set_variable = { ddt_jours_caid = 200 }
+				set_country_flag = ddt_mission_caid
+				hidden_effect = {
+					FROM = { set_country_flag = ddt_destination_caid }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_caid_fin_plans = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_caid_stock = {
+		icon = generic_army_support
+		allowed = { always = yes }
+		target_trigger = {
+			FROM = {
+				OR = {
+					AND = { has_country_flag = ddt_cible_stock_bleue ROOT = { has_country_flag = ddt_equipe_bleue } }
+					AND = { has_country_flag = ddt_cible_stock_rouge ROOT = { has_country_flag = ddt_equipe_rouge } }
+				}
+			}
+		}
+		visible = { has_country_flag = ddt_rencontre_caid }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_caid NOT = { has_country_flag = ddt_mission_caid } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_caid NOT = { has_country_flag = ddt_prison_caid } }
+		}
+		fire_only_once = no
+		days_remove = 220
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_CAID"	# voix du Caid (une des 5 au hasard)
+				set_variable = { ddt_jours_caid = 220 }
+				set_country_flag = ddt_mission_caid
+				hidden_effect = {
+					FROM = { set_country_flag = ddt_destination_caid }
+				}
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_caid_fin_stock = yes } }
+		ai_will_do = { factor = 0 }
+	}
+}

@@ -1,0 +1,41 @@
+# Defi du Tirage : bonus temporaires des cargaisons de Sabrina
+ideas = {
+	country = {
+		ddt_cargaison_sabrina = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = 0.05 }
+		}
+		ddt_cargaison_sabrina_b = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = 0.03 }
+		}
+		ddt_lourde_cargaison_sabrina = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = 0.10 }
+		}
+		ddt_judith_progres_a = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.05 }
+		}
+		ddt_judith_progres_b = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.10 }
+		}
+		ddt_judith_progres_c = {
+			picture = generic_research_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { research_speed_factor = 0.15 }
+		}
+	}
+}

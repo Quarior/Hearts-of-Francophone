@@ -205,3 +205,138 @@ news_event = {
 	option = { name = brc_menace.4.a }
 }
 
+# Dr. Zomboss s evade de l asile
+news_event = {
+	id = brc_menace.5
+	title = brc_menace.5.t
+	desc = brc_menace.5.d
+	picture = GFX_brc_menace_zomboss_evasion
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_menace.5.a }
+}
+
+# Dr. Zomboss apparait sur la carte (10 textes au hasard)
+news_event = {
+	id = brc_menace.6
+	title = brc_menace.6.t
+	desc = { text = brc_menace.6.d0 trigger = { check_variable = { global.brc_zmb_texte = 0 } } }
+	desc = { text = brc_menace.6.d1 trigger = { check_variable = { global.brc_zmb_texte = 1 } } }
+	desc = { text = brc_menace.6.d2 trigger = { check_variable = { global.brc_zmb_texte = 2 } } }
+	desc = { text = brc_menace.6.d3 trigger = { check_variable = { global.brc_zmb_texte = 3 } } }
+	desc = { text = brc_menace.6.d4 trigger = { check_variable = { global.brc_zmb_texte = 4 } } }
+	desc = { text = brc_menace.6.d5 trigger = { check_variable = { global.brc_zmb_texte = 5 } } }
+	desc = { text = brc_menace.6.d6 trigger = { check_variable = { global.brc_zmb_texte = 6 } } }
+	desc = { text = brc_menace.6.d7 trigger = { check_variable = { global.brc_zmb_texte = 7 } } }
+	desc = { text = brc_menace.6.d8 trigger = { check_variable = { global.brc_zmb_texte = 8 } } }
+	desc = { text = brc_menace.6.d9 trigger = { check_variable = { global.brc_zmb_texte = 9 } } }
+	picture = GFX_brc_menace_zomboss_apparition
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_menace.6.a }
+}
+
+# Le Malheur des uns... : ouverture des decisions de la crise Zomboss
+news_event = {
+	id = brc_menace.7
+	title = brc_menace.7.t
+	desc = brc_menace.7.d
+	picture = GFX_brc_menace_zomboss_crise
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_menace.7.a }
+}
+
+# Le Manoir de Zomboss est pris pour la premiere fois (5 textes au hasard)
+news_event = {
+	id = brc_menace.8
+	title = brc_menace.8.t
+	desc = { text = brc_menace.8.d0 trigger = { check_variable = { global.brc_zmb_manoir_texte = 0 } } }
+	desc = { text = brc_menace.8.d1 trigger = { check_variable = { global.brc_zmb_manoir_texte = 1 } } }
+	desc = { text = brc_menace.8.d2 trigger = { check_variable = { global.brc_zmb_manoir_texte = 2 } } }
+	desc = { text = brc_menace.8.d3 trigger = { check_variable = { global.brc_zmb_manoir_texte = 3 } } }
+	desc = { text = brc_menace.8.d4 trigger = { check_variable = { global.brc_zmb_manoir_texte = 4 } } }
+	picture = GFX_brc_menace_zomboss_manoir
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_villes.a }
+}
+
+# Le Manoir de Zomboss est vole a nouveau
+news_event = {
+	id = brc_menace.9
+	title = brc_menace.9.t
+	desc = brc_menace.9.d
+	picture = GFX_brc_menace_zomboss_manoir
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_villes.a }
+}
+
+# Pleine lune demandee par un pays : Zomboss envahit un autre continent (10 textes au hasard)
+news_event = {
+	id = brc_menace.10
+	title = brc_menace.6.t
+	desc = { text = brc_menace.10.d0 trigger = { check_variable = { global.brc_zmb_texte = 0 } } }
+	desc = { text = brc_menace.10.d1 trigger = { check_variable = { global.brc_zmb_texte = 1 } } }
+	desc = { text = brc_menace.10.d2 trigger = { check_variable = { global.brc_zmb_texte = 2 } } }
+	desc = { text = brc_menace.10.d3 trigger = { check_variable = { global.brc_zmb_texte = 3 } } }
+	desc = { text = brc_menace.10.d4 trigger = { check_variable = { global.brc_zmb_texte = 4 } } }
+	desc = { text = brc_menace.10.d5 trigger = { check_variable = { global.brc_zmb_texte = 5 } } }
+	desc = { text = brc_menace.10.d6 trigger = { check_variable = { global.brc_zmb_texte = 6 } } }
+	desc = { text = brc_menace.10.d7 trigger = { check_variable = { global.brc_zmb_texte = 7 } } }
+	desc = { text = brc_menace.10.d8 trigger = { check_variable = { global.brc_zmb_texte = 8 } } }
+	desc = { text = brc_menace.10.d9 trigger = { check_variable = { global.brc_zmb_texte = 9 } } }
+	picture = GFX_brc_menace_zomboss_apparition
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_menace.6.a }
+}
+
+# Copie de brc_menace.10 (le jeu ne relance pas un evenement encore ouvert : on alterne entre 3 copies)
+news_event = {
+	id = brc_menace.11
+	title = brc_menace.6.t
+	desc = { text = brc_menace.10.d0 trigger = { check_variable = { global.brc_zmb_texte = 0 } } }
+	desc = { text = brc_menace.10.d1 trigger = { check_variable = { global.brc_zmb_texte = 1 } } }
+	desc = { text = brc_menace.10.d2 trigger = { check_variable = { global.brc_zmb_texte = 2 } } }
+	desc = { text = brc_menace.10.d3 trigger = { check_variable = { global.brc_zmb_texte = 3 } } }
+	desc = { text = brc_menace.10.d4 trigger = { check_variable = { global.brc_zmb_texte = 4 } } }
+	desc = { text = brc_menace.10.d5 trigger = { check_variable = { global.brc_zmb_texte = 5 } } }
+	desc = { text = brc_menace.10.d6 trigger = { check_variable = { global.brc_zmb_texte = 6 } } }
+	desc = { text = brc_menace.10.d7 trigger = { check_variable = { global.brc_zmb_texte = 7 } } }
+	desc = { text = brc_menace.10.d8 trigger = { check_variable = { global.brc_zmb_texte = 8 } } }
+	desc = { text = brc_menace.10.d9 trigger = { check_variable = { global.brc_zmb_texte = 9 } } }
+	picture = GFX_brc_menace_zomboss_apparition
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_menace.6.a }
+}
+
+# Copie de brc_menace.10 (le jeu ne relance pas un evenement encore ouvert : on alterne entre 3 copies)
+news_event = {
+	id = brc_menace.12
+	title = brc_menace.6.t
+	desc = { text = brc_menace.10.d0 trigger = { check_variable = { global.brc_zmb_texte = 0 } } }
+	desc = { text = brc_menace.10.d1 trigger = { check_variable = { global.brc_zmb_texte = 1 } } }
+	desc = { text = brc_menace.10.d2 trigger = { check_variable = { global.brc_zmb_texte = 2 } } }
+	desc = { text = brc_menace.10.d3 trigger = { check_variable = { global.brc_zmb_texte = 3 } } }
+	desc = { text = brc_menace.10.d4 trigger = { check_variable = { global.brc_zmb_texte = 4 } } }
+	desc = { text = brc_menace.10.d5 trigger = { check_variable = { global.brc_zmb_texte = 5 } } }
+	desc = { text = brc_menace.10.d6 trigger = { check_variable = { global.brc_zmb_texte = 6 } } }
+	desc = { text = brc_menace.10.d7 trigger = { check_variable = { global.brc_zmb_texte = 7 } } }
+	desc = { text = brc_menace.10.d8 trigger = { check_variable = { global.brc_zmb_texte = 8 } } }
+	desc = { text = brc_menace.10.d9 trigger = { check_variable = { global.brc_zmb_texte = 9 } } }
+	picture = GFX_brc_menace_zomboss_apparition
+	major = yes
+	is_triggered_only = yes
+	timeout_days = 60
+	option = { name = brc_menace.6.a }
+}

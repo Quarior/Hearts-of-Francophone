@@ -1,0 +1,57 @@
+﻿# Hearts of Francophone : renforts navals pour l'IA amelioree (ITA), charges par load_oob le 1er avril 1942
+units = {
+	fleet = {
+		name = "Squadra Imperiale Taranto"
+		naval_base = 11837
+		task_force = {
+			name = "Squadra Imperiale - Corazzate"
+			location = 11837
+			ship = { name = "RN Jules Cesar" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = ITA version_name = "Classe Impero" } } }
+			ship = { name = "RN Augustus" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = ITA version_name = "Classe Impero" } } }
+			ship = { name = "RN Marc Aurel" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = ITA version_name = "Classe Impero" } } }
+		}
+		task_force = {
+			name = "Squadra Imperiale - Incrociatori"
+			location = 11837
+			ship = { name = "RN Milano" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Torino" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Firenze" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Bologna" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Genova" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Palermo" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Bari" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Catania" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Verona" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Padova" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Brescia" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Parma" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Modena" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Perugia" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+			ship = { name = "RN Siena" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ITA version_name = "Classe Condottieri II" } } }
+		}
+		task_force = {
+			name = "Squadra Imperiale - Cacciatorpediniere"
+			location = 11837
+			ship = { name = "RCT Bergamo" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Ancona" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Lecce" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Salerno" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Ravenna" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Rimini" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Ferrara" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Udine" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Como" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Cremona" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Mantova" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Pavia" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Vicenza" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Treviso" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Livorno" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Lucca" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Pescara" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Messina" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Siracusa" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+			ship = { name = "RCT Sassari" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Soldati II" } } }
+		}
+	}
+}

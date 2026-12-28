@@ -1,0 +1,126 @@
+﻿# Hearts of Francophone : sous-marins de renfort pour l'IA amelioree (GER), 2e livraison en fevrier 1942 (load_oob)
+# 9 meutes (7 de 6 + 2 de 4) a Wilhelmshaven (province 241)
+units = {
+	fleet = {
+		name = "Rudel Nordsee II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Nordsee II"
+			location = 241
+			ship = { name = "U Bratwurst" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Currywurst" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Weisswurst" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Leberkaese" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Sauerkraut" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Brezel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Atlantik II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Atlantik II"
+			location = 241
+			ship = { name = "U Schnitzel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Spaetzle" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Knoedel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kartoffelsalat" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Schweinshaxe" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Sauerbraten" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Biskaya II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Biskaya II"
+			location = 241
+			ship = { name = "U Rouladen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Maultaschen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kaesespaetzle" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Flammkuchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Apfelstrudel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kirschtorte" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Island II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Island II"
+			location = 241
+			ship = { name = "U Lebkuchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Stollen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Berliner" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Pumpernickel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Senf" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Rollmops" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Gibraltar II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Gibraltar II"
+			location = 241
+			ship = { name = "U Labskaus" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Eisbein" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Leberwurst" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Blutwurst" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Frikadelle" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kartoffelpuffer" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Westwind II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Westwind II"
+			location = 241
+			ship = { name = "U Reibekuchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Zwiebelkuchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Kaiserschmarrn" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Dampfnudel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Bienenstich" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Quark" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Seewolf II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Seewolf II"
+			location = 241
+			ship = { name = "U Gurke" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Rotkohl" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Gruenkohl" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Spargel" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Schinken" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Speck" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Hai II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Hai II"
+			location = 241
+			ship = { name = "U Hering" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Pfannkuchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Brathaehnchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Zwetschgenkuchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+	fleet = {
+		name = "Rudel Hecht II"
+		naval_base = 241
+		task_force = {
+			name = "Rudel Hecht II"
+			location = 241
+			ship = { name = "U Mettbroetchen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Koenigsberger Klopse" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Linsensuppe" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+			ship = { name = "U Ruehrei" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = GER version_name = "U-Boot Typ VIIC" } } }
+		}
+	}
+}

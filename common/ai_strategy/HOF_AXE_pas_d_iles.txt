@@ -1,0 +1,74 @@
+# Hearts of Francophone : IA amelioree de l'Allemagne et de l'Italie (partie historique classique) - jusqu'au 1er janvier 1942
+# L'Axe ne cherche plus a debarquer sur les petites iles de l'Atlantique nord et autour de la Grande-Bretagne :
+#   Islande (etat 100), iles Feroe (337), Jan Mayen (914), ile de Man (932), iles Shetland (933)
+# Ces debarquements occupaient les troupes et les flottes et empechaient l'Allemagne de viser directement l'Angleterre.
+# - invasion_unit_request -100 : aucune division demandee pour un debarquement sur ces iles
+# - front_control (invasion, execute_order = no) : un debarquement deja prevu sur ces iles n'est pas lance
+# - invade ICE -100 : pas de debarquement contre l'Islande tant qu'elle est independante
+HOF_GER_pas_d_iles = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		date < 1942.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = invade id = ICE value = -100 }
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 100	# Islande
+		state = 337	# iles Feroe
+		state = 914	# Jan Mayen
+		state = 932	# ile de Man
+		state = 933	# iles Shetland
+		value = -100
+	}
+	ai_strategy = {
+		type = front_control
+		state = 100
+		state = 337
+		state = 914
+		state = 932
+		state = 933
+		ratio = 0.0
+		priority = 200
+		ordertype = invasion
+		execute_order = no
+	}
+}
+
+HOF_ITA_pas_d_iles = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		date < 1942.1.1
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = invade id = ICE value = -100 }
+	ai_strategy = {
+		type = invasion_unit_request
+		state = 100	# Islande
+		state = 337	# iles Feroe
+		state = 914	# Jan Mayen
+		state = 932	# ile de Man
+		state = 933	# iles Shetland
+		value = -100
+	}
+	ai_strategy = {
+		type = front_control
+		state = 100
+		state = 337
+		state = 914
+		state = 932
+		state = 933
+		ratio = 0.0
+		priority = 200
+		ordertype = invasion
+		execute_order = no
+	}
+}

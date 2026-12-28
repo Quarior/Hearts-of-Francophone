@@ -1,0 +1,210 @@
+defined_text = {
+	name = ddt_statut_sabrina
+	text = {
+		trigger = { NOT = { has_country_flag = ddt_rencontre_sabrina } }
+		localization_key = ddt_statut_non_decouvert
+	}
+	text = {
+		trigger = { has_country_flag = ddt_prison_sabrina }
+		localization_key = ddt_statut_prison_sabrina
+	}
+	text = {
+		trigger = { has_country_flag = ddt_mission_sabrina }
+		localization_key = ddt_statut_en_mission_sabrina
+	}
+	text = {
+		localization_key = ddt_statut_operationnelle_sabrina
+	}
+}
+defined_text = {
+	name = ddt_niveau_sabrina
+	text = { trigger = { check_variable = { ddt_niveau_sabrina > 4.5 } } localization_key = ddt_niveau_expert }
+	text = { trigger = { check_variable = { ddt_niveau_sabrina > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_niveau_sabrina > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_niveau_sabrina > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_statut_agent626
+	text = {
+		trigger = { NOT = { has_country_flag = ddt_rencontre_agent626 } }
+		localization_key = ddt_statut_non_decouvert
+	}
+	text = {
+		trigger = { has_country_flag = ddt_prison_agent626 }
+		localization_key = ddt_statut_prison_agent626
+	}
+	text = {
+		trigger = { has_country_flag = ddt_mission_agent626 }
+		localization_key = ddt_statut_en_mission_agent626
+	}
+	text = {
+		localization_key = ddt_statut_operationnel_agent626
+	}
+}
+defined_text = {
+	name = ddt_niveau_agent626
+	text = { trigger = { check_variable = { ddt_niveau_agent626 > 4.5 } } localization_key = ddt_niveau_expert }
+	text = { trigger = { check_variable = { ddt_niveau_agent626 > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_niveau_agent626 > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_niveau_agent626 > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_statut_stephane
+	text = {
+		trigger = { NOT = { has_country_flag = ddt_rencontre_stephane } }
+		localization_key = ddt_statut_non_decouvert
+	}
+	text = {
+		trigger = { has_country_flag = ddt_greve_stephane }
+		localization_key = ddt_statut_greve_stephane
+	}
+	text = {
+		trigger = { has_country_flag = ddt_mission_stephane }
+		localization_key = ddt_statut_en_mission_stephane
+	}
+	text = {
+		localization_key = ddt_statut_operationnel_stephane
+	}
+}
+defined_text = {
+	name = ddt_niveau_stephane
+	text = { trigger = { check_variable = { ddt_niveau_stephane > 4.5 } } localization_key = ddt_niveau_expert }
+	text = { trigger = { check_variable = { ddt_niveau_stephane > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_niveau_stephane > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_niveau_stephane > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_statut_judith
+	text = {
+		trigger = { NOT = { has_country_flag = ddt_rencontre_judith } }
+		localization_key = ddt_statut_non_decouvert
+	}
+	text = {
+		trigger = { has_country_flag = ddt_psychiatrie_judith }
+		localization_key = ddt_statut_psychiatrie_judith
+	}
+	text = {
+		trigger = { has_country_flag = ddt_mission_judith }
+		localization_key = ddt_statut_en_mission_judith
+	}
+	text = {
+		localization_key = ddt_statut_operationnelle_judith
+	}
+}
+defined_text = {
+	name = ddt_niveau_judith
+	text = { trigger = { check_variable = { ddt_niveau_judith > 4.5 } } localization_key = ddt_niveau_expert }
+	text = { trigger = { check_variable = { ddt_niveau_judith > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_niveau_judith > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_niveau_judith > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_statut_caid
+	text = {
+		trigger = { NOT = { has_country_flag = ddt_rencontre_caid } }
+		localization_key = ddt_statut_non_decouvert
+	}
+	text = {
+		trigger = { has_country_flag = ddt_prison_caid }
+		localization_key = ddt_statut_prison_caid
+	}
+	text = {
+		trigger = { has_country_flag = ddt_mission_caid }
+		localization_key = ddt_statut_en_mission_caid
+	}
+	text = {
+		localization_key = ddt_statut_operationnel_caid
+	}
+}
+defined_text = {
+	name = ddt_niveau_caid
+	text = { trigger = { check_variable = { ddt_niveau_caid > 4.5 } } localization_key = ddt_niveau_expert }
+	text = { trigger = { check_variable = { ddt_niveau_caid > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_niveau_caid > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_niveau_caid > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_ancien_niveau_sabrina
+	text = { trigger = { check_variable = { ddt_sabrina_ancien_niveau > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_sabrina_ancien_niveau > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_sabrina_ancien_niveau > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_judith_ressource_nom
+	text = { trigger = { check_variable = { ddt_judith_ressource < 0.5 } } localization_key = ddt_ressource_oil }
+	text = { trigger = { check_variable = { ddt_judith_ressource < 1.5 } } localization_key = ddt_ressource_aluminium }
+	text = { trigger = { check_variable = { ddt_judith_ressource < 2.5 } } localization_key = ddt_ressource_rubber }
+	text = { trigger = { check_variable = { ddt_judith_ressource < 3.5 } } localization_key = ddt_ressource_tungsten }
+	text = { trigger = { check_variable = { ddt_judith_ressource < 4.5 } } localization_key = ddt_ressource_steel }
+	text = { localization_key = ddt_ressource_chromium }
+}
+
+defined_text = {
+	name = ddt_ancien_niveau_judith
+	text = { trigger = { check_variable = { ddt_judith_ancien_niveau > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_judith_ancien_niveau > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_judith_ancien_niveau > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_judith_ressource_mission_nom
+	text = { trigger = { check_variable = { ddt_judith_ressource_mission < 0.5 } } localization_key = ddt_ressource_oil }
+	text = { trigger = { check_variable = { ddt_judith_ressource_mission < 1.5 } } localization_key = ddt_ressource_aluminium }
+	text = { trigger = { check_variable = { ddt_judith_ressource_mission < 2.5 } } localization_key = ddt_ressource_rubber }
+	text = { trigger = { check_variable = { ddt_judith_ressource_mission < 3.5 } } localization_key = ddt_ressource_tungsten }
+	text = { trigger = { check_variable = { ddt_judith_ressource_mission < 4.5 } } localization_key = ddt_ressource_steel }
+	text = { localization_key = ddt_ressource_chromium }
+}
+
+defined_text = {
+	name = ddt_ancien_niveau_agent626
+	text = { trigger = { check_variable = { ddt_agent626_ancien_niveau > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_agent626_ancien_niveau > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_agent626_ancien_niveau > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_kingsman_ideo_nom
+	text = { trigger = { check_variable = { ddt_kingsman_ideo = 1 } } localization_key = ddt_ideo_democrate }
+	text = { trigger = { check_variable = { ddt_kingsman_ideo = 2 } } localization_key = ddt_ideo_communiste }
+	text = { trigger = { check_variable = { ddt_kingsman_ideo = 3 } } localization_key = ddt_ideo_fasciste }
+	text = { localization_key = ddt_ideo_non_aligne }
+}
+
+defined_text = {
+	name = ddt_ancien_niveau_stephane
+	text = { trigger = { check_variable = { ddt_stephane_ancien_niveau > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_stephane_ancien_niveau > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_stephane_ancien_niveau > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_ancien_niveau_caid
+	text = { trigger = { check_variable = { ddt_caid_ancien_niveau > 3.5 } } localization_key = ddt_niveau_confirme }
+	text = { trigger = { check_variable = { ddt_caid_ancien_niveau > 2.5 } } localization_key = ddt_niveau_competent }
+	text = { trigger = { check_variable = { ddt_caid_ancien_niveau > 1.5 } } localization_key = ddt_niveau_novice }
+	text = { localization_key = ddt_niveau_amateur }
+}
+
+defined_text = {
+	name = ddt_missions_max_txt
+	text = { trigger = { check_variable = { ddt_missions_max > 4.5 } } localization_key = ddt_max_5 }
+	text = { trigger = { check_variable = { ddt_missions_max > 3.5 } } localization_key = ddt_max_4 }
+	text = { trigger = { check_variable = { ddt_missions_max > 2.5 } } localization_key = ddt_max_3 }
+	text = { localization_key = ddt_max_2 }
+}

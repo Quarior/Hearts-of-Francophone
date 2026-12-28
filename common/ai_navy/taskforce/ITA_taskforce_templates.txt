@@ -294,3 +294,25 @@ HOF_ITA_PatrolDestroyers = {
 		}
 	}
 }
+
+# Hearts of Francophone : patrouilles lourdes (IA amelioree) - croiseurs legers seuls, comme JAP/USA/ENG/GER
+HOF_ITA_PatrolHeavy = {
+	allowed = {
+		original_tag = ITA
+		has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		light_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {
+		light_cruiser = {
+			amount = 3
+		}
+	}
+}

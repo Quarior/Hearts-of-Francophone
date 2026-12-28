@@ -1,0 +1,104 @@
+# Hearts of Francophone : l'Axe entre en guerre si la France tient encore (partie historique classique)
+# A partir du 1er juin 1940, si l'Allemagne est en guerre contre la France et que la France n'a pas capitule :
+#  - Italie (IA, IA amelioree italienne) : rejoint la faction de l'Allemagne si besoin, puis entre dans toutes les guerres de l'Allemagne
+#  - autres membres de l'Axe (IA, IA amelioree allemande) : entrent dans toutes les guerres de l'Allemagne
+# Verifie chaque jour (couvre aussi les pays qui rejoignent l'Axe plus tard, tant que la France tient).
+# + 1er juillet 1940 : news HOF_ger_enerve.1 pour les pays hors Axe si la France tient toujours (events/HOF_GER_enerve_news.txt)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					date > 1940.5.31
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					country_exists = FRA
+					FRA = { has_capitulated = no }
+					GER = { has_war_with = FRA }
+				}
+				# Italie
+				if = {
+					limit = {
+						has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+						country_exists = ITA
+						ITA = {
+							is_ai = yes
+							is_subject = no
+							NOT = { has_war_with = FRA }
+							NOT = { has_war_with = GER }
+						}
+					}
+					if = {
+						limit = { ITA = { NOT = { is_in_faction_with = GER } is_in_faction = no } }
+						random_country = {
+							limit = {
+								is_faction_leader = yes
+								OR = { tag = GER is_in_faction_with = GER }
+							}
+							add_to_faction = ITA
+						}
+					}
+					if = {
+						limit = { ITA = { is_in_faction_with = GER } }
+						ITA = {
+							every_country = {
+								limit = {
+									has_war_with = GER
+									NOT = { has_war_with = ITA }
+									NOT = { tag = ITA }
+								}
+								ITA = { add_to_war = { targeted_alliance = GER enemy = PREV hostility_reason = asked_to_join } }
+							}
+						}
+					}
+				}
+				# Reste de l'Axe
+				if = {
+					limit = { has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } }
+					every_country = {
+						limit = {
+							is_ai = yes
+							is_subject = no
+							NOT = { tag = GER }
+							NOT = { tag = ITA }
+							is_in_faction_with = GER
+							NOT = { has_war_with = FRA }
+						}
+						save_scope_as = HOF_membre_axe
+						every_country = {
+							limit = {
+								has_war_with = GER
+								NOT = { has_war_with = scope:HOF_membre_axe }
+								NOT = { tag = scope:HOF_membre_axe }
+							}
+							scope:HOF_membre_axe = { add_to_war = { targeted_alliance = GER enemy = PREV hostility_reason = asked_to_join } }
+						}
+					}
+				}
+			}
+			# 1er juillet 1940 : news "Vous commencez a nous faire chier..." pour tous les pays hors Axe
+			# si la France n'a toujours pas capitule (IA amelioree allemande)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ger_enerve_news_faite }
+					date > 1940.6.30
+					HOF_partie_histo_classique = yes
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					country_exists = FRA
+					FRA = { has_capitulated = no }
+					GER = { is_ai = yes has_war_with = FRA }
+				}
+				set_global_flag = HOF_ger_enerve_news_faite
+				every_country = {
+					limit = {
+						NOT = { tag = GER }
+						NOT = { is_in_faction_with = GER }
+						NOT = { is_subject_of = GER }
+					}
+					news_event = { id = HOF_ger_enerve.1 }
+				}
+			}
+		}
+	}
+}

@@ -64,6 +64,7 @@ on_actions = {
 					NOT = { has_global_flag = HOF_ITA_aide_guerre_faite }
 					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
 					country_exists = ITA
 					ITA = {
 						is_ai = yes
@@ -104,10 +105,11 @@ on_actions = {
 					has_dlc = "Man the Guns"
 					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
 					country_exists = ITA
 					country_exists = GER
 					GER = { is_ai = yes }
-					63 = { is_controlled_by = GER } # etat de Stettin (province 6282)
+					56 = { is_controlled_by = GER } # etat de Weser-Ems (Wilhelmshaven, province 241)
 					ITA = {
 						is_in_faction_with = GER
 						OR = {
@@ -143,6 +145,7 @@ on_actions = {
 					has_dlc = "Man the Guns"
 					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
 					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
 					country_exists = ITA
 					ITA = { is_ai = yes }
 					117 = { is_controlled_by = ITA } # etat de Naples (province 819)
@@ -177,6 +180,142 @@ on_actions = {
 						}
 					}
 					load_oob = "HOF_ITA_cuirasses"
+				}
+			}
+			# Destroyers anti-sous-marins (OTO) le 1er avril 1939 : 25 a Venise (IA amelioree de l'Italie, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_destroyers_faits }
+					date > 1939.3.31
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						controls_province = 11584 # Venise
+					}
+				}
+				set_global_flag = HOF_ITA_destroyers_faits
+				ITA = {
+					set_technology = {
+						early_ship_hull_light = 1 basic_ship_hull_light = 1 improved_ship_hull_light = 1
+						basic_battery = 1 basic_light_battery = 1 basic_light_shell = 1 improved_light_battery = 1 basic_dp_light_battery = 1 improved_dp_light_battery = 1
+						basic_depth_charges = 1 improved_depth_charges = 1 advanced_depth_charges = 1
+						sonar = 1 improved_sonar = 1 advanced_sonar = 1
+						basic_torpedo = 1 improved_ship_torpedo_launcher = 1
+						interwar_antiair = 1 electronic_mechanical_engineering = 1
+						popup = no
+					}
+					create_equipment_variant = {
+						name = "Classe Comandanti II"
+						type = ship_hull_light_3
+						name_group = ITA_DD_HISTORICAL
+						parent_version = 0
+						design_team = mio:ITA_cantiere_oto_organization
+						allow_without_tech = yes # radar II sans donner la recherche radar
+						modules = {
+							fixed_ship_battery_slot = dp_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_3
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = light_ship_engine_3
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							front_1_custom_slot = ship_depth_charge_3
+							mid_1_custom_slot = ship_depth_charge_3
+							rear_1_custom_slot = ship_anti_air_2
+						}
+					}
+					load_oob = "HOF_ITA_destroyers"
+				}
+			}
+			# Destroyers de Venise, vague 2 : +10 (apres le 1940.6.30)
+			if = {
+				limit = {
+					has_global_flag = HOF_ITA_destroyers_faits # le modele "Classe Comandanti II" existe
+					NOT = { has_global_flag = HOF_ITA_destroyers_2_faits }
+					date > 1940.6.30
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						controls_province = 11584 # Venise
+					}
+				}
+				set_global_flag = HOF_ITA_destroyers_2_faits
+				ITA = { load_oob = "HOF_ITA_destroyers_2" }
+			}
+			# Destroyers de Venise, vague 3 : +10 (apres le 1940.9.3)
+			if = {
+				limit = {
+					has_global_flag = HOF_ITA_destroyers_faits # le modele "Classe Comandanti II" existe
+					NOT = { has_global_flag = HOF_ITA_destroyers_3_faits }
+					date > 1940.9.3
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						controls_province = 11584 # Venise
+					}
+				}
+				set_global_flag = HOF_ITA_destroyers_3_faits
+				ITA = { load_oob = "HOF_ITA_destroyers_3" }
+			}
+			# Destroyers de Venise, vague 4 : +10 (apres le 1941.1.2)
+			if = {
+				limit = {
+					has_global_flag = HOF_ITA_destroyers_faits # le modele "Classe Comandanti II" existe
+					NOT = { has_global_flag = HOF_ITA_destroyers_4_faits }
+					date > 1941.1.2
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						controls_province = 11584 # Venise
+					}
+				}
+				set_global_flag = HOF_ITA_destroyers_4_faits
+				ITA = { load_oob = "HOF_ITA_destroyers_4" }
+			}
+			# Sous-marins allemands, 2e livraison en fevrier 1942 : 50 a Wilhelmshaven (IA amelioree de l'Allemagne, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_GER_sous_marins_2_faits }
+					date > 1942.1.31
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					GER = { is_ai = yes }
+					56 = { is_controlled_by = GER } # etat de Weser-Ems (Wilhelmshaven, province 241)
+				}
+				set_global_flag = HOF_GER_sous_marins_2_faits
+				GER = {
+					# Si la 1re livraison n'a jamais eu lieu, le modele "U-Boot Typ VIIC" n'existe pas encore : on le cree
+					if = {
+						limit = { NOT = { has_global_flag = HOF_GER_sous_marins_faits } }
+						set_technology = { early_ship_hull_submarine = 1 basic_ship_hull_submarine = 1 improved_ship_hull_submarine = 1 basic_torpedo = 1 improved_ship_torpedo_launcher = 1 magnetic_detonator = 1 advanced_ship_torpedo_launcher = 1 basic_submarine_snorkel = 1 popup = no }
+						create_equipment_variant = {
+							name = "U-Boot Typ VIIC"
+							type = ship_hull_submarine_3
+							name_group = GER_SS_HISTORICAL
+							parent_version = 0
+							modules = {
+								fixed_ship_torpedo_slot = ship_torpedo_sub_3
+								fixed_ship_engine_slot = sub_ship_engine_3
+								front_1_custom_slot = ship_torpedo_sub_3
+								mid_1_custom_slot = ship_sub_snorkel_1
+								rear_1_custom_slot = ship_torpedo_sub_3
+							}
+						}
+					}
+					load_oob = "HOF_GER_sous_marins_2"
 				}
 			}
 		}

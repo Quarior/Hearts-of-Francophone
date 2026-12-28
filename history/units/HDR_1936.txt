@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Agents d Hydra"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Agents d Hydra"
+		location = 10572
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Agents d Hydra"
+		location = 1714
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Agents d Hydra"
+		location = 1805
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Agents d Hydra"
+		location = 4810
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Agents d Hydra"
+		location = 4881
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Agents d Hydra"
+		location = 7772
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Agents d Hydra"
+		location = 10598
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Agents d Hydra"
+		location = 11607
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Agents d Hydra"
+		location = 12518
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Agents d Hydra"
+		location = 12551
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Agents d Hydra"
+		location = 12650
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Agents d Hydra"
+		location = 10572
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Agents d Hydra"
+		location = 1714
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Agents d Hydra"
+		location = 1805
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Agents d Hydra"
+		location = 4810
+		division_template = "Agents d Hydra"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

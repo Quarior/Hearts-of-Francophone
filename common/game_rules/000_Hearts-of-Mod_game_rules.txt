@@ -1,16 +1,108 @@
-hearts_of_mod_fall_of_moscow = {
-	name = "RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW"
+# HoF - regles du jeu (ordre des groupes = ordre d apparition)
+
+# ===== HoF - Configuration =====
+RULE_ALLOW_AHISTORICAL = {
+	name = "RULE_ALLOW_AHISTORICAL"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	icon = "GFX_take_over_faction_leadership"
+	default = {
+		name = "HISTORICAL_ONLY"
+		text = RULE_OPTION_HISTORICAL_ONLY
+		desc = "RULE_ALLOW_HISTORICAL_ONLY_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = "AHISTORICAL_ENABLED"
+		text = "RULE_OPTION_AHISTORICAL_ENABLED"
+		desc = "RULE_ALLOW_AHISTORICAL_ENABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_game_mode_battle_royale = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE"
+	icon = "GFX_wargoals"
 	group = "RULE_GROUP_HOF_CONFIGURATION"
 	option = {
 		name = ENABLED
 		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_FALL_OF_MOSCOW_ENABLED_DESC"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC"
 		allow_achievements = no
 	}
 	default = {
 		name = DISABLED
 		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_FALL_OF_MOSCOW_DISABLED_DESC"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_game_mode_draw = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_DRAW"
+	icon = "GFX_production_licenses"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_game_mode_fuhrer_conquest = {
+	name = "RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST"
+	icon = "GFX_maximum_fort_level"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+cmd_commandement_equipe = {
+	name = "RULE_CMD_COMMANDEMENT_EQUIPE"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_CMD_COMMANDEMENT_EQUIPE_DISABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_CMD_COMMANDEMENT_EQUIPE_ENABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_radio_guerre = {
+	name = "RULE_HEARTS_OF_MOD_RADIO_GUERRE"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_HEARTS_OF_MOD_RADIO_GUERRE_DISABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_HEARTS_OF_MOD_RADIO_GUERRE_ENABLED_DESC"
 		allow_achievements = yes
 	}
 }
@@ -32,278 +124,58 @@ hearts_of_mod_enable_true_conditionnal_surrender = {
 	}
 }
 
-hearts_of_mod_auto_decisions_bonus = {
-	name = "RULE_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	option = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	default = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_no_grind = {
-	name = "RULE_HEARTS_OF_MOD_NO_GRIND"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	option = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	default = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_vichy_france_ai = {
-	name = "RULE_HEARTS_OF_MOD_VICHY_FRANCE_AI"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_VICHY_FRANCE_AI_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_VICHY_FRANCE_AI_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_iraq = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_IRAQ"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_middle_east = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_congo = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_CONGO"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_ethiopia = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_azores = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_AZORES"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_spanish_morocco = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_china = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_CHINA"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_burma = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_BURMA"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_malaysia = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_MALAYSIA"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_new_zealand = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_tahiti = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_TAHITI"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_annex_panama = {
-	name = "RULE_HEARTS_OF_MOD_ANNEX_PANAMA"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	default = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_ENABLED_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
 hearts_of_mod_disabled_nations = {
 	name = "RULE_HEARTS_OF_MOD_DISABLED_NATIONS"
 	group = "RULE_GROUP_HOF_CONFIGURATION"
 	default = {
 		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
+		text = "RULE_OPTION_HOF_NON"
 		desc = "RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC"
 		allow_achievements = yes
 	}
 	option = {
 		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
+		text = "RULE_OPTION_HOF_OUI"
 		desc = "RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC"
 		allow_achievements = yes
 	}
 }
 
+hearts_of_mod_anti_copyright = {
+	name = "RULE_HEARTS_OF_MOD_ANTI_COPYRIGHT"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANTI_COPYRIGHT_DISABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANTI_COPYRIGHT_ENABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_fall_of_moscow = {
+	name = "RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW"
+	group = "RULE_GROUP_HOF_CONFIGURATION"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_FALL_OF_MOSCOW_ENABLED_DESC"
+		allow_achievements = no
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_FALL_OF_MOSCOW_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+# ===== HoF - IA amelioree =====
 hearts_of_mod_better_ai = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI"
 	group = "RULE_GROUP_HOF_BETTER_AI"
@@ -321,7 +193,6 @@ hearts_of_mod_better_ai = {
 	}
 }
 
-# BETTER AI - PER COUNTRY
 hearts_of_mod_better_ai_eng = {
 	name = "RULE_HEARTS_OF_MOD_BETTER_AI_ENG"
 	group = "RULE_GROUP_HOF_BETTER_AI"
@@ -441,25 +312,7 @@ hearts_of_mod_better_ai_jap = {
 	}
 }
 
-RULE_ALLOW_AHISTORICAL = {
-	name = "RULE_ALLOW_AHISTORICAL"
-	group = "RULE_GROUP_HOF_CONFIGURATION"
-	icon = "GFX_take_over_faction_leadership"
-	default = {
-		name = "HISTORICAL_ONLY"
-		text = RULE_OPTION_HISTORICAL_ONLY
-		desc = "RULE_ALLOW_HISTORICAL_ONLY_DESC"
-		allow_achievements = yes
-	}
-	option = {
-		name = "AHISTORICAL_ENABLED"
-		text = "RULE_OPTION_AHISTORICAL_ENABLED"
-		desc = "RULE_ALLOW_AHISTORICAL_ENABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-# NEW FOCUS
+# ===== HoF - Nouvel arbre de priorite =====
 hearts_of_mod_new_focus_cub = {
 	name = "RULE_HEARTS_OF_MOD_NEW_FOCUS_CUB"
 	group = "RULE_GROUP_HOF_NEW_FOCUS"
@@ -526,243 +379,4 @@ hearts_of_mod_new_focus_jor = {
 		desc = "RULE_OPTION_HEARTS_OF_MOD_NEW_FOCUS_DISABLED_DESC"
 		allow_achievements = yes
 	}
-}
-
-# GAME MODES
-hearts_of_mod_game_mode_fuhrer_conquest = {
-	name = "RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST"
-	group = "RULE_GROUP_HOF_GAME_MODES"
-	option = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC"
-		allow_achievements = no
-	}
-	default = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_game_mode_battle_royale = {
-	name = "RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE"
-	group = "RULE_GROUP_HOF_GAME_MODES"
-	option = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC"
-		allow_achievements = no
-	}
-	default = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_br_multijoueur = {
-	name = "RULE_HEARTS_OF_MOD_BR_MULTIJOUEUR"
-	group = "RULE_GROUP_HOF_GAME_MODES"
-	option = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_ENABLED_DESC"
-		allow_achievements = no
-	}
-	default = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-hearts_of_mod_game_mode_draw = {
-	name = "RULE_HEARTS_OF_MOD_GAME_MODE_DRAW"
-	group = "RULE_GROUP_HOF_GAME_MODES"
-	option = {
-		name = ENABLED
-		text = "RULE_OPTION_ENABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC"
-		allow_achievements = no
-	}
-	default = {
-		name = DISABLED
-		text = "RULE_OPTION_DISABLED"
-		desc = "RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC"
-		allow_achievements = yes
-	}
-}
-
-
-# CUSTOM DIFFICULTY
-# --- GERMANY ---
-hom_ger_bonus_ai = {
-	name = "RULE_HOM_GER_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- SOVIET UNION ---
-hom_sov_bonus_ai = {
-	name = "RULE_HOM_SOV_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- UNITED KINGDOM ---
-hom_eng_bonus_ai = {
-	name = "RULE_HOM_ENG_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- FRANCE ---
-hom_fra_bonus_ai = {
-	name = "RULE_HOM_FRA_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- ITALY ---
-hom_ita_bonus_ai = {
-	name = "RULE_HOM_ITA_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- JAPAN ---
-hom_jap_bonus_ai = {
-	name = "RULE_HOM_JAP_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- USA ---
-hom_usa_bonus_ai = {
-	name = "RULE_HOM_USA_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- CANADA ---
-hom_can_bonus_ai = {
-	name = "RULE_HOM_CAN_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- AUSTRALIA ---
-hom_ast_bonus_ai = {
-	name = "RULE_HOM_AST_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- ROMANIA ---
-hom_rom_bonus_ai = {
-	name = "RULE_HOM_ROM_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- BULGARIA ---
-hom_bul_bonus_ai = {
-	name = "RULE_HOM_BUL_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
-}
-
-# --- BRITISH RAJ / INDIA ---
-hom_raj_bonus_ai = {
-	name = "RULE_HOM_RAJ_BONUS_AI"
-	group = "RULE_GROUP_HOF_BONUS_AI"
-	option = { name = RANDOM_ENABLED text = "RULE_OPTION_HOM_RANDOM_ENABLED" desc = "RULE_OPTION_HOM_BONUS_AI_RANDOM_ENABLED_DESC" allow_achievements = no }
-	option = { name = ARMORED text = "RULE_OPTION_HOM_ARMORED" desc = "RULE_OPTION_HOM_BONUS_AI_ARMORED_DESC" allow_achievements = no }
-	option = { name = ECONOMIC text = "RULE_OPTION_HOM_ECONOMIC" desc = "RULE_OPTION_HOM_BONUS_AI_ECONOMIC_DESC" allow_achievements = no }
-	option = { name = MASSMOB text = "RULE_OPTION_HOM_MASSMOB" desc = "RULE_OPTION_HOM_BONUS_AI_MASSMOB_DESC" allow_achievements = no }
-	option = { name = PROTOTYPE text = "RULE_OPTION_HOM_PROTOTYPE" desc = "RULE_OPTION_HOM_BONUS_AI_PROTOTYPE_DESC" allow_achievements = no }
-	option = { name = NAVAL text = "RULE_OPTION_HOM_NAVAL" desc = "RULE_OPTION_HOM_BONUS_AI_NAVAL_DESC" allow_achievements = no }
-	option = { name = AIR text = "RULE_OPTION_HOM_AIR" desc = "RULE_OPTION_HOM_BONUS_AI_AIR_DESC" allow_achievements = no }
-	default = { name = DISABLED text = "RULE_OPTION_DISABLED" desc = "RULE_OPTION_HOM_BONUS_AI_DISABLED_DESC" allow_achievements = yes }
 }

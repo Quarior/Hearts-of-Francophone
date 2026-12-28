@@ -1,0 +1,80 @@
+﻿# Hearts of Francophone : renforts navals pour l'IA amelioree (USA), charges par load_oob le 6 juin 1941
+units = {
+	fleet = {
+		name = "Pacific Patrol Force"
+		naval_base = 1562
+		task_force = {
+			name = "Pacific Patrol Force - Croiseurs"
+			location = 1562
+			ship = { name = "USS Madonna" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Britney Spears" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Michael Jackson" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Elvis Presley" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Whitney Houston" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Mariah Carey" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Beyonce" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Lady Gaga" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Katy Perry" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Justin Timberlake" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Prince" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Cher" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Tina Turner" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Janet Jackson" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Christina Aguilera" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Ariana Grande" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Billie Eilish" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Bruno Mars" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Frank Sinatra" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Stevie Wonder" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Jon Bon Jovi" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Bruce Springsteen" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Lana Del Rey" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Miley Cyrus" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Selena Gomez" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Olivia Rodrigo" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Pink" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Jennifer Lopez" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Kesha" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Paula Abdul" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+		}
+		task_force = {
+			name = "Pacific Patrol Force - Destroyers"
+			location = 1562
+			ship = { name = "USS Tom Hanks" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Leonardo DiCaprio" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Brad Pitt" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Johnny Depp" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Tom Cruise" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Morgan Freeman" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Denzel Washington" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Robert De Niro" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Al Pacino" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Clint Eastwood" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS John Wayne" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Marilyn Monroe" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Humphrey Bogart" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS James Dean" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Harrison Ford" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Will Smith" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Keanu Reeves" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Meryl Streep" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Julia Roberts" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Scarlett Johansson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Samuel L Jackson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Jack Nicholson" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Arnold Schwarzenegger" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Sylvester Stallone" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Bruce Willis" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Matt Damon" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS George Clooney" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Robert Downey Jr" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Angelina Jolie" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Nicole Kidman" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Charlton Heston" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Cary Grant" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Gregory Peck" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Audrey Hepburn" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+			ship = { name = "USS Paul Newman" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = USA version_name = "Fletcher-B Class" } } }
+		}
+	}
+}

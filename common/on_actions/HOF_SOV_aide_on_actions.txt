@@ -1,0 +1,166 @@
+# Hearts of Francophone : aide a l'URSS (IA amelioree sovietique, partie historique classique)
+# 3 decembre 1941 : 15 divisions blindees "Girls und Panzer" a Moscou (province 6380, etat 219)
+# 1er septembre 1942 : 20 divisions blindees "Girls und Panzer" a Oufa (province 1278, etat 651)
+on_actions = {
+	on_daily = {
+		effect = {
+			# 3 decembre 1941 : 15 divisions a Moscou (personnages de Girls und Panzer)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_SOV_chars_moscou_faits }
+					date > 1941.12.2
+					has_dlc = "No Step Back"
+					has_game_rule = { rule = hearts_of_mod_better_ai_sov option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = SOV
+					SOV = {
+						is_ai = yes
+						controls_province = 6380 # Moscou
+					}
+				}
+				set_global_flag = HOF_SOV_chars_moscou_faits
+				SOV = {
+					if = {
+						limit = { NOT = { has_template = "Girls und Panzer" } }
+						set_technology = {
+							motorised_infantry = 1 mechanised_infantry = 1 tech_engineers = 1
+							tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1 interwar_antiair = 1
+							popup = no
+						}
+						division_template = {
+							name = "Girls und Panzer"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							template_counter = 31 # symbole char a tete de mort
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								mechanized = { x = 0 y = 3 }
+								mechanized = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								field_hospital = { x = 0 y = 0 }
+								light_tank_recon = { x = 0 y = 1 }
+								engineer = { x = 0 y = 2 }
+								armored_signal = { x = 0 y = 3 }
+								anti_air = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				219 = {
+					create_unit = { division = "name = \"Division blindee Miho Nishizumi\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Saori Takebe\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Naomi\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Yukari Akiyama\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Mako Reizei\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Maho Nishizumi\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Erika Itsumi\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Darjeeling\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Klara\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Kay\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Alisa\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Katyusha\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Nonna\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Anchovy\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+					create_unit = { division = "name = \"Division blindee Alice Shimada\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 6380 }
+				}
+			}
+			# 1er septembre 1942 : 20 divisions a Oufa (prenoms russes)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_SOV_chars_oufa_faits }
+					date > 1942.8.31
+					has_dlc = "No Step Back"
+					has_game_rule = { rule = hearts_of_mod_better_ai_sov option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = SOV
+					SOV = {
+						is_ai = yes
+						controls_province = 1278 # Oufa
+					}
+				}
+				set_global_flag = HOF_SOV_chars_oufa_faits
+				SOV = {
+					if = {
+						limit = { NOT = { has_template = "Girls und Panzer" } }
+						set_technology = {
+							motorised_infantry = 1 mechanised_infantry = 1 tech_engineers = 1
+							tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1 interwar_antiair = 1
+							popup = no
+						}
+						division_template = {
+							name = "Girls und Panzer"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							template_counter = 31 # symbole char a tete de mort
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								mechanized = { x = 0 y = 3 }
+								mechanized = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								field_hospital = { x = 0 y = 0 }
+								light_tank_recon = { x = 0 y = 1 }
+								engineer = { x = 0 y = 2 }
+								armored_signal = { x = 0 y = 3 }
+								anti_air = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				651 = {
+					create_unit = { division = "name = \"Division blindee Anastasia\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Natalia\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Tatiana\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Svetlana\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Olga\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Irina\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Ekaterina\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Elena\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Ludmila\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Galina\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Valentina\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Nadezhda\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Lyubov\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Vera\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Yulia\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Ksenia\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Darya\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Marina\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Larisa\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+					create_unit = { division = "name = \"Division blindee Zoya\" division_template = \"Girls und Panzer\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = SOV prioritize_location = 1278 }
+				}
+			}
+		}
+	}
+}

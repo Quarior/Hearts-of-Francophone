@@ -1,0 +1,64 @@
+ddt_equipe_categorie = {
+	icon = generic_operation
+	priority = 199
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+	}
+}
+
+ddt_missions_sabrina_categorie = {
+	icon = generic_operation
+	priority = 198
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+		has_country_flag = ddt_rencontre_sabrina
+	}
+}
+
+ddt_missions_judith_categorie = {
+	icon = generic_operation
+	priority = 197
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+		has_country_flag = ddt_rencontre_judith
+	}
+}
+
+ddt_missions_agent626_categorie = {
+	icon = generic_operation
+	priority = 196
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+		has_country_flag = ddt_rencontre_agent626
+	}
+}
+
+ddt_missions_stephane_categorie = {
+	icon = generic_operation
+	priority = 195
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+		has_country_flag = ddt_rencontre_stephane
+	}
+}
+
+ddt_missions_caid_categorie = {
+	icon = generic_operation
+	priority = 194
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_country_flag = ddt_joueur
+		has_country_flag = ddt_rencontre_caid
+	}
+}

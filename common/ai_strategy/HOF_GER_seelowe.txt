@@ -1,5 +1,6 @@
 # Hearts of Francophone : IA amelioree de l'Allemagne (regle hearts_of_mod_better_ai_ger)
-# 0) Rester loin de la Royal Navy tant que la France n'a pas capitule OU que l'Italie n'est pas en guerre contre le Royaume-Uni depuis 15 jours
+# HoF : tout ce qui attendait la capitulation de la France se declenche aussi le 30 juin 1940, meme si la France tient encore
+# 0) Rester loin de la Royal Navy (Manche seulement) tant que la France n'a pas capitule OU que l'Italie n'est pas en guerre contre le Royaume-Uni depuis 15 jours
 #    (remplace AXIS_stay_away_from_the_royal_navy et AXIS_raid_from_brest du jeu de base ; securite : fin au 1er janvier 1942)
 # 1) Flotte active ensuite : la Kriegsmarine conteste la Manche et la mer du Nord
 # 2) Seelowe : en meme temps, l'Allemagne prepare l'invasion de la Grande-Bretagne
@@ -7,13 +8,14 @@ HOF_GER_reste_loin_royal_navy = {
 	allowed = { original_tag = GER }
 	enable = {
 		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
 		is_ai = yes
 		has_war_with = ENG
 		NOT = {
 			OR = {
 				date > 1942.1.1
 				AND = {
-					FRA = { has_capitulated = yes }
+					OR = { FRA = { has_capitulated = yes } date > 1940.6.29 } # HoF : ou 30 juin 1940 meme si la France tient
 					has_global_flag = { flag = HOF_ITA_en_guerre_ENG days > 15 }
 				}
 			}
@@ -22,22 +24,21 @@ HOF_GER_reste_loin_royal_navy = {
 	abort_when_not_enabled = yes
 
 	ai_strategy = { type = naval_avoid_region id = 18 value = 600 } # Manche
-	ai_strategy = { type = naval_avoid_region id = 16 value = 600 } # mer du Nord / autour du Royaume-Uni
-	ai_strategy = { type = naval_avoid_region id = 43 value = 600 } # approches occidentales
-	ai_strategy = { type = naval_avoid_region id = 45 value = 600 } # mer de Norvege
-	ai_strategy = { type = naval_avoid_region id = 42 value = 600 } # golfe de Gascogne
+	# mer du Nord (16) retiree : c'est la zone des ports allemands (Wilhelmshaven), l'eviter bloquait toutes les missions des sous-marins
+	# Mer de Norvege, approches occidentales et golfe de Gascogne laisses libres : les sous-marins sortent par le nord vers l'Atlantique
 }
 
 HOF_GER_flotte_active = {
 	allowed = { original_tag = GER }
 	enable = {
 		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
 		is_ai = yes
 		has_war_with = ENG
 		OR = {
 			date > 1942.1.1
 			AND = {
-				FRA = { has_capitulated = yes }
+				OR = { FRA = { has_capitulated = yes } date > 1940.6.29 } # HoF : ou 30 juin 1940 meme si la France tient
 				has_global_flag = { flag = HOF_ITA_en_guerre_ENG days > 15 }
 			}
 		}
@@ -59,15 +60,18 @@ HOF_GER_flotte_active = {
 		id = 173 # mer du Nord orientale
 		value = 70
 	}
+	# Chasse aux convois dans la Manche, une fois qu'elle n'est plus interdite
+	ai_strategy = { type = naval_convoy_raid_region id = 18 value = 250 } # Manche
 }
 
 HOF_GER_seelowe = {
 	allowed = { original_tag = GER }
 	enable = {
 		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
 		is_ai = yes
 		has_war_with = ENG
-		FRA = { has_capitulated = yes }
+		OR = { FRA = { has_capitulated = yes } date > 1940.6.29 } # HoF : ou 30 juin 1940 meme si la France tient
 		ENG = { has_capitulated = no }
 		OR = {
 			date > 1942.1.1
@@ -95,4 +99,44 @@ HOF_GER_seelowe = {
 		id = 18 # Manche
 		value = 95
 	}
+}
+
+# 3) Chasse aux convois des la guerre contre le Royaume-Uni (sans attendre la cote ouest francaise)
+HOF_GER_chasse_convois = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = ENG
+	}
+	abort_when_not_enabled = yes
+
+	# Zones proches de Wilhelmshaven (comme le jeu de base apres la guerre contre l'URSS, la ou les sous-marins se mettaient enfin a chasser)
+	ai_strategy = { type = naval_convoy_raid_region id = 173 value = 250 } # mer du Nord orientale
+	ai_strategy = { type = naval_convoy_raid_region id = 16 value = 250 } # mer du Nord (convois de la cote est anglaise)
+	ai_strategy = { type = naval_convoy_raid_region id = 174 value = 250 } # cote norvegienne
+	ai_strategy = { type = naval_convoy_raid_region id = 43 value = 300 } # approches occidentales (cible principale)
+	ai_strategy = { type = naval_convoy_raid_region id = 49 value = 250 } # dorsale nord-atlantique
+	ai_strategy = { type = naval_convoy_raid_region id = 44 value = 200 } # detroit du Danemark
+	ai_strategy = { type = naval_convoy_raid_region id = 45 value = 200 } # mer de Norvege
+	ai_strategy = { type = naval_convoy_raid_region id = 42 value = 200 } # golfe de Gascogne
+	ai_strategy = { type = naval_convoy_raid_region id = 47 value = 150 } # cotes iberiques
+	ai_strategy = { type = naval_convoy_raid_region id = 56 value = 100 } # Atlantique central
+}
+
+# 4) Priorite maximale a la chasse aux convois anglais des la capitulation de la France
+#    (sans ca, l'IA garde ses sous-marins pour l'Otarie)
+HOF_GER_priorite_convois = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = ENG
+		OR = { FRA = { has_capitulated = yes } date > 1940.6.29 } # HoF : ou 30 juin 1940 meme si la France tient
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = convoy_raiding_target id = ENG value = 100 }
 }

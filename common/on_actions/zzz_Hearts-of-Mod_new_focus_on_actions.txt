@@ -3,7 +3,7 @@ on_actions = {
 		# Cuba : pays actif, nouvel arbre, conseillers et divisions de base
 		effect = {
 			if = {
-				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED } }
+				limit = { OR = { has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED } has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } } } # HoF : toujours actif en Battle Royale et en Defi du Tirage
 				every_possible_country = {
 					limit = {
 						has_idea = MIN_AI_disabled
@@ -25,6 +25,8 @@ on_actions = {
 						tree = CUB_focus_tree
 						keep_completed = no
 					}
+					# HoF : membre du Battle Royale (sinon annexe comme pays apparu en cours de partie)
+					if = { limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } set_country_flag = brc_existait }
 					# Formation en temps de paix : retiree par les memes conditions que les autres pays (MIN_ideas.txt)
 					set_country_flag = HOF_formation_paix
 					if = {
@@ -63,7 +65,7 @@ on_actions = {
 		# Emirats arabes unis : apparaissent avec leur arbre
 		effect = {
 			if = {
-				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED } }
+				limit = { OR = { has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED } has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } } } # HoF : toujours actif en Battle Royale et en Defi du Tirage
 				every_possible_country = {
 					limit = {
 						has_idea = MIN_AI_disabled
@@ -102,6 +104,8 @@ on_actions = {
 						tree = UAE_focus_tree
 						keep_completed = no
 					}
+					# HoF : membre du Battle Royale (sinon annexe comme pays apparu en cours de partie)
+					if = { limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } set_country_flag = brc_existait }
 					# Formation en temps de paix : retiree par les memes conditions que les autres pays (MIN_ideas.txt)
 					set_country_flag = HOF_formation_paix
 					if = {
@@ -118,7 +122,7 @@ on_actions = {
 		# Tahiti : apparait avec son arbre, fantoche de la France
 		effect = {
 			if = {
-				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_tah option = ENABLED } }
+				limit = { OR = { has_game_rule = { rule = hearts_of_mod_new_focus_tah option = ENABLED } has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } } } # HoF : toujours actif en Battle Royale et en Defi du Tirage
 				every_possible_country = {
 					limit = {
 						has_idea = MIN_AI_disabled
@@ -152,6 +156,8 @@ on_actions = {
 						tree = TAH_focus_tree
 						keep_completed = no
 					}
+					# HoF : membre du Battle Royale (sinon annexe comme pays apparu en cours de partie)
+					if = { limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } set_country_flag = brc_existait }
 					# Formation en temps de paix : retiree par les memes conditions que les autres pays (MIN_ideas.txt)
 					set_country_flag = HOF_formation_paix
 					if = {
@@ -181,7 +187,10 @@ on_actions = {
 					}
 				}
 				if = {
-					limit = { country_exists = FRA }
+					limit = {
+						country_exists = FRA
+						NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } # HoF : pas de sujets en Battle Royale
+					}
 					FRA = { puppet = TAH }
 				}
 			}
@@ -190,9 +199,10 @@ on_actions = {
 		effect = {
 			if = {
 				limit = {
-					has_game_rule = {
-						rule = hearts_of_mod_new_focus_jor
-						option = ENABLED
+					OR = { # HoF : toujours actif en Battle Royale et en Defi du Tirage
+						has_game_rule = { rule = hearts_of_mod_new_focus_jor option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
 					}
 				}
 				JOR = {
@@ -209,6 +219,8 @@ on_actions = {
 						tree = HOFR_JOR_historical_focus
 						keep_completed = yes
 					}
+					# HoF : membre du Battle Royale (sinon annexe comme pays apparu en cours de partie)
+					if = { limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } set_country_flag = brc_existait }
 					add_ideas = { JOR_british_subsidy JOR_hashem_cabinet }
 					if = {
 						limit = {
@@ -228,7 +240,10 @@ on_actions = {
 		# IA CUB
 		effect = {
 			if = {
-				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED } }
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED }
+					HOF_partie_histo_classique = yes # HoF : allie de l Angleterre seulement en partie historique classique (pas en non historique, Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+				}
 				if = {
 					limit = {
 						country_exists = CUB
@@ -283,7 +298,10 @@ on_actions = {
 		# IA UAE
 		effect = {
 			if = {
-				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED } }
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_new_focus_uae option = ENABLED }
+					HOF_partie_histo_classique = yes # HoF : allie de l Angleterre seulement en partie historique classique (pas en non historique, Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+				}
 				if = {
 					limit = {
 						country_exists = UAE
@@ -338,7 +356,10 @@ on_actions = {
 		# IA TAH
 		effect = {
 			if = {
-				limit = { has_game_rule = { rule = hearts_of_mod_new_focus_tah option = ENABLED } }
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_new_focus_tah option = ENABLED }
+					HOF_partie_histo_classique = yes # HoF : allie de l Angleterre seulement en partie historique classique (pas en non historique, Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+				}
 				if = {
 					limit = {
 						country_exists = TAH

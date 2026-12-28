@@ -1,0 +1,11 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de IRQ_1936_air_legacy, sans modeles de division)
+air_wings = {
+	
+	291 = {
+		
+		CAS_equipment_1 =  {
+			owner = "IRQ" 
+			amount = 25
+		}
+	}
+}

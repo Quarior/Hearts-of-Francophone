@@ -3,7 +3,7 @@
 generic_fighter = {
 	category = air
 
-	blocked_for = {GER ENG USA ITA SOV}
+	blocked_for = {GER ENG USA ITA SOV FRA JAP}
 
 	available_for = {}
 
@@ -302,7 +302,7 @@ generic_fighter = {
 generic_cas = {
 	category = air
 
-	blocked_for = {GER ENG USA}
+	blocked_for = {GER ENG USA FRA JAP}
 
 	available_for = {}
 
@@ -377,6 +377,13 @@ generic_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ca.311 (ITA) / Il-2 (SOV) recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				OR = {
+					AND = { original_tag = ITA has_global_flag = HOF_ITA_aar_1939_fait }
+					AND = { original_tag = SOV has_global_flag = HOF_SOV_aar_1939_fait }
+				}
+			}
 		}
 		history = yes
 		target_variant = {
@@ -406,6 +413,13 @@ generic_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ca.311 (ITA) / Il-2 (SOV) recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				OR = {
+					AND = { original_tag = ITA has_global_flag = HOF_ITA_aar_1939_fait }
+					AND = { original_tag = SOV has_global_flag = HOF_SOV_aar_1939_fait }
+				}
+			}
 		}
 		history = yes
 		target_variant = {
@@ -435,6 +449,13 @@ generic_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ca.314 (ITA) / Il-10 (SOV) recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				OR = {
+					AND = { original_tag = ITA has_global_flag = HOF_ITA_aar_1943_fait }
+					AND = { original_tag = SOV has_global_flag = HOF_SOV_aar_1943_fait }
+				}
+			}
 		}
 		history = yes
 		target_variant = {
@@ -464,6 +485,13 @@ generic_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ca.314 (ITA) / Il-10 (SOV) recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				OR = {
+					AND = { original_tag = ITA has_global_flag = HOF_ITA_aar_1943_fait }
+					AND = { original_tag = SOV has_global_flag = HOF_SOV_aar_1943_fait }
+				}
+			}
 		}
 		history = yes
 		target_variant = {
@@ -490,7 +518,7 @@ generic_cas = {
 generic_naval_bomber = {
 	category = air
 
-	blocked_for = {GER ENG USA}
+	blocked_for = {GER ENG USA FRA JAP}
 
 	available_for = {}
 
@@ -524,6 +552,13 @@ generic_naval_bomber = {
 	naval_bomber_2 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval Cant Z.506 (ITA) / Yak-T (SOV) recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				OR = {
+					AND = { original_tag = ITA has_global_flag = HOF_ITA_naval_1939_fait }
+					AND = { original_tag = SOV has_global_flag = HOF_SOV_naval_1939_fait }
+				}
+			}
 		}
 		history = yes
 		target_variant = {
@@ -548,6 +583,13 @@ generic_naval_bomber = {
 	naval_bomber_3 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval Cant Z.1018 (ITA) / Yak-T2 (SOV) recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				OR = {
+					AND = { original_tag = ITA has_global_flag = HOF_ITA_naval_1943_fait }
+					AND = { original_tag = SOV has_global_flag = HOF_SOV_naval_1943_fait }
+				}
+			}
 		}
 		history = yes
 		target_variant = {

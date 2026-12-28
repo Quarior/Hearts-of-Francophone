@@ -1,0 +1,228 @@
+add_namespace = ddt_equipe
+
+# Defi du Tirage : evenements du Caid
+
+# ===== Le Caid gagne un niveau (10 % apres une mission reussie) =====
+country_event = {
+	id = ddt_equipe.80
+	title = { trigger = { check_variable = { ddt_caid_recit_niveau > -0.5 } check_variable = { ddt_caid_recit_niveau < 0.5 } } text = ddt_equipe.80.t1 }
+	title = { trigger = { check_variable = { ddt_caid_recit_niveau > 0.5 } check_variable = { ddt_caid_recit_niveau < 1.5 } } text = ddt_equipe.80.t2 }
+	title = { trigger = { check_variable = { ddt_caid_recit_niveau > 1.5 } check_variable = { ddt_caid_recit_niveau < 2.5 } } text = ddt_equipe.80.t3 }
+	title = { trigger = { check_variable = { ddt_caid_recit_niveau > 2.5 } check_variable = { ddt_caid_recit_niveau < 3.5 } } text = ddt_equipe.80.t4 }
+	title = { trigger = { check_variable = { ddt_caid_recit_niveau > 3.5 } check_variable = { ddt_caid_recit_niveau < 4.5 } } text = ddt_equipe.80.t5 }
+	desc = { trigger = { check_variable = { ddt_caid_recit_niveau > -0.5 } check_variable = { ddt_caid_recit_niveau < 0.5 } } text = ddt_equipe.80.d1 }
+	desc = { trigger = { check_variable = { ddt_caid_recit_niveau > 0.5 } check_variable = { ddt_caid_recit_niveau < 1.5 } } text = ddt_equipe.80.d2 }
+	desc = { trigger = { check_variable = { ddt_caid_recit_niveau > 1.5 } check_variable = { ddt_caid_recit_niveau < 2.5 } } text = ddt_equipe.80.d3 }
+	desc = { trigger = { check_variable = { ddt_caid_recit_niveau > 2.5 } check_variable = { ddt_caid_recit_niveau < 3.5 } } text = ddt_equipe.80.d4 }
+	desc = { trigger = { check_variable = { ddt_caid_recit_niveau > 3.5 } check_variable = { ddt_caid_recit_niveau < 4.5 } } text = ddt_equipe.80.d5 }
+	picture = GFX_ddt_equipe_caid_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_niveau" } } }
+	option = { name = ddt_equipe.80.a }
+}
+
+# ===== Sabotage industriel reussi =====
+country_event = {
+	id = ddt_equipe.81
+	title = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.81.t1 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.81.t2 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.81.t3 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.81.t4 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.81.t5 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.81.t6 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.81.t7 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.81.t8 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.81.t9 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.81.t10 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.81.t11 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.81.t12 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.81.t13 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.81.t14 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.81.t15 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.81.d1 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.81.d2 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.81.d3 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.81.d4 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.81.d5 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.81.d6 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.81.d7 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.81.d8 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.81.d9 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.81.d10 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.81.d11 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.81.d12 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.81.d13 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.81.d14 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.81.d15 }
+	picture = GFX_ddt_equipe_caid_sabotage
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_reussite" } } }
+	option = {
+		name = ddt_equipe.81.a
+		if = {
+			limit = { has_event_target = ddt_dest_caid }
+			event_target:ddt_dest_caid = { ddt_caid_appliquer_sabotage = yes }
+		}
+	}
+}
+
+# ===== Sabotage rate : le Caid s enfuit (80 % des echecs) =====
+country_event = {
+	id = ddt_equipe.82
+	title = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.82.t1 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.82.t2 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.82.t3 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.82.t4 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.82.t5 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.82.t6 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.82.t7 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.82.t8 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.82.t9 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.82.t10 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.82.t11 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.82.t12 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.82.t13 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.82.t14 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.82.t15 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.82.d1 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.82.d2 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.82.d3 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.82.d4 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.82.d5 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.82.d6 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.82.d7 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.82.d8 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.82.d9 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.82.d10 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.82.d11 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.82.d12 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.82.d13 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.82.d14 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.82.d15 }
+	picture = GFX_ddt_equipe_caid_fuite
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_echec" } } }
+	option = { name = ddt_equipe.82.a }
+}
+
+# ===== Sabotage rate : le Caid est arrete (20 % des echecs) =====
+country_event = {
+	id = ddt_equipe.83
+	title = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.83.t1 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.83.t2 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.83.t3 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.83.t4 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.83.t5 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.83.t6 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.83.t7 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.83.t8 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.83.t9 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.83.t10 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.83.t11 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.83.t12 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.83.t13 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.83.t14 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.83.t15 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.83.d1 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.83.d2 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.83.d3 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.83.d4 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.83.d5 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.83.d6 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.83.d7 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.83.d8 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.83.d9 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.83.d10 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.83.d11 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.83.d12 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.83.d13 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.83.d14 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.83.d15 }
+	picture = GFX_ddt_equipe_caid_arrestation
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_echec" } } }
+	option = {
+		name = ddt_equipe.83.a
+		custom_effect_tooltip = ddt_caid_prison_tt
+	}
+}
+
+# ===== Vol des plans de l etat-major reussi =====
+country_event = {
+	id = ddt_equipe.84
+	title = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.84.t1 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.84.t2 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.84.t3 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.84.t4 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.84.t5 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.84.t6 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.84.t7 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.84.t8 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.84.t9 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.84.t10 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.84.d1 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.84.d2 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.84.d3 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.84.d4 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.84.d5 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.84.d6 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.84.d7 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.84.d8 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.84.d9 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.84.d10 }
+	picture = GFX_ddt_equipe_caid_plans
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_reussite" } } }
+	option = {
+		name = ddt_equipe.84.a
+		if = {
+			limit = { has_event_target = ddt_dest_caid }
+			event_target:ddt_dest_caid = { ddt_caid_appliquer_plans = yes }
+		}
+	}
+}
+
+# ===== Vol de stock reussi : le Caid y laisse une dent =====
+country_event = {
+	id = ddt_equipe.85
+	title = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.85.t1 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.85.t2 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.85.t3 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.85.t4 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.85.t5 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.85.t6 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.85.t7 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.85.t8 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.85.t9 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.85.t10 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.85.t11 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.85.t12 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.85.t13 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.85.t14 }
+	title = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.85.t15 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > -0.5 } check_variable = { ddt_caid_recit < 0.5 } } text = ddt_equipe.85.d1 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 0.5 } check_variable = { ddt_caid_recit < 1.5 } } text = ddt_equipe.85.d2 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 1.5 } check_variable = { ddt_caid_recit < 2.5 } } text = ddt_equipe.85.d3 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 2.5 } check_variable = { ddt_caid_recit < 3.5 } } text = ddt_equipe.85.d4 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 3.5 } check_variable = { ddt_caid_recit < 4.5 } } text = ddt_equipe.85.d5 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 4.5 } check_variable = { ddt_caid_recit < 5.5 } } text = ddt_equipe.85.d6 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 5.5 } check_variable = { ddt_caid_recit < 6.5 } } text = ddt_equipe.85.d7 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 6.5 } check_variable = { ddt_caid_recit < 7.5 } } text = ddt_equipe.85.d8 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 7.5 } check_variable = { ddt_caid_recit < 8.5 } } text = ddt_equipe.85.d9 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 8.5 } check_variable = { ddt_caid_recit < 9.5 } } text = ddt_equipe.85.d10 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 9.5 } check_variable = { ddt_caid_recit < 10.5 } } text = ddt_equipe.85.d11 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 10.5 } check_variable = { ddt_caid_recit < 11.5 } } text = ddt_equipe.85.d12 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 11.5 } check_variable = { ddt_caid_recit < 12.5 } } text = ddt_equipe.85.d13 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 12.5 } check_variable = { ddt_caid_recit < 13.5 } } text = ddt_equipe.85.d14 }
+	desc = { trigger = { check_variable = { ddt_caid_recit > 13.5 } check_variable = { ddt_caid_recit < 14.5 } } text = ddt_equipe.85.d15 }
+	picture = GFX_ddt_equipe_caid_stock
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_reussite" } } }
+	option = {
+		name = ddt_equipe.85.a
+		if = {
+			limit = { has_event_target = ddt_dest_caid }
+			event_target:ddt_dest_caid = { ddt_caid_appliquer_vol = yes }
+		}
+	}
+}

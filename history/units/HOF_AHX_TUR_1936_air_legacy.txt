@@ -1,0 +1,16 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de TUR_1936_air_legacy, sans modeles de division)
+air_wings = {
+	
+	49 = { 
+		
+		fighter_equipment_0 = {
+			owner = "TUR" 
+			amount = 45
+		}
+		
+		CAS_equipment_1 = {
+			owner = "TUR" 
+			amount = 16
+		}
+	}
+}

@@ -1,0 +1,97 @@
+# Hearts of Francophone : Vichy (partie historique classique) -- nouveau fichier, les anciens scripts de Vichy ne sont pas modifies
+# 1) Si la France capitule sans que l'evenement historique de l'armistice (france.10) ne se soit declenche
+#    (ex. : Paris tenu par l'Espagne ou l'Italie au lieu de l'Allemagne), on le declenche le lendemain :
+#    la France devient France libre et l'Allemagne recoit france.14, qui donne a Vichy ses territoires historiques.
+# 2) Si Vichy capitule face a l'Axe (paix blanche), le lendemain Vichy devient satellite de l'Allemagne et rejoint l'Axe.
+on_actions = {
+	on_capitulation = {
+		effect = {
+			# ROOT = pays qui capitule, FROM = vainqueur
+			if = {
+				limit = {
+					tag = VIC
+					HOF_partie_histo_classique = yes
+					FROM = {
+						OR = {
+							tag = GER
+							is_in_faction_with = GER
+						}
+					}
+				}
+				clr_global_flag = HOF_VIC_capitule_axe
+				set_global_flag = HOF_VIC_capitule_axe
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					HOF_partie_histo_classique = yes
+				}
+				# 1) Armistice historique manquant
+				if = {
+					limit = {
+						NOT = { has_global_flag = HOF_VIC_armistice_force }
+						NOT = { has_global_flag = achievement_france_surrender }
+						has_global_flag = { flag = FRA_already_surrendered days > 0 }
+						country_exists = FRA
+						country_exists = VIC
+						FRA = { has_war_with = GER }
+					}
+					set_global_flag = HOF_VIC_armistice_force
+					FRA = { country_event = { id = france.10 } }
+				}
+				# 2) Vichy a capitule face a l'Axe : satellite allemand et membre de l'Axe le lendemain
+				if = {
+					limit = {
+						has_global_flag = { flag = HOF_VIC_capitule_axe days > 0 }
+						country_exists = VIC
+						VIC = {
+							NOT = { is_subject_of = GER }
+							NOT = { has_war_with = GER }
+						}
+					}
+					clr_global_flag = HOF_VIC_capitule_axe
+					VIC = {
+						if = {
+							limit = {
+								is_in_faction = yes
+								NOT = { is_in_faction_with = GER }
+							}
+							leave_faction = yes
+						}
+					}
+					GER = { set_autonomy = { target = VIC autonomy_state = autonomy_satellite } }
+					if = {
+						limit = {
+							GER = { is_in_faction = yes }
+							VIC = { NOT = { is_in_faction_with = GER } }
+						}
+						random_country = {
+							limit = {
+								is_faction_leader = yes
+								OR = {
+									tag = GER
+									is_in_faction_with = GER
+								}
+							}
+							add_to_faction = VIC
+						}
+					}
+				}
+				else_if = {
+					limit = {
+						has_global_flag = HOF_VIC_capitule_axe
+						OR = {
+							NOT = { country_exists = VIC }
+							VIC = { is_subject_of = GER }
+						}
+					}
+					clr_global_flag = HOF_VIC_capitule_axe
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,70 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_agent626"
+		texturefile = "gfx/event_pictures/ddt_equipe_agent626.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_stephane"
+		texturefile = "gfx/event_pictures/ddt_equipe_stephane.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_caid"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina_import"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina_import.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina_eau"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina_eau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina_bistrot"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina_bistrot.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina_prison"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina_prison.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina_niveau"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina_niveau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_sabrina_export"
+		texturefile = "gfx/event_pictures/ddt_equipe_sabrina_export.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith_travail"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith_travail.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith_explosion"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith_explosion.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith_folle"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith_folle.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith_niveau"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith_niveau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith_clone"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith_clone.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_judith_recherche"
+		texturefile = "gfx/event_pictures/ddt_equipe_judith_recherche.dds"
+	}
+}

@@ -52,19 +52,20 @@ BEL_closer_european_union_cat = {
 			original_tag = BEL
 			original_tag = AUS
 			original_tag = HOL
-			original_tag = FRA # Modification Carliste
-			original_tag = ITA # Modification Carliste
+			original_tag = FRA # Modification Carliste (non historique)
+			original_tag = ITA # Modification Carliste (non historique)
 		}
 	}
 	visible_when_empty = no
 	visible = {
+		OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 		OR = {#to make room for the democratic version under BEL_the_council_of_europe
 			has_completed_focus = BEL_european_community
 			has_completed_focus = BEL_the_council_of_europe
 			has_completed_focus = AUS_via_danube_to_europe
 			has_completed_focus = HOL_foundations_for_a_european_union
-			has_completed_focus = FRA_towards_european_union # Modification Carliste
-			has_completed_focus = ITA_peace_preservation # Modification Carliste
+			AND = { has_completed_focus = FRA_towards_european_union has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Modification Carliste (non historique)
+			AND = { has_completed_focus = ITA_peace_preservation has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # Modification Carliste (non historique)
 		}
 		OR = {
 			is_faction_leader = yes

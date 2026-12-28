@@ -1,0 +1,31 @@
+# Hearts of Francophone : 20 croiseurs legers "Poudlard" (noms de cocktails et alcools anglais) pour l'IA amelioree (ENG), charges par load_oob le 14 decembre 1942
+units = {
+	fleet = {
+		name = "Last Call Squadron"
+		naval_base = 11064
+		task_force = {
+			name = "Last Call Squadron"
+			location = 11064
+			ship = { name = "HMS Gin Tonic" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Pimms Cup" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Bramble" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Vesper Martini" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Snakebite" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Black Velvet" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Shandy" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Earl Grey Martini" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS English Garden" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Navy Rum" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Plymouth Gin" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS London Dry" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Stout" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Bitter Ale" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Mead" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Cider" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Brown Ale" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Porter" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Old Tom" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+			ship = { name = "HMS Port and Lemon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = ENG version_name = "Poudlard" } } }
+		}
+	}
+}

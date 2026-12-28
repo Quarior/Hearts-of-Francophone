@@ -1,0 +1,39 @@
+# Hearts of Francophone : IA amelioree de l'Allemagne - phase "coup de grace" contre l'URSS
+# A partir du 1er janvier 1943, si l'Allemagne tient Moscou (etat 219) et que l'URSS n'a pas capitule :
+# ordre d'attaque permanent en mode "rush" sur tout le front sovietique (priorite 150 : passe devant la pause en URSS
+# du jeu de base (100) et nos vagues Barbarossa (95)), plus de divisions et de chars envoyes a l'Est.
+# + esprit cache "HOF_GER_coup_de_grace" pendant 150 jours (une seule fois) : voir HOF_GER_seelowe_on_actions.txt
+HOF_GER_coup_de_grace = {
+	allowed = { original_tag = GER }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		date > 1943.1.1
+		has_war_with = SOV
+		SOV = { has_capitulated = no }
+		219 = { is_controlled_by = GER } # Moscou (seule ville exigee)
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = SOV
+		ratio = 0.0
+		priority = 150
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = SOV
+		value = 60
+	}
+	ai_strategy = {
+		type = front_armor_score
+		id = SOV
+		value = 300
+	}
+}

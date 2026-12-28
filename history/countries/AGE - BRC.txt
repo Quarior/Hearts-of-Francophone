@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = AGE_midas_prime
 
-recruit_character = AGE_midas
+recruit_character = AGE_midas
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = AGE_brc_hc_cas
+recruit_character = AGE_brc_hc_cuir
+recruit_character = AGE_brc_hc_inf
+recruit_character = AGE_brc_hc_regr
+recruit_character = AGE_brc_hc_blind
+recruit_character = AGE_brc_chef_org
+recruit_character = AGE_brc_chef_def
+recruit_character = AGE_brc_marine_man
+recruit_character = AGE_brc_marine_raid
+recruit_character = AGE_brc_air_ref
+recruit_character = AGE_brc_air_sol
+recruit_character = AGE_brc_th_mil
+recruit_character = AGE_brc_th_nav
+recruit_character = AGE_brc_th_air
+recruit_character = AGE_brc_industrie
+recruit_character = AGE_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_AGE_SPR_sergent_garcia

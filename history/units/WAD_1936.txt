@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Garde de Wadiya"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Garde de Wadiya"
+		location = 1888
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Garde de Wadiya"
+		location = 1957
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Garde de Wadiya"
+		location = 2000
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Garde de Wadiya"
+		location = 5029
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Garde de Wadiya"
+		location = 5073
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Garde de Wadiya"
+		location = 10806
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Garde de Wadiya"
+		location = 1888
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Garde de Wadiya"
+		location = 1957
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Garde de Wadiya"
+		location = 2000
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Garde de Wadiya"
+		location = 5029
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Garde de Wadiya"
+		location = 5073
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Garde de Wadiya"
+		location = 10806
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Garde de Wadiya"
+		location = 1888
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Garde de Wadiya"
+		location = 1957
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Garde de Wadiya"
+		location = 2000
+		division_template = "Garde de Wadiya"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

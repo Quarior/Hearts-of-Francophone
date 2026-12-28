@@ -1,0 +1,253 @@
+# Battle Royal Claude - AGL : copie de la flotte FRA (noms personnalises)
+units= {
+
+	##### NAVAL UNITS #####
+	### METRPOLITAN FRANCE ###
+	fleet = {
+		name = "Flotte de l Age de Glace 1"
+		naval_base = 3338
+		task_force = {				
+			name = "1ère Région Navale"			
+			location = 3338
+			# 8e Division des Contre-Torpilleurs
+			ship = { name = "Manny" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = FRA } } }
+			ship = { name = "Sid" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = FRA } } }
+		}
+		task_force = {				
+			name = "Sous-Marins Force du Nord"			
+			location = 3338
+			# 16e Division des Sous-Marins
+			ship = { name = "Diego" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Scrat" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Ellie" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Crash" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+	}
+		
+	fleet = {
+		name = "Flotte de l Age de Glace 2"
+		naval_base = 3338
+		task_force = {
+			name = "2ème Région Navale"
+			location = 3338
+			ship = { name = "Eddie" definition = carrier equipment = { carrier_1 = { amount = 1 owner = FRA } } 
+			}
+			# 2e Division des Contre-Torpilleurs
+			ship = { name = "Peaches" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Buck" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Shira" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Granny" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 2e Légère Division des Contre-Torpilleurs
+			ship = { name = "Louis" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Soto" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Zeke" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 4e Légère Division des Contre-Torpilleurs
+			ship = { name = "Oscar" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Lenny" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Carl" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 5e Légère Division des Contre-Torpilleurs
+			ship = { name = "Frank" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Roshan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Captain Gutt" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 6e Légère Division des Contre-Torpilleurs
+			ship = { name = "Squint" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Raz" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Gupta" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+		}				
+		task_force = {				
+			name = "4ème Escadron Sous-Marins"			
+			location = 3338
+			# 2e Division des Sous-Marins
+			ship = { name = "Silas" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Flynn" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 6e Division des Sous-Marins
+			ship = { name = "Momma Dino" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Rudy" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Julian" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Brooke" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 8e Division des Sous-Marins
+			ship = { name = "Teddy" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Gavin" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+	}
+
+	fleet = {
+		name = "Flotte de l Age de Glace 3"			
+		naval_base = 3338
+		task_force = {				
+			name = "3ème Région Navale"			
+			location = 3338
+			ship = { name = "Gertie" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA } } }       
+			ship = { name = "Roger" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA } } }		
+			ship = { name = "Scratte" definition = heavy_cruiser equipment = { heavy_cruiser_2 = { amount = 1 owner = FRA } }	}	# Algerie variant		
+			ship = { name = "Precious" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Fast Tony" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Cretaceous" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Maelstrom" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Shangri Llama" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			# 4e Division des Contre-Torpilleurs
+			ship = { name = "Bubbles" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Dab" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 5e Division des Contre-Torpilleurs
+			ship = { name = "Steffie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Katie" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Meghan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			# 7e Division des Contre-Torpilleurs
+			ship = { name = "Ethan" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Glace Eternelle" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Mammouth Laineux" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			# 9e Division des Contre-Torpilleurs
+			ship = { name = "Gland Sacre" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Grand Degel" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Ere Glaciaire" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+		}				
+		task_force = {				
+			name = "3ème Escadron Sous-Marins"			
+			location = 3338
+			# 1e Division des Sous-Marins
+			ship = { name = "Manny II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 3 Division des Sous-Marins
+			ship = { name = "Sid II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Diego II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Scrat II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Ellie II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 5e Division des Sous-Marins
+			ship = { name = "Crash II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Eddie II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Peaches II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+		}				
+		task_force = {				
+			name = "5ème Escadron Sous-Marins"			
+			location = 3338
+			# 7e Division des Sous-Marins
+			ship = { name = "Buck II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Shira II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 13e Division des Sous-Marins
+			ship = { name = "Granny II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Louis II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Soto II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Zeke II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			# 15e Division des Sous-Marins
+			ship = { name = "Oscar II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Lenny II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Carl II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Frank II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+	}
+
+	### NORTH AFRICA ###				
+	fleet = {
+		name = "Flotte de l Age de Glace 4"			
+		naval_base = 3338
+		task_force = {				
+			name = "Flottille de Haute Mers"			
+			location = 3338
+			ship = { name = "Roshan II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Captain Gutt II" definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Squint II" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = FRA version_name = "Bretagne Class" } } }			
+			ship = { name = "Raz II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			# 1e Légère Division des Contre-Torpilleurs
+			ship = { name = "Gupta II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Silas II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Flynn II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 3e Légère Division des Contre-Torpilleurs
+			ship = { name = "Momma Dino II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Rudy II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Julian II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			# 7e Légère Division des Contre-Torpilleurs
+			ship = { name = "Brooke II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Teddy II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Gavin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 8e Légère Division des Contre-Torpilleurs
+			ship = { name = "Gertie II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Roger II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Scratte II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			# 9e Légère Division des Contre-Torpilleurs
+			ship = { name = "Precious II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+			ship = { name = "Fast Tony II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA } } }	
+		}				
+		task_force = {				
+			name = "Force d'Attaque Légère"			
+			location = 3338
+			ship = { name = "Cretaceous II" definition = light_cruiser equipment = { light_cruiser_2 = { amount = 1 owner = FRA } } }	# La Galissonnière variant
+			ship = { name = "Maelstrom II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			# 1e Division des Contre-Torpilleurs
+			ship = { name = "Shangri Llama II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Bubbles II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Dab II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 3e Division des Contre-Torpilleurs
+			ship = { name = "Steffie II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Katie II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			ship = { name = "Meghan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Chacal Class" } } }
+			# 6e Division des Contre-Torpilleurs
+			ship = { name = "Ethan II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Glace Eternelle II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+			ship = { name = "Mammouth Laineux II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = FRA version_name = "Aigle & Vauquelin Class" } } }
+		}				
+		task_force = {				
+			name = "Flotte d'Afrique de l'Ouest"			
+			location = 3338
+			ship = { name = "Gland Sacre II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Grand Degel II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Ere Glaciaire II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+		}
+		task_force = {				
+			name = "2ème Escadron Sous-Marins" 			
+			location = 3338
+			# 4e Division des Sous-Marins
+			ship = { name = "Manny III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Sid III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Diego III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			ship = { name = "Scrat III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "Redoutable Class" } } }
+			# 12e Division des Sous-Marins
+			ship = { name = "Ellie III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Crash III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Eddie III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Peaches III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Buck III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Shira III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			# 14e Division des Sous-Marins
+			ship = { name = "Granny III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Louis III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Soto III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Zeke III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+		task_force = {				
+			name = "6ème Escadron Sous-Marins"			
+			location = 3338
+			# 9e Division des Sous-Marins
+			ship = { name = "Oscar III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Lenny III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Carl III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			# 10e Division des Sous-Marins
+			ship = { name = "Frank III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Roshan III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Captain Gutt III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			# 17e Division des Sous-Marins
+			ship = { name = "Squint III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Raz III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Gupta III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+			ship = { name = "Silas III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA version_name = "630 Series" } } }
+		}				
+		task_force = {				
+			name = "Sous-Marins Force de Levant"			
+			location = 3338
+			# 11e Division des Sous-Marins
+			ship = { name = "Flynn III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Momma Dino III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+			ship = { name = "Rudy III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = FRA } } }				
+		}				
+	}
+
+	### FAR EAST ###				
+	fleet = {
+		name = "Flotte de l Age de Glace 5"
+		naval_base = 3338
+		task_force = {
+			name = "Flotte d'Extrême Orient"
+			location = 3338
+			ship = { name = "Julian III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = FRA } } }
+			ship = { name = "Brooke III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = FRA } } }
+		}
+	}
+}

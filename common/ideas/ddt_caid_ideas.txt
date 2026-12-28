@@ -1,0 +1,89 @@
+ideas = {
+	country = {
+		ddt_caid_sabotage_1 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = -0.30 }
+		}
+		ddt_caid_sabotage_2 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = -0.40 }
+		}
+		ddt_caid_sabotage_3 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = -0.50 }
+		}
+		ddt_caid_sabotage_4 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = -0.60 }
+		}
+		ddt_caid_sabotage_5 = {
+			picture = generic_production_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = { industrial_capacity_factory = -0.70 }
+		}
+			ddt_caid_plans_1 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.05
+				army_defence_factor = -0.05
+				army_speed_factor = -0.10
+				industrial_capacity_factory = -0.15
+			}
+		}
+		ddt_caid_plans_2 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.10
+				army_defence_factor = -0.10
+				army_speed_factor = -0.10
+				industrial_capacity_factory = -0.20
+			}
+		}
+		ddt_caid_plans_3 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.15
+				army_defence_factor = -0.15
+				army_speed_factor = -0.10
+				industrial_capacity_factory = -0.25
+			}
+		}
+		ddt_caid_plans_4 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.20
+				army_defence_factor = -0.20
+				army_speed_factor = -0.10
+				industrial_capacity_factory = -0.30
+			}
+		}
+		ddt_caid_plans_5 = {
+			picture = generic_morale_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = -0.25
+				army_defence_factor = -0.25
+				army_speed_factor = -0.10
+				industrial_capacity_factory = -0.35
+			}
+		}
+	}
+}

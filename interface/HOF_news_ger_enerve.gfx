@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_HOF_news_ger_enerve"
+		texturefile = "gfx/event_pictures/HOF_news_ger_enerve.dds"
+	}
+}

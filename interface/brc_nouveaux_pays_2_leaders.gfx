@@ -1,0 +1,30 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_portrait_OUE_clint_eastwood"
+		texturefile = "gfx/leaders/BRC_OUE_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_WAD_le_dictateur"
+		texturefile = "gfx/leaders/BRC_WAD_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_DDP_deadpool"
+		texturefile = "gfx/leaders/BRC_DDP_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_HDR_soldat_hiver"
+		texturefile = "gfx/leaders/BRC_HDR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_LEV_flat_eric"
+		texturefile = "gfx/leaders/BRC_LEV_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_MDR_sauron"
+		texturefile = "gfx/leaders/BRC_MDR_leader.dds"
+	}
+	spriteType = {
+		name = "GFX_portrait_AGL_sid"
+		texturefile = "gfx/leaders/BRC_AGL_leader.dds"
+	}
+}

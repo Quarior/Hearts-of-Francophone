@@ -1,0 +1,111 @@
+﻿# L'Âge de Glace - Battle Royal Claude (tier D)
+
+capital = 214
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = AGL_completement_givre
+
+recruit_character = AGL_sid
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = AGL_brc_hc_cas
+recruit_character = AGL_brc_hc_cuir
+recruit_character = AGL_brc_hc_inf
+recruit_character = AGL_brc_hc_regr
+recruit_character = AGL_brc_hc_blind
+recruit_character = AGL_brc_chef_org
+recruit_character = AGL_brc_chef_def
+recruit_character = AGL_brc_marine_man
+recruit_character = AGL_brc_marine_raid
+recruit_character = AGL_brc_air_ref
+recruit_character = AGL_brc_air_sol
+recruit_character = AGL_brc_th_mil
+recruit_character = AGL_brc_th_nav
+recruit_character = AGL_brc_th_air
+recruit_character = AGL_brc_industrie
+recruit_character = AGL_brc_chef_off
+
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_AGL_FRA_lilou_therval
+recruit_character = BRC_HOF_AGL_HUN_daenerys_targaryen
+recruit_character = BRC_HOF_AGL_CAN_ariane_lachance
+recruit_character = BRC_HOF_AGL_BUL_cate_blanchett
+recruit_character = BRC_HOF_AGL_GER_hans_landa
+recruit_character = BRC_HOF_AGL_GER_angela_krieg
+recruit_character = BRC_HOF_AGL_SOV_vasili_borodin
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Erza Scarlet"
+		GFX = GFX_portrait_jap_erza_scarlet_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { AGL }
+	}
+	create_operative_leader = {
+		name = "Emma Watson"
+		GFX = GFX_portrait_eng_emma_watson_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { AGL }
+	}
+	create_operative_leader = {
+		name = "Diego Delavegas"
+		GFX = GFX_portrait_spr_diego_delavegas_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { AGL }
+	}
+	create_operative_leader = {
+		name = "Léa Mary"
+		GFX = GFX_portrait_rom_lea_mary_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { AGL }
+	}
+	create_operative_leader = {
+		name = "Fabrice Éboué"
+		GFX = GFX_portrait_saf_fabrice_eboue_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { AGL }
+	}
+}

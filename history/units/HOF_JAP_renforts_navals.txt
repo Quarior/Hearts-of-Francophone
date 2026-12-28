@@ -1,0 +1,80 @@
+﻿# Hearts of Francophone : renforts navals pour l'IA amelioree (JAP), charges par load_oob le 6 juin 1941
+units = {
+	fleet = {
+		name = "Kure Junyo Kantai"
+		naval_base = 1092
+		task_force = {
+			name = "Kure Junyo Kantai - Croiseurs"
+			location = 1092
+			ship = { name = "Pikachu" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Charizard" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Blastoise" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Venusaur" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Mewtwo" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Mew" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Gyarados" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Dragonite" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Snorlax" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Gengar" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Lapras" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Articuno" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Zapdos" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Moltres" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Lugia" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Ho-Oh" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Rayquaza" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Kyogre" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Groudon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Lucario" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Greninja" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Eevee" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Jigglypuff" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Arcanine" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Alakazam" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Machamp" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Onix" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Scyther" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Tyranitar" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Garchomp" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+		}
+		task_force = {
+			name = "Kure Junyo Kantai - Destroyers"
+			location = 1092
+			ship = { name = "Goku" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Vegeta" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Gohan" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Piccolo" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Trunks" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Goten" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Krillin" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Frieza" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Cell" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Majin Buu" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Broly" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Bulma" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Beerus" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Whis" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Tien" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Yamcha" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Android 18" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Luffy" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Zoro" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Nami" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Usopp" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Sanji" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Chopper" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Robin" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Franky" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Brook" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Jinbe" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Shanks" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Ace" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Whitebeard" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Kaido" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Big Mom" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Law" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Mihawk" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+			ship = { name = "Boa Hancock" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = JAP version_name = "Yugumo-B Class" } } }
+		}
+	}
+}

@@ -1,0 +1,11 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de NZL_1936_air_legacy, sans modeles de division)
+air_wings = {
+	
+	284 = {
+		
+		nav_bomber_equipment_1 =  {
+			owner = "NZL" 
+			amount = 12
+		}
+	}
+}

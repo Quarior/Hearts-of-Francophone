@@ -45,3 +45,13 @@ HOF_FRA_dominance_fleet = {
 		HOF_FRA_PatrolDestroyers = 4
 	}
 }
+
+# Hearts of Francophone : flotte de patrouille lourde a part (IA amelioree)
+HOF_FRA_patrol_fleet = {
+	required_taskforces = {
+		HOF_FRA_PatrolHeavy = 1
+	}
+	optional_taskforces = {
+		HOF_FRA_PatrolHeavy = 7
+	}
+}

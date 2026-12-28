@@ -546,7 +546,11 @@ antilles_category = {
 		NOT = {
 			AND = {
 				original_tag = CUB
-				has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED }
+				OR = {
+					has_game_rule = { rule = hearts_of_mod_new_focus_cub option = ENABLED }
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+					has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+				}
 			}
 		}
 	}

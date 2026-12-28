@@ -1,0 +1,42 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de NZL_1936, sans modeles de division)
+units = {
+	
+	division= {	
+		
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 4543 
+		division_template = "District Force"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division= {	
+		
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 1814 
+		division_template = "District Force"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division= {	
+		
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 5
+		}
+		location = 2197 
+		division_template = "District Force"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+
+	
+}

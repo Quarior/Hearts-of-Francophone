@@ -228,6 +228,10 @@ SOV_fighter = {
 				has_tech = engines_3
 				factor = 0
 			}
+			modifier = { # HoF : chasseur MiG-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -268,6 +272,10 @@ SOV_fighter = {
 			modifier = {
 				has_tech = engines_3
 				factor = 0
+			}
+			modifier = { # HoF : chasseur MiG-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1939_fait
 			}
 		}
 
@@ -316,6 +324,10 @@ SOV_fighter = {
 				has_tech = engines_4
 				factor = 0 #superseded by the La-7
 			}
+			modifier = { # HoF : chasseur MiG-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -362,6 +374,10 @@ SOV_fighter = {
 				has_tech = engines_4
 				factor = 0 #superseded by the La-7
 			}
+			modifier = { # HoF : chasseur MiG-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -405,6 +421,10 @@ SOV_fighter = {
 				NOT = { has_tech = engines_4 }
 				factor = 0
 			}
+			modifier = { # HoF : chasseur MiG-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -447,6 +467,10 @@ SOV_fighter = {
 				NOT = { has_tech = engines_4 }
 				factor = 0
 			}
+			modifier = { # HoF : chasseur MiG-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -481,6 +505,10 @@ SOV_fighter = {
 		}
 		priority = {
 			factor =6
+			modifier = { # HoF : chasseur MiG-3U recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1943_fait
+			}
 		}
 
 		history = yes
@@ -513,6 +541,10 @@ SOV_fighter = {
 		}
 		priority = {
 			factor =6
+			modifier = { # HoF : chasseur MiG-3U recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chasseur_1943_fait
+			}
 		}
 
 		history = yes

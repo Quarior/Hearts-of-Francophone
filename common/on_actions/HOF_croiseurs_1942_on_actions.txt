@@ -1,0 +1,97 @@
+# Hearts of Francophone : +25 croiseurs legers le 5 janvier 1942 pour les USA et le Japon
+# (IA amelioree, partie historique classique) pour aider a la suprematie navale.
+# Meme modele que les renforts du 6 juin 1941 : "Cleveland-B Class" (USA, San Diego) et "Agano-B Class" (JAP, Kure).
+on_actions = {
+	on_daily = {
+		effect = {
+			# USA : 5 janvier 1942, +25 croiseurs legers "Cleveland-B Class" a San Diego
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_croiseurs_1942_faits }
+					date > 1942.1.4
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 1562 # San Diego
+					}
+				}
+				set_global_flag = HOF_USA_croiseurs_1942_faits
+				USA = {
+					# Le modele existe deja si les renforts du 6 juin 1941 ont eu lieu ; sinon on le cree
+					if = {
+						limit = { NOT = { has_global_flag = HOF_USA_renforts_navals_faits } }
+						create_equipment_variant = {
+							name = "Cleveland-B Class"
+							type = ship_hull_cruiser_3
+							name_group = USA_CL_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+								fixed_ship_radar_slot = ship_radar_2
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_3
+								fixed_ship_armor_slot = ship_armor_cruiser_4
+								front_1_custom_slot = ship_light_battery_3
+								mid_1_custom_slot = ship_anti_air_2
+								mid_2_custom_slot = dp_ship_secondaries_3
+								rear_1_custom_slot = ship_light_battery_3
+								rear_2_custom_slot = dp_light_battery_3
+							}
+						}
+					}
+					load_oob = "HOF_USA_croiseurs_1942"
+				}
+			}
+			# JAP : 5 janvier 1942, +25 croiseurs legers "Agano-B Class" a Kure
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_croiseurs_1942_faits }
+					date > 1942.1.4
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = {
+						is_ai = yes
+						controls_province = 1092 # Kure
+					}
+				}
+				set_global_flag = HOF_JAP_croiseurs_1942_faits
+				JAP = {
+					# Le modele existe deja si les renforts du 6 juin 1941 ont eu lieu ; sinon on le cree
+					if = {
+						limit = { NOT = { has_global_flag = HOF_JAP_renforts_navals_faits } }
+						create_equipment_variant = {
+							name = "Agano-B Class"
+							type = ship_hull_cruiser_3
+							name_group = JAP_CL_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+								fixed_ship_radar_slot = ship_radar_2
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_3
+								fixed_ship_armor_slot = ship_armor_cruiser_4
+								front_1_custom_slot = ship_light_battery_3
+								mid_1_custom_slot = ship_anti_air_2
+								mid_2_custom_slot = dp_ship_secondaries_3
+								rear_1_custom_slot = ship_light_battery_3
+								rear_2_custom_slot = dp_light_battery_3
+							}
+						}
+					}
+					load_oob = "HOF_JAP_croiseurs_1942"
+				}
+			}
+		}
+	}
+}

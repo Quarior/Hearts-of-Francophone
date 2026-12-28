@@ -1,0 +1,359 @@
+# Battle Royal Claude - HDR : copie de la flotte JAP (noms personnalises)
+units = {
+### IJN ###
+	#Yokosuka (Tokyo)
+	fleet = {
+		name = "Flotte d Hydra 1"			
+		naval_base = 4810
+		task_force = {
+			name = "1 Kantai"
+			location = 4810
+			#Dai 1 Sentai
+			ship = { name = "Crane Rouge"  pride_of_the_fleet = yes definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Baron Zemo" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "Kongo Class"} } }
+			ship = { name = "Arnim Zola" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = { amount = 1 owner = JAP version_name = "Fuso Class"} } }
+			ship = { name = "Madame Hydra" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Fuso Class"} } }
+			#Dai 8 Sentai
+			ship = { name = "Alexander Pierce" definition = light_cruiser  start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } } #Aruga was technically executive officer, but this is closest we can get.
+			ship = { name = "Baron Strucker" definition = light_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			ship = { name = "Viper" definition = light_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+		}
+		task_force = {
+			name = "1 Suirai Sentai" #A part of "Dai 1 Kantai"
+			location = 4810
+			#Flagship
+			ship = { name = "Grant Ward" definition = light_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			#Dai 9 Kuchikutai
+			ship = { name = "Thanos" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Hatsuharu Class"} } }
+			ship = { name = "Loki" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Hatsuharu Class"} } }
+			#Dai 21 Kuchikutai
+			ship = { name = "Ultron" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Hatsuharu Class"} } }
+			ship = { name = "Magneto" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Hatsuharu Class"} } }	
+			ship = { name = "Docteur Fatalis" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Hatsuharu Class"} } }		
+			ship = { name = "Le Bouffon Vert" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Hatsuharu Class"} } }
+			#Dai 30 Kuchikutai
+			ship = { name = "Venom" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Carnage" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Kingpin" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Kang le Conquerant" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+		}
+		task_force = {
+			name = "1 Sensui Sentai" # A part of "Dai 1 Kantai"
+			location = 4810
+			#Kaidai-class Submarines
+			ship = { name = "Galactus" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Dormammu" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Hela" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }			
+			ship = { name = "Killmonger" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Le Vautour" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Mysterio" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Docteur Octopus" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "L Homme-Sable" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Kraven" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Le Rhino" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Electro" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Le Lezard" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Bullseye" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Taskmaster" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Abomination" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Le Mandarin" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Whiplash" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Ronan l Accusateur" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Malekith" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Ego" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Mephisto" definition = submarine start_experience_factor = 0.25 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+		}
+		task_force = {
+			name = "1 Koku Sentai" # A part of "Dai 1 Kantai"
+			location = 4810
+			ship = { name = "Apocalypse" definition = carrier equipment = { ship_hull_carrier_1 = { amount = 1 owner = JAP version_name = "Ryujo Class" } } 				
+				
+			}
+			#Dai 5 Kuchikutai
+			ship = { name = "Mister Sinistre" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Sabretooth" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Juggernaut" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Dents de Sabre" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+		}
+		task_force = {
+			name = "Yokosuka Yobikantai" # Patrol and reserve fleet, including ships under modernization
+			location = 4810
+			ship = { name = "Le Joker" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Harley Quinn" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Takao Class"} } }
+			ship = { name = "Lex Luthor" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Takao Class"} } } #Kosaku Ariga
+			ship = { name = "Darkseid" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Takao Class"} } }
+			ship = { name = "Bane" definition = light_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			ship = { name = "Ra s al Ghul" definition = light_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			# Dai 3 Kuchikutai
+			ship = { name = "Le Pingouin" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Double-Face" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "L Epouvantail" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Le Sphinx" definition = destroyer start_experience_factor = 0.25 equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			# Dai 10 Kuchikutai
+			ship = { name = "Poison Ivy" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Catwoman" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+		}
+	}
+	
+	#Sasebo (Nagasaki)
+	fleet = {
+		name = "Flotte d Hydra 2"			
+		naval_base = 4810
+		task_force = {	
+			name = "2 Kantai"
+			location = 4810
+			#Dai 5 Sentai
+			ship = { name = "Deathstroke" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }	
+			ship = { name = "Brainiac" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Zod" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Black Adam" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Sinestro" definition = heavy_cruiser start_experience_factor = 0.5 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Takao Class"} } }
+			#Dai 7 Sentai
+			ship = { name = "Reverse-Flash" definition = heavy_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Furutaka/Aoba Class"} } }
+			ship = { name = "Black Manta" definition = heavy_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Furutaka/Aoba Class"} } }
+			# Dai 2 Koku Sentai
+			ship = { name = "Doomsday" definition = carrier start_experience_factor = 0.35 equipment = { ship_hull_carrier_conversion_bb = {amount = 1 owner = JAP version_name = "Kaga Class"} } 			
+				
+			}
+		}
+		task_force = {	
+			name = "2 Suirai Sentai" #A part of "Dai 2 Kantai"
+			location = 4810
+			#Flagship
+			ship = { name = "Cheetah" definition = light_cruiser start_experience_factor = 0.25 equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			#Dai 6 Kuchikutai, Type III Fubuki-class destroyers
+			ship = { name = "Steppenwolf" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Gueule d Argile" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Mister Freeze" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Killer Croc" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		#Kosaku Aruga
+			#Dai 8 Kuchikutai
+			ship = { name = "Hannibal Lecter" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }			
+			ship = { name = "Dark Vador" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			#Dai 19 Kuchikutai
+			ship = { name = "Voldemort" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Sauron" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Freddy Krueger" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			#Dai 20 Kuchikutai
+			ship = { name = "Jason Voorhees" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Michael Myers" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Hans Gruber" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			#Dai 28 Kuchikutai
+			ship = { name = "Anton Chigurh" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Le Terminator" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+		}
+		task_force = {	
+			name = "2 Sensui Sentai" #A part of "Dai 2 Kantai"
+			location = 4810
+			#Flagship
+			ship = { name = "Agent Smith" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }	
+			#Junsen-class Submarines
+			ship = { name = "Dracula" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Pennywise" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Chucky" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Leatherface" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Ghostface" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Norman Bates" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+		}
+		task_force = {
+			name = "3 Sensui Sentai"
+			location = 4810
+			ship = { name = "Jack Torrance" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kiraisen Class"} } }	
+			ship = { name = "Scar" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kiraisen Class"} } }		
+			ship = { name = "Jafar" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kiraisen Class"} } }	
+			ship = { name = "Ursula" definition = submarine start_experience_factor = 0.5 equipment = { ship_hull_submarine_2 = {amount = 1 owner = JAP version_name = "Kiraisen Class"} } }
+		}
+		task_force = {
+			name = "Sasebo Yobikantai" # Patrol and reserve fleet, including ships under modernization
+			location = 4810
+			ship = { name = "Maleficent" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Kongo Class"} } }
+			ship = { name = "Cruella" definition = battle_cruiser start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Kongo Class"} } }
+			ship = { name = "Hades" definition = carrier start_experience_factor = 0.5 equipment = { ship_hull_carrier_conversion_bb = {amount = 1 owner = JAP version_name = "Akagi Class"} } 				
+			
+			}	
+			ship = { name = "Shere Khan" definition = carrier equipment = { ship_hull_carrier_conversion_ca = {amount = 1 owner = JAP version_name = "Hosho Class"} } 				
+				
+			}
+			ship = { name = "Frollo" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			ship = { name = "Gaston" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			ship = { name = "Bowser" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			ship = { name = "Ganondorf" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Tenryu Class"} } }
+			#Dai 22 Kuchikutai
+			ship = { name = "Dr Robotnik" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Hydra" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Crane Rouge II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Baron Zemo II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			# Dai 23 Kuchikutai 
+			ship = { name = "Arnim Zola II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Madame Hydra II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Alexander Pierce II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Baron Strucker II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+		}
+	}
+	
+	#Taiwan (Goaxing)
+	fleet = {
+		name = "Flotte d Hydra 3"			
+		naval_base = 4810
+		task_force = {
+			name = "3 Kantai" #Later assigned for the Chinese theater
+			location = 4810
+			#Dai 10 Sentai
+			ship = { name = "Viper II" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = {amount = 1 owner = JAP version_name = "Izumo Class"} } }
+			ship = { name = "Grant Ward II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class" } } }
+			#Dai 11 Sentai, Momi-class destroyers
+			#Dai 25 Kuchikutai
+			ship = { name = "Thanos II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Loki II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Ultron II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			#Dai 26 Kuchikutai
+			ship = { name = "Magneto II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Docteur Fatalis II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Le Bouffon Vert II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Venom II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			#Dai 27 Kuchikutai
+			ship = { name = "Carnage II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Kingpin II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Kang le Conquerant II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			#Former Dai 28 Kuchikutai
+			ship = { name = "Galactus II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Dormammu II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Hela II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			#Other Momi-Class destroyers
+			ship = { name = "Killmonger II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Le Vautour II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Mysterio II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Docteur Octopus II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "L Homme-Sable II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Kraven II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			#Minelayers
+			ship = { name = "Le Rhino II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Sokuten Class"} } }
+			ship = { name = "Electro II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Sokuten Class"} } }
+			ship = { name = "Le Lezard II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Sokuten Class"} } }
+		}
+		task_force = {
+			name = "5 Suirai Sentai" #A part of "Dai 3 Kantai"
+			location = 4810
+			#Flagship
+			ship = { name = "Bullseye II" definition = light_cruiser equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Yubari Class"} } }
+			##Dai 13 Kuchikutai
+			ship = { name = "Taskmaster II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Abomination II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Le Mandarin II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			##Dai 16 Kuchikutai
+			ship = { name = "Whiplash II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			ship = { name = "Ronan l Accusateur II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }		
+			ship = { name = "Malekith II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }		
+		}
+		task_force = {
+			name = "Makou Keibi Sentai"
+			location = 4810
+			#Dai 4 Kuchikutai
+			ship = { name = "Ego II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Mephisto II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Apocalypse II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Mister Sinistre II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+		}
+	}
+
+	#Hiroshima (Kure)
+	fleet = {
+		name = "Flotte d Hydra 4"			
+		naval_base = 4810
+		task_force = {
+			name = "Kure Yobikantai" # Patrol and reserve fleet, including ships under modernization
+			location = 4810
+			ship = { name = "Sabretooth II" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Ise Class"} } }		
+			ship = { name = "Juggernaut II" definition = battleship start_experience_factor = 0.5 equipment = { ship_hull_heavy_1 = {amount = 1 owner = JAP version_name = "Ise Class"} } }
+			ship = { name = "Dents de Sabre II" definition = light_cruiser equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Mogami Class"} } }
+			ship = { name = "Le Joker II" definition = light_cruiser equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Mogami Class"} } }
+			ship = { name = "Harley Quinn II" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Furutaka/Aoba Class"} } }
+			ship = { name = "Lex Luthor II" definition = heavy_cruiser equipment = { ship_hull_cruiser_2 = {amount = 1 owner = JAP version_name = "Furutaka/Aoba Class"} } }
+			ship = { name = "Darkseid II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } }
+			ship = { name = "Bane II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Tenryu Class"} } }
+			ship = { name = "Ra s al Ghul II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma/Nagara Class"} } } # at Maizuru
+			# Dai 11 Kuchikutai
+			ship = { name = "Le Pingouin II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Double-Face II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			# Dai 12 Kuchikutai
+			ship = { name = "L Epouvantail II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Le Sphinx II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Poison Ivy II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			# Dai 7 Kuchikutai
+			ship = { name = "Catwoman II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Deathstroke II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Brainiac II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Zod II" definition = destroyer start_experience_factor = 0.5 equipment = { ship_hull_light_2 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+		}
+		task_force = {
+			name = "3 Sensui Kantai"
+			location = 4810
+			#Kaichū-class Submarines
+			ship = { name = "Black Adam II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Sinestro II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Reverse-Flash II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Black Manta II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Doomsday II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Cheetah II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Steppenwolf II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			#Type L-class Submarines
+			ship = { name = "Gueule d Argile II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Mister Freeze II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Killer Croc II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Hannibal Lecter II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Dark Vador II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Voldemort II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Sauron II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Freddy Krueger II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Jason Voorhees II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Michael Myers II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Hans Gruber II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Anton Chigurh II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Le Terminator II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }
+			ship = { name = "Agent Smith II" definition = submarine equipment = { ship_hull_submarine_1 = {amount = 1 owner = JAP version_name = "Kaichū IV Class"} } }	
+		}
+	}
+
+	# Naval District Forces #
+	fleet = {
+		name = "Flotte d Hydra 5"
+		naval_base = 4810
+		#Ominato
+		task_force = {
+			name = "Ominato Keibi Sentai"
+			location = 4810
+			#Dai 1 Kuchikutai
+			ship = { name = "Dracula II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Pennywise II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Chucky II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Leatherface II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }	
+		}
+		#Pusan
+		task_force = {
+			name = "Bogojunyokan Kantai"
+			location = 4810
+			#Mutsuki-class destroyers
+			ship = { name = "Ghostface II" definition = heavy_cruiser equipment = { ship_hull_cruiser_coastal_defense_ship = {amount = 1 owner = JAP version_name = "Izumo Class"} } }
+			ship = { name = "Norman Bates II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Chikuma Class"} } }
+			ship = { name = "Jack Torrance II" definition = light_cruiser equipment = { ship_hull_cruiser_1 = {amount = 1 owner = JAP version_name = "Chikuma Class"} } }	
+		}
+	}
+	
+	### Pacific Forces ###
+	fleet = {
+		name = "Flotte d Hydra 6"			
+		naval_base = 4810
+		#Truk
+		task_force = {
+			name = "Nanpo Yuso Sendan"
+			location = 4810
+			ship = { name = "Scar II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Jafar II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Mutsuki Class"} } }
+			ship = { name = "Ursula II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Momi Class"} } }
+			#Former Dai 2 Kuchikutai
+			ship = { name = "Maleficent II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Cruella II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Hades II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+			ship = { name = "Shere Khan II" definition = destroyer equipment = { ship_hull_light_1 = {amount = 1 owner = JAP version_name = "Minekaze Class"} } }
+		}
+	}
+}

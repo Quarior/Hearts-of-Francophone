@@ -1,0 +1,165 @@
+# Zhannamodiff : decisions turques
+ZH_TUR_bilad_el_cham_category = {
+
+	# Annexer l'Irak (uniquement s'il est notre sujet)
+	ZH_TUR_annex_iraq = {
+		icon = tur_unifying_the_country
+		cost = 0 # Zhannamodiff : annexion gratuite
+		fire_only_once = yes
+
+		highlight_states = {
+			highlight_states_trigger = {
+				OR = {
+					state = 454
+					state = 455
+					state = 553
+					state = 554
+					state = 656
+					state = 677
+					state = 680
+				}
+			}
+		}
+		on_map_mode = map_and_decisions_view
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			has_completed_focus = TUR_bilad_el_cham
+			country_exists = IRQ
+			IRQ = { is_subject_of = ROOT }
+		}
+
+		available = {
+			IRQ = { is_subject_of = ROOT }
+		}
+
+		complete_effect = {
+			annex_country = {
+				target = IRQ
+				transfer_troops = yes
+			}
+		}
+
+		ai_will_do = {
+			base = 10
+		}
+	}
+}
+
+ZH_TUR_saadabad_integration_category = {
+
+	# Renouveler la proposition d'integration a IRQ
+	ZH_TUR_renew_saadabad_offer_IRQ = {
+		icon = tur_unifying_the_country
+		cost = 50
+		days_re_enable = 90
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			OR = { has_completed_focus = TUR_the_pan_national_association_of_ulemas_ZH has_completed_focus = TUR_the_pan_national_association_of_ulemas }
+			country_exists = IRQ
+			IRQ = {
+				has_dynamic_modifier = { modifier = SSB_saadabad_pact }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+
+		available = {
+			is_subject = no
+			IRQ = {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		complete_effect = {
+			IRQ = { country_event = { id = zh_turkey.12 hours = 5 } }
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	# Renouveler la proposition d'integration a AFG
+	ZH_TUR_renew_saadabad_offer_AFG = {
+		icon = tur_unifying_the_country
+		cost = 50
+		days_re_enable = 90
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			OR = { has_completed_focus = TUR_the_pan_national_association_of_ulemas_ZH has_completed_focus = TUR_the_pan_national_association_of_ulemas }
+			country_exists = AFG
+			AFG = {
+				has_dynamic_modifier = { modifier = SSB_saadabad_pact }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+
+		available = {
+			is_subject = no
+			AFG = {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		complete_effect = {
+			AFG = { country_event = { id = zh_turkey.12 hours = 5 } }
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+
+	# Renouveler la proposition d'integration a PER
+	ZH_TUR_renew_saadabad_offer_PER = {
+		icon = tur_unifying_the_country
+		cost = 50
+		days_re_enable = 90
+
+		allowed = {
+			original_tag = TUR
+		}
+
+		visible = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+			OR = { has_completed_focus = TUR_the_pan_national_association_of_ulemas_ZH has_completed_focus = TUR_the_pan_national_association_of_ulemas }
+			country_exists = PER
+			PER = {
+				has_dynamic_modifier = { modifier = SSB_saadabad_pact }
+				NOT = { is_subject_of = ROOT }
+			}
+		}
+
+		available = {
+			is_subject = no
+			PER = {
+				is_subject = no
+				NOT = { has_war_with = ROOT }
+			}
+		}
+
+		complete_effect = {
+			PER = { country_event = { id = zh_turkey.12 hours = 5 } }
+		}
+
+		ai_will_do = {
+			base = 5
+		}
+	}
+}

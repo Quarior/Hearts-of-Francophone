@@ -1,0 +1,214 @@
+# Hearts of Francophone : ravitaillement cache de l'Axe (IA amelioree de l'Italie / de l'Allemagne, pays tenu par l'IA)
+# Uniquement en partie historique, hors modes de jeu (Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+# Verifie chaque jour ; chaque aide peut tomber au plus une fois tous les 7 jours, quand le stock passe sous le seuil
+on_actions = {
+	on_daily = {
+		effect = {
+			# Aide au desert (ITA) : juin-decembre 1940, moins de 7 000 armes d'infanterie -> +12 000 fusils II
+			if = {
+				limit = {
+					tag = ITA # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1940.5.31
+					date < 1941.1.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_ITA_aide_fusils_cd }
+						has_equipment = { infantry_equipment < 7000 }
+					}
+				}
+				ITA = {
+					set_country_flag = { flag = HOF_ITA_aide_fusils_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 12000 producer = ITA }
+				}
+			}
+			# Chars a gogo (ITA) : juin-septembre 1940, moins de 100 chars lourds -> +200 P26
+			if = {
+				limit = {
+					tag = ITA # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1940.5.31
+					date < 1940.10.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					has_global_flag = HOF_ITA_chars_1938_faits
+					ITA = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_ITA_aide_lourds_cd }
+						has_equipment = { heavy_tank_chassis < 100 }
+					}
+				}
+				ITA = {
+					set_country_flag = { flag = HOF_ITA_aide_lourds_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = heavy_tank_chassis_2 amount = 200 producer = ITA variant_name = "P26" }
+				}
+			}
+			# Chars a gogo 2 (ITA) : juin-septembre 1940, moins de 50 chars moyens -> +150 M16
+			if = {
+				limit = {
+					tag = ITA # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1940.5.31
+					date < 1940.10.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					has_global_flag = HOF_ITA_chars_1938_faits
+					ITA = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_ITA_aide_moyens_cd }
+						has_equipment = { medium_tank_chassis < 50 }
+					}
+				}
+				ITA = {
+					set_country_flag = { flag = HOF_ITA_aide_moyens_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 150 producer = ITA variant_name = "M16" }
+				}
+			}
+			# Barbarossa difficile (GER) : aout-decembre 1941, en guerre contre l'URSS, moins de 10 000 armes d'infanterie -> +25 000 fusils II
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1941.7.31
+					date < 1942.1.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					country_exists = SOV
+					GER = { has_war_with = SOV }
+					GER = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_GER_aide_fusils_cd }
+						has_equipment = { infantry_equipment < 10000 }
+					}
+				}
+				GER = {
+					set_country_flag = { flag = HOF_GER_aide_fusils_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = infantry_equipment_2 amount = 25000 producer = GER }
+				}
+			}
+			# Barbarossa difficile 2 (GER) : moins de 150 chars lourds -> +500 Koenigstiger
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1941.7.31
+					date < 1942.1.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					country_exists = SOV
+					GER = { has_war_with = SOV }
+					has_global_flag = HOF_GER_chars_1941_faits
+					GER = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_GER_aide_lourds_cd }
+						has_equipment = { heavy_tank_chassis < 150 }
+					}
+				}
+				GER = {
+					set_country_flag = { flag = HOF_GER_aide_lourds_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = heavy_tank_chassis_3 amount = 500 producer = GER variant_name = "Koenigstiger" }
+				}
+			}
+			# Barbarossa difficile 3 (GER) : moins de 100 chars moyens -> +350 Panther
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1941.7.31
+					date < 1942.1.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					country_exists = SOV
+					GER = { has_war_with = SOV }
+					has_global_flag = HOF_GER_chars_1941_faits
+					GER = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_GER_aide_moyens_cd }
+						has_equipment = { medium_tank_chassis < 100 }
+					}
+				}
+				GER = {
+					set_country_flag = { flag = HOF_GER_aide_moyens_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 350 producer = GER variant_name = "Panther" }
+				}
+			}
+			# Aide au desert 2 (ITA) : juin-decembre 1940, moins de 300 materiels de soutien -> +800
+			if = {
+				limit = {
+					tag = ITA # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1940.5.31
+					date < 1941.1.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_ITA_aide_soutien_cd }
+						has_equipment = { support_equipment < 300 }
+					}
+				}
+				ITA = {
+					set_country_flag = { flag = HOF_ITA_aide_soutien_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 800 producer = ITA }
+				}
+			}
+			# Barbarossa difficile 4 (GER) : aout-decembre 1941, en guerre contre l'URSS, moins de 300 materiels de soutien -> +800
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1941.7.31
+					date < 1942.1.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					country_exists = SOV
+					GER = { has_war_with = SOV }
+					GER = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_GER_aide_soutien_cd }
+						has_equipment = { support_equipment < 300 }
+					}
+				}
+				GER = {
+					set_country_flag = { flag = HOF_GER_aide_soutien_cd value = 1 days = 7 }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 800 producer = GER }
+				}
+			}
+			# Buckme2 (GER) : avril-septembre 1942, en guerre contre l'URSS, une livraison par mois (le 1er avril, puis tous les 31 jours = 6 livraisons) :
+			# +50 000 hommes, +10 000 fusils III, +500 materiels de soutien, +350 artillerie III, +250 antichars III, +250 antiaeriens II,
+			# +200 Koenigstiger, +150 Panther (les derniers chars crees pour l'Allemagne)
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1942.3.31
+					date < 1942.10.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					country_exists = SOV
+					GER = {
+						is_ai = yes
+						has_war_with = SOV
+						NOT = { has_country_flag = HOF_GER_buckme2_cd }
+					}
+				}
+				GER = {
+					set_country_flag = { flag = HOF_GER_buckme2_cd value = 1 days = 31 }
+					add_manpower = 50000
+					add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 10000 producer = GER }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 500 producer = GER }
+					add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 350 producer = GER }
+					add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 250 producer = GER }
+					add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 250 producer = GER }
+					if = {
+						limit = { has_global_flag = HOF_GER_chars_1941_faits }
+						add_equipment_to_stockpile = { type = heavy_tank_chassis_3 amount = 200 producer = GER variant_name = "Koenigstiger" }
+						add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 150 producer = GER variant_name = "Panther" }
+					}
+				}
+			}
+		}
+	}
+}

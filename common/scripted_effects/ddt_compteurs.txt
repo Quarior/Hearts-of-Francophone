@@ -51,6 +51,22 @@ ddt_demarrer_joueur = {
 		limit = { ddt_humain_en_face = no }
 		country_event = { id = ddt.47 days = 78 }
 	}
+	# En ligne : le capitaine adverse (humain) demarre a l inverse
+	if = {
+		limit = {
+			has_global_flag = ddt_mode_en_ligne
+			has_country_flag = ddt_capitaine
+			NOT = { has_global_flag = ddt_demarrage_lie }
+		}
+		set_global_flag = ddt_demarrage_lie
+		random_other_country = {
+			limit = {
+				has_country_flag = ddt_capitaine
+				is_ai = no
+			}
+			ddt_demarrer_adversaire = yes
+		}
+	}
 }
 
 # L'adversaire a l'avantage : l'inverse
@@ -62,5 +78,21 @@ ddt_demarrer_adversaire = {
 	if = {
 		limit = { ddt_humain_en_face = no }
 		country_event = { id = ddt.47 days = 38 }
+	}
+	# En ligne : le capitaine adverse (humain) demarre a l inverse
+	if = {
+		limit = {
+			has_global_flag = ddt_mode_en_ligne
+			has_country_flag = ddt_capitaine
+			NOT = { has_global_flag = ddt_demarrage_lie }
+		}
+		set_global_flag = ddt_demarrage_lie
+		random_other_country = {
+			limit = {
+				has_country_flag = ddt_capitaine
+				is_ai = no
+			}
+			ddt_demarrer_joueur = yes
+		}
 	}
 }

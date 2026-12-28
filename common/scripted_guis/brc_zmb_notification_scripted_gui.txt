@@ -1,0 +1,32 @@
+scripted_gui = {
+	brc_zmb_notification = {
+		context_type = player_context
+		window_name = "brc_zmb_notification_window"
+		visible = { has_country_flag = brc_zmb_notif_visible }
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			brc_zmb_notif_liste = {
+				array = global.brc_zmb_notif_pays
+				entry_container = brc_zmb_notif_entree
+				change_scope = yes
+			}
+		}
+		properties = {
+			brc_zmb_notif_drapeau = { image = [THIS.GetFlag] }
+		}
+		triggers = {
+			brc_zmb_notif_txt_1_visible = { check_variable = { brc_zmb_notif_action = 1 } }
+			brc_zmb_notif_txt_2_visible = { check_variable = { brc_zmb_notif_action = 2 } }
+			brc_zmb_notif_txt_3_visible = { check_variable = { brc_zmb_notif_action = 3 } }
+			brc_zmb_notif_txt_4_visible = { check_variable = { brc_zmb_notif_action = 4 } }
+			brc_zmb_notif_txt_5_visible = { check_variable = { brc_zmb_notif_action = 5 } }
+			brc_zmb_notif_txt_6_visible = { check_variable = { brc_zmb_notif_action = 6 } }
+			brc_zmb_notif_txt_7_visible = { check_variable = { brc_zmb_notif_action = 7 } }
+			brc_zmb_notif_txt_8_visible = { check_variable = { brc_zmb_notif_action = 8 } }
+			brc_zmb_notif_txt_9_visible = { check_variable = { brc_zmb_notif_action = 9 } }
+		}
+		effects = {
+			brc_zmb_notif_fermer_click = { clr_country_flag = brc_zmb_notif_visible }
+		}
+	}
+}

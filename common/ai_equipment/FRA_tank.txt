@@ -991,6 +991,10 @@ FRA_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : S-35 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1053,6 +1057,10 @@ FRA_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : S-35 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1098,6 +1106,10 @@ FRA_medium_tanks = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : SARL 42 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -1167,6 +1179,10 @@ FRA_medium_tanks = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : SARL 42 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -1850,6 +1866,10 @@ FRA_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : ARL 44 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1927,6 +1947,10 @@ FRA_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : ARL 44 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1974,6 +1998,10 @@ FRA_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : AMX-M4 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -2040,6 +2068,10 @@ FRA_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : AMX-M4 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chars_1941_faits
+			}
 		}
 
 		history = yes

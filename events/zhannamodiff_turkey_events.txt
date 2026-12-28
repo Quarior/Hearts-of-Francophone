@@ -1,0 +1,354 @@
+add_namespace = zh_turkey
+
+# 1 : demande au Royaume-Uni (Palestine, Transjordanie, Koweit)
+country_event = {
+	id = zh_turkey.1
+	title = zh_turkey.1.t
+	desc = zh_turkey.1.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # accepter
+		name = zh_turkey.1.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = zh_turkey.1.a_tt
+		hidden_effect = {
+			ZH_TUR_bilad_cede_states = yes
+			event_target:ZH_bilad_claimant = { country_event = { id = zh_turkey.3 hours = 6 } }
+		}
+	}
+	option = { # refuser
+		name = zh_turkey.1.b
+		ai_chance = { base = 50 }
+		event_target:ZH_bilad_claimant = { country_event = { id = zh_turkey.4 hours = 6 } }
+	}
+}
+
+# 2 : demande a la France (Syrie, Liban)
+country_event = {
+	id = zh_turkey.2
+	title = zh_turkey.2.t
+	desc = zh_turkey.2.d
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # accepter
+		name = zh_turkey.2.a
+		ai_chance = { base = 50 }
+		custom_effect_tooltip = zh_turkey.2.a_tt
+		hidden_effect = {
+			ZH_TUR_bilad_cede_states = yes
+			event_target:ZH_bilad_claimant = { country_event = { id = zh_turkey.3 hours = 6 } }
+		}
+	}
+	option = { # refuser
+		name = zh_turkey.2.b
+		ai_chance = { base = 50 }
+		event_target:ZH_bilad_claimant = { country_event = { id = zh_turkey.4 hours = 6 } }
+	}
+}
+
+# 3 : la Turquie apprend que la demande est acceptee
+country_event = {
+	id = zh_turkey.3
+	title = zh_turkey.3.t
+	desc = zh_turkey.3.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = zh_turkey.3.a
+		custom_effect_tooltip = zh_turkey.3.a_tt
+		hidden_effect = { ZH_TUR_bilad_distribute = yes }
+	}
+}
+
+# 4 : la Turquie apprend que la demande est refusee
+country_event = {
+	id = zh_turkey.4
+	title = zh_turkey.4.t
+	desc = zh_turkey.4.d
+	picture = GFX_report_event_poland_rejects
+	is_triggered_only = yes
+
+	option = {
+		name = zh_turkey.4.a
+		# but de guerre contre la puissance qui refuse et ses sujets qui detiennent les regions demandees
+		add_state_claim = 454
+		add_state_claim = 455
+		add_state_claim = 553
+		add_state_claim = 554
+		add_state_claim = 656
+		every_country = {
+			limit = {
+				OR = {
+					tag = FROM
+					is_subject_of = FROM
+				}
+				any_owned_state = {
+					OR = { state = 454 state = 455 state = 553 state = 554 state = 656 }
+				}
+			}
+			ROOT = {
+				create_wargoal = {
+					type = take_state_focus
+					target = PREV
+				}
+			}
+		}
+	}
+}
+
+# 5 : proposition a l'Irak (devenir sujet en echange de l'administration du Bilad el-Cham)
+country_event = {
+	id = zh_turkey.5
+	title = zh_turkey.5.t
+	desc = zh_turkey.5.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = { # accepter (l'IA accepte toujours)
+		name = zh_turkey.5.a
+		ai_chance = { base = 100 }
+		event_target:ZH_bilad_claimant = { puppet = ROOT }
+		custom_effect_tooltip = zh_turkey.5.a_tt
+		hidden_effect = {
+			every_state = {
+				limit = {
+					has_state_flag = ZH_bilad_state
+					owner = { has_country_flag = ZH_bilad_claimant_flag }
+				}
+				add_core_of = ROOT
+				ROOT = { transfer_state = PREV }
+			}
+			event_target:ZH_bilad_claimant = { country_event = { id = zh_turkey.6 hours = 6 } }
+		}
+	}
+	option = { # refuser (jamais choisi par l'IA)
+		name = zh_turkey.5.b
+		ai_chance = { base = 0 }
+		event_target:ZH_bilad_claimant = {
+			set_country_flag = ZH_bilad_iraq_refused
+			country_event = { id = zh_turkey.7 hours = 6 }
+		}
+	}
+}
+
+# 6 : l'Irak accepte
+country_event = {
+	id = zh_turkey.6
+	title = zh_turkey.6.t
+	desc = zh_turkey.6.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = zh_turkey.6.a
+	}
+}
+
+# 7 : l'Irak refuse
+country_event = {
+	id = zh_turkey.7
+	title = zh_turkey.7.t
+	desc = zh_turkey.7.d
+	picture = GFX_report_event_poland_rejects
+	is_triggered_only = yes
+
+	option = {
+		name = zh_turkey.7.a
+	}
+}
+
+# 10 : l'Autriche-Hongrie, une fois formee, rejoint la faction ottomane (si la Turquie a fait Retablir l'Autriche-Hongrie), quelle que soit la facon dont elle a ete formee
+country_event = {
+	id = zh_turkey.10
+	title = zh_turkey.10.t
+	desc = zh_turkey.10.d
+	picture = GFX_report_event_generic_sign_treaty3
+	fire_only_once = yes
+
+	trigger = {
+		has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+		has_cosmetic_tag = HUN_EMPIRE
+		is_subject = no
+		NOT = { original_tag = TUR }
+		any_country = {
+			original_tag = TUR
+			OR = { has_completed_focus = TUR_press_the_austro_hungarian_claim_ZH has_completed_focus = TUR_press_the_austro_hungarian_claim }
+			is_subject = no
+			NOT = { has_war_with = ROOT }
+		}
+	}
+
+	mean_time_to_happen = {
+		days = 1
+	}
+
+	immediate = {
+		hidden_effect = {
+			random_country = {
+				limit = {
+					original_tag = TUR
+					OR = { has_completed_focus = TUR_press_the_austro_hungarian_claim_ZH has_completed_focus = TUR_press_the_austro_hungarian_claim }
+				}
+				save_event_target_as = ZH_auh_sultan
+			}
+		}
+	}
+
+	option = {
+		name = zh_turkey.10.a
+		if = {
+			limit = { is_in_faction = yes }
+			leave_faction = yes
+		}
+		event_target:ZH_auh_sultan = {
+			if = {
+				limit = { is_faction_leader = yes }
+				set_faction_name = ZH_central_empires_faction
+			}
+			else = {
+				if = {
+					limit = { is_in_faction = yes }
+					leave_faction = yes
+				}
+				create_faction = ZH_central_empires_faction
+			}
+			add_to_faction = ROOT
+			country_event = { id = zh_turkey.11 hours = 6 }
+		}
+	}
+}
+
+# 11 : la Turquie apprend que l'Autriche-Hongrie rejoint sa faction
+country_event = {
+	id = zh_turkey.11
+	title = zh_turkey.11.t
+	desc = zh_turkey.11.d
+	picture = GFX_report_event_generic_sign_treaty3
+	is_triggered_only = yes
+
+	option = {
+		name = zh_turkey.11.a
+	}
+}
+
+# 12 : proposition d'integration renouvelee (copie de PER_ssb_events.4, chances de l'IA selon l'opinion envers la Turquie)
+country_event = {
+	id = zh_turkey.12
+	title = PER_ssb_events.4.t
+	desc = PER_ssb_events.4.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # accepter
+		name = PER_ssb_events.4.a
+		ai_chance = {
+			base = 4
+			modifier = {
+				factor = 4
+				OR = {
+					tag = AFG
+					tag = IRQ
+				}
+			}
+			modifier = {
+				factor = 1.5
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { target = FROM value > 49 }
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { target = FROM value > 74 }
+			}
+		}
+
+		FROM = {
+			set_autonomy = {
+				target = PREV
+				autonomy_state = autonomy_colony # Zhannamodiff : colonie
+				freedom_level = 0.2
+				end_wars = no
+				end_civil_wars = no
+			}
+			country_event = { id = PER_ssb_events.5 hours = 5 }
+		}
+		try_build_civ_in_core_otherwise_build_in_controlled = yes
+		try_build_civ_in_core_otherwise_build_in_controlled = yes
+	}
+
+	option = { # refuser
+		name = PER_ssb_events.4.b
+		ai_chance = {
+			base = 6
+			modifier = {
+				factor = 0.5
+				has_opinion = { target = FROM value > 24 }
+			}
+			modifier = {
+				factor = 0.5
+				has_opinion = { target = FROM value > 49 }
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { target = FROM value < 0 }
+			}
+			modifier = {
+				factor = 2
+				has_opinion = { target = FROM value < -49 }
+			}
+		}
+		FROM = {
+			country_event = { id = PER_ssb_events.6 hours = 5 }
+		}
+	}
+}
+
+# 13 : copie de PER_ssb_events.4 (proposition d'integration des Oulemas), mais le pays devient une colonie au lieu d'un dominion
+country_event = {
+	id = zh_turkey.13
+	title = PER_ssb_events.4.t
+	desc = PER_ssb_events.4.desc
+	picture = GFX_report_event_generic_conference
+	is_triggered_only = yes
+
+	option = { # accepter
+		name = PER_ssb_events.4.a
+		ai_chance = {
+			base = 4
+			modifier = {
+				factor = 4
+				OR = {
+					tag = AFG
+					tag = IRQ
+				}
+			}
+		}
+		TUR = {
+			set_autonomy = {
+				target = PREV
+				autonomy_state = autonomy_colony
+				freedom_level = 0.2
+				end_wars = no
+				end_civil_wars = no
+			}
+			country_event = { id = PER_ssb_events.5 hours = 5 }
+		}
+		try_build_civ_in_core_otherwise_build_in_controlled = yes
+		try_build_civ_in_core_otherwise_build_in_controlled = yes
+	}
+
+	option = { # refuser
+		name = PER_ssb_events.4.b
+		ai_chance = {
+			base = 6
+		}
+		TUR = {
+			country_event = { id = PER_ssb_events.6 hours = 5 }
+		}
+	}
+}

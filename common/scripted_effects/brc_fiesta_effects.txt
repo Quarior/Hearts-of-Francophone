@@ -1,0 +1,213 @@
+# Battle Royale en ligne - mode Fiesta
+# Jour 1 : chaque joueur part sur un pays au hasard. Jour 3 : tous les joueurs forment l'equipe "L'humanite".
+# Jour 5 : l'equipe des bots "Fiesta" se forme : 1 chef + 2 membres, chacun sur un continent different.
+# Ensuite : 2 bots rejoignent la Fiesta tous les 15 jours. Les bots pas encore dans la Fiesta jouent le Battle Royale normal.
+# Noms : brc_equipe_nom_11 (L'humanite) et brc_equipe_nom_12 (Fiesta). Memes exceptions que le mode equipe (flag brc_eq_membre).
+
+# Lancement (scope : le joueur qui clique)
+brc_fiesta_lancer = {
+	if = {
+		limit = { NOT = { has_global_flag = brc_mode_fiesta_ligne } }
+		set_global_flag = brc_mode_fiesta_ligne
+		set_global_flag = brc_difficulte_choisie
+		brc_cores_partout = yes	# chaque Etat capture est national
+		set_global_flag = { flag = brc_fi_attente_humains value = 1 days = 3 }
+		set_global_flag = { flag = brc_fi_attente_bots value = 1 days = 5 }
+		log = "BRC fiesta : lancement"
+	}
+}
+
+# Le pays (scope) forme une equipe
+brc_fi_former_humains = {
+	set_country_flag = brc_eq_membre
+	set_country_flag = brc_fi_humanite
+	set_variable = { brc_eq_nom = 11 }
+	if = { limit = { is_in_faction = yes } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+	set_rule = { can_create_factions = yes }
+	create_faction = brc_equipe_nom_11
+	set_rule = { can_create_factions = no can_join_factions = no }
+	log = "BRC fiesta : [This.GetTag] forme L humanite"
+}
+brc_fi_rejoindre_humains = {
+	set_country_flag = brc_eq_membre
+	set_variable = { brc_eq_nom = 11 }
+	if = { limit = { is_in_faction = yes } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+	every_other_country = {
+		limit = { has_country_flag = brc_fi_humanite has_war_with = PREV }
+		white_peace = { tag = PREV }
+	}
+	set_rule = { can_join_factions = yes }
+	random_other_country = {
+		limit = { has_country_flag = brc_fi_humanite is_faction_leader = yes }
+		add_to_faction = PREV
+	}
+	set_rule = { can_join_factions = no }
+	set_country_flag = brc_fi_humanite
+	log = "BRC fiesta : [This.GetTag] rejoint L humanite"
+}
+brc_fi_former_bots = {
+	set_country_flag = brc_eq_membre
+	set_country_flag = brc_fi_fiesta
+	set_variable = { brc_eq_nom = 12 }
+	if = { limit = { is_in_faction = yes } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+	set_rule = { can_create_factions = yes }
+	create_faction = brc_equipe_nom_12
+	set_rule = { can_create_factions = no can_join_factions = no }
+	if = { limit = { capital_scope = { is_on_continent = europe } } set_global_flag = brc_fi_cont_europe }
+	if = { limit = { capital_scope = { is_on_continent = north_america } } set_global_flag = brc_fi_cont_north_america }
+	if = { limit = { capital_scope = { is_on_continent = south_america } } set_global_flag = brc_fi_cont_south_america }
+	if = { limit = { capital_scope = { is_on_continent = australia } } set_global_flag = brc_fi_cont_australia }
+	if = { limit = { capital_scope = { is_on_continent = africa } } set_global_flag = brc_fi_cont_africa }
+	if = { limit = { capital_scope = { is_on_continent = asia } } set_global_flag = brc_fi_cont_asia }
+	if = { limit = { capital_scope = { is_on_continent = middle_east } } set_global_flag = brc_fi_cont_middle_east }
+	set_variable = { brc_eq_notif_action = 1 }
+	brc_equipe_notifier = yes
+	log = "BRC fiesta : [This.GetTag] forme la Fiesta"
+}
+brc_fi_rejoindre_bots = {
+	set_country_flag = brc_eq_membre
+	set_variable = { brc_eq_nom = 12 }
+	if = { limit = { is_in_faction = yes } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+	every_other_country = {
+		limit = { has_country_flag = brc_fi_fiesta has_war_with = PREV }
+		white_peace = { tag = PREV }
+	}
+	set_rule = { can_join_factions = yes }
+	random_other_country = {
+		limit = { has_country_flag = brc_fi_fiesta is_faction_leader = yes }
+		add_to_faction = PREV
+	}
+	set_rule = { can_join_factions = no }
+	set_country_flag = brc_fi_fiesta
+	if = { limit = { capital_scope = { is_on_continent = europe } } set_global_flag = brc_fi_cont_europe }
+	if = { limit = { capital_scope = { is_on_continent = north_america } } set_global_flag = brc_fi_cont_north_america }
+	if = { limit = { capital_scope = { is_on_continent = south_america } } set_global_flag = brc_fi_cont_south_america }
+	if = { limit = { capital_scope = { is_on_continent = australia } } set_global_flag = brc_fi_cont_australia }
+	if = { limit = { capital_scope = { is_on_continent = africa } } set_global_flag = brc_fi_cont_africa }
+	if = { limit = { capital_scope = { is_on_continent = asia } } set_global_flag = brc_fi_cont_asia }
+	if = { limit = { capital_scope = { is_on_continent = middle_east } } set_global_flag = brc_fi_cont_middle_east }
+	set_variable = { brc_eq_notif_action = 2 }
+	brc_equipe_notifier = yes
+	log = "BRC fiesta : [This.GetTag] rejoint la Fiesta"
+}
+
+# Verification quotidienne
+brc_fiesta_quotidien = {
+	if = {
+		limit = { has_global_flag = brc_mode_fiesta_ligne }
+		# Jour 3 : tous les joueurs dans L'humanite (apres le tirage de leur pays)
+		if = {
+			limit = { NOT = { has_global_flag = brc_fi_attente_humains } NOT = { has_global_flag = brc_fi_humains_faits } }
+			set_global_flag = brc_fi_humains_faits
+			random_country = {
+				limit = { exists = yes is_ai = no NOT = { tag = ZZZ tag = ZMB tag = COV tag = THN tag = IST } }
+				brc_fi_former_humains = yes
+			}
+			every_country = {
+				limit = { exists = yes is_ai = no NOT = { has_country_flag = brc_eq_membre } }
+				brc_fi_rejoindre_humains = yes
+			}
+			random_country = {
+				limit = { has_country_flag = brc_fi_humanite is_faction_leader = yes }
+				set_variable = { brc_eq_notif_action = 1 }
+				brc_equipe_notifier = yes
+			}
+		}
+		# Jour 5 : la Fiesta se forme (chef + 2 membres sur 3 continents differents)
+		if = {
+			limit = { NOT = { has_global_flag = brc_fi_attente_bots } NOT = { has_global_flag = brc_fi_bots_formes } }
+			set_global_flag = brc_fi_bots_formes
+			set_global_flag = { flag = brc_fi_attente_bots value = 1 days = 15 }
+			random_country = {
+				limit = { brc_fi_candidat_bot = yes }
+				brc_fi_former_bots = yes
+			}
+			random_country = {
+				limit = { brc_fi_candidat_bot = yes brc_fi_continent_libre = yes }
+				brc_fi_rejoindre_bots = yes
+			}
+			random_country = {
+				limit = { brc_fi_candidat_bot = yes brc_fi_continent_libre = yes }
+				brc_fi_rejoindre_bots = yes
+			}
+		}
+		# Ensuite : 2 bots tous les 15 jours
+		else_if = {
+			limit = { has_global_flag = brc_fi_bots_formes NOT = { has_global_flag = brc_fi_attente_bots } }
+			set_global_flag = { flag = brc_fi_attente_bots value = 1 days = 15 }
+			random_country = { limit = { brc_fi_candidat_bot = yes } brc_fi_rejoindre_bots = yes }
+			random_country = { limit = { brc_fi_candidat_bot = yes } brc_fi_rejoindre_bots = yes }
+		}
+		# Chaque jour : une equipe dont la faction a disparu est recreee
+		if = {
+			limit = { has_global_flag = brc_fi_humains_faits }
+	if = {
+				limit = { any_country = { exists = yes has_country_flag = brc_fi_humanite } }
+				if = {
+					limit = { NOT = { any_country = { exists = yes has_country_flag = brc_fi_humanite is_faction_leader = yes } } }
+					clr_global_flag = brc_eq_chef_trouve
+					if = {
+						limit = { any_country = { exists = yes has_country_flag = brc_fi_humanite is_ai = no } }
+						random_country = { limit = { exists = yes has_country_flag = brc_fi_humanite is_ai = no } set_country_flag = brc_eq_rechef set_global_flag = brc_eq_chef_trouve }
+					}
+					if = {
+						limit = { NOT = { has_global_flag = brc_eq_chef_trouve } }
+						random_country = { limit = { exists = yes has_country_flag = brc_fi_humanite } set_country_flag = brc_eq_rechef }
+					}
+					random_country = {
+						limit = { has_country_flag = brc_eq_rechef }
+						clr_country_flag = brc_eq_rechef
+						if = { limit = { is_in_faction = yes } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+						set_rule = { can_create_factions = yes }
+						create_faction = brc_equipe_nom_11
+						set_rule = { can_create_factions = no can_join_factions = no }
+						log = "BRC fiesta : faction [This.GetTag] recreee"
+					}
+				}
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_fi_humanite is_faction_leader = yes }
+					every_other_country = {
+						limit = { exists = yes has_country_flag = brc_fi_humanite NOT = { is_in_faction_with = PREV } }
+						if = { limit = { is_in_faction = yes } leave_faction = yes }
+						set_rule = { can_join_factions = yes }
+						PREV = { add_to_faction = PREV }
+						set_rule = { can_join_factions = no }
+					}
+				}
+			}
+		}
+		if = {
+			limit = { has_global_flag = brc_fi_bots_formes }
+	if = {
+				limit = { any_country = { exists = yes has_country_flag = brc_fi_fiesta } }
+				if = {
+					limit = { NOT = { any_country = { exists = yes has_country_flag = brc_fi_fiesta is_faction_leader = yes } } }
+					clr_global_flag = brc_eq_chef_trouve
+					if = {
+						limit = { NOT = { has_global_flag = brc_eq_chef_trouve } }
+						random_country = { limit = { exists = yes has_country_flag = brc_fi_fiesta } set_country_flag = brc_eq_rechef }
+					}
+					random_country = {
+						limit = { has_country_flag = brc_eq_rechef }
+						clr_country_flag = brc_eq_rechef
+						if = { limit = { is_in_faction = yes } if = { limit = { is_faction_leader = yes } dismantle_faction = yes } else = { leave_faction = yes } }
+						set_rule = { can_create_factions = yes }
+						create_faction = brc_equipe_nom_12
+						set_rule = { can_create_factions = no can_join_factions = no }
+						log = "BRC fiesta : faction [This.GetTag] recreee"
+					}
+				}
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_fi_fiesta is_faction_leader = yes }
+					every_other_country = {
+						limit = { exists = yes has_country_flag = brc_fi_fiesta NOT = { is_in_faction_with = PREV } }
+						if = { limit = { is_in_faction = yes } leave_faction = yes }
+						set_rule = { can_join_factions = yes }
+						PREV = { add_to_faction = PREV }
+						set_rule = { can_join_factions = no }
+					}
+				}
+			}
+		}
+	}
+}

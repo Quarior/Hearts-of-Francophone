@@ -254,7 +254,7 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				land_night_attack = 1
+				land_night_attack = 0.5
 			}
 		}
 		# 33) Chauffeur du Bus
@@ -318,7 +318,7 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				river_crossing_factor = 0.4
+				river_crossing_factor = -1.0
 			}
 		}
 		# 40) Kaiserstadt
@@ -714,6 +714,45 @@ ideas = {
 			modifier = {
 				stability_weekly = 0.001
 				war_support_weekly = 0.001
+			}
+		}
+		# 105) Q.G. de Crane Rouge (Hydra)
+		brc_ville_bonus_10572 = {
+			picture = brc_idee_savoir_crane_rouge
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.15
+				attrition = -0.25
+			}
+		}
+		# 106) Bureau du Sherif (Une fois dans l Ouest)
+		brc_ville_bonus_758 = {
+			picture = brc_idee_oue_arme_du_sherif
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				terrain_penalty_reduction = 0.2
+				army_attack_factor = 0.05
+			}
+		}
+		# 107) Le Mordor (Mordor)
+		brc_ville_bonus_3151 = {
+			picture = brc_idee_mdr_oeil_de_sauron
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				recon_factor = 0.25
+				dig_in_speed_factor = 0.15
+			}
+		}
+		# 108) Bureau de Flat (Republique Levi s)
+		brc_ville_bonus_3734 = {
+			picture = brc_idee_lev_flat_eric_eternel
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.25
 			}
 		}
 	}

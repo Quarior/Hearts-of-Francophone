@@ -1,0 +1,208 @@
+# Hearts of Francophone : voix du Commandement d'equipe (regle cmd_commandement_equipe)
+# Une voix au hasard dans chaque groupe (scoped_sound_effect dans HOF_cmd_decisions.txt)
+category = {
+	name = "Voices"
+	soundeffects = {
+		HOF_CMD_SELECTION
+		HOF_CMD_ORDRE_TERRE
+		HOF_CMD_ORDRE_NAV
+		HOF_CMD_ORDRE_AIR
+		HOF_CMD_ANNULER
+	}
+}
+
+sound = {
+	name = "hof_cmd_air_0397"
+	file = "HOF_cmd_voix/hof_cmd_air_0397.wav"
+}
+sound = {
+	name = "hof_cmd_air_1879"
+	file = "HOF_cmd_voix/hof_cmd_air_1879.wav"
+}
+sound = {
+	name = "hof_cmd_air_1880"
+	file = "HOF_cmd_voix/hof_cmd_air_1880.wav"
+}
+sound = {
+	name = "hof_cmd_air_1889"
+	file = "HOF_cmd_voix/hof_cmd_air_1889.wav"
+}
+sound = {
+	name = "hof_cmd_air_1923"
+	file = "HOF_cmd_voix/hof_cmd_air_1923.wav"
+}
+sound = {
+	name = "hof_cmd_air_2048"
+	file = "HOF_cmd_voix/hof_cmd_air_2048.wav"
+}
+sound = {
+	name = "hof_cmd_air_2057"
+	file = "HOF_cmd_voix/hof_cmd_air_2057.wav"
+}
+sound = {
+	name = "hof_cmd_annuler_0433"
+	file = "HOF_cmd_voix/hof_cmd_annuler_0433.wav"
+}
+sound = {
+	name = "hof_cmd_annuler_0434"
+	file = "HOF_cmd_voix/hof_cmd_annuler_0434.wav"
+}
+sound = {
+	name = "hof_cmd_annuler_0435"
+	file = "HOF_cmd_voix/hof_cmd_annuler_0435.wav"
+}
+sound = {
+	name = "hof_cmd_annuler_0436"
+	file = "HOF_cmd_voix/hof_cmd_annuler_0436.wav"
+}
+sound = {
+	name = "hof_cmd_annuler_0454"
+	file = "HOF_cmd_voix/hof_cmd_annuler_0454.wav"
+}
+sound = {
+	name = "hof_cmd_annuler_0466"
+	file = "HOF_cmd_voix/hof_cmd_annuler_0466.wav"
+}
+sound = {
+	name = "hof_cmd_nav_1504"
+	file = "HOF_cmd_voix/hof_cmd_nav_1504.wav"
+}
+sound = {
+	name = "hof_cmd_nav_1873"
+	file = "HOF_cmd_voix/hof_cmd_nav_1873.wav"
+}
+sound = {
+	name = "hof_cmd_nav_1891"
+	file = "HOF_cmd_voix/hof_cmd_nav_1891.wav"
+}
+sound = {
+	name = "hof_cmd_nav_2019"
+	file = "HOF_cmd_voix/hof_cmd_nav_2019.wav"
+}
+sound = {
+	name = "hof_cmd_selection_2337"
+	file = "HOF_cmd_voix/hof_cmd_selection_2337.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0499"
+	file = "HOF_cmd_voix/hof_cmd_terre_0499.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0502"
+	file = "HOF_cmd_voix/hof_cmd_terre_0502.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0536"
+	file = "HOF_cmd_voix/hof_cmd_terre_0536.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0559"
+	file = "HOF_cmd_voix/hof_cmd_terre_0559.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0564"
+	file = "HOF_cmd_voix/hof_cmd_terre_0564.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0620"
+	file = "HOF_cmd_voix/hof_cmd_terre_0620.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0970"
+	file = "HOF_cmd_voix/hof_cmd_terre_0970.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0985"
+	file = "HOF_cmd_voix/hof_cmd_terre_0985.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0986"
+	file = "HOF_cmd_voix/hof_cmd_terre_0986.wav"
+}
+sound = {
+	name = "hof_cmd_terre_0987"
+	file = "HOF_cmd_voix/hof_cmd_terre_0987.wav"
+}
+sound = {
+	name = "hof_cmd_terre_1000"
+	file = "HOF_cmd_voix/hof_cmd_terre_1000.wav"
+}
+sound = {
+	name = "hof_cmd_terre_2345"
+	file = "HOF_cmd_voix/hof_cmd_terre_2345.wav"
+}
+
+soundeffect = {
+	name = "HOF_CMD_SELECTION"
+	sounds = {
+		sound = "hof_cmd_selection_2337"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+
+soundeffect = {
+	name = "HOF_CMD_ORDRE_TERRE"
+	sounds = {
+		sound = "hof_cmd_terre_0499"
+		sound = "hof_cmd_terre_0502"
+		sound = "hof_cmd_terre_0536"
+		sound = "hof_cmd_terre_0559"
+		sound = "hof_cmd_terre_0564"
+		sound = "hof_cmd_terre_0620"
+		sound = "hof_cmd_terre_0970"
+		sound = "hof_cmd_terre_0985"
+		sound = "hof_cmd_terre_0986"
+		sound = "hof_cmd_terre_0987"
+		sound = "hof_cmd_terre_1000"
+		sound = "hof_cmd_terre_2345"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+
+soundeffect = {
+	name = "HOF_CMD_ORDRE_NAV"
+	sounds = {
+		sound = "hof_cmd_nav_1504"
+		sound = "hof_cmd_nav_1873"
+		sound = "hof_cmd_nav_1891"
+		sound = "hof_cmd_nav_2019"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+
+soundeffect = {
+	name = "HOF_CMD_ORDRE_AIR"
+	sounds = {
+		sound = "hof_cmd_air_0397"
+		sound = "hof_cmd_air_1879"
+		sound = "hof_cmd_air_1880"
+		sound = "hof_cmd_air_1889"
+		sound = "hof_cmd_air_1923"
+		sound = "hof_cmd_air_2048"
+		sound = "hof_cmd_air_2057"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+
+soundeffect = {
+	name = "HOF_CMD_ANNULER"
+	sounds = {
+		sound = "hof_cmd_annuler_0433"
+		sound = "hof_cmd_annuler_0434"
+		sound = "hof_cmd_annuler_0435"
+		sound = "hof_cmd_annuler_0436"
+		sound = "hof_cmd_annuler_0454"
+		sound = "hof_cmd_annuler_0466"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}

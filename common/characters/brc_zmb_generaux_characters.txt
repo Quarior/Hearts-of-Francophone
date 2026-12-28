@@ -1,0 +1,159 @@
+# Battle Royale - Dr. Zomboss : 10 generaux et 2 amiraux (tous Zomboss, stats a 5), recrutes a son apparition
+characters = {
+	ZMB_gen_general = {
+		name = ZMB_gen_general
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_dirige = {
+		name = ZMB_gen_dirige
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_docteur = {
+		name = ZMB_gen_docteur
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_grand_cerveau = {
+		name = ZMB_gen_grand_cerveau
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_supreme = {
+		name = ZMB_gen_supreme
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_pleine_lune = {
+		name = ZMB_gen_pleine_lune
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_evade = {
+		name = ZMB_gen_evade
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_professeur = {
+		name = ZMB_gen_professeur
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_congele = {
+		name = ZMB_gen_congele
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_gen_marechal = {
+		name = ZMB_gen_marechal
+		portraits = { army = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		corps_commander = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			planning_skill = 5
+			logistics_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_adm_amiral = {
+		name = ZMB_adm_amiral
+		portraits = { navy = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		navy_leader = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			maneuvering_skill = 5
+			coordination_skill = 5
+			legacy_id = -1
+		}
+	}
+	ZMB_adm_abysses = {
+		name = ZMB_adm_abysses
+		portraits = { navy = { large = GFX_portrait_ZMB_dr_zomboss small = GFX_portrait_ZMB_dr_zomboss } }
+		navy_leader = {
+			traits = { }
+			skill = 5
+			attack_skill = 5
+			defense_skill = 5
+			maneuvering_skill = 5
+			coordination_skill = 5
+			legacy_id = -1
+		}
+	}
+}

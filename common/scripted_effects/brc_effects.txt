@@ -36,7 +36,7 @@ brc_ouvrir_effet = {
 		brc_engager = yes
 	}
 	every_neighbor_country = {
-		limit = { NOT = { has_war_with = event_target:brc_ouvreur } }
+		limit = { NOT = { has_war_with = event_target:brc_ouvreur } NOT = { is_in_faction_with = event_target:brc_ouvreur } }
 		event_target:brc_ouvreur = { declare_war_on = { target = PREV type = annex_everything } }
 		log = "BRC : [brc_ouvreur.GetTag] declare la guerre a [This.GetTag] (ouverture)"
 	}
@@ -55,7 +55,7 @@ brc_verif_paliers = {
 		# Multijoueur : les pays des joueurs humains ouvrent en priorite
 		if = {
 			limit = {
-				has_game_rule = { rule = hearts_of_mod_br_multijoueur option = ENABLED }
+				has_global_flag = brc_mode_multijoueur
 				any_country = { exists = yes is_ai = no has_war = no any_neighbor_country = { exists = yes } }
 			}
 			set_global_flag = brc_ouverture_humain
@@ -101,7 +101,7 @@ brc_verif_paliers = {
 		# Multijoueur : les pays des joueurs humains ouvrent en priorite
 		if = {
 			limit = {
-				has_game_rule = { rule = hearts_of_mod_br_multijoueur option = ENABLED }
+				has_global_flag = brc_mode_multijoueur
 				any_country = { exists = yes is_ai = no has_war = no any_neighbor_country = { exists = yes } }
 			}
 			set_global_flag = brc_ouverture_humain
@@ -160,7 +160,13 @@ brc_verif_paliers = {
 				country_exists = ETH
 				ITA = { has_war_with = ETH }
 			}
+			# HoF : la paix compte comme la "paix au lancement" du jeu de base -> les objectifs italiens lies a l'Ethiopie se debloquent
+			set_global_flag = ITA_peace_with_eth_on_startup_flag
 			ITA = { white_peace = { tag = ETH message = brc_paix_ita_eth } }
+			ITA = {
+				unlock_national_focus = ITA_solid_progress
+				clr_country_flag = ITA_defeat_in_ethiopia_flag
+			}
 			log = "BRC : paix blanche Italie-Ethiopie"
 		}
 	}
@@ -219,6 +225,35 @@ brc_quotidien_pays = {
 		}
 		brc_engager = yes
 	}
+	# --- Pays sans voisin terrestre (iles, Age de Glace, Flat Eric...) : personne ne peut les ouvrir ni les contacter.
+	#     Apres l'ouverture, ils entrent d'eux-memes dans le Battle Royale au bout de 15 a 60 jours (tirage par pays). ---
+	if = {
+		limit = {
+			exists = yes
+			has_global_flag = brc_palier_A
+			NOT = { has_country_flag = brc_engage }
+			NOT = { any_neighbor_country = { exists = yes } }
+			NOT = { tag = ZZZ }
+		}
+		if = {
+			limit = { NOT = { has_country_flag = brc_isole_prevu } }
+			set_country_flag = brc_isole_prevu
+			random_list = {
+				1 = { set_country_flag = { flag = brc_isole_entree value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_isole_entree value = 1 days = 30 } }
+				1 = { set_country_flag = { flag = brc_isole_entree value = 1 days = 45 } }
+				1 = { set_country_flag = { flag = brc_isole_entree value = 1 days = 60 } }
+			}
+		}
+		else_if = {
+			limit = { NOT = { has_country_flag = brc_isole_entree } }
+			log = "BRC : [This.GetTag] sans voisin entre dans le Battle Royale"
+			brc_engager = yes
+			set_country_flag = { flag = brc_attente_isole value = 1 days = 30 }
+			brc_isole_un_ennemi = yes
+			brc_isole_un_ennemi = yes
+		}
+	}
 	# --- Contacts (pays engages, hors guerre totale) ---
 	if = {
 		limit = {
@@ -232,6 +267,7 @@ brc_quotidien_pays = {
 				NOT = { has_country_flag = brc_contact_prevu }
 				any_neighbor_country = {
 					NOT = { has_war_with = event_target:brc_ce_pays }
+					NOT = { is_in_faction_with = event_target:brc_ce_pays }
 					OR = {
 						has_country_flag = brc_engage
 						event_target:brc_ce_pays = { NOT = { is_in_array = { brc_voisins_connus = PREV } } }
@@ -251,6 +287,7 @@ brc_quotidien_pays = {
 			every_neighbor_country = {
 				limit = {
 					NOT = { has_war_with = event_target:brc_ce_pays }
+					NOT = { is_in_faction_with = event_target:brc_ce_pays }
 					OR = {
 						has_country_flag = brc_engage
 						event_target:brc_ce_pays = { NOT = { is_in_array = { brc_voisins_connus = PREV } } }
@@ -280,16 +317,16 @@ brc_quotidien_pays = {
 brc_isole_un_ennemi = {
 	save_event_target_as = brc_isole
 	if = {
-		limit = { any_other_country = { exists = yes has_country_flag = brc_engage NOT = { has_war_with = event_target:brc_isole } } }
+		limit = { any_other_country = { exists = yes has_country_flag = brc_engage NOT = { has_war_with = event_target:brc_isole } NOT = { is_in_faction_with = event_target:brc_isole } } }
 		random_other_country = {
-			limit = { exists = yes has_country_flag = brc_engage NOT = { has_war_with = event_target:brc_isole } }
+			limit = { exists = yes has_country_flag = brc_engage NOT = { has_war_with = event_target:brc_isole } NOT = { is_in_faction_with = event_target:brc_isole } }
 			event_target:brc_isole = { declare_war_on = { target = PREV type = annex_everything } }
 			log = "BRC : sans voisin, [brc_isole.GetTag] declare la guerre a [This.GetTag]"
 		}
 	}
 	else = {
 		random_other_country = {
-			limit = { exists = yes NOT = { has_war_with = event_target:brc_isole } }
+			limit = { exists = yes NOT = { has_war_with = event_target:brc_isole } NOT = { is_in_faction_with = event_target:brc_isole } }
 			event_target:brc_isole = { declare_war_on = { target = PREV type = annex_everything } }
 			log = "BRC : sans voisin, [brc_isole.GetTag] declare la guerre a [This.GetTag]"
 		}

@@ -1,0 +1,14 @@
+# Battle Royale - Bonus de prise du Manoir de Zomboss
+ideas = {
+	country = {
+		brc_zmb_cerveau_fou = {
+			picture = brc_idee_zmb_cerveau_fou
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.125
+				army_defence_factor = 0.125
+			}
+		}
+	}
+}

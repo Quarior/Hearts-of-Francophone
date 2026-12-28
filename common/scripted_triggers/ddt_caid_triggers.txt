@@ -1,0 +1,25 @@
+# Defi du Tirage : le Caid
+
+# Pays que l equipe bleue peut viser avec le "Sabotage industriel" : pas dans notre alliance
+ddt_caid_cible_sabotage_bleue = {
+	exists = yes
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	NOT = { has_idea = MIN_AI_disabled }
+	has_capitulated = no
+	num_of_controlled_states > 0
+	NOT = { has_faction_template = ddt_faction_bleue }
+	NOT = { AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_bleue } }
+}
+
+# Pays que l equipe rouge peut viser avec le "Sabotage industriel" : pas dans notre alliance
+ddt_caid_cible_sabotage_rouge = {
+	exists = yes
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
+	NOT = { has_idea = MIN_AI_disabled }
+	has_capitulated = no
+	num_of_controlled_states > 0
+	NOT = { has_faction_template = ddt_faction_rouge }
+	NOT = { AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_rouge } }
+}

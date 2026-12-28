@@ -1,0 +1,292 @@
+# Battle Royal - ICE : copie de la flotte japonaise (noms d animaux marins)
+units = {
+	fleet = {
+		name = "Flotte islandaise 1"			
+		naval_base = 12674  
+		task_force = {
+			name = "Escadre 1"
+			location = 12674  
+			ship = { name = "Grand Requin Blanc"  pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Orque" definition = battleship equipment = { battleship_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Megalodon" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Kraken" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Calmar Geant" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			ship = { name = "Requin Tigre" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			ship = { name = "Requin Marteau" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+		}
+		task_force = {
+			name = "Escadre 2" #A part of "Dai 1 Kantai"
+			location = 12674  
+			ship = { name = "Requin Bouledogue" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Cachalot" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Leviathan" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Baleine Bleue" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Murene" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Barracuda" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Espadon" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Marlin" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Scie" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Raie Manta" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Pastenague" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {
+			name = "Escadre 3" # A part of "Dai 1 Kantai"
+			location = 12674  
+			ship = { name = "Meduse Geante" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Guepe de Mer" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Poisson-Pierre" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }			
+			ship = { name = "Poisson-Lion" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Crocodile Marin" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Leopard de Mer" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Morse" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Elephant de Mer" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Narval" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Beluga" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Baleine a Bosse" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Rorqual" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Requin Mako" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Requin Bleu" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Requin Baleine" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Requin Lutin" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Requin Pelerin" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Requin Griset" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Grand Barracuda" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Thon Geant" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+			ship = { name = "Merou Geant" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }
+		}
+		task_force = {
+			name = "Escadre 4" # A part of "Dai 1 Kantai"
+			location = 12674  
+			ship = { name = "Anguille Electrique" definition = carrier equipment = { carrier_1 = {amount = 1 owner = JAP} } 				
+				
+			}
+			ship = { name = "Torpille" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Pieuvre Geante" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Seiche" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Nautile" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {
+			name = "Escadre 5" 
+			location = 12674  
+			ship = { name = "Crabe Geant" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Nagato Class" } } }
+			ship = { name = "Homard Bleu" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Langouste" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Serpent de Mer" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Tortue Luth" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Tortue Alligator" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Dauphin Tueur" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Mosasaure" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Plesiosaure" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Liopleurodon" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dunkleosteus" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Ichtyosaure" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+		}
+	}
+	
+	fleet = {
+		name = "Flotte islandaise 2"			
+		naval_base = 12674  
+		task_force = {	
+			name = "Escadre 6"
+			location = 12674  
+			ship = { name = "Basilosaurus" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }	
+			ship = { name = "Helicoprion" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Pliosaure" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Kronosaure" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Tylosaure" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP version_name = "Myoko Class"} } }
+			ship = { name = "Ammonite" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Diable" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Baudroie" definition = carrier equipment = { carrier_1 = {amount = 1 owner = JAP version_name = "Akagi Class"} } 			
+				
+			}
+		}
+		task_force = {	
+			name = "Escadre 7" #A part of "Dai 2 Kantai"
+			location = 12674  
+			ship = { name = "Grand Gosier" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Sendai Class"} } }
+			ship = { name = "Dragon de Mer" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Hydre" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Charybde" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Scylla" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Poisson-Chat Geant" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }			
+			ship = { name = "Lamproie" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Silure" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Esturgeon" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Beluga Blanc" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Phoque Gris" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Lion de Mer" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Otarie" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Orque Noire" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Fausse Orque" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {	
+			name = "Escadre 8" #A part of "Dai 2 Kantai"
+			location = 12674  
+			ship = { name = "Globicephale" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }	
+			ship = { name = "Baleine Franche" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Baleine Grise" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Requin-Renard" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Ange de Mer" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }		
+			ship = { name = "Requin Dormeur" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+			ship = { name = "Requin Pointe Noire" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP version_name = "Kaidai III Class"} } }	
+		}
+		task_force = {
+			name = "Escadre 9" 
+			location = 12674  
+			ship = { name = "Poisson-Globe" definition = battleship equipment = { battleship_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Fugu" definition = battleship equipment = { battleship_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Cone Geographique" definition = carrier equipment = { carrier_1 = {amount = 1 owner = JAP version_name = "Akagi Class"} } 				
+				
+			}	
+			ship = { name = "Poulpe a Anneaux Bleus" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Physalie" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Grand Requin Blanc II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Orque II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Megalodon II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Kraken II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Calmar Geant II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Tigre II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Marteau II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Bouledogue II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Cachalot II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Leviathan II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+	}
+	
+	fleet = {
+		name = "Flotte islandaise 3"			
+		naval_base = 12674	
+		task_force = {
+			name = "Escadre 10" 
+			location = 12674	
+			ship = { name = "Baleine Bleue II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Murene II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class" } } }
+			ship = { name = "Barracuda II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Espadon II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Marlin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Scie II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Raie Manta II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Pastenague II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Meduse Geante II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Guepe de Mer II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Pierre II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Lion II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Crocodile Marin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Leopard de Mer II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Morse II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Elephant de Mer II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Narval II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Beluga II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Baleine a Bosse II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Rorqual II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Mako II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+		task_force = {
+			name = "Escadre 11" #A part of "Dai 3 Kantai"
+			location = 12674	
+			ship = { name = "Requin Bleu II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Requin Baleine II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Lutin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Pelerin II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Griset II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Barracuda II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }		
+			ship = { name = "Thon Geant II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }		
+		}
+		task_force = {
+			name = "Escadre 12"
+			location = 12674	
+			ship = { name = "Merou Geant II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Anguille Electrique II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Torpille II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Pieuvre Geante II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+	}
+
+	fleet = {
+		name = "Flotte islandaise 4"			
+		naval_base = 12674  
+		task_force = {
+			name = "Escadre 13" 
+			location = 12674  
+			ship = { name = "Seiche II" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Ise Class"} } }		
+			ship = { name = "Nautile II" definition = battleship equipment = { battleship_1 = {amount = 1 owner = JAP version_name = "Ise Class"} } }
+			ship = { name = "Crabe Geant II" definition = heavy_cruiser equipment = { heavy_cruiser_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Homard Bleu II" definition = heavy_cruiser equipment = { heavy_cruiser_2 = {amount = 1 owner = JAP} } }
+			ship = { name = "Langouste II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Serpent de Mer II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Tortue Luth II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } }
+			ship = { name = "Tortue Alligator II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dauphin Tueur II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP version_name = "Kuma Class"} } } 
+			ship = { name = "Mosasaure II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Plesiosaure II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Liopleurodon II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }		
+			ship = { name = "Dunkleosteus II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Ichtyosaure II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Basilosaurus II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Helicoprion II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }	
+			ship = { name = "Pliosaure II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+			ship = { name = "Kronosaure II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP version_name = "Fubuki Class"} } }
+		}
+		task_force = {
+			name = "Escadre 14"
+			location = 12674  
+			ship = { name = "Tylosaure II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Ammonite II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Diable II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Baudroie II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Gosier II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Dragon de Mer II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Hydre II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Charybde II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Scylla II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Chat Geant II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Lamproie II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Silure II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Esturgeon II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Beluga Blanc II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Phoque Gris II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Lion de Mer II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Otarie II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Orque Noire II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Fausse Orque II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Globicephale II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Baleine Franche II" definition = submarine equipment = { submarine_1 = {amount = 1 owner = JAP} } }	
+		}
+	}
+
+	fleet = {
+		name = "Flotte islandaise 5"
+		naval_base = 12674  
+		task_force = {
+			name = "Escadre 15"
+			location = 12674  
+			ship = { name = "Baleine Grise II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin-Renard II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Ange de Mer II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Requin Dormeur II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }	
+		}
+		task_force = {
+			name = "Escadre 16"
+			location = 12674  
+			ship = { name = "Requin Pointe Noire II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poisson-Globe II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Fugu II" definition = light_cruiser equipment = { light_cruiser_1 = {amount = 1 owner = JAP} } }	
+		}
+	}
+	
+	fleet = {
+		name = "Flotte islandaise 6"			
+		naval_base = 12674  
+		task_force = {
+			name = "Escadre 17"
+			location = 12674  
+			ship = { name = "Cone Geographique II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Poulpe a Anneaux Bleus II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Physalie II" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Grand Requin Blanc III" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Orque III" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Megalodon III" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+			ship = { name = "Kraken III" definition = destroyer equipment = { destroyer_1 = {amount = 1 owner = JAP} } }
+		}
+	}
+}

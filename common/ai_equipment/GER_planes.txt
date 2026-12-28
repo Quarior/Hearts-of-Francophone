@@ -162,6 +162,10 @@ GER_fighter = {
 				has_tech = engines_3
 				factor = 0 #superseded by the A-5
 			}
+			modifier = { # HoF : chasseur Bf 109 E recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -203,6 +207,10 @@ GER_fighter = {
 			modifier = {
 				has_tech = engines_3
 				factor = 0 #superseded by the A-5
+			}
+			modifier = { # HoF : chasseur Bf 109 E recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1939_fait
 			}
 		}
 
@@ -252,6 +260,10 @@ GER_fighter = {
 				has_tech = engines_4
 				factor = 0 #superseded by the D-12
 			}
+			modifier = { # HoF : chasseur Bf 109 E recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -300,6 +312,10 @@ GER_fighter = {
 				has_tech = engines_4
 				factor = 0 #superseded by the D-12
 			}
+			modifier = { # HoF : chasseur Bf 109 E recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -344,6 +360,10 @@ GER_fighter = {
 				NOT = { has_tech = engines_4 }
 				factor = 0
 			}
+			modifier = { # HoF : chasseur Bf 109 E recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -387,6 +407,10 @@ GER_fighter = {
 				NOT = { has_tech = engines_4 }
 				factor = 0
 			}
+			modifier = { # HoF : chasseur Bf 109 E recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -420,6 +444,10 @@ GER_fighter = {
 	advanced_fighter_default = { #Ta 152
 		priority = {
 			factor = 10
+			modifier = { # HoF : chasseur Fw 190 A-3 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chasseur_1943_fait
+			}
 		}
 
 		history = yes
@@ -589,6 +617,10 @@ GER_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ju 87 D recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_aar_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -624,6 +656,10 @@ GER_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ju 87 D recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_aar_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -654,6 +690,10 @@ GER_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ju 87 G recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_aar_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -683,6 +723,10 @@ GER_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Ju 87 G recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_aar_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -745,6 +789,10 @@ GER_naval_bomber = {
 	naval_bomber_2 = { #He 115
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval Fi 167 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_naval_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -772,6 +820,10 @@ GER_naval_bomber = {
 	naval_bomber_3 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval Fi 167 B recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_naval_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {

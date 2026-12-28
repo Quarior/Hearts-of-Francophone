@@ -2,11 +2,13 @@ udk_Cheat_Division_Templates_via_Decisions = {
 
 	#Toggle All On/Off
 	udk_Cheat_Division_Templates_via_Decisions_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
 			NOT = {
 				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			}
@@ -15,58 +17,187 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_alt_flag
 			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 		}
 	}
 
-	udk_Cheat_Division_Templates_via_Decisions_toggle_off = {
-		#Toggle Off
-		available = {
-			always = yes
-		}
-		visible = {
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-		}
-		ai_will_do = {
-			factor = 0
-		}
-		fire_only_once = no
-		cost = 0
-		complete_effect = {
-			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-		}
-	}
-
-	#Garrison Toggle On/Off
-	udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on = {
+	udk_Cheat_Division_Templates_via_Decisions_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = yes
 		}
 		visible = {
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_alt_flag # HoF : copie B
 			NOT = {
-				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
-			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 		}
 	}
 
-	udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off = {
+	udk_Cheat_Division_Templates_via_Decisions_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
 		#Toggle Off
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_off_alt_flag } # HoF : copie A
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+		}
+	}
+
+	#Garrison Toggle On/Off
+	udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off_alt_flag } # HoF : copie A
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
 		}
@@ -74,8 +205,33 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_off_alt_flag
 			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
 		}
 	}
@@ -84,14 +240,15 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	#Garrison
 
 	udk_Cheat_Division_Templates_via_Decisions_Garrison_title = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Explanation in Desc
 		available = {
 			always = no
 		}
 		visible = {
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+			always = no # HoF : bandeau d'explication masque
 		}
+
 		ai_will_do = {
 			base = 0
 		}
@@ -102,6 +259,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Garrison_Cheap = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Garrison Division - Cheap - Cavalry - No MP
 		available = {
 			always = yes
@@ -117,7 +275,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "Garrison Cheap (One Cavalry Only)"
+				name = "Garnison pas chere (cavalerie seule)"
 				priority = 0
 				regiments = {
 					cavalry = { x = 0 y = 0 }
@@ -127,6 +285,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Garrison_Medium_Term_Cost_Effective = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Garrison Division - Medium Term Cost Effective - Cavalry - MP
 		available = {
 			has_tech = tech_military_police
@@ -142,7 +301,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "Garrison (Cavalry+MP)"
+				name = "Garnison (cavalerie + police militaire)"
 				priority = 2
 				regiments = {
 					cavalry = { x = 0 y = 0 }
@@ -179,6 +338,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Garrison_Long_Term_Cost_Effective = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Garrison Division - Long Term Cost Effective - L. Tank - MP
 		available = {
 			has_tech = tech_military_police
@@ -195,7 +355,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "Garrison MAJOR ONLY (L.Tank+MP)"
+				name = "Garnison pays majeur (char leger + police militaire)"
 				priority = 2
 				regiments = {
 					light_armor = { x = 0 y = 0 }
@@ -233,32 +393,77 @@ udk_Cheat_Division_Templates_via_Decisions = {
 
 	#Coast Defense Toggle On/Off
 	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			NOT = {
-				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_alt_flag
 			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
 		}
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
 		#Toggle Off
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_off_alt_flag } # HoF : copie A
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
 		}
@@ -266,8 +471,33 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_off_alt_flag
 			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
 		}
 	}
@@ -276,14 +506,15 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	#Coast Defense
 
 	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_title = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Explanation in Desc
 		available = {
 			always = no
 		}
 		visible = {
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+			always = no # HoF : bandeau d'explication masque
 		}
+
 		ai_will_do = {
 			base = 0
 		}
@@ -294,6 +525,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_Cheap = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Coast Defense - Cheap - Infantry
 		available = {
 			always = no
@@ -310,7 +542,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "10W Coast Defense Cheap (No Support)"
+				name = "Aire de 10 - Defense cotiere pas chere (sans soutien)"
 				priority = 0
 				regiments = {
 					infantry = { x = 0 y = 0 }
@@ -324,6 +556,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_Cost_Effective_v1 = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Coast Defense - Cost Effective - Infantry - ENG - S.ART
 		available = {
 			always = no
@@ -340,7 +573,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "10W Coast Defense Cost Effective v1"
+				name = "Aire de 10 - Defense cotiere normale"
 				priority = 0
 				regiments = {
 					infantry = { x = 0 y = 0 }
@@ -358,6 +591,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Meca_Coast_Defense = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		available = {
 			has_tech = mechanised_infantry
 			has_tech = interwar_antiair
@@ -378,7 +612,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "36W Meca Coast Defense"
+				name = "Aire de 36 - Defense cotiere mecanisee"
 				priority = 2
 				regiments = {
 					mechanized = { x = 0 y = 0 }
@@ -422,32 +656,77 @@ udk_Cheat_Division_Templates_via_Decisions = {
 
 	#Infantry Toggle On/Off
 	udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			NOT = {
-				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_alt_flag
 			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
 		}
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
 		#Toggle Off
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_off_alt_flag } # HoF : copie A
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
 		}
@@ -455,8 +734,33 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_off_alt_flag
 			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
 		}
 	}
@@ -465,15 +769,15 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	#Infantry
 
 	udk_Cheat_Division_Templates_via_Decisions_Infantry_title = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Explanation in Desc
 		available = {
 			always = no
 		}
 		visible = {
-			always = no
-			#has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			#has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+			always = no # HoF : bandeau d'explication masque
 		}
+
 		ai_will_do = {
 			base = 0
 		}
@@ -484,6 +788,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Infantry_Cheap = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Infantry - Cheap - Infantry - Artillery - ENG - S.ART
 		available = {
 			has_tech = gw_artillery
@@ -500,7 +805,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "18W Infantry"
+				name = "Aire de 18 - Infanterie"
 				priority = 1
 				regiments = {
 					infantry = { x = 0 y = 0 }
@@ -522,6 +827,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Infantry_Cost_Effective = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Infantry - Cost Effective - Infantry - Artillery - ENG - S.ART - S.AA
 		available = {
 			has_tech = gw_artillery
@@ -540,7 +846,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "36W Infantry"
+				name = "Aire de 36 - Infanterie"
 				priority = 1
 				regiments = {
 					infantry = { x = 0 y = 0 }
@@ -581,6 +887,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Infantry_Cost_Effective_Anty_TanK = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Infantry - Cost Effective - Infantry - Artillery - ENG - S.ART - S.AA - S.Rocket
 		available = {
 			has_tech = gw_artillery
@@ -601,7 +908,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "36W Infantry - Anti Tank"
+				name = "Aire de 36 - Infanterie antichar"
 				priority = 2
 				regiments = {
 					infantry = { x = 0 y = 0 }
@@ -643,32 +950,77 @@ udk_Cheat_Division_Templates_via_Decisions = {
 
 	#Amphibious Assault
 	udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			NOT = {
-				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_alt_flag
 			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
 		}
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
 		#Toggle Off
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_off_alt_flag } # HoF : copie A
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
 		}
@@ -676,8 +1028,33 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_off_alt_flag
 			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
 		}
 	}
@@ -686,6 +1063,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	#Amphibious Assault
 
 	udk_Cheat_Division_Templates_via_Decisions_Marines_Cheap_v1 = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Amphibious Assault - Cheap - Marines - ENG - S.ART - S.AA - S.AT - LOG
 		available = {
 			always = no
@@ -702,7 +1080,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "10W Amphibious Assault Marines Cheap v1"
+				name = "Aire de 10 - Marines pas chers"
 				priority = 2
 				regiments = {
 					marine = { x = 0 y = 0 }
@@ -723,6 +1101,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Marines_Cost_Effective_v1 = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Amphibious Assault - Cost Effective - Marines - Artillery - ENG - S.ART - S.AA - S.AT - LOG
 		available = {
 			always = no
@@ -739,7 +1118,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "36W Amphibious Assault Marines+ART Cost Effective v1"
+				name = "Aire de 36 - Marines + artillerie"
 				priority = 2
 				regiments = {
 					marine = { x = 0 y = 0 }
@@ -768,6 +1147,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Marines_Expensive_v1_a = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Amphibious Assault - Expensive - Medium Amphibious Tank (Amphibious Drive) - Motorized Infantry - MAINT - S.ART - S.AA - S.AT - LOG
 		available = {
 			has_tech = gw_artillery
@@ -788,7 +1168,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "30W Amphibious Assault M.Amph.Tank+Mot. Expensive v1.a (AT)"
+				name = "Aire de 30 - Chars amphibies + motorises (antichar)"
 				priority = 2
 				regiments = {
 					marine = { x = 0 y = 0 }
@@ -833,32 +1213,77 @@ udk_Cheat_Division_Templates_via_Decisions = {
 
 	#Mobile Infantry
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = no
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			NOT = {
-				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = no
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_alt_flag
 			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
 		}
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
 		#Toggle Off
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_off_alt_flag } # HoF : copie A
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
 		}
@@ -866,8 +1291,33 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_off_alt_flag
 			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
 		}
 	}
@@ -876,14 +1326,15 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	#Mobile Infantry
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_title = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Explanation in Desc
 		available = {
 			always = no
 		}
 		visible = {
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+			always = no # HoF : bandeau d'explication masque
 		}
+
 		ai_will_do = {
 			base = 0
 		}
@@ -894,6 +1345,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Cheap = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Cheap - Motorized Infantry - Motorized Artillery - ENG - S.ART
 		available = {
 			always = yes
@@ -909,7 +1361,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "13W Exploit&Def. Mot. Cheap"
+				name = "Aire de 13 - Motorisee pas chere"
 				priority = 2
 				regiments = {
 					motorized = { x = 0 y = 0 }
@@ -928,6 +1380,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Cost_Effective_v1 = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Cost Effective - Motorized Infantry - Motorized Artillery - ENG - S.ART - S.AA - LOG
 		available = {
 			always = yes
@@ -943,7 +1396,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "27W Exploit&Def. Mot. Cost Effective v1"
+				name = "Aire de 27 - Motorisee normale v1"
 				priority = 2
 				regiments = {
 					motorized = { x = 0 y = 0 }
@@ -970,6 +1423,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Cost_Effective_v2 = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Cost Effective - Motorized Infantry - Motorized Artillery - ENG - S.ART - S.AA - LOG - S.Rocket
 		available = {
 			always = yes
@@ -985,7 +1439,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "27W Exploit&Def. Mot. Cost Effective v2 (Rocket)"
+				name = "Aire de 27 - Motorisee normale v2 (roquettes)"
 				priority = 2
 				regiments = {
 					motorized = { x = 0 y = 0 }
@@ -1013,6 +1467,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Expensive = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Expensive - Motorized Infantry - Motorized Artillery - ENG - S.ART - S.AA - S.AT - LOG
 		#Doesn't have an S.Rocket version, use Cost Effective 2, only removes S.AT
 		available = {
@@ -1029,7 +1484,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "27W Exploit&Def. Mot. Expensive (AT, No Rocket)"
+				name = "Aire de 27 - Motorisee chere (antichar)"
 				priority = 2
 				regiments = {
 					motorized = { x = 0 y = 0 }
@@ -1057,6 +1512,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Super_Expensive_v1_a = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Super Expensive - Mechanized Infantry - Motorized Artillery - ENG - S.ART - S.AA - LOG - MAINT
 		available = {
 			always = yes
@@ -1072,7 +1528,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "27W Exploit&Def. Mech. Super Expensive v1.a (Maintenance)"
+				name = "Aire de 27 - Mecanisee tres chere v1 (maintenance)"
 				priority = 2
 				regiments = {
 					mechanized = { x = 0 y = 0 }
@@ -1100,6 +1556,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Super_Expensive_v1_b = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Super Expensive - Mechanized Infantry - Motorized Artillery - ENG - S.ART - S.AA - LOG - S.AT
 		available = {
 			always = yes
@@ -1115,7 +1572,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "27W Exploit&Def. Mech. Super Expensive v1.b (AT)"
+				name = "Aire de 27 - Mecanisee tres chere v2 (antichar)"
 				priority = 2
 				regiments = {
 					mechanized = { x = 0 y = 0 }
@@ -1143,6 +1600,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Mobile_Super_Expensive_v1_c = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Mobile Infantry - Super Expensive - Mechanized Infantry - Motorized Artillery - ENG - S.ART - S.AA - LOG - S.Rocket
 		available = {
 			always = yes
@@ -1158,7 +1616,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "27W Exploit&Def. Mech. Super Expensive v1.c (Rocket)"
+				name = "Aire de 27 - Mecanisee tres chere v3 (roquettes)"
 				priority = 2
 				regiments = {
 					mechanized = { x = 0 y = 0 }
@@ -1187,32 +1645,77 @@ udk_Cheat_Division_Templates_via_Decisions = {
 
 	#Armored Assault
 	udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
 		#Toggle On
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_alt_flag } # HoF : copie A (alterne avec la copie B pour eviter le delai d'un jour)
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
-			NOT = {
-				has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
 			}
 		}
 		ai_will_do = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_alt_flag
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_b = {
+		priority = 0 # HoF : boutons "Montrer" en bas de la liste
+		#Toggle On
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			NOT = { # HoF : aucune famille ouverte (une seule a la fois)
+				OR = {
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Garrison_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Coast_Defense_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Infantry_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Marines_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Mobile_toggle_on_flag
+					has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_alt_flag
 			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
 		}
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_off = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
 		#Toggle Off
 		available = {
 			always = yes
 		}
 		visible = {
+			NOT = { has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_off_alt_flag } # HoF : copie A
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
 			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
 		}
@@ -1220,8 +1723,33 @@ udk_Cheat_Division_Templates_via_Decisions = {
 			factor = 0
 		}
 		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
 		cost = 0
 		complete_effect = {
+			set_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_off_alt_flag
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+		}
+	}
+
+	udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_off_b = {
+		priority = 0 # HoF : au-dessus des boutons "Montrer"
+		#Toggle Off
+		available = {
+			always = yes
+		}
+		visible = {
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_off_alt_flag # HoF : copie B
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_toggle_on_flag
+			has_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
+		}
+		ai_will_do = {
+			factor = 0
+		}
+		fire_only_once = no
+		days_re_enable = 0 # HoF : bouton reutilisable tout de suite
+		cost = 0
+		complete_effect = {
+			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_off_alt_flag
 			clr_global_flag = udk_Cheat_Division_Templates_via_Decisions_Armored_toggle_on_flag
 		}
 	}
@@ -1230,6 +1758,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	#Armored Assault
 
 	udk_Cheat_Division_Templates_via_Decisions_Armored_Cost_Effective_v1_a = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Armored Assault - Cost Effective - Medium Tank - Motorized Infantry - MAINT - S.ART - S.AA - S.AT - LOG
 		available = {
 			always = no
@@ -1245,7 +1774,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "30W 40_ORG Armor Med.Tank Mot. Cost Effective v1.a (AT)"
+				name = "Aire de 30 - Chars moyens + motorises (antichar)"
 				priority = 2
 				regiments = {
 					medium_armor = { x = 0 y = 0 }
@@ -1276,6 +1805,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Armored_Expensive_v1_a = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Armored Assault - Expensive - Medium Tank - Mechanized Infantry - MAINT - S.ART - S.AA - S.AT - LOG
 		available = {
 			has_tech = gw_artillery
@@ -1296,7 +1826,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "39W heavy tank + heavy AA "
+				name = "Aire de 39 - Chars lourds + antiaerien lourd"
 				priority = 2
 				regiments = {
 					heavy_tank_destroyer_brigade = { x = 0 y = 0 }
@@ -1340,6 +1870,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 	}
 
 	udk_Cheat_Division_Templates_via_Decisions_Armored_Expensive_v1_b = {
+		priority = 50 # HoF : au-dessus des boutons "Montrer"
 		#Armored Assault - Expensive - Medium Tank - Mechanized Infantry - MAINT - S.ART - S.AA - S.Rocket - LOG
 		available = {
 			has_tech = gw_artillery
@@ -1360,7 +1891,7 @@ udk_Cheat_Division_Templates_via_Decisions = {
 		cost = 0
 		complete_effect = {
 			division_template = {
-				name = "38W heavy tank"
+				name = "Aire de 38 - Chars lourds"
 				priority = 2
 				regiments = {
 					heavy_tank_destroyer_brigade = { x = 0 y = 0 }

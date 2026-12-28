@@ -1,0 +1,113 @@
+# Hearts of Francophone : ravitaillement cache "Liberty Prime" pour les USA (IA amelioree des USA, pays tenu par l'IA, partie historique classique)
+# Avril-aout 1942 : une livraison par mois (le 2 avril, puis tous les 31 jours = 5 livraisons) :
+# +5 000 fusils III, +300 chars lourds (le dernier modele cree pour les USA : "M47 Patton", sinon "M6"),
+# +200 chars moyens ("Sherman Firefly", sinon "Sherman"), +500 materiels de soutien, +350 chasseurs "P-51 Mustang", +300 appuis aeriens "P-47 Thunderbolt",
+# +200 artillerie III, +300 infanterie mecanisee "Mecanisee 40"
+# (chaque modele HoF n'est livre que s'il a bien ete cree dans la partie)
+# + Livraisons "Doomsday" de janvier a juillet 1943 (voir plus bas)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = USA # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1942.4.1 # le 2 avril, apres la creation du P-47 (1er avril)
+					date < 1942.9.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_USA_liberty_prime_cd }
+					}
+				}
+				USA = {
+					set_country_flag = { flag = HOF_USA_liberty_prime_cd value = 1 days = 31 }
+					add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 5000 producer = USA }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 500 producer = USA }
+					add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 200 producer = USA }
+					if = {
+						limit = { has_global_flag = HOF_USA_chars_1941_faits }
+						add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 200 producer = USA variant_name = "Sherman Firefly" }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_USA_chars_1940_faits }
+						add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 200 producer = USA variant_name = "Sherman" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_USA_chars_1941_faits }
+						add_equipment_to_stockpile = { type = heavy_tank_chassis_3 amount = 300 producer = USA variant_name = "M47 Patton" }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_USA_chars_1940_faits }
+						add_equipment_to_stockpile = { type = heavy_tank_chassis_2 amount = 300 producer = USA variant_name = "M6" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_USA_chasseur_1943_fait }
+						add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 350 producer = USA variant_name = "P-51 Mustang" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_USA_aar_1943_fait }
+						add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 300 producer = USA variant_name = "P-47 Thunderbolt" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_mecanisee_1940_faite }
+						add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 300 producer = USA variant_name = "Mecanisee 40" }
+					}
+				}
+			}
+			# Livraisons "Doomsday" : janvier-juillet 1943, une livraison par mois (le 1er janvier, puis tous les 31 jours = 7 livraisons) :
+			# +10 000 fusils III, +2 000 materiels de soutien, +600 artillerie III, +500 chars moyens ("Sherman Firefly", sinon "Sherman"),
+			# +1 000 chars lourds ("M47 Patton", sinon "M6"), +500 chasseurs "P-51 Mustang", +300 appuis aeriens "P-47 Thunderbolt",
+			# +800 infanterie mecanisee "Mecanisee 40" (chaque modele HoF n'est livre que s'il a bien ete cree dans la partie)
+			if = {
+				limit = {
+					tag = USA # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					date > 1942.12.31
+					date < 1943.8.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_USA_doomsday_cd }
+					}
+				}
+				USA = {
+					set_country_flag = { flag = HOF_USA_doomsday_cd value = 1 days = 31 }
+					add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 10000 producer = USA }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 2000 producer = USA }
+					add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 600 producer = USA }
+					if = {
+						limit = { has_global_flag = HOF_USA_chars_1941_faits }
+						add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 500 producer = USA variant_name = "Sherman Firefly" }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_USA_chars_1940_faits }
+						add_equipment_to_stockpile = { type = medium_tank_chassis_2 amount = 500 producer = USA variant_name = "Sherman" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_USA_chars_1941_faits }
+						add_equipment_to_stockpile = { type = heavy_tank_chassis_3 amount = 1000 producer = USA variant_name = "M47 Patton" }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_USA_chars_1940_faits }
+						add_equipment_to_stockpile = { type = heavy_tank_chassis_2 amount = 1000 producer = USA variant_name = "M6" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_USA_chasseur_1943_fait }
+						add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 500 producer = USA variant_name = "P-51 Mustang" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_USA_aar_1943_fait }
+						add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 300 producer = USA variant_name = "P-47 Thunderbolt" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_mecanisee_1940_faite }
+						add_equipment_to_stockpile = { type = mechanized_equipment_1 amount = 800 producer = USA variant_name = "Mecanisee 40" }
+					}
+				}
+			}
+		}
+	}
+}

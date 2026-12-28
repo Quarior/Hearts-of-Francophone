@@ -1,52 +1,56 @@
-# Mode de jeu "Tirage" (defi du tirage) : rien ne se passe si la regle de jeu est desactivee
+# Mode de jeu "Defi du Tirage" : rien ne se passe si la regle de jeu est desactivee
 # Ce fichier doit rester charge en dernier (apres zzz_HOF et zzz_Hearts-of-Mod)
 on_actions = {
 	# Lancement de la partie : bienvenue pour chaque joueur humain
 	on_startup = {
 		effect = {
 			if = {
-				limit = {
-					has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
-					NOT = { has_global_flag = ddt_bienvenue_faite }
-				}
-				set_global_flag = ddt_bienvenue_faite
-
-				# 1) Tous les sujets deviennent independants (dominions, colonies, marionnettes...)
-				every_country = {
-					limit = { is_subject = yes }
-					# Une nation desactivee garde sa couleur grise tant qu'elle n'est pas tiree au sort
-					if = {
-						limit = { NOT = { has_idea = MIN_AI_disabled } }
-						drop_cosmetic_tag = yes
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = {
+						has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+						NOT = { has_global_flag = ddt_bienvenue_faite }
 					}
-					save_event_target_as = ddt_sujet
-					OVERLORD = {
-						set_autonomy = {
-							target = event_target:ddt_sujet
-							autonomous_state = autonomy_free
+					set_global_flag = ddt_bienvenue_faite
+
+					# 1) Tous les sujets deviennent independants (dominions, colonies, marionnettes...)
+					every_country = {
+						limit = { is_subject = yes }
+						# Une nation desactivee garde sa couleur grise tant qu'elle n'est pas tiree au sort
+						if = {
+							limit = { NOT = { has_idea = MIN_AI_disabled } }
+							drop_cosmetic_tag = yes
+						}
+						save_event_target_as = ddt_sujet
+						OVERLORD = {
+							set_autonomy = {
+								target = event_target:ddt_sujet
+								autonomous_state = autonomy_free
+							}
 						}
 					}
-				}
-				# 2) Toutes les factions sont dissoutes
-				every_country = {
-					limit = { is_faction_leader = yes }
-					dismantle_faction = yes
-				}
-				every_country = {
-					limit = { is_in_faction = yes }
-					leave_faction = yes
-				}
-				# 3) Plus aucune faction possible, a part les deux equipes
-				every_country = {
-					set_rule = {
-						can_create_factions = no
-						can_join_factions = no
+					# 2) Toutes les factions sont dissoutes
+					every_country = {
+						limit = { is_faction_leader = yes }
+						dismantle_faction = yes
 					}
-				}
-				# 4) Bienvenue
-				every_country = {
-					limit = { is_ai = no }
-					country_event = { id = ddt.1 }
+					every_country = {
+						limit = { is_in_faction = yes }
+						leave_faction = yes
+					}
+					# 3) Plus aucune faction possible, a part les deux equipes
+					every_country = {
+						set_rule = {
+							can_create_factions = no
+							can_join_factions = no
+						}
+					}
+					# 4) Bienvenue
+					every_country = {
+						limit = { is_ai = no }
+						# Bienvenue lancee par un evenement relais (ddt_alea.1) pour avoir un vrai tirage aleatoire
+						set_country_flag = ddt_bienvenue_attente
+					}
 				}
 			}
 		}
@@ -55,11 +59,11 @@ on_actions = {
 	on_leave_faction = {
 		effect = {
 			if = {
-				limit = {
-					has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
-					has_country_flag = ddt_membre
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = { has_country_flag = ddt_membre }
+					country_event = { id = ddt.30 hours = 1 }
 				}
-				country_event = { id = ddt.30 hours = 1 }
 			}
 		}
 	}
@@ -96,6 +100,24 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				# Drapeau Rouge : premiere guerre entre les deux equipes
+				if = {
+					limit = {
+						NOT = { has_global_flag = ddt_drapeau_rouge }
+						OR = {
+							AND = {
+								has_faction_template = ddt_faction_bleue
+								FROM = { has_faction_template = ddt_faction_rouge }
+							}
+							AND = {
+								has_faction_template = ddt_faction_rouge
+								FROM = { has_faction_template = ddt_faction_bleue }
+							}
+						}
+					}
+					set_global_flag = ddt_drapeau_rouge
+					news_event = { id = ddt.62 hours = 1 }
+				}
 				if = {
 					limit = { ddt_dans_une_equipe = yes }
 					country_event = { id = ddt.50 hours = 1 }
@@ -115,6 +137,33 @@ on_actions = {
 			if = {
 				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
 				ddt_controle_factions = yes
+				# Drapeau Orange : annonce une seule fois tant que la situation dure
+				if = {
+					limit = {
+						ddt_dans_une_equipe = yes
+						has_war = yes
+						NOT = { has_global_flag = ddt_drapeau_orange }
+						ddt_drapeau_orange_condition = yes
+					}
+					set_global_flag = ddt_drapeau_orange
+					news_event = { id = ddt.61 hours = 1 }
+				}
+				# Plus aucun membre d equipe en guerre : le drapeau pourra etre agite a nouveau
+				if = {
+					limit = {
+						has_global_flag = ddt_drapeau_orange
+						NOT = { any_country = { ddt_dans_une_equipe = yes has_war = yes } }
+					}
+					clr_global_flag = ddt_drapeau_orange
+				}
+				# Paix entre les deux equipes : le drapeau rouge pourra etre agite a nouveau
+				if = {
+					limit = {
+						has_global_flag = ddt_drapeau_rouge
+						NOT = { ddt_equipes_en_guerre = yes }
+					}
+					clr_global_flag = ddt_drapeau_rouge
+				}
 				if = {
 					limit = {
 						ddt_dans_une_equipe = yes

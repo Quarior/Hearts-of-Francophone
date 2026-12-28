@@ -159,6 +159,10 @@ USA_fighter = {
 				has_tech = advanced_small_airframe 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur P-40 Warhawk recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -192,6 +196,10 @@ USA_fighter = {
 				has_tech = advanced_small_airframe 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur P-40 Warhawk recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -222,6 +230,10 @@ USA_fighter = {
 		}
 		priority = {
 			factor = 100
+			modifier = { # HoF : chasseur P-51 Mustang recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_chasseur_1943_fait
+			}
 		}
 
 		history = yes
@@ -253,6 +265,10 @@ USA_fighter = {
 		}
 		priority = {
 			factor = 100
+			modifier = { # HoF : chasseur P-51 Mustang recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_chasseur_1943_fait
+			}
 		}
 
 		history = yes
@@ -382,6 +398,10 @@ USA_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS A-24 Banshee recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_aar_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -411,6 +431,10 @@ USA_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS A-24 Banshee recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_aar_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -440,6 +464,10 @@ USA_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS P-47 Thunderbolt recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_aar_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -470,6 +498,10 @@ USA_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS P-47 Thunderbolt recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_aar_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -531,6 +563,10 @@ USA_naval_bomber = {
 	naval_bomber_2 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval TBF Avenger recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_naval_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -555,6 +591,10 @@ USA_naval_bomber = {
 	naval_bomber_3 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval F4U Corsair recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_USA_naval_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {

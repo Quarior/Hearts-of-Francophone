@@ -1464,3 +1464,31 @@ IST = {
 	color = rgb { 235 235 235 }
 	color_ui = rgb { 235 235 235 }
 }
+OUE = {
+	color = rgb { 125 78 40 }
+	color_ui = rgb { 182 121 72 }
+}
+WAD = {
+	color = rgb { 240 140 20 }
+	color_ui = rgb { 255 202 46 }
+}
+DDP = {
+	color = rgb { 200 20 30 }
+	color_ui = rgb { 255 46 59 }
+}
+HDR = {
+	color = rgb { 22 22 22 }
+	color_ui = rgb { 48 48 48 }
+}
+LEV = {
+	color = rgb { 232 232 0 }
+	color_ui = rgb { 255 255 10 }
+}
+MDR = {
+	color = rgb { 60 60 60 }
+	color_ui = rgb { 98 98 98 }
+}
+AGL = {
+	color = rgb { 158 161 188 }
+	color_ui = rgb { 255 255 255 }
+}

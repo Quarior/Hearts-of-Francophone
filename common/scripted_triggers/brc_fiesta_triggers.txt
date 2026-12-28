@@ -1,0 +1,19 @@
+# Battle Royale - Fiesta : bot candidat et continent pas encore pris par la Fiesta (capitale)
+brc_fi_candidat_bot = {
+	exists = yes
+	is_ai = yes
+	num_of_controlled_states > 0
+	NOT = { tag = ZZZ tag = ZMB tag = COV tag = THN tag = IST }
+	NOT = { has_country_flag = brc_eq_membre }
+}
+brc_fi_continent_libre = {
+	NOT = { OR = {
+		AND = { has_global_flag = brc_fi_cont_europe capital_scope = { is_on_continent = europe } }
+		AND = { has_global_flag = brc_fi_cont_north_america capital_scope = { is_on_continent = north_america } }
+		AND = { has_global_flag = brc_fi_cont_south_america capital_scope = { is_on_continent = south_america } }
+		AND = { has_global_flag = brc_fi_cont_australia capital_scope = { is_on_continent = australia } }
+		AND = { has_global_flag = brc_fi_cont_africa capital_scope = { is_on_continent = africa } }
+		AND = { has_global_flag = brc_fi_cont_asia capital_scope = { is_on_continent = asia } }
+		AND = { has_global_flag = brc_fi_cont_middle_east capital_scope = { is_on_continent = middle_east } }
+	} }
+}

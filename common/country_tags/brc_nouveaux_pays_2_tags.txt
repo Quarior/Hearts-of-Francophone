@@ -1,0 +1,8 @@
+# Battle Royal Claude - 7 pays supplementaires (presents des le lancement)
+OUE = "countries/BRC_OUE.txt"
+WAD = "countries/BRC_WAD.txt"
+DDP = "countries/BRC_DDP.txt"
+HDR = "countries/BRC_HDR.txt"
+LEV = "countries/BRC_LEV.txt"
+MDR = "countries/BRC_MDR.txt"
+AGL = "countries/BRC_AGL.txt"

@@ -1,0 +1,21 @@
+# Hearts of Francophone : marque l'entree en guerre de l'Italie contre la France ou l'Angleterre (partie historique, toutes regles)
+# Sert a HOF_SPA_attendre_l_italie (common/ai_strategy/HOF_SPA_attente.txt)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_entree_en_guerre }
+					country_exists = ITA
+					ITA = {
+						OR = {
+							has_war_with = FRA
+							has_war_with = ENG
+						}
+					}
+				}
+				set_global_flag = HOF_ITA_entree_en_guerre
+			}
+		}
+	}
+}

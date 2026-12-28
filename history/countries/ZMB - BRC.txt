@@ -30,4 +30,35 @@ set_popularities = {
 	neutrality = 10
 }
 
-recruit_character = ZMB_dr_zomboss
+recruit_character = ZMB_dr_zomboss
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) + generaux et amiraux Zomboss ###
+recruit_character = ZMB_brc_hc_cas
+recruit_character = ZMB_brc_hc_cuir
+recruit_character = ZMB_brc_hc_inf
+recruit_character = ZMB_brc_hc_regr
+recruit_character = ZMB_brc_hc_blind
+recruit_character = ZMB_brc_chef_org
+recruit_character = ZMB_brc_chef_def
+recruit_character = ZMB_brc_marine_man
+recruit_character = ZMB_brc_marine_raid
+recruit_character = ZMB_brc_air_ref
+recruit_character = ZMB_brc_air_sol
+recruit_character = ZMB_brc_th_mil
+recruit_character = ZMB_brc_th_nav
+recruit_character = ZMB_brc_th_air
+recruit_character = ZMB_brc_industrie
+recruit_character = ZMB_brc_chef_off
+recruit_character = ZMB_gen_general
+recruit_character = ZMB_gen_dirige
+recruit_character = ZMB_gen_docteur
+recruit_character = ZMB_gen_grand_cerveau
+recruit_character = ZMB_gen_supreme
+recruit_character = ZMB_gen_pleine_lune
+recruit_character = ZMB_gen_evade
+recruit_character = ZMB_gen_professeur
+recruit_character = ZMB_gen_congele
+recruit_character = ZMB_gen_marechal
+recruit_character = ZMB_adm_amiral
+recruit_character = ZMB_adm_abysses
+

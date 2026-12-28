@@ -17,6 +17,21 @@ on_actions = {
 				# --- 1) Etats des 39 pays (49 etats) ---
 				MTM = { transfer_state = 30 }
 				30 = { add_core_of = MTM add_core_of = FRA }
+				# --- 7 pays supplementaires ---
+				OUE = { transfer_state = 171 }
+				171 = { add_core_of = OUE add_core_of = SPR }
+				WAD = { transfer_state = 416 }
+				416 = { add_core_of = WAD add_core_of = PER }
+				DDP = { transfer_state = 522 }
+				522 = { add_core_of = DDP add_core_of = AST }
+				HDR = { transfer_state = 562 }
+				562 = { add_core_of = HDR add_core_of = SOV }
+				LEV = { transfer_state = 234 }
+				234 = { add_core_of = LEV add_core_of = SOV }
+				MDR = { transfer_state = 195 }
+				195 = { add_core_of = MDR add_core_of = SOV }
+				AGL = { transfer_state = 214 }
+				214 = { add_core_of = AGL add_core_of = SOV }
 				TNY = { transfer_state = 36 }
 				36 = { add_core_of = TNY add_core_of = HOL }
 				FTN = { transfer_state = 65 }
@@ -141,6 +156,13 @@ on_actions = {
 				MCR = { set_capital = { state = 190 } }
 				MGM = { set_capital = { state = 125 } }
 				MTM = { set_capital = { state = 30 } }
+				OUE = { set_capital = { state = 171 } }
+				WAD = { set_capital = { state = 416 } }
+				DDP = { set_capital = { state = 522 } }
+				HDR = { set_capital = { state = 562 } }
+				LEV = { set_capital = { state = 234 } }
+				MDR = { set_capital = { state = 195 } }
+				AGL = { set_capital = { state = 214 } }
 				MUL = { set_capital = { state = 616 } }
 				MXK = { set_capital = { state = 371 } }
 				PIR = { set_capital = { state = 694 } }
@@ -184,6 +206,13 @@ on_actions = {
 				MCR = { load_oob = "MCR_1936" }
 				MGM = { load_oob = "MGM_1936" }
 				MTM = { load_oob = "MTM_1936" }
+				OUE = { load_oob = "OUE_1936" }
+				WAD = { load_oob = "WAD_1936" }
+				DDP = { load_oob = "DDP_1936" }
+				HDR = { load_oob = "HDR_1936" }
+				LEV = { load_oob = "LEV_1936" }
+				MDR = { load_oob = "MDR_1936" }
+				AGL = { load_oob = "AGL_1936" }
 				MUL = { load_oob = "MUL_1936" }
 				MXK = { load_oob = "MXK_1936" }
 				PIR = { load_oob = "PIR_1936" }
@@ -240,6 +269,13 @@ on_actions = {
 				STK = { set_country_flag = brc_protected }
 				LAN = { set_country_flag = brc_protected }
 				MTM = { set_country_flag = brc_protected }
+				OUE = { set_country_flag = brc_protected }
+				WAD = { set_country_flag = brc_protected }
+				DDP = { set_country_flag = brc_protected }
+				HDR = { set_country_flag = brc_protected }
+				LEV = { set_country_flag = brc_protected }
+				MDR = { set_country_flag = brc_protected }
+				AGL = { set_country_flag = brc_protected }
 				FTN = { set_country_flag = brc_protected }
 				MCR = { set_country_flag = brc_protected }
 				SWF = { set_country_flag = brc_protected }
@@ -826,7 +862,38 @@ on_actions = {
 					add_manpower = 125000
 					add_political_power = 500
 				}
-				
+
+				# ===== Conseillers generiques pour les pays liberes qui n en ont aucun (les pays du mod les recrutent dans leur fichier history) =====
+				if = { limit = { country_exists = ARM } ARM = { recruit_character = ARM_brc_hc_cas recruit_character = ARM_brc_hc_cuir recruit_character = ARM_brc_hc_inf recruit_character = ARM_brc_hc_regr recruit_character = ARM_brc_hc_blind recruit_character = ARM_brc_chef_org recruit_character = ARM_brc_chef_def recruit_character = ARM_brc_marine_man recruit_character = ARM_brc_marine_raid recruit_character = ARM_brc_air_ref recruit_character = ARM_brc_air_sol recruit_character = ARM_brc_th_mil recruit_character = ARM_brc_th_nav recruit_character = ARM_brc_th_air recruit_character = ARM_brc_industrie recruit_character = ARM_brc_chef_off } }
+				if = { limit = { country_exists = AZR } AZR = { recruit_character = AZR_brc_hc_cas recruit_character = AZR_brc_hc_cuir recruit_character = AZR_brc_hc_inf recruit_character = AZR_brc_hc_regr recruit_character = AZR_brc_hc_blind recruit_character = AZR_brc_chef_org recruit_character = AZR_brc_chef_def recruit_character = AZR_brc_marine_man recruit_character = AZR_brc_marine_raid recruit_character = AZR_brc_air_ref recruit_character = AZR_brc_air_sol recruit_character = AZR_brc_th_mil recruit_character = AZR_brc_th_nav recruit_character = AZR_brc_th_air recruit_character = AZR_brc_industrie recruit_character = AZR_brc_chef_off } }
+				if = { limit = { country_exists = BOS } BOS = { recruit_character = BOS_brc_hc_cas recruit_character = BOS_brc_hc_cuir recruit_character = BOS_brc_hc_inf recruit_character = BOS_brc_hc_regr recruit_character = BOS_brc_hc_blind recruit_character = BOS_brc_chef_org recruit_character = BOS_brc_chef_def recruit_character = BOS_brc_marine_man recruit_character = BOS_brc_marine_raid recruit_character = BOS_brc_air_ref recruit_character = BOS_brc_air_sol recruit_character = BOS_brc_th_mil recruit_character = BOS_brc_th_nav recruit_character = BOS_brc_th_air recruit_character = BOS_brc_industrie recruit_character = BOS_brc_chef_off } }
+				if = { limit = { country_exists = COR } COR = { recruit_character = COR_brc_hc_cas recruit_character = COR_brc_hc_cuir recruit_character = COR_brc_hc_inf recruit_character = COR_brc_hc_regr recruit_character = COR_brc_hc_blind recruit_character = COR_brc_chef_org recruit_character = COR_brc_chef_def recruit_character = COR_brc_marine_man recruit_character = COR_brc_marine_raid recruit_character = COR_brc_air_ref recruit_character = COR_brc_air_sol recruit_character = COR_brc_th_mil recruit_character = COR_brc_th_nav recruit_character = COR_brc_th_air recruit_character = COR_brc_industrie recruit_character = COR_brc_chef_off } }
+				if = { limit = { country_exists = EGY } EGY = { recruit_character = EGY_brc_hc_cas recruit_character = EGY_brc_hc_cuir recruit_character = EGY_brc_hc_inf recruit_character = EGY_brc_hc_regr recruit_character = EGY_brc_hc_blind recruit_character = EGY_brc_chef_org recruit_character = EGY_brc_chef_def recruit_character = EGY_brc_marine_man recruit_character = EGY_brc_marine_raid recruit_character = EGY_brc_air_ref recruit_character = EGY_brc_air_sol recruit_character = EGY_brc_th_mil recruit_character = EGY_brc_th_nav recruit_character = EGY_brc_th_air recruit_character = EGY_brc_industrie recruit_character = EGY_brc_chef_off } }
+				if = { limit = { country_exists = LBA } LBA = { recruit_character = LBA_brc_hc_cas recruit_character = LBA_brc_hc_cuir recruit_character = LBA_brc_hc_inf recruit_character = LBA_brc_hc_regr recruit_character = LBA_brc_hc_blind recruit_character = LBA_brc_chef_org recruit_character = LBA_brc_chef_def recruit_character = LBA_brc_marine_man recruit_character = LBA_brc_marine_raid recruit_character = LBA_brc_air_ref recruit_character = LBA_brc_air_sol recruit_character = LBA_brc_th_mil recruit_character = LBA_brc_th_nav recruit_character = LBA_brc_th_air recruit_character = LBA_brc_industrie recruit_character = LBA_brc_chef_off } }
+				if = { limit = { country_exists = MOR } MOR = { recruit_character = MOR_brc_hc_cas recruit_character = MOR_brc_hc_cuir recruit_character = MOR_brc_hc_inf recruit_character = MOR_brc_hc_regr recruit_character = MOR_brc_hc_blind recruit_character = MOR_brc_chef_org recruit_character = MOR_brc_chef_def recruit_character = MOR_brc_marine_man recruit_character = MOR_brc_marine_raid recruit_character = MOR_brc_air_ref recruit_character = MOR_brc_air_sol recruit_character = MOR_brc_th_mil recruit_character = MOR_brc_th_nav recruit_character = MOR_brc_th_air recruit_character = MOR_brc_industrie recruit_character = MOR_brc_chef_off } }
+				if = { limit = { country_exists = PAP } PAP = { recruit_character = PAP_brc_hc_cas recruit_character = PAP_brc_hc_cuir recruit_character = PAP_brc_hc_inf recruit_character = PAP_brc_hc_regr recruit_character = PAP_brc_hc_blind recruit_character = PAP_brc_chef_org recruit_character = PAP_brc_chef_def recruit_character = PAP_brc_marine_man recruit_character = PAP_brc_marine_raid recruit_character = PAP_brc_air_ref recruit_character = PAP_brc_air_sol recruit_character = PAP_brc_th_mil recruit_character = PAP_brc_th_nav recruit_character = PAP_brc_th_air recruit_character = PAP_brc_industrie recruit_character = PAP_brc_chef_off } }
+				if = { limit = { country_exists = QUE } QUE = { recruit_character = QUE_brc_hc_cas recruit_character = QUE_brc_hc_cuir recruit_character = QUE_brc_hc_inf recruit_character = QUE_brc_hc_regr recruit_character = QUE_brc_hc_blind recruit_character = QUE_brc_chef_org recruit_character = QUE_brc_chef_def recruit_character = QUE_brc_marine_man recruit_character = QUE_brc_marine_raid recruit_character = QUE_brc_air_ref recruit_character = QUE_brc_air_sol recruit_character = QUE_brc_th_mil recruit_character = QUE_brc_th_nav recruit_character = QUE_brc_th_air recruit_character = QUE_brc_industrie recruit_character = QUE_brc_chef_off } }
+				if = { limit = { country_exists = SLV } SLV = { recruit_character = SLV_brc_hc_cas recruit_character = SLV_brc_hc_cuir recruit_character = SLV_brc_hc_inf recruit_character = SLV_brc_hc_regr recruit_character = SLV_brc_hc_blind recruit_character = SLV_brc_chef_org recruit_character = SLV_brc_chef_def recruit_character = SLV_brc_marine_man recruit_character = SLV_brc_marine_raid recruit_character = SLV_brc_air_ref recruit_character = SLV_brc_air_sol recruit_character = SLV_brc_th_mil recruit_character = SLV_brc_th_nav recruit_character = SLV_brc_th_air recruit_character = SLV_brc_industrie recruit_character = SLV_brc_chef_off } }
+				if = { limit = { country_exists = UZB } UZB = { recruit_character = UZB_brc_hc_cas recruit_character = UZB_brc_hc_cuir recruit_character = UZB_brc_hc_inf recruit_character = UZB_brc_hc_regr recruit_character = UZB_brc_hc_blind recruit_character = UZB_brc_chef_org recruit_character = UZB_brc_chef_def recruit_character = UZB_brc_marine_man recruit_character = UZB_brc_marine_raid recruit_character = UZB_brc_air_ref recruit_character = UZB_brc_air_sol recruit_character = UZB_brc_th_mil recruit_character = UZB_brc_th_nav recruit_character = UZB_brc_th_air recruit_character = UZB_brc_industrie recruit_character = UZB_brc_chef_off } }
+				if = { limit = { country_exists = BLR } BLR = { recruit_character = BLR_brc_hc_cas recruit_character = BLR_brc_hc_cuir recruit_character = BLR_brc_hc_inf recruit_character = BLR_brc_hc_regr recruit_character = BLR_brc_hc_blind recruit_character = BLR_brc_chef_org recruit_character = BLR_brc_chef_def recruit_character = BLR_brc_marine_man recruit_character = BLR_brc_marine_raid recruit_character = BLR_brc_air_ref recruit_character = BLR_brc_air_sol recruit_character = BLR_brc_th_mil recruit_character = BLR_brc_th_nav recruit_character = BLR_brc_th_air recruit_character = BLR_brc_industrie recruit_character = BLR_brc_chef_off } }
+				if = { limit = { country_exists = ISR } ISR = { recruit_character = ISR_brc_hc_cas recruit_character = ISR_brc_hc_cuir recruit_character = ISR_brc_hc_inf recruit_character = ISR_brc_hc_regr recruit_character = ISR_brc_hc_blind recruit_character = ISR_brc_chef_org recruit_character = ISR_brc_chef_def recruit_character = ISR_brc_marine_man recruit_character = ISR_brc_marine_raid recruit_character = ISR_brc_air_ref recruit_character = ISR_brc_air_sol recruit_character = ISR_brc_th_mil recruit_character = ISR_brc_th_nav recruit_character = ISR_brc_th_air recruit_character = ISR_brc_industrie recruit_character = ISR_brc_chef_off } }
+				if = { limit = { country_exists = PRE } PRE = { recruit_character = PRE_brc_hc_cas recruit_character = PRE_brc_hc_cuir recruit_character = PRE_brc_hc_inf recruit_character = PRE_brc_hc_regr recruit_character = PRE_brc_hc_blind recruit_character = PRE_brc_chef_org recruit_character = PRE_brc_chef_def recruit_character = PRE_brc_marine_man recruit_character = PRE_brc_marine_raid recruit_character = PRE_brc_air_ref recruit_character = PRE_brc_air_sol recruit_character = PRE_brc_th_mil recruit_character = PRE_brc_th_nav recruit_character = PRE_brc_th_air recruit_character = PRE_brc_industrie recruit_character = PRE_brc_chef_off } }
+				if = { limit = { country_exists = UKR } UKR = { recruit_character = UKR_brc_hc_cas recruit_character = UKR_brc_hc_cuir recruit_character = UKR_brc_hc_inf recruit_character = UKR_brc_hc_regr recruit_character = UKR_brc_hc_blind recruit_character = UKR_brc_chef_org recruit_character = UKR_brc_chef_def recruit_character = UKR_brc_marine_man recruit_character = UKR_brc_marine_raid recruit_character = UKR_brc_air_ref recruit_character = UKR_brc_air_sol recruit_character = UKR_brc_th_mil recruit_character = UKR_brc_th_nav recruit_character = UKR_brc_th_air recruit_character = UKR_brc_industrie recruit_character = UKR_brc_chef_off } }
+				if = { limit = { country_exists = CRO } CRO = { recruit_character = CRO_brc_hc_cas recruit_character = CRO_brc_hc_cuir recruit_character = CRO_brc_hc_inf recruit_character = CRO_brc_hc_regr recruit_character = CRO_brc_hc_blind recruit_character = CRO_brc_chef_org recruit_character = CRO_brc_chef_def recruit_character = CRO_brc_marine_man recruit_character = CRO_brc_marine_raid recruit_character = CRO_brc_air_ref recruit_character = CRO_brc_air_sol recruit_character = CRO_brc_th_mil recruit_character = CRO_brc_th_nav recruit_character = CRO_brc_th_air recruit_character = CRO_brc_industrie recruit_character = CRO_brc_chef_off } }
+				if = { limit = { country_exists = SYR } SYR = { recruit_character = SYR_brc_hc_cas recruit_character = SYR_brc_hc_cuir recruit_character = SYR_brc_hc_inf recruit_character = SYR_brc_hc_regr recruit_character = SYR_brc_hc_blind recruit_character = SYR_brc_chef_org recruit_character = SYR_brc_chef_def recruit_character = SYR_brc_marine_man recruit_character = SYR_brc_marine_raid recruit_character = SYR_brc_air_ref recruit_character = SYR_brc_air_sol recruit_character = SYR_brc_th_mil recruit_character = SYR_brc_th_nav recruit_character = SYR_brc_th_air recruit_character = SYR_brc_industrie recruit_character = SYR_brc_chef_off } }
+				if = { limit = { country_exists = LEB } LEB = { recruit_character = LEB_brc_hc_cas recruit_character = LEB_brc_hc_cuir recruit_character = LEB_brc_hc_inf recruit_character = LEB_brc_hc_regr recruit_character = LEB_brc_hc_blind recruit_character = LEB_brc_chef_org recruit_character = LEB_brc_chef_def recruit_character = LEB_brc_marine_man recruit_character = LEB_brc_marine_raid recruit_character = LEB_brc_air_ref recruit_character = LEB_brc_air_sol recruit_character = LEB_brc_th_mil recruit_character = LEB_brc_th_nav recruit_character = LEB_brc_th_air recruit_character = LEB_brc_industrie recruit_character = LEB_brc_chef_off } }
+
+				# ===== Les 7 nouveaux pays (OUE WAD DDP HDR LEV MDR AGL) : en plus du bonus ci-dessus,
+				# +2 usines civiles et +1 militaire (total 7 et 6) et 100 d experience militaire =====
+				every_country = {
+					limit = { OR = { tag = OUE tag = WAD tag = DDP tag = HDR tag = LEV tag = MDR tag = AGL } }
+					capital_scope = {
+						add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
+						add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+					}
+					army_experience = 100
+				}
+
 				# ===== Pays liberes : 7 divisions de depart (largeur 20) =====
 				every_country = {
 					limit = { OR = { tag = ISR tag = BAN tag = PAK tag = QUE tag = SCO tag = PRE tag = SLO tag = UKR tag = BLR tag = CRO tag = SLV tag = BOS tag = SER tag = PAP tag = ARM tag = AZR tag = ALG tag = MOR tag = TUN tag = SEN tag = EGY tag = CHA tag = NGR tag = NGA tag = CAR tag = CMR tag = GAB tag = GHA tag = COR tag = BRI tag = LBA tag = UZB tag = BRM } }
@@ -931,6 +998,50 @@ on_actions = {
 				}
 				
 				# Flottes de depart (chargees apres l'historique pour que les classes de navires USA/ENG existent)
+				# --- 7 pays supplementaires : Hydra recoit un port (TS 4, province 4810) avant sa flotte ---
+				562 = { add_building_construction = { type = naval_base level = 3 province = 4810 instant_build = yes } }
+				OUE = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "OUE_naval_mtg"
+					}
+					else = { load_oob = "OUE_naval_legacy" }
+				}
+				DDP = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "DDP_naval_mtg"
+					}
+					else = { load_oob = "DDP_naval_legacy" }
+				}
+				HDR = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "HDR_naval_mtg"
+					}
+					else = { load_oob = "HDR_naval_legacy" }
+				}
+				MDR = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "MDR_naval_mtg"
+					}
+					else = { load_oob = "MDR_naval_legacy" }
+				}
+				AGL = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "AGL_naval_mtg"
+					}
+					else = { load_oob = "AGL_naval_legacy" }
+				}
+				LEV = {
+					if = {
+						limit = { has_dlc = "Man the Guns" }
+						load_oob = "LEV_naval_mtg"
+					}
+					else = { load_oob = "LEV_naval_legacy" }
+				}
 				AGE = {
 					if = {
 						limit = { has_dlc = "Man the Guns" }
@@ -1332,6 +1443,9 @@ on_actions = {
 			if = {
 				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
 				if = {
+					limit = { has_country_flag = brc_eq_membre }	# Battle Royale en equipe : les 4 equipes sont autorisees
+				}
+				else_if = {
 					limit = { is_faction_leader = yes }
 					dismantle_faction = yes
 				}
@@ -1343,6 +1457,11 @@ on_actions = {
 					can_create_factions = no
 					can_join_factions = no
 					can_guarantee_other_ideologies = no
+				}
+				# Tous les pays sont des puissances majeures (aussi ceux apparus en cours de partie)
+				if = {
+					limit = { NOT = { is_major = yes } }
+					set_major = yes
 				}
 				# Garanties hors de prix (aussi pour les pays apparus en cours de partie)
 				if = {
@@ -1362,7 +1481,7 @@ on_actions = {
 						has_country_flag = brc_engage
 					}
 					every_other_country = {
-						limit = { has_country_flag = brc_engage NOT = { has_war_with = ROOT } }
+						limit = { has_country_flag = brc_engage NOT = { has_war_with = ROOT } NOT = { is_in_faction_with = ROOT } }
 						ROOT = { declare_war_on = { target = PREV type = annex_everything } }
 						log = "BRC : guerre totale, [Root.GetTag] declare la guerre a [This.GetTag]"
 					}
@@ -1444,8 +1563,8 @@ on_actions = {
 					brc_villes_verif = yes
 					brc_pirate_verif = yes
 					brc_loot_verif = yes
-					# MENACES DESACTIVEES en attendant l apparition des pays (retirer le # pour reactiver)
-					#brc_menaces_verif = yes
+					# Menaces (pour l instant seul le Dr. Zomboss est actif, voir brc_menaces_effects.txt)
+					brc_menaces_verif = yes
 				}
 			}
 		}
@@ -1560,7 +1679,18 @@ on_actions = {
 				set_province_name = { id = 6332 name = BRC_KAISERSTADT }
 				set_province_name = { id = 9262 name = BRC_VILLAGE_PNJ }
 				set_province_name = { id = 10262 name = BRC_FOSSE_GOBELINS }
+				# 7 pays supplementaires : capitales legendaires
+				set_province_name = { id = 758 name = BRC_BUREAU_SHERIF }
+				set_province_name = { id = 1652 name = BRC_CRAZY_CITY }
+				set_province_name = { id = 10572 name = BRC_QG_CRANE_ROUGE }
+				set_province_name = { id = 3151 name = BRC_LE_MORDOR }
+				set_province_name = { id = 3734 name = BRC_BUREAU_FLAT }
 				# Points de victoire : tous a 20 (niveau Tilted Towers) ; Leicester supprimee
+				set_victory_points = { province = 758 value = 20 }
+				set_victory_points = { province = 1652 value = 20 }
+				set_victory_points = { province = 10572 value = 20 }
+				set_victory_points = { province = 3151 value = 20 }
+				set_victory_points = { province = 3734 value = 20 }
 				set_victory_points = { province = 620 value = 20 }
 				set_victory_points = { province = 322 value = 20 }
 				set_victory_points = { province = 11465 value = 20 }

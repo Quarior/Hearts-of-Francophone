@@ -1,0 +1,8 @@
+# HoF : categorie "Nos ingenieurs nous proposent des modeles ici !" (joueurs uniquement), au-dessus de "Ajouter des modeles de division"
+HOF_ingenieurs = {
+	visible = {
+		is_ai = no
+	}
+	priority = 101
+	visible_when_empty = yes
+}

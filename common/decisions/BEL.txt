@@ -911,12 +911,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = {
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			FROM = {
 				is_in_faction = no
 				is_subject = no #It has to be here or the decision is cancelled by the taret trigger rather than the cancel trigger if it happens. Cancellation via target trigger doesn't run cancel_effect meaning following decisions get perma-locked by a flag that can't be removed
@@ -990,12 +991,13 @@ BEL_closer_european_union_cat =  {
 			OR = { #to allow for potential Austria
 				original_tag = BEL
 				original_tag = AUS
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = {
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 
 		}
 
@@ -1078,12 +1080,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = {
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			is_subject = no
 			FROM = {
 				is_in_faction_with = ROOT
@@ -1202,12 +1205,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = {
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			FROM = {
 				is_government_in_exile = no
 				is_subject = no #mirrors cancel_trigger, or this re-enables for a member we already federalised and cancels itself after charging the cost
@@ -1367,12 +1371,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = {
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = form_european_union_flag }
 			NOT = { has_global_flag = EU_formed_by_federation_flag }
 		}
@@ -1717,12 +1722,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_alpine_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -1854,12 +1860,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_iberian_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -2038,12 +2045,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_west_slavic_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -2212,12 +2220,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_baltic_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -2354,12 +2363,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_isles_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -2523,12 +2533,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_scandinavia_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -2720,12 +2731,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_finnish_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -2882,12 +2894,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_balkan_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -3084,12 +3097,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_aegean_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -3219,12 +3233,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_ukrainian_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -3372,12 +3387,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_caucasian_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -3488,12 +3504,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_kuban_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}
@@ -3650,12 +3667,13 @@ BEL_closer_european_union_cat =  {
 				original_tag = BEL
 				original_tag = AUS
 				original_tag = HOL
-				original_tag = FRA # Modification Carliste
-				original_tag = ITA # Modification Carliste
+				original_tag = FRA # Modification Carliste (non historique)
+				original_tag = ITA # Modification Carliste (non historique)
 			}
 		}
 
 		visible = { 
+			OR = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } NOT = { original_tag = FRA original_tag = ITA } }	# Modification Carliste : France / Italie seulement en non historique
 			NOT = { has_global_flag = EU_integrated_russian_states_flag }
 			has_country_flag = EU_formed_by_federation_flag
 		}

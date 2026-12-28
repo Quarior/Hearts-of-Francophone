@@ -233,6 +233,10 @@ ENG_fighter = {
 				has_tech = survivability_studies
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -266,6 +270,10 @@ ENG_fighter = {
 			modifier = {
 				has_tech = survivability_studies
 				factor = 0 #let's not waste XP here
+			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
 			}
 		}
 
@@ -308,6 +316,10 @@ ENG_fighter = {
 			modifier = {
 				has_tech = engines_3
 				factor = 0 #let's not waste XP here
+			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
 			}
 		}
 
@@ -354,6 +366,10 @@ ENG_fighter = {
 				has_tech = engines_3
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -396,6 +412,10 @@ ENG_fighter = {
 				not = { has_tech = engines_3 }
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -435,6 +455,10 @@ ENG_fighter = {
 			modifier = {
 				not = { has_tech = engines_3 }
 				factor = 0 #let's not waste XP here
+			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
 			}
 		}
 
@@ -477,6 +501,10 @@ ENG_fighter = {
 				not = { has_tech = engines_4 }
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -518,6 +546,10 @@ ENG_fighter = {
 				not = { has_tech = engines_4 }
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : chasseur Spitfire Mk. II recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1939_fait
+			}
 		}
 
 		history = yes
@@ -549,6 +581,10 @@ ENG_fighter = {
 	advanced_fighter_default = {
 		priority = {
 			factor = 300
+			modifier = { # HoF : chasseur Spitfire Mk. IX recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1943_fait
+			}
 		}
 
 		history = yes
@@ -582,6 +618,10 @@ ENG_fighter = {
 		name = spitefulXIV
 		priority = {
 			factor = 300
+			modifier = { # HoF : chasseur Spitfire Mk. IX recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chasseur_1943_fait
+			}
 		}
 
 		history = yes
@@ -719,6 +759,10 @@ ENG_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Typhoon recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_aar_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -750,6 +794,10 @@ ENG_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Typhoon recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_aar_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -780,6 +828,10 @@ ENG_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Tempest V recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_aar_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -813,6 +865,10 @@ ENG_cas = {
 		}
 		priority = {
 			factor = 200
+			modifier = { # HoF : CAS Tempest V recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_aar_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -876,6 +932,10 @@ ENG_naval_bomber = {
 	naval_bomber_2 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval Albacore recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_naval_1939_fait
+			}
 		}
 		history = yes
 		target_variant = {
@@ -902,6 +962,10 @@ ENG_naval_bomber = {
 	naval_bomber_3 = {
 		priority = {
 			factor = 200
+			modifier = { # HoF : bombardier naval Barracuda recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_naval_1943_fait
+			}
 		}
 		history = yes
 		target_variant = {

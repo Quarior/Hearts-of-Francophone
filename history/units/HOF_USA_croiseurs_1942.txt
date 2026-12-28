@@ -1,0 +1,36 @@
+# Hearts of Francophone : +25 croiseurs legers pour l'IA amelioree (USA), charges par load_oob le 5 janvier 1942
+units = {
+	fleet = {
+		name = "Pacific Cruiser Force"
+		naval_base = 1562
+		task_force = {
+			name = "Pacific Cruiser Force - Croiseurs"
+			location = 1562
+			ship = { name = "USS Taylor Swift" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Rihanna" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Eminem" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Bob Dylan" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Johnny Cash" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Dolly Parton" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Aretha Franklin" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Ray Charles" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Louis Armstrong" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Kurt Cobain" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Jimi Hendrix" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Tupac" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Snoop Dogg" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Dr Dre" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Kanye West" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Jay-Z" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Alicia Keys" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Usher" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Pharrell Williams" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Nina Simone" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Etta James" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Chuck Berry" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Little Richard" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Bing Crosby" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+			ship = { name = "USS Dean Martin" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Cleveland-B Class" } } }
+		}
+	}
+}

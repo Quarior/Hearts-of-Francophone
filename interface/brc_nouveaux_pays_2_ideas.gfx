@@ -1,0 +1,30 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_brc_idee_lev_flat_eric_eternel"
+		texturefile = "gfx/interface/ideas/brc_idee_lev_flat_eric_eternel.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_oue_arme_du_sherif"
+		texturefile = "gfx/interface/ideas/brc_idee_oue_arme_du_sherif.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_wad_habibi_grande_vie"
+		texturefile = "gfx/interface/ideas/brc_idee_wad_habibi_grande_vie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_ddp_festival_de_joie"
+		texturefile = "gfx/interface/ideas/brc_idee_ddp_festival_de_joie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_hdr_crane_rouge"
+		texturefile = "gfx/interface/ideas/brc_idee_hdr_crane_rouge.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_agl_completement_givre"
+		texturefile = "gfx/interface/ideas/brc_idee_agl_completement_givre.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_mdr_oeil_de_sauron"
+		texturefile = "gfx/interface/ideas/brc_idee_mdr_oeil_de_sauron.dds"
+	}
+}

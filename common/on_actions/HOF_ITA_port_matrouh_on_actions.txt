@@ -1,0 +1,122 @@
+# Hearts of Francophone : ports d Afrique du Nord pour l Italie (IA amelioree de l Italie, partie historique classique)
+# Pour chaque ville cotiere tenue par l Italie depuis au moins 7 jours d affilee :
+# construction instantanee d une base navale niveau 6 dans cette ville. Une seule fois par ville.
+#   Sidi Barrani (9989, etat 452), Marsa Matrouh (10061, etat 452), El Alamein (1071, etat 447),
+#   Gabes (7005, etat 665), Sfax (11921, etat 458), Tunis (11969, etat 458)
+# Si la ville est perdue avant 7 jours, le compteur repart a zero.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = ITA
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					ITA = { is_ai = yes }
+				}
+				# Sidi Barrani
+				if = {
+					limit = { NOT = { has_global_flag = HOF_ITA_port_SIDI_fait } }
+					if = {
+						limit = { ITA = { controls_province = 9989 } }
+						if = { limit = { NOT = { has_global_flag = HOF_ITA_tient_SIDI } } set_global_flag = HOF_ITA_tient_SIDI }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_ITA_tient_SIDI }
+						clr_global_flag = HOF_ITA_tient_SIDI
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_ITA_tient_SIDI days > 6 } }
+						set_global_flag = HOF_ITA_port_SIDI_fait
+						452 = { set_building_level = { type = naval_base level = 6 province = 9989 instant_build = yes } }
+					}
+				}
+				# Marsa Matrouh
+				if = {
+					limit = { NOT = { has_global_flag = HOF_ITA_port_MATROUH_fait } }
+					if = {
+						limit = { ITA = { controls_province = 10061 } }
+						if = { limit = { NOT = { has_global_flag = HOF_ITA_tient_MATROUH } } set_global_flag = HOF_ITA_tient_MATROUH }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_ITA_tient_MATROUH }
+						clr_global_flag = HOF_ITA_tient_MATROUH
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_ITA_tient_MATROUH days > 6 } }
+						set_global_flag = HOF_ITA_port_MATROUH_fait
+						452 = { set_building_level = { type = naval_base level = 6 province = 10061 instant_build = yes } }
+					}
+				}
+				# El Alamein
+				if = {
+					limit = { NOT = { has_global_flag = HOF_ITA_port_ALAMEIN_fait } }
+					if = {
+						limit = { ITA = { controls_province = 1071 } }
+						if = { limit = { NOT = { has_global_flag = HOF_ITA_tient_ALAMEIN } } set_global_flag = HOF_ITA_tient_ALAMEIN }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_ITA_tient_ALAMEIN }
+						clr_global_flag = HOF_ITA_tient_ALAMEIN
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_ITA_tient_ALAMEIN days > 6 } }
+						set_global_flag = HOF_ITA_port_ALAMEIN_fait
+						447 = { set_building_level = { type = naval_base level = 6 province = 1071 instant_build = yes } }
+					}
+				}
+				# Gabes
+				if = {
+					limit = { NOT = { has_global_flag = HOF_ITA_port_GABES_fait } }
+					if = {
+						limit = { ITA = { controls_province = 7005 } }
+						if = { limit = { NOT = { has_global_flag = HOF_ITA_tient_GABES } } set_global_flag = HOF_ITA_tient_GABES }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_ITA_tient_GABES }
+						clr_global_flag = HOF_ITA_tient_GABES
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_ITA_tient_GABES days > 6 } }
+						set_global_flag = HOF_ITA_port_GABES_fait
+						665 = { set_building_level = { type = naval_base level = 6 province = 7005 instant_build = yes } }
+					}
+				}
+				# Sfax
+				if = {
+					limit = { NOT = { has_global_flag = HOF_ITA_port_SFAX_fait } }
+					if = {
+						limit = { ITA = { controls_province = 11921 } }
+						if = { limit = { NOT = { has_global_flag = HOF_ITA_tient_SFAX } } set_global_flag = HOF_ITA_tient_SFAX }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_ITA_tient_SFAX }
+						clr_global_flag = HOF_ITA_tient_SFAX
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_ITA_tient_SFAX days > 6 } }
+						set_global_flag = HOF_ITA_port_SFAX_fait
+						458 = { set_building_level = { type = naval_base level = 6 province = 11921 instant_build = yes } }
+					}
+				}
+				# Tunis
+				if = {
+					limit = { NOT = { has_global_flag = HOF_ITA_port_TUNIS_fait } }
+					if = {
+						limit = { ITA = { controls_province = 11969 } }
+						if = { limit = { NOT = { has_global_flag = HOF_ITA_tient_TUNIS } } set_global_flag = HOF_ITA_tient_TUNIS }
+					}
+					else_if = {
+						limit = { has_global_flag = HOF_ITA_tient_TUNIS }
+						clr_global_flag = HOF_ITA_tient_TUNIS
+					}
+					if = {
+						limit = { has_global_flag = { flag = HOF_ITA_tient_TUNIS days > 6 } }
+						set_global_flag = HOF_ITA_port_TUNIS_fait
+						458 = { set_building_level = { type = naval_base level = 6 province = 11969 instant_build = yes } }
+					}
+				}
+			}
+		}
+	}
+}

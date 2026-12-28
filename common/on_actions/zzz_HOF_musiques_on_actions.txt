@@ -1,0 +1,151 @@
+# Hearts of Francophone : musiques declenchees par la partie (radio "Script Hearts of France")
+# Musiques de l'IA amelioree : seulement avec la regle d'IA amelioree ET en partie historique classique.
+# (le fond sonore Battle Royale reste propre au mode Battle Royale, la musique Wii Party au Defi du Tirage)
+# Le Chant des Partisans est dans la radio "Ondes Francaises" (of_chant_des_partisans)
+on_actions = {
+	# Lancement de la partie
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+				play_song = "sh_fond_d_ambiance_battle_royale"	# fond sonore pendant le choix du mode
+			}
+			else_if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } # Defi du Tirage
+					# musique libre de droits : reste active meme avec la regle Anti-Copyright
+				}
+				play_song = "sh_wii_party_spin_off"
+			}
+			else_if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					# HoF : partie historique classique ecrite en entier (le scripted trigger HOF_partie_histo_classique
+					# ne marche pas ici : on_startup n a pas de pays, erreur Invalid Scope et la musique ne se lancait jamais)
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_fuhrer_conquest option = ENABLED } }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+				}
+				play_song = "sh_ouverture_ia_amelioree"
+			}
+		}
+	}
+
+	# ROOT = pays qui declare la guerre, FROM = sa cible
+	on_declare_war = {
+		effect = {
+			# Battle Royale : premiere declaration de guerre de la partie = "Lash's Power" (une seule fois)
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+					# musique libre de droits : reste active meme avec la regle Anti-Copyright
+					NOT = { has_global_flag = HOF_musique_br_lash }
+				}
+				set_global_flag = HOF_musique_br_lash
+				play_song = "sh_lash_s_power"
+			}
+			if = {
+				limit = {
+					tag = GER
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes # seulement en partie historique (pas Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+					FROM = { tag = POL }
+					NOT = { has_global_flag = HOF_musique_ger_pol }
+				}
+				set_global_flag = HOF_musique_ger_pol
+				play_song = "sh_entree_en_guerre_de_l_allemagne"
+			}
+			if = {
+				limit = {
+					tag = GER
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes # seulement en partie historique (pas Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+					FROM = { tag = SOV }
+					NOT = { has_global_flag = HOF_musique_barbarossa }
+				}
+				set_global_flag = HOF_musique_barbarossa
+				play_song = "sh_barbarossa_ia_amelioree"
+			}
+		}
+	}
+
+	# La percee italienne : 7 jours apres l'entree en guerre de l'Italie contre les Allies (Royaume-Uni ou France)
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes # seulement en partie historique (pas Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+					NOT = { has_global_flag = HOF_musique_ita_jouee }
+				}
+				if = {
+					limit = {
+						NOT = { has_global_flag = HOF_musique_ita_guerre }
+						country_exists = ITA
+						ITA = { OR = { has_war_with = ENG has_war_with = FRA } }
+					}
+					set_global_flag = HOF_musique_ita_guerre
+					set_global_flag = { flag = HOF_musique_ita_attente value = 1 days = 7 }
+				}
+				else_if = {
+					limit = {
+						has_global_flag = HOF_musique_ita_guerre
+						NOT = { has_global_flag = HOF_musique_ita_attente }
+					}
+					set_global_flag = HOF_musique_ita_jouee
+					play_song = "sh_la_percee_italienne"
+				}
+			}
+		}
+		# Le Chant des Partisans : la premiere fois que les Allies reprennent Mantes-la-Jolie (province 9523) a l'Axe
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes # seulement en partie historique (pas Battle Royale, Conquete du Fuhrer, Defi du Tirage)
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+					NOT = { has_global_flag = HOF_musique_partisans_jouee }
+					NOT = { has_global_flag = HOF_partisans_verif_jour } # on_daily tourne pour chaque pays : une seule verification par jour
+				}
+				set_global_flag = { flag = HOF_partisans_verif_jour value = 1 days = 1 }
+				# 1) l'Axe (l'Allemagne ou un pays de sa faction) tient Mantes-la-Jolie
+				if = {
+					limit = {
+						NOT = { has_global_flag = HOF_mantes_axe }
+						country_exists = GER
+						OR = {
+							GER = { controls_province = 9523 }
+							any_country = { is_in_faction_with = GER controls_province = 9523 }
+						}
+					}
+					set_global_flag = HOF_mantes_axe
+				}
+				# 2) puis les Allies la reprennent : Chant des Partisans (une seule fois)
+				else_if = {
+					limit = {
+						has_global_flag = HOF_mantes_axe
+						any_country = {
+							controls_province = 9523
+							OR = {
+								tag = ENG
+								tag = USA
+								tag = FRA
+								is_in_faction_with = ENG
+								is_in_faction_with = USA
+							}
+							NOT = { tag = GER }
+							NOT = { is_in_faction_with = GER }
+						}
+					}
+					set_global_flag = HOF_musique_partisans_jouee
+					play_song = "of_chant_des_partisans"
+				}
+			}
+		}
+	}
+}

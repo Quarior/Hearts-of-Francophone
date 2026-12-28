@@ -1,0 +1,30 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { is_ai = yes has_war = yes has_game_rule = { rule = cmd_commandement_equipe option = ENABLED } }
+				save_event_target_as = cmd_allie
+				if = { limit = { has_country_flag = cmd_front_europe_ouest } cmd_calc_front_europe_ouest = yes }
+				if = { limit = { has_country_flag = cmd_front_afrique_nord } cmd_calc_front_afrique_nord = yes }
+				if = { limit = { has_country_flag = cmd_front_afrique_est } cmd_calc_front_afrique_est = yes }
+				if = { limit = { has_country_flag = cmd_front_balkans } cmd_calc_front_balkans = yes }
+				if = { limit = { has_country_flag = cmd_front_front_est } cmd_calc_front_front_est = yes }
+				if = { limit = { has_country_flag = cmd_front_moyen_orient } cmd_calc_front_moyen_orient = yes }
+				if = { limit = { has_country_flag = cmd_front_asie } cmd_calc_front_asie = yes }
+				if = { limit = { has_country_flag = cmd_front_pacifique } cmd_calc_front_pacifique = yes }
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = { is_ai = no has_country_flag = cmd_pays_choisi NOT = { has_country_flag = cmd_menu_timer } }
+				clr_country_flag = cmd_pays_choisi
+				clr_country_flag = cmd_menu_timer
+				clr_country_flag = cmd_menu_terre clr_country_flag = cmd_menu_air clr_country_flag = cmd_menu_mer clr_country_flag = cmd_m_defendre clr_country_flag = cmd_m_front clr_country_flag = cmd_m_mode clr_country_flag = cmd_m_debarq clr_country_flag = cmd_m_airprio clr_country_flag = cmd_m_mer
+				clr_country_flag = cmd_m_mode_europe_ouest clr_country_flag = cmd_m_mode_afrique_nord clr_country_flag = cmd_m_mode_afrique_est clr_country_flag = cmd_m_mode_balkans clr_country_flag = cmd_m_mode_front_est clr_country_flag = cmd_m_mode_moyen_orient clr_country_flag = cmd_m_mode_asie clr_country_flag = cmd_m_mode_pacifique
+				every_country = { limit = { has_country_flag = cmd_cible } clr_country_flag = cmd_cible }
+			}
+		}
+	}
+}

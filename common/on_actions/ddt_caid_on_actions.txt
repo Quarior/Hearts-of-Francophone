@@ -1,0 +1,67 @@
+# Defi du Tirage : le Caid
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = { is_ai = no has_country_flag = ddt_mission_caid }
+					subtract_from_variable = { ddt_jours_caid = 1 }
+					if = { limit = { check_variable = { ddt_jours_caid < 0 } } set_variable = { ddt_jours_caid = 0 } }
+				}
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				# Pays vise par le "Sabotage industriel" : nouveau tirage tous les 30 jours (ou si le pays vise n est plus valable)
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_joueur
+						NOT = { any_country = { has_country_flag = ddt_destination_caid } }
+						OR = {
+							NOT = { has_global_flag = ddt_sabotage_attente }
+							NOT = { any_country = { has_country_flag = ddt_cible_sabotage_bleue ddt_caid_cible_sabotage_bleue = yes } }
+							NOT = { any_country = { has_country_flag = ddt_cible_sabotage_rouge ddt_caid_cible_sabotage_rouge = yes } }
+						}
+					}
+					set_global_flag = { flag = ddt_sabotage_attente value = 1 days = 30 }
+					ddt_caid_cibles_tirer = yes
+				}
+				# Pays vise par le "Vol des plans" : nouveau tirage tous les 25 jours (ou si le pays vise n est plus valable)
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_joueur
+						NOT = { any_country = { has_country_flag = ddt_destination_caid } }
+						OR = {
+							NOT = { has_global_flag = ddt_plans_attente }
+							NOT = { any_country = { has_country_flag = ddt_cible_plans_bleue ddt_caid_cible_sabotage_bleue = yes } }
+							NOT = { any_country = { has_country_flag = ddt_cible_plans_rouge ddt_caid_cible_sabotage_rouge = yes } }
+						}
+					}
+					set_global_flag = { flag = ddt_plans_attente value = 1 days = 25 }
+					ddt_caid_cibles_plans_tirer = yes
+				}
+				# Pays vise par le "Vol de stock" : nouveau tirage tous les 30 jours (ou si le pays vise n est plus valable)
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_joueur
+						NOT = { any_country = { has_country_flag = ddt_destination_caid } }
+						OR = {
+							NOT = { has_global_flag = ddt_stock_attente }
+							NOT = { any_country = { has_country_flag = ddt_cible_stock_bleue ddt_caid_cible_sabotage_bleue = yes } }
+							NOT = { any_country = { has_country_flag = ddt_cible_stock_rouge ddt_caid_cible_sabotage_rouge = yes } }
+						}
+					}
+					set_global_flag = { flag = ddt_stock_attente value = 1 days = 30 }
+					ddt_caid_cibles_stock_tirer = yes
+				}
+			}
+		}
+	}
+}

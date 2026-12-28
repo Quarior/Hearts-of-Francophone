@@ -10,6 +10,7 @@
  brc_loot_mission_legendaire_desc:0 "Un loot §Rlégendaire§! va atterrir à la fin du compte à rebours :\n- [brc_loot_l1.GetBRCLootVille] ([brc_loot_l1.Owner.GetName])\n\nLe pays qui contrôle la ville à l'atterrissage récupère le loot... et peut-être la partie."
  brc_loot.1.t:0 "Loots communs largués !"
  brc_loot.1.d:0 "Le Bus de Combat a largué trois loots communs sur trois continents différents. Atterrissage dans 70 jours :[GetBRCLootAnnonceC1][GetBRCLootAnnonceC2][GetBRCLootAnnonceC3][GetBRCLootAnnonceC4][GetBRCLootAnnonceC5][GetBRCLootAnnonceC6][GetBRCLootAnnonceC7]\nCelui qui tient la ville ce jour-là repart avec le contenu."
+ brc_loot.1.d_mj:0 "The Battle Bus has dropped three common loots on the weakest players and their neighbours. Landing in 70 days:[GetBRCLootAnnonceC1][GetBRCLootAnnonceC2][GetBRCLootAnnonceC3][GetBRCLootAnnonceC4][GetBRCLootAnnonceC5][GetBRCLootAnnonceC6][GetBRCLootAnnonceC7]\nCelui qui tient la ville ce jour-là repart avec le contenu."
  brc_loot.1.a:0 "Tout le monde à l'atterrissage !"
  brc_loot.2.t:0 "Alerte : loots §Répiques§! en approche !"
  brc_loot.2.d:0 "Le Bus de Combat a largué deux loots §Répiques§!, droit sur les nations les plus mal en point. Atterrissage dans 100 jours :\n\n- [brc_loot_e1.GetBRCLootVille] ([brc_loot_e1.Owner.GetName])\n- [brc_loot_e2.GetBRCLootVille] ([brc_loot_e2.Owner.GetName])\n\nUn loot épique, c'est une seconde vie : soldats, usines, laboratoires ou équipement d'élite. Celui qui tient la ville le jour J empoche tout... et les grandes puissances regardent déjà la carte."

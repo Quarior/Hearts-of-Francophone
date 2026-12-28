@@ -50,9 +50,6 @@ ddt_pays_majeur = {
 ddt_eligible_bleue = {
 	exists = yes
 	is_ai = yes
-	# Pays techniques de Hearts of Francophone
-	NOT = { tag = ZZZ }
-	NOT = { tag = FFL }
 	is_subject = no
 	has_capitulated = no
 	has_civil_war = no
@@ -62,15 +59,15 @@ ddt_eligible_bleue = {
 	NOT = { has_country_flag = ddt_sur_roue }
 	# Pas un pays deja en guerre contre un membre de cette equipe
 	NOT = { any_enemy_country = { has_faction_template = ddt_faction_bleue } }
+	# Pays techniques de Hearts of Francophone
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
 }
 
 # Pays pouvant etre tire par l'equipe rouge
 ddt_eligible_rouge = {
 	exists = yes
 	is_ai = yes
-	# Pays techniques de Hearts of Francophone
-	NOT = { tag = ZZZ }
-	NOT = { tag = FFL }
 	is_subject = no
 	has_capitulated = no
 	has_civil_war = no
@@ -80,5 +77,60 @@ ddt_eligible_rouge = {
 	NOT = { has_country_flag = ddt_sur_roue }
 	# Pas un pays deja en guerre contre un membre de cette equipe
 	NOT = { any_enemy_country = { has_faction_template = ddt_faction_rouge } }
+	# Pays techniques de Hearts of Francophone
+	NOT = { tag = ZZZ }
+	NOT = { tag = FFL }
 }
 
+# Drapeau Orange : un membre d equipe est en guerre, mais les deux equipes ne sont pas en guerre entre elles
+ddt_drapeau_orange_condition = {
+	any_country = { has_faction_template = ddt_faction_bleue }
+	any_country = { has_faction_template = ddt_faction_rouge }
+	any_country = {
+		ddt_dans_une_equipe = yes
+		has_war = yes
+	}
+	NOT = {
+		any_country = {
+			has_faction_template = ddt_faction_bleue
+			any_enemy_country = { has_faction_template = ddt_faction_rouge }
+		}
+	}
+}
+
+# Drapeau Rouge : les deux equipes sont en guerre l une contre l autre
+ddt_equipes_en_guerre = {
+	any_country = {
+		has_faction_template = ddt_faction_bleue
+		any_enemy_country = { has_faction_template = ddt_faction_rouge }
+	}
+}
+
+# --- Mode en ligne ---
+# Pays d un joueur humain pas encore dans une equipe (tire en priorite sur les roues)
+ddt_eligible_humain = {
+	exists = yes
+	is_ai = no
+	has_country_flag = ddt_joueur
+	has_capitulated = no
+	num_of_controlled_states > 0
+	NOT = { has_country_flag = ddt_membre }
+	NOT = { has_country_flag = ddt_sur_roue }
+}
+
+# Joueur humain de la meme equipe que ROOT (le capitaine qui lance la roue)
+ddt_humain_meme_equipe = {
+	exists = yes
+	is_ai = no
+	has_country_flag = ddt_joueur
+	OR = {
+		AND = {
+			has_country_flag = ddt_equipe_bleue
+			ROOT = { has_country_flag = ddt_equipe_bleue }
+		}
+		AND = {
+			has_country_flag = ddt_equipe_rouge
+			ROOT = { has_country_flag = ddt_equipe_rouge }
+		}
+	}
+}

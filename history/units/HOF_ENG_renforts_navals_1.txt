@@ -1,0 +1,36 @@
+﻿# Hearts of Francophone : renforts navals pour l'IA amelioree (ENG), vague 1 (1er novembre 1940), load_oob
+units = {
+	fleet = {
+		name = "Home Fleet - Renforts 1"
+		naval_base = 11064
+		task_force = {
+			name = "Cruiser Squadron 1"
+			location = 11064
+			ship = { name = "HMS Hastings" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Agincourt" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Crecy" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Poitiers" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Bosworth" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Armada" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+		}
+		task_force = {
+			name = "Destroyer Flotilla 1"
+			location = 11064
+			ship = { name = "HMS Quail" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Quality" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Queenborough" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Quiberon" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Quickmatch" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Quilliam" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Quentin" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Racehorse" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Raider" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Rapid" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Redoubt" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Relentless" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Rocket" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Roebuck" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Rotherham" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+		}
+	}
+}

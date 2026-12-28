@@ -1,0 +1,338 @@
+# Defi du Tirage : Agent Kingsman
+
+# Tire au sort le pays vise par "Comploter" pour chaque equipe (tous les 45 jours)
+ddt_kingsman_cibles_tirer = {
+	every_country = { clr_country_flag = ddt_cible_complot_bleue clr_country_flag = ddt_cible_complot_rouge }
+	random_country = {
+		limit = { ddt_kingsman_cible_complot_bleue = yes }
+		set_country_flag = ddt_cible_complot_bleue
+	}
+	random_country = {
+		limit = { ddt_kingsman_cible_complot_rouge = yes }
+		set_country_flag = ddt_cible_complot_rouge
+	}
+	# Pays vise par "Fomenter des troubles interieurs" (tire separement)
+	every_country = { clr_country_flag = ddt_cible_troubles_bleue clr_country_flag = ddt_cible_troubles_rouge }
+	random_country = {
+		limit = { ddt_kingsman_cible_troubles_bleue = yes }
+		set_country_flag = ddt_cible_troubles_bleue
+	}
+	random_country = {
+		limit = { ddt_kingsman_cible_troubles_rouge = yes }
+		set_country_flag = ddt_cible_troubles_rouge
+	}
+}
+
+# Fin de "Comploter avec un gouvernement etranger" (scope = pays du joueur)
+# 10 % de reussite de base + bonus de niveau ; echec : 80 % honte publique, 20 % arrestation (prison)
+ddt_kingsman_fin_complot = {
+	clr_country_flag = ddt_mission_agent626
+	clear_global_event_target = ddt_dest_kingsman
+	random_country = {
+		limit = { has_country_flag = ddt_destination_kingsman }
+		save_global_event_target_as = ddt_dest_kingsman
+	}
+	every_country = {
+		limit = { has_country_flag = ddt_destination_kingsman }
+		clr_country_flag = ddt_destination_kingsman
+	}
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 10 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_agent626 }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+		clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+		country_event = { id = ddt_equipe.40 }
+		ddt_kingsman_tenter_niveau = yes
+	}
+	else = {
+		random_list = {
+			80 = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+				country_event = { id = ddt_equipe.41 }
+			}
+			20 = {
+				ddt_kingsman_arrestation = yes
+			}
+		}
+	}
+}
+
+# Kingsman part en prison : duree selon son niveau (300 / 250 / 200 / 100 / 45 jours), caution tiree au sort
+ddt_kingsman_arrestation = {
+	ddt_kingsman_emprisonner = yes
+	set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+	clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+	country_event = { id = ddt_equipe.42 }
+}
+
+# Met Kingsman en prison sans evenement (duree selon le niveau, caution tiree au sort)
+ddt_kingsman_emprisonner = {
+	set_country_flag = ddt_prison_agent626
+	set_variable = { ddt_jours_prison_agent626 = 300 }
+	if = { limit = { check_variable = { ddt_niveau_agent626 > 1.5 } } set_variable = { ddt_jours_prison_agent626 = 250 } }
+	if = { limit = { check_variable = { ddt_niveau_agent626 > 2.5 } } set_variable = { ddt_jours_prison_agent626 = 200 } }
+	if = { limit = { check_variable = { ddt_niveau_agent626 > 3.5 } } set_variable = { ddt_jours_prison_agent626 = 100 } }
+	if = { limit = { check_variable = { ddt_niveau_agent626 > 4.5 } } set_variable = { ddt_jours_prison_agent626 = 45 } }
+	random_list = {
+		20 = { set_variable = { ddt_kingsman_caution = 200 } }
+		20 = { set_variable = { ddt_kingsman_caution = 300 } }
+		20 = { set_variable = { ddt_kingsman_caution = 400 } }
+		20 = { set_variable = { ddt_kingsman_caution = 450 } }
+		20 = { set_variable = { ddt_kingsman_caution = 500 } }
+	}
+}
+
+# Kingsman sort de prison (evasion ou caution)
+ddt_kingsman_liberer = {
+	clr_country_flag = ddt_prison_agent626
+	set_variable = { ddt_jours_prison_agent626 = 0 }
+}
+
+# Le pays vise (scope) quitte son camp et rejoint l equipe bleue / rouge
+ddt_kingsman_passer_bleue = {
+	every_enemy_country = {
+		limit = { OR = { has_faction_template = ddt_faction_bleue AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_bleue } } }
+		white_peace = PREV
+	}
+	clr_country_flag = ddt_equipe_rouge
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_bleue
+	ddt_rejoindre_bleue = yes
+}
+ddt_kingsman_passer_rouge = {
+	every_enemy_country = {
+		limit = { OR = { has_faction_template = ddt_faction_rouge AND = { has_country_flag = ddt_membre has_country_flag = ddt_equipe_rouge } } }
+		white_peace = PREV
+	}
+	clr_country_flag = ddt_equipe_bleue
+	set_country_flag = ddt_membre
+	set_country_flag = ddt_equipe_rouge
+	ddt_rejoindre_rouge = yes
+}
+
+# Apres une mission reussie : 10 % de chance que Kingsman gagne un niveau (sauf si deja Expert)
+ddt_kingsman_tenter_niveau = {
+	if = {
+		limit = { check_variable = { ddt_niveau_agent626 < 4.5 } }
+		random_list = {
+			10 = {
+				set_variable = { ddt_agent626_ancien_niveau = ddt_niveau_agent626 }
+				add_to_variable = { ddt_niveau_agent626 = 1 }
+				ddt_equipe_calcul_bonus = yes
+				set_variable_to_random = { var = ddt_kingsman_recit_niveau min = 0 max = 3 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit_niveau min = 0 max = 2 }
+				country_event = { id = ddt_equipe.45 days = 2 }
+			}
+			90 = { }
+		}
+	}
+}
+
+# Fin de "Fomenter des troubles interieurs" (scope = pays du joueur)
+# 20 % de reussite de base + bonus de niveau ; echec : 80 % honte publique, 20 % arrestation (prison)
+# Reussite : un dirigeant d une autre ideologie que celle du gouvernement est assassine,
+# la guerre civile eclate 15 jours plus tard (intensite 2/10 au niveau 1, +1 par niveau)
+ddt_kingsman_fin_troubles = {
+	clr_country_flag = ddt_mission_agent626
+	clear_global_event_target = ddt_dest_kingsman
+	random_country = {
+		limit = { has_country_flag = ddt_destination_kingsman }
+		save_global_event_target_as = ddt_dest_kingsman
+	}
+	every_country = {
+		limit = { has_country_flag = ddt_destination_kingsman }
+		clr_country_flag = ddt_destination_kingsman
+	}
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 20 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_agent626 }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	if = {
+		limit = {
+			check_variable = { ddt_jet < ddt_chance }
+			has_event_target = ddt_dest_kingsman
+		}
+		set_variable = { ddt_kingsman_taille = ddt_niveau_agent626 }
+		event_target:ddt_dest_kingsman = {
+			random_list = {
+				25 = {
+					modifier = { factor = 0 has_government = democratic }
+					set_variable = { ddt_troubles_ideo = 1 }
+				}
+				25 = {
+					modifier = { factor = 0 has_government = communism }
+					set_variable = { ddt_troubles_ideo = 2 }
+				}
+				25 = {
+					modifier = { factor = 0 has_government = fascism }
+					set_variable = { ddt_troubles_ideo = 3 }
+				}
+				25 = {
+					modifier = { factor = 0 has_government = neutrality }
+					set_variable = { ddt_troubles_ideo = 4 }
+				}
+			}
+			set_variable = { ddt_troubles_taille = PREV.ddt_kingsman_taille }
+			country_event = { id = ddt_equipe.48 days = 15 }
+			PREV = { set_variable = { ddt_kingsman_ideo = PREV.ddt_troubles_ideo } }
+		}
+		set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+		clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+		country_event = { id = ddt_equipe.46 }
+		ddt_kingsman_tenter_niveau = yes
+	}
+	else = {
+		random_list = {
+			80 = {
+				set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+				clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+				country_event = { id = ddt_equipe.41 }
+			}
+			20 = {
+				ddt_kingsman_arrestation = yes
+			}
+		}
+	}
+}
+
+# Declenche la guerre civile (scope = pays vise) avec l ideologie et l intensite retenues
+ddt_kingsman_guerre_civile = {
+	# Si le gouvernement a change d ideologie entre-temps, on prend une autre ideologie
+	if = { limit = { check_variable = { ddt_troubles_ideo = 1 } has_government = democratic } set_variable = { ddt_troubles_ideo = 4 } }
+	if = { limit = { check_variable = { ddt_troubles_ideo = 2 } has_government = communism } set_variable = { ddt_troubles_ideo = 4 } }
+	if = { limit = { check_variable = { ddt_troubles_ideo = 3 } has_government = fascism } set_variable = { ddt_troubles_ideo = 4 } }
+	if = { limit = { check_variable = { ddt_troubles_ideo = 4 } has_government = neutrality } set_variable = { ddt_troubles_ideo = 1 } }
+	if = {
+		limit = { check_variable = { ddt_troubles_ideo = 1 }  check_variable = { ddt_troubles_taille < 1.5 } }
+		start_civil_war = { ideology = democratic size = 0.2 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 1 } check_variable = { ddt_troubles_taille > 1.5 } check_variable = { ddt_troubles_taille < 2.5 } }
+		start_civil_war = { ideology = democratic size = 0.3 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 1 } check_variable = { ddt_troubles_taille > 2.5 } check_variable = { ddt_troubles_taille < 3.5 } }
+		start_civil_war = { ideology = democratic size = 0.4 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 1 } check_variable = { ddt_troubles_taille > 3.5 } check_variable = { ddt_troubles_taille < 4.5 } }
+		start_civil_war = { ideology = democratic size = 0.5 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 1 } check_variable = { ddt_troubles_taille > 4.5 }  }
+		start_civil_war = { ideology = democratic size = 0.6 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 2 }  check_variable = { ddt_troubles_taille < 1.5 } }
+		start_civil_war = { ideology = communism size = 0.2 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 2 } check_variable = { ddt_troubles_taille > 1.5 } check_variable = { ddt_troubles_taille < 2.5 } }
+		start_civil_war = { ideology = communism size = 0.3 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 2 } check_variable = { ddt_troubles_taille > 2.5 } check_variable = { ddt_troubles_taille < 3.5 } }
+		start_civil_war = { ideology = communism size = 0.4 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 2 } check_variable = { ddt_troubles_taille > 3.5 } check_variable = { ddt_troubles_taille < 4.5 } }
+		start_civil_war = { ideology = communism size = 0.5 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 2 } check_variable = { ddt_troubles_taille > 4.5 }  }
+		start_civil_war = { ideology = communism size = 0.6 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 3 }  check_variable = { ddt_troubles_taille < 1.5 } }
+		start_civil_war = { ideology = fascism size = 0.2 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 3 } check_variable = { ddt_troubles_taille > 1.5 } check_variable = { ddt_troubles_taille < 2.5 } }
+		start_civil_war = { ideology = fascism size = 0.3 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 3 } check_variable = { ddt_troubles_taille > 2.5 } check_variable = { ddt_troubles_taille < 3.5 } }
+		start_civil_war = { ideology = fascism size = 0.4 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 3 } check_variable = { ddt_troubles_taille > 3.5 } check_variable = { ddt_troubles_taille < 4.5 } }
+		start_civil_war = { ideology = fascism size = 0.5 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 3 } check_variable = { ddt_troubles_taille > 4.5 }  }
+		start_civil_war = { ideology = fascism size = 0.6 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 4 }  check_variable = { ddt_troubles_taille < 1.5 } }
+		start_civil_war = { ideology = neutrality size = 0.2 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 4 } check_variable = { ddt_troubles_taille > 1.5 } check_variable = { ddt_troubles_taille < 2.5 } }
+		start_civil_war = { ideology = neutrality size = 0.3 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 4 } check_variable = { ddt_troubles_taille > 2.5 } check_variable = { ddt_troubles_taille < 3.5 } }
+		start_civil_war = { ideology = neutrality size = 0.4 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 4 } check_variable = { ddt_troubles_taille > 3.5 } check_variable = { ddt_troubles_taille < 4.5 } }
+		start_civil_war = { ideology = neutrality size = 0.5 }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_troubles_ideo = 4 } check_variable = { ddt_troubles_taille > 4.5 }  }
+		start_civil_war = { ideology = neutrality size = 0.6 }
+	}
+}
+
+# Fin de "Liberer un collegue" (scope = pays du joueur)
+# 40 % de reussite de base + bonus de niveau ; echec : Kingsman est arrete par les gardiens (prison)
+ddt_kingsman_fin_liberation = {
+	clr_country_flag = ddt_mission_agent626
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 40 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_agent626 }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	set_variable_to_random = { var = ddt_kingsman_recit min = 0 max = 15 integer = yes }
+	clamp_variable = { var = ddt_kingsman_recit min = 0 max = 14 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		if = {
+			limit = { has_country_flag = ddt_kingsman_lib_sabrina }
+			clr_country_flag = ddt_prison_sabrina
+			country_event = { id = ddt_equipe.50 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_kingsman_lib_judith }
+			clr_country_flag = ddt_psychiatrie_judith
+			country_event = { id = ddt_equipe.51 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_kingsman_lib_caid }
+			clr_country_flag = ddt_prison_caid
+			country_event = { id = ddt_equipe.52 }
+		}
+		ddt_kingsman_tenter_niveau = yes
+	}
+	else = {
+		ddt_kingsman_emprisonner = yes
+		if = {
+			limit = { has_country_flag = ddt_kingsman_lib_sabrina }
+			country_event = { id = ddt_equipe.53 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_kingsman_lib_judith }
+			country_event = { id = ddt_equipe.54 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_kingsman_lib_caid }
+			country_event = { id = ddt_equipe.55 }
+		}
+	}
+	clr_country_flag = ddt_kingsman_lib_sabrina
+	clr_country_flag = ddt_kingsman_lib_judith
+	clr_country_flag = ddt_kingsman_lib_caid
+}

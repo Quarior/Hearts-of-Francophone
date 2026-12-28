@@ -1088,6 +1088,10 @@ GER_medium_tanks = {
 				}
 				factor = 0
 			}
+			modifier = { # HoF : Panzer IV recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1939_faits
+			}
 		}
 
 		history = yes
@@ -1156,6 +1160,10 @@ GER_medium_tanks = {
 				}
 				factor = 0
 			}
+			modifier = { # HoF : Panzer IV recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1939_faits
+			}
 		}
 
 		history = yes
@@ -1210,6 +1218,10 @@ GER_medium_tanks = {
 					has_war_with = SOV
 				}
 				factor = 0
+			}
+			modifier = { # HoF : Panzer IV recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1939_faits
 			}
 		}
 
@@ -1286,6 +1298,10 @@ GER_medium_tanks = {
 				}
 				factor = 0
 			}
+			modifier = { # HoF : Panzer IV recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1939_faits
+			}
 		}
 
 		history = yes
@@ -1337,6 +1353,10 @@ GER_medium_tanks = {
 				has_war_with = SOV
 				has_war_with = ENG
 				factor = 10
+			}
+			modifier = { # HoF : Panther recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1941_faits
 			}
 		}
 
@@ -1406,6 +1426,10 @@ GER_medium_tanks = {
 				has_war_with = SOV
 				has_war_with = ENG
 				factor = 10
+			}
+			modifier = { # HoF : Panther recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1941_faits
 			}
 		}
 
@@ -2185,6 +2209,10 @@ GER_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Tiger recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1939_faits
+			}
 		}
 
 		history = yes
@@ -2244,6 +2272,10 @@ GER_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Tiger recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1939_faits
+			}
 		}
 
 		history = yes
@@ -2287,6 +2319,10 @@ GER_heavy_tanks = {
 		}
 		priority = {
 			factor = 100
+			modifier = { # HoF : Koenigstiger recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -2355,6 +2391,10 @@ GER_heavy_tanks = {
 		}
 		priority = {
 			factor = 100
+			modifier = { # HoF : Koenigstiger recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_GER_chars_1941_faits
+			}
 		}
 
 		history = yes

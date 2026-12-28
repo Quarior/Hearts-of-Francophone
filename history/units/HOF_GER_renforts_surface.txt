@@ -1,0 +1,50 @@
+﻿# Hearts of Francophone : renforts navals de surface pour l'IA amelioree (GER), charges par load_oob le 10 decembre 1938
+units = {
+	fleet = {
+		name = "Aufklarungsstreitkrafte"
+		naval_base = 241
+		task_force = {
+			name = "Kreuzergeschwader"
+			location = 241
+			ship = { name = "Augsburg" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Stuttgart" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Hannover" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Bremen" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Dresden" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Leipzig" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Frankfurt" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Heidelberg" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Freiburg" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Mainz" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Kassel" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Erfurt" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Rostock" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Potsdam" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+			ship = { name = "Wiesbaden" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = GER version_name = "B Klasse" } } }
+		}
+		task_force = {
+			name = "Zerstorerflottille"
+			location = 241
+			ship = { name = "Z 41" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 42" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 43" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 44" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 45" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 46" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 47" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 48" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 49" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 50" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 51" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 52" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 53" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 54" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 55" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 56" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 57" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 58" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 59" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+			ship = { name = "Z 60" definition = destroyer equipment = { ship_hull_light_2 = { amount = 1 owner = GER version_name = "D Klasse" } } }
+		}
+	}
+}

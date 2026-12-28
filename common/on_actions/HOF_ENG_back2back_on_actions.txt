@@ -1,0 +1,283 @@
+# Hearts of Francophone : aide a l'Angleterre (IA amelioree de l'Angleterre, pays tenu par l'IA, partie historique classique)
+# 1) Aide secrete "back2back" : si en fevrier 1942 Le Caire (province 7011, etat 907) n'est tenu ni par l'Angleterre ni par un allie,
+#    une livraison par mois de fevrier a aout 1942 (tous les 31 jours = 7 livraisons) :
+#    +7 000 fusils III, +400 "Spitfire Mk. IX", +200 "Tempest V", +200 camions, +400 materiels de soutien,
+#    +200 chars lourds "Churchill VII", +150 chars moyens "Cromwell", +250 artillerie III, +100 antichars III, +100 antiaeriens II
+#    (chaque modele HoF n'est livre que s'il a bien ete cree dans la partie)
+# 2) 10 fevrier 1942 (sans condition sur Le Caire) : 21 divisions "Marines Artilleries" a Londres
+# 3) 1er mars 1942 : 20 divisions "Home Guard" a Londres
+# 4) 1er mai 1942 : 10 divisions de chars "Chars Back2back" a Londres
+on_actions = {
+	on_daily = {
+		effect = {
+			# 1) Activation de back2back en fevrier 1942
+			if = {
+				limit = {
+					tag = ENG # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					NOT = { has_global_flag = HOF_ENG_back2back }
+					date > 1942.1.31
+					date < 1942.3.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+					907 = {
+						NOT = {
+							CONTROLLER = {
+								OR = {
+									tag = ENG
+									is_in_faction_with = ENG
+								}
+							}
+						}
+					}
+				}
+				set_global_flag = HOF_ENG_back2back
+			}
+			# Livraisons mensuelles back2back (fevrier-aout 1942)
+			if = {
+				limit = {
+					tag = ENG # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					has_global_flag = HOF_ENG_back2back
+					date < 1942.9.1
+					country_exists = ENG
+					ENG = {
+						is_ai = yes
+						NOT = { has_country_flag = HOF_ENG_back2back_cd }
+					}
+				}
+				ENG = {
+					set_country_flag = { flag = HOF_ENG_back2back_cd value = 1 days = 31 }
+					add_equipment_to_stockpile = { type = infantry_equipment_3 amount = 7000 producer = ENG }
+					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 200 producer = ENG }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 400 producer = ENG }
+					add_equipment_to_stockpile = { type = artillery_equipment_3 amount = 250 producer = ENG }
+					add_equipment_to_stockpile = { type = anti_tank_equipment_3 amount = 100 producer = ENG }
+					add_equipment_to_stockpile = { type = anti_air_equipment_2 amount = 100 producer = ENG }
+					if = {
+						limit = { has_global_flag = HOF_ENG_chasseur_1943_fait }
+						add_equipment_to_stockpile = { type = small_plane_airframe_3 amount = 400 producer = ENG variant_name = "Spitfire Mk. IX" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_ENG_aar_1943_fait }
+						add_equipment_to_stockpile = { type = small_plane_cas_airframe_3 amount = 200 producer = ENG variant_name = "Tempest V" }
+					}
+					if = {
+						limit = { has_global_flag = HOF_ENG_chars_1941_faits }
+						add_equipment_to_stockpile = { type = heavy_tank_chassis_3 amount = 200 producer = ENG variant_name = "Churchill VII" }
+						add_equipment_to_stockpile = { type = medium_tank_chassis_3 amount = 150 producer = ENG variant_name = "Cromwell" }
+					}
+				}
+			}
+			# 2) 10 fevrier 1942 : 21 divisions "Marines Artilleries" a Londres
+			if = {
+				limit = {
+					tag = ENG # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					NOT = { has_global_flag = HOF_ENG_marines_artilleries_faits }
+					date > 1942.2.9
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_marines_artilleries_faits
+				ENG = {
+					division_template = {
+						name = "Marines Artilleries"
+						regiments = {
+							artillery_brigade = { x = 0 y = 0 }
+							artillery_brigade = { x = 0 y = 1 }
+							artillery_brigade = { x = 0 y = 2 }
+							artillery_brigade = { x = 0 y = 3 }
+							artillery_brigade = { x = 0 y = 4 }
+							marine = { x = 1 y = 0 }
+							marine = { x = 1 y = 1 }
+							marine = { x = 1 y = 2 }
+							marine = { x = 1 y = 3 }
+							marine = { x = 1 y = 4 }
+							marine = { x = 2 y = 0 }
+							marine = { x = 2 y = 1 }
+							marine = { x = 2 y = 2 }
+							marine = { x = 2 y = 3 }
+							marine = { x = 3 y = 0 }
+							marine = { x = 3 y = 1 }
+							marine = { x = 3 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+							anti_air = { x = 0 y = 3 }
+							anti_tank = { x = 0 y = 4 }
+						}
+						regimental_support = {
+							field_guns = { x = 0 y = 0 }
+							field_guns = { x = 1 y = 0 }
+							field_guns = { x = 2 y = 0 }
+							field_guns = { x = 3 y = 0 }
+						}
+					}
+				}
+				126 = { # Grand Londres
+					create_unit = { division = "name = \"Marines Artilleries Pierre\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Mathis\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Thibault\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Maryline\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Frederic\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Gregoire\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Arthur\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Louis\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Clement\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Etienne\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Valentine\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Justine\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Malena\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Alois\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Clyde\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Liova\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Camille\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Olivier\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Thierry\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Monique\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Marines Artilleries Dany\" division_template = \"Marines Artilleries\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+				}
+			}
+			# 3) 1er mars 1942 : 20 divisions "Home Guard" a Londres
+			if = {
+				limit = {
+					tag = ENG # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					NOT = { has_global_flag = HOF_ENG_home_guard_faits }
+					date > 1942.2.28
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_home_guard_faits
+				ENG = {
+					division_template = {
+						name = "Home Guard"
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 1 y = 4 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+							infantry = { x = 2 y = 4 }
+							infantry = { x = 3 y = 0 }
+							infantry = { x = 3 y = 1 }
+							infantry = { x = 3 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+							anti_air = { x = 0 y = 3 }
+							anti_tank = { x = 0 y = 4 }
+						}
+						regimental_support = {
+							field_guns = { x = 0 y = 0 }
+							field_guns = { x = 1 y = 0 }
+							field_guns = { x = 2 y = 0 }
+							field_guns = { x = 3 y = 0 }
+						}
+					}
+				}
+				126 = { # Grand Londres
+					create_unit = { division = "name = \"Home Guard 1\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 2\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 3\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 4\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 5\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 6\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 7\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 8\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 9\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 10\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 11\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 12\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 13\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 14\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 15\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 16\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 17\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 18\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 19\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Home Guard 20\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+				}
+			}
+			# 4) 1er mai 1942 : 10 divisions de chars "Chars Back2back" a Londres
+			if = {
+				limit = {
+					tag = ENG # on_daily tourne pour chaque pays : une seule fois par jour, dans le pays concerne
+					NOT = { has_global_flag = HOF_ENG_chars_back2back_faits }
+					date > 1942.4.30
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_chars_back2back_faits
+				ENG = {
+					division_template = {
+						name = "Chars Back2back"
+						regiments = {
+							mechanized = { x = 0 y = 0 }
+							mechanized = { x = 0 y = 1 }
+							mechanized = { x = 0 y = 2 }
+							mechanized = { x = 0 y = 3 }
+							mechanized = { x = 0 y = 4 }
+							mechanized = { x = 1 y = 0 }
+							mechanized = { x = 1 y = 1 }
+							mechanized = { x = 1 y = 2 }
+							medium_armor = { x = 2 y = 0 }
+							medium_armor = { x = 2 y = 1 }
+							medium_armor = { x = 2 y = 2 }
+							heavy_armor = { x = 2 y = 3 }
+							heavy_armor = { x = 2 y = 4 }
+							heavy_armor = { x = 3 y = 0 }
+							heavy_armor = { x = 3 y = 1 }
+							heavy_armor = { x = 3 y = 2 }
+							heavy_armor = { x = 4 y = 0 }
+							heavy_armor = { x = 4 y = 1 }
+							heavy_armor = { x = 4 y = 2 }
+						}
+						support = {
+							field_hospital = { x = 0 y = 0 }
+							light_tank_recon = { x = 0 y = 1 }
+							anti_air = { x = 0 y = 2 }
+						}
+						regimental_support = {
+							anti_air_battery = { x = 0 y = 0 }
+							anti_air_battery = { x = 1 y = 0 }
+							mot_fire_support = { x = 2 y = 0 }
+							mot_fire_support = { x = 3 y = 0 }
+							mot_fire_support = { x = 4 y = 0 }
+						}
+					}
+				}
+				126 = { # Grand Londres
+					create_unit = { division = "name = \"Division blindee Back2back 1\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 2\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 3\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 4\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 5\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 6\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 7\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 8\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 9\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+					create_unit = { division = "name = \"Division blindee Back2back 10\" division_template = \"Chars Back2back\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 6103 }
+				}
+			}
+		}
+	}
+}

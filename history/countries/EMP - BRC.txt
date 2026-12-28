@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = EMP_etoile_noire
 
-recruit_character = EMP_palpatine
+recruit_character = EMP_palpatine
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = EMP_brc_hc_cas
+recruit_character = EMP_brc_hc_cuir
+recruit_character = EMP_brc_hc_inf
+recruit_character = EMP_brc_hc_regr
+recruit_character = EMP_brc_hc_blind
+recruit_character = EMP_brc_chef_org
+recruit_character = EMP_brc_chef_def
+recruit_character = EMP_brc_marine_man
+recruit_character = EMP_brc_marine_raid
+recruit_character = EMP_brc_air_ref
+recruit_character = EMP_brc_air_sol
+recruit_character = EMP_brc_th_mil
+recruit_character = EMP_brc_th_nav
+recruit_character = EMP_brc_th_air
+recruit_character = EMP_brc_industrie
+recruit_character = EMP_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_EMP_GER_henry_gibson

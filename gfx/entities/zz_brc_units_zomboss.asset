@@ -1,0 +1,11 @@
+# Battle Royale - Dr. Zomboss : skin allemand d hiver violet (meme tenue en toute saison)
+
+entity = { clone = "GER_infantry_entity_snow" name = "ZMB_infantry_entity" pdxmesh = "BRC_ZMB_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "ZMB_infantry_2_entity" pdxmesh = "BRC_ZMB_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "ZMB_infantry_3_entity" pdxmesh = "BRC_ZMB_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_entity_snow" name = "ZMB_infantry_entity_snow" pdxmesh = "BRC_ZMB_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "ZMB_infantry_2_entity_snow" pdxmesh = "BRC_ZMB_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "ZMB_infantry_3_entity_snow" pdxmesh = "BRC_ZMB_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_entity_snow" name = "ZMB_infantry_entity_desert" pdxmesh = "BRC_ZMB_infantry_rifle_mesh" }
+entity = { clone = "GER_infantry_2_entity_snow" name = "ZMB_infantry_2_entity_desert" pdxmesh = "BRC_ZMB_infantry_mg_mesh" }
+entity = { clone = "GER_infantry_3_entity_snow" name = "ZMB_infantry_3_entity_desert" pdxmesh = "BRC_ZMB_infantry_mg_mesh" }

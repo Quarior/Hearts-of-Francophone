@@ -8,6 +8,9 @@
     RULE_GROUP_HOF_BETTER_AI:0 "HoF - IA améliorés"
     RULE_GROUP_HOF_BONUS_AI:0 "HoF - Bonus & IA"
     RULE_GROUP_HOF_GAME_MODES:0 "HoF - Modes de jeu"
+    RULE_GROUP_HOF_MAP:0 "HoF - Configuration Carte"
+    RULE_GROUP_HOF_MULTIPLAYER:0 "HoF - Multijoueur"
+    RULE_HOF_SELECT_HOST:0 "Sélectionner l'Host de Partie"
 
     RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW:0 "Chute de Moscou"
 
@@ -26,6 +29,8 @@
     RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_ENABLED_DESC:0 "Active les décisions qui permettent d'annexer automatiquement des territoires."
     RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_DISABLED_DESC:0 "Désactive les décisions d'annexion automatique de territoires."
 
+    RULE_OPTION_HOF_NON:0 "Non"
+    RULE_OPTION_HOF_OUI:0 "Oui"
     # No Grind
     RULE_HEARTS_OF_MOD_NO_GRIND:0 "No Grind (jusqu'à 1938.9.27)"
     RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_ENABLED_DESC:0 "Empêche tous les personnages de gagner de l'expérience jusqu'à une certaine date."
@@ -82,16 +87,23 @@
 
     
     # Modes de jeu
-    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Conquête du Führer"
+    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "Mod Conquête du Führer"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "Les États contrôlés par l'Allemagne deviennent automatiquement des cœurs nationaux."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "Les États contrôlés par l'Allemagne ne deviennent pas automatiquement des cœurs nationaux."
-    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
+    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Mod Battle Royale"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Modifie la carte et place les pays en guerre les uns contre les autres afin de conquérir le monde."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Désactive le mode Battle Royale et conserve le déroulement normal de la partie."
     RULE_HEARTS_OF_MOD_BR_MULTIJOUEUR:0 "Option Multijoueur (à cocher EN PLUS de la règle Battle Royale)"
     RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_ENABLED_DESC:0 "Ne fait rien seule : il faut aussi activer la règle Battle Royale. Au lancement, chaque joueur est envoyé sur un pays tiré au sort, et les guerres d'ouverture commencent par les pays des joueurs."
     RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_DISABLED_DESC:0 "Chaque joueur garde le pays choisi dans le salon."
-    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Tirage"
+    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Mod Défi du Tirage"
+    # Commandement de l equipe / Radio de guerre
+    RULE_CMD_COMMANDEMENT_EQUIPE:0 "Commandement de l'équipe"
+    RULE_CMD_COMMANDEMENT_EQUIPE_DISABLED_DESC:0 "Ne permet pas de donner des ordres à votre équipe."
+    RULE_CMD_COMMANDEMENT_EQUIPE_ENABLED_DESC:0 "Permet de donner des ordres à votre équipe."
+    RULE_HEARTS_OF_MOD_RADIO_GUERRE:0 "Radio de guerre"
+    RULE_HEARTS_OF_MOD_RADIO_GUERRE_DISABLED_DESC:0 "Ne permet pas d'écouter les ondes radio des pays."
+    RULE_HEARTS_OF_MOD_RADIO_GUERRE_ENABLED_DESC:0 "Permet d'écouter les ondes radio des pays."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "À intervalles réguliers, deux pays appartenant à des factions ennemies peuvent accéder à des décisions de tirage pour obtenir des récompenses."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Désactive le système de tirages et ses décisions de récompense."
 
@@ -152,10 +164,12 @@
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC:0 "La France n’annexe pas automatiquement Tahiti."
 
     # Désactivation des nations
-    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Désactivation des nations"
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Désactive les pays concernés en leur attribuant l'idée nationale $MIN_AI_disabled$."
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "Les pays concernés ne sont pas désactivés et ne reçoivent pas l'idée nationale $MIN_AI_disabled$."
-    
+    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Pays en noir activés ?"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Les pays concernés sont désactivés (en noir) et reçoivent l'idée nationale $MIN_AI_disabled$. Réglage pensé pour les parties historiques : la partie avance plus vite, on évite l'apparition de pays non historiques et les performances sont meilleures.\n\nSi « Activer le Non-Historique » est activé, cette règle sera quoi qu'il arrive sur Oui."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "Les pays concernés restent actifs et ne reçoivent pas l'idée nationale $MIN_AI_disabled$.\n\nPour les parties historiques, mieux vaut laisser sur Non : la partie avance plus vite, on évite l'apparition de pays non historiques et les performances sont meilleures.\n\nSi « Activer le Non-Historique » est activé, cette règle sera quoi qu'il arrive sur Oui."
+    RULE_HEARTS_OF_MOD_ANTI_COPYRIGHT:0 "Anti-Copyright Musiques"
+    RULE_OPTION_HEARTS_OF_MOD_ANTI_COPYRIGHT_ENABLED_DESC:0 "Désactive toutes les musiques déclenchées par le mod (lancement de partie, IA améliorée, Barbarossa, La Marseillaise, Free Bird, Dr Zomboss...) pour protéger les streamers des droits d'auteur.\n\nSeules les musiques libres de droits restent actives (Fortnite de la Battle Royale, Wii Party, Lash's Power)."
+    RULE_OPTION_HEARTS_OF_MOD_ANTI_COPYRIGHT_DISABLED_DESC:0 "Les musiques déclenchées par le mod sont jouées normalement."
     # IA améliorée
     RULE_HEARTS_OF_MOD_BETTER_AI:0 "IA Générique Améliorée"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "Améliore le comportement militaire de l'IA, notamment la conception et l'utilisation de ses divisions ainsi que de ses modèles de chars, d'avions et de navires."

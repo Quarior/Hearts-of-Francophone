@@ -1,0 +1,112 @@
+﻿# Une fois dans l'Ouest - Battle Royal Claude (tier D)
+
+capital = 171
+# oob charge par le script de demarrage Battle Royale (gamerule)
+
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	tech_engineers = 1
+	tech_recon = 1
+	tech_mountaineers = 1
+	gw_artillery = 1
+	early_fighter = 1
+	brc_oue_arme_sherif_tech = 1 # esprit "L'arme du sherif"
+}
+
+set_research_slots = 3
+set_stability = 0.6
+set_war_support = 0.6
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1932.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+set_popularities = {
+	democratic = 10
+	communism = 10
+	fascism = 10
+	neutrality = 70
+}
+
+add_ideas = OUE_arme_du_sherif
+
+recruit_character = OUE_clint_eastwood
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = OUE_brc_hc_cas
+recruit_character = OUE_brc_hc_cuir
+recruit_character = OUE_brc_hc_inf
+recruit_character = OUE_brc_hc_regr
+recruit_character = OUE_brc_hc_blind
+recruit_character = OUE_brc_chef_org
+recruit_character = OUE_brc_chef_def
+recruit_character = OUE_brc_marine_man
+recruit_character = OUE_brc_marine_raid
+recruit_character = OUE_brc_air_ref
+recruit_character = OUE_brc_air_sol
+recruit_character = OUE_brc_th_mil
+recruit_character = OUE_brc_th_nav
+recruit_character = OUE_brc_th_air
+recruit_character = OUE_brc_industrie
+recruit_character = OUE_brc_chef_off
+
+
+### HOF : généraux, amiraux et espions (distribution aléatoire) ###
+recruit_character = BRC_HOF_OUE_SAF_thibault_bambini
+recruit_character = BRC_HOF_OUE_AST_joel_edgerton
+recruit_character = BRC_HOF_OUE_SPR_pedro_gonzalez
+recruit_character = BRC_HOF_OUE_ITA_ornella_muti
+recruit_character = BRC_HOF_OUE_CAN_john_nolan
+recruit_character = BRC_HOF_OUE_GER_angela_krieg
+recruit_character = BRC_HOF_OUE_HUN_han_solo
+
+if = {
+	limit = { has_dlc = "La Resistance" }
+	create_operative_leader = {
+		name = "Camila Cabello"
+		GFX = GFX_portrait_mex_camila_cabello_large
+		traits = { operative_linguist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { OUE }
+	}
+	create_operative_leader = {
+		name = "Ruslana Korshunova"
+		GFX = GFX_portrait_kaz_ruslana_korshunova_large
+		traits = { operative_escape_artist }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { OUE }
+	}
+	create_operative_leader = {
+		name = "Lord Varys"
+		GFX = GFX_portrait_bul_lord_varys_large
+		traits = { operative_natural_orator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { OUE }
+	}
+	create_operative_leader = {
+		name = "Jason Hudson"
+		GFX = GFX_portrait_usa_jason_hudson_large
+		traits = { operative_demolition_expert }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		nationalities = { OUE }
+	}
+	create_operative_leader = {
+		name = "Léna Situation"
+		GFX = GFX_portrait_rom_lena_mahfouf_large
+		traits = { operative_infiltrator }
+		bypass_recruitment = no
+		available_to_spy_master = yes
+		female = yes
+		nationalities = { OUE }
+	}
+}
