@@ -81,6 +81,7 @@ FRA = {
 	recruit_character = FRA_ousmane_dembele
 	recruit_character = FRA_lucien_dalsace
 	#recruit_character = FRA_jeanne_dorleans
+	recruit_character = FRA_quarior
 }
 VIC = {
 	recruit_character = FRA_jeanne_dorleans

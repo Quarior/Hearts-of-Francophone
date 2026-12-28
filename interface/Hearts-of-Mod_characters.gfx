@@ -381,6 +381,14 @@ spriteTypes = {
 		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_ousmane_dembele_small.dds"
 	}
 	SpriteType = {
+		name = "GFX_portrait_FRA_quarior_large"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_quarior_large.dds"
+	}
+	SpriteType = {
+		name = "GFX_idea_FRA_quarior_small"
+		texturefile = "gfx/Hearts-of-Mod/characters/FRA/portrait_quarior_small.dds"
+	}
+	SpriteType = {
 		name = "GFX_portrait_ENG_anna_popplewell_large"
 		texturefile = "gfx/Hearts-of-Mod/characters/ENG/portrait_anna_popplewell_large.dds"
 	}
