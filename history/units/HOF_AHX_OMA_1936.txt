@@ -1,0 +1,16 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de OMA_1936, sans modeles de division)
+units = {
+	
+	division = {
+		
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 10760
+		division_template = "Alfurqat Almasha"
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.7
+
+	}
+}

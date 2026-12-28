@@ -1,0 +1,3491 @@
+# Defi du Tirage : le Caid
+
+# Apres une mission reussie : 10 % de chance que le Caid gagne un niveau (sauf s il est deja Expert)
+ddt_caid_tenter_niveau = {
+	if = {
+		limit = { check_variable = { ddt_niveau_caid < 4.5 } }
+		random_list = {
+			10 = {
+				set_variable = { ddt_caid_ancien_niveau = ddt_niveau_caid }
+				add_to_variable = { ddt_niveau_caid = 1 }
+				ddt_equipe_calcul_bonus = yes
+				set_variable_to_random = { var = ddt_caid_recit_niveau min = 0 max = 5 integer = yes }
+				clamp_variable = { var = ddt_caid_recit_niveau min = 0 max = 4 }
+				country_event = { id = ddt_equipe.80 days = 2 }
+			}
+			90 = { }
+		}
+	}
+}
+
+# Tire au sort le pays vise par le "Sabotage industriel" pour chaque equipe (tous les 30 jours)
+ddt_caid_cibles_tirer = {
+	every_country = { clr_country_flag = ddt_cible_sabotage_bleue clr_country_flag = ddt_cible_sabotage_rouge }
+	random_country = {
+		limit = { ddt_caid_cible_sabotage_bleue = yes }
+		set_country_flag = ddt_cible_sabotage_bleue
+	}
+	random_country = {
+		limit = { ddt_caid_cible_sabotage_rouge = yes }
+		set_country_flag = ddt_cible_sabotage_rouge
+	}
+}
+
+# Tire au sort le pays vise par le "Vol des plans de l etat-major" pour chaque equipe (tous les 25 jours)
+ddt_caid_cibles_plans_tirer = {
+	every_country = { clr_country_flag = ddt_cible_plans_bleue clr_country_flag = ddt_cible_plans_rouge }
+	random_country = {
+		limit = { ddt_caid_cible_sabotage_bleue = yes }
+		set_country_flag = ddt_cible_plans_bleue
+	}
+	random_country = {
+		limit = { ddt_caid_cible_sabotage_rouge = yes }
+		set_country_flag = ddt_cible_plans_rouge
+	}
+}
+
+# Tire au sort le pays vise par le "Vol de stock" pour chaque equipe (tous les 30 jours)
+ddt_caid_cibles_stock_tirer = {
+	every_country = { clr_country_flag = ddt_cible_stock_bleue clr_country_flag = ddt_cible_stock_rouge }
+	random_country = {
+		limit = { ddt_caid_cible_sabotage_bleue = yes }
+		set_country_flag = ddt_cible_stock_bleue
+	}
+	random_country = {
+		limit = { ddt_caid_cible_sabotage_rouge = yes }
+		set_country_flag = ddt_cible_stock_rouge
+	}
+}
+
+# Fin du "Sabotage industriel" (scope = pays du joueur)
+# 30 % de reussite de base + bonus de niveau ; reussite : -30 % de production des usines du pays vise pendant 100 jours (-10 % de plus par niveau)
+# Echec : 80 % le Caid s enfuit, 20 % il est arrete (prison, liberable par l Agent Kingsman)
+ddt_caid_fin_sabotage = {
+	clr_country_flag = ddt_mission_caid
+	clear_global_event_target = ddt_dest_caid
+	random_country = {
+		limit = { has_country_flag = ddt_destination_caid }
+		save_global_event_target_as = ddt_dest_caid
+	}
+	every_country = {
+		limit = { has_country_flag = ddt_destination_caid }
+		clr_country_flag = ddt_destination_caid
+	}
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 30 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_caid }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	set_variable_to_random = { var = ddt_caid_recit min = 0 max = 15 integer = yes }
+	clamp_variable = { var = ddt_caid_recit min = 0 max = 14 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		set_variable = { ddt_caid_sabotage_niveau = ddt_niveau_caid }
+		country_event = { id = ddt_equipe.81 }
+		ddt_caid_tenter_niveau = yes
+	}
+	else = {
+		random_list = {
+			80 = { country_event = { id = ddt_equipe.82 } }
+			20 = {
+				set_country_flag = ddt_prison_caid
+				country_event = { id = ddt_equipe.83 }
+			}
+		}
+	}
+}
+
+# Applique le sabotage au pays vise (scope = pays vise ; ROOT = pays du joueur)
+ddt_caid_appliquer_sabotage = {
+	if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau < 1.5 } }
+		add_timed_idea = { idea = ddt_caid_sabotage_1 days = 100 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 1.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 2.5 } }
+		add_timed_idea = { idea = ddt_caid_sabotage_2 days = 100 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 2.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 3.5 } }
+		add_timed_idea = { idea = ddt_caid_sabotage_3 days = 100 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 3.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 4.5 } }
+		add_timed_idea = { idea = ddt_caid_sabotage_4 days = 100 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 4.5 } }
+		add_timed_idea = { idea = ddt_caid_sabotage_5 days = 100 }
+	}
+}
+
+# Fin du "Vol des plans de l etat-major" (scope = pays du joueur)
+# 20 % de reussite de base + bonus de niveau ; reussite : l armee du pays vise est desorganisee pendant 90 jours
+# (niveau 1 : -5 % attaque et defense, -10 % vitesse, -15 % production ; -5 % de plus par niveau sauf la vitesse)
+# Echec : 80 % le Caid s enfuit, 20 % il est arrete (prison)
+ddt_caid_fin_plans = {
+	clr_country_flag = ddt_mission_caid
+	clear_global_event_target = ddt_dest_caid
+	random_country = {
+		limit = { has_country_flag = ddt_destination_caid }
+		save_global_event_target_as = ddt_dest_caid
+	}
+	every_country = {
+		limit = { has_country_flag = ddt_destination_caid }
+		clr_country_flag = ddt_destination_caid
+	}
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 20 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_caid }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		set_variable = { ddt_caid_sabotage_niveau = ddt_niveau_caid }
+		set_variable_to_random = { var = ddt_caid_recit min = 0 max = 10 integer = yes }
+		clamp_variable = { var = ddt_caid_recit min = 0 max = 9 }
+		country_event = { id = ddt_equipe.84 }
+		ddt_caid_tenter_niveau = yes
+	}
+	else = {
+		set_variable_to_random = { var = ddt_caid_recit min = 0 max = 15 integer = yes }
+		clamp_variable = { var = ddt_caid_recit min = 0 max = 14 }
+		random_list = {
+			80 = { country_event = { id = ddt_equipe.82 } }
+			20 = {
+				set_country_flag = ddt_prison_caid
+				country_event = { id = ddt_equipe.83 }
+			}
+		}
+	}
+}
+
+# Applique la desorganisation au pays vise (scope = pays vise ; ROOT = pays du joueur)
+ddt_caid_appliquer_plans = {
+	if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau < 1.5 } }
+		add_timed_idea = { idea = ddt_caid_plans_1 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 1.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 2.5 } }
+		add_timed_idea = { idea = ddt_caid_plans_2 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 2.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 3.5 } }
+		add_timed_idea = { idea = ddt_caid_plans_3 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 3.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 4.5 } }
+		add_timed_idea = { idea = ddt_caid_plans_4 days = 90 }
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 4.5 } }
+		add_timed_idea = { idea = ddt_caid_plans_5 days = 90 }
+	}
+}
+
+# Fin du "Vol de stock" (scope = pays du joueur)
+# 20 % de reussite de base + bonus de niveau ; echec : 80 % le Caid s enfuit, 20 % il est arrete (prison)
+ddt_caid_fin_stock = {
+	clr_country_flag = ddt_mission_caid
+	clear_global_event_target = ddt_dest_caid
+	random_country = {
+		limit = { has_country_flag = ddt_destination_caid }
+		save_global_event_target_as = ddt_dest_caid
+	}
+	every_country = {
+		limit = { has_country_flag = ddt_destination_caid }
+		clr_country_flag = ddt_destination_caid
+	}
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 20 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_caid }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	set_variable_to_random = { var = ddt_caid_recit min = 0 max = 15 integer = yes }
+	clamp_variable = { var = ddt_caid_recit min = 0 max = 14 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		set_variable = { ddt_caid_sabotage_niveau = ddt_niveau_caid }
+		country_event = { id = ddt_equipe.85 }
+		ddt_caid_tenter_niveau = yes
+	}
+	else = {
+		random_list = {
+			80 = { country_event = { id = ddt_equipe.82 } }
+			20 = {
+				set_country_flag = ddt_prison_caid
+				country_event = { id = ddt_equipe.83 }
+			}
+		}
+	}
+}
+
+# Vol de stock (scope = pays vise ; ROOT = pays du joueur)
+# Pourcentage vole : 10 % (niveau 1), +5 % par niveau. Le stock du pays vise est evalue par paliers (x1,5),
+# et la quantite volee = pourcentage x palier atteint : le vol est donc a peu pres proportionnel
+# et ne depasse jamais ce que le pays possede. L equipement vole rejoint nos reserves.
+ddt_caid_appliquer_vol = {
+	if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau < 1.5 } }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 1477889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -147789 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 147789 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 985259 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -98526 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 98526 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 656839 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -65684 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 65684 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 437889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -43789 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 43789 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 291929 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -29193 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 29193 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 194619 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -19462 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 19462 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 129749 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -12975 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 12975 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 86499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -8650 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 8650 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 57669 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -5767 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 5767 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 38439 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -3844 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3844 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 25629 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -2563 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2563 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 17089 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1709 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1709 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 11389 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1139 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1139 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 7589 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -759 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 759 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 5059 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -506 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 506 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 3379 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -338 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 338 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 2249 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -225 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 225 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 1499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -150 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 150 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 999 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -100 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 100 } }
+		}
+		if = {
+			limit = { has_equipment = { light_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -389 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 389 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -259 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 259 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -173 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 173 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -115 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 115 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -77 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 77 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -23 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 23 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 3 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -2 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 2 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -389 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 389 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -259 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 259 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -173 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 173 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -115 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 115 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -77 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 77 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -23 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 23 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 3 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -2 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 2 } }
+		}
+		if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -389 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 389 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -259 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 259 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -173 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 173 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -115 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 115 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -77 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 77 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -23 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 23 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 3 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -2 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 2 } }
+		}
+		if = {
+			limit = { has_equipment = { small_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -389 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 389 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -259 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 259 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -173 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 173 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -115 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 115 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -77 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 77 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -23 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 23 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 3 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -2 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 2 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -389 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 389 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -259 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 259 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -173 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 173 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -115 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 115 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -77 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 77 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -23 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 23 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 3 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -2 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 2 } }
+		}
+		if = {
+			limit = { has_equipment = { large_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -389 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 389 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -259 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 259 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -173 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 173 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -115 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 115 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -77 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 77 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -23 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 23 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 3 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -2 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 2 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 1.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 2.5 } }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 1477889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -221684 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 221684 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 985259 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -147789 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 147789 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 656839 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -98526 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 98526 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 437889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -65684 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 65684 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 291929 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -43790 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 43790 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 194619 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -29193 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 29193 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 129749 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -19462 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 19462 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 86499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -12975 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 12975 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 57669 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -8650 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 8650 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 38439 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -5766 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 5766 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 25629 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -3844 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3844 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 17089 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -2564 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2564 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 11389 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1708 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1708 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 7589 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1138 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1138 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 5059 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -759 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 759 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 3379 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -507 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 507 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 2249 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -338 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 338 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 1499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -225 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 225 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 999 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -150 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 150 } }
+		}
+		if = {
+			limit = { has_equipment = { light_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -388 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 388 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -260 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 260 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -172 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 172 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -116 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 116 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -76 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 76 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -22 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 22 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 3 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -388 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 388 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -260 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 260 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -172 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 172 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -116 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 116 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -76 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 76 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -22 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 22 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 3 } }
+		}
+		if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -388 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 388 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -260 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 260 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -172 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 172 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -116 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 116 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -76 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 76 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -22 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 22 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 3 } }
+		}
+		if = {
+			limit = { has_equipment = { small_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -4434 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 4434 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -388 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 388 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -260 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 260 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -172 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 172 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -116 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 116 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -76 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 76 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -22 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 22 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 3 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -4434 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 4434 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -388 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 388 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -260 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 260 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -172 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 172 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -116 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 116 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -76 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 76 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -22 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 22 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 3 } }
+		}
+		if = {
+			limit = { has_equipment = { large_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -4434 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 4434 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -2956 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 2956 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1971 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1971 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1314 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1314 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -876 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 876 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -584 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 584 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -388 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 388 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -260 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 260 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -172 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 172 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -116 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 116 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -76 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 76 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -51 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 51 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -34 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 34 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -22 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 22 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -15 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 15 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -10 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 10 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -7 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 7 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 4 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -3 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 3 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 2.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 3.5 } }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 1477889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -295578 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 295578 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 985259 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -197052 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 197052 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 656839 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -131368 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 131368 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 437889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -87578 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 87578 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 291929 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -58386 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 58386 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 194619 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -38924 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 38924 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 129749 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25950 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 25950 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 86499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -17300 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 17300 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 57669 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -11534 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 11534 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 38439 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -7688 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 7688 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 25629 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -5126 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 5126 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 17089 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -3418 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3418 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 11389 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -2278 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2278 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 7589 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1518 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 5059 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1012 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1012 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 3379 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -676 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 676 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 2249 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -450 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 450 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 1499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -300 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 300 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 999 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -200 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 200 } }
+		}
+		if = {
+			limit = { has_equipment = { light_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1168 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1168 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -778 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 778 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -518 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -346 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 346 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -230 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 230 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -154 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 154 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -68 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 68 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -46 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 46 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 6 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 4 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1168 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1168 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -778 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 778 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -518 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -346 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 346 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -230 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 230 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -154 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 154 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -68 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 68 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -46 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 46 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 6 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 4 } }
+		}
+		if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1168 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1168 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -778 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 778 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -518 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -346 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 346 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -230 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 230 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -154 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 154 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -68 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 68 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -46 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 46 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 6 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 4 } }
+		}
+		if = {
+			limit = { has_equipment = { small_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -5912 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 5912 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1168 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1168 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -778 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 778 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -518 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -346 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 346 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -230 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 230 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -154 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 154 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -68 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 68 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -46 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 46 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 6 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 4 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -5912 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 5912 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1168 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1168 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -778 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 778 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -518 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -346 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 346 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -230 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 230 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -154 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 154 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -68 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 68 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -46 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 46 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 6 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 4 } }
+		}
+		if = {
+			limit = { has_equipment = { large_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -5912 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 5912 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1168 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1168 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -778 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 778 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -518 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -346 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 346 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -230 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 230 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -154 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 154 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -68 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 68 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -46 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 46 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 6 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -4 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 4 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 3.5 } check_variable = { ROOT.ddt_caid_sabotage_niveau < 4.5 } }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 1477889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -369472 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 369472 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 985259 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -246315 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 246315 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 656839 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -164210 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 164210 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 437889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -109472 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 109472 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 291929 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -72982 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 72982 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 194619 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -48655 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 48655 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 129749 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -32438 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 32438 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 86499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -21625 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 21625 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 57669 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -14418 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 14418 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 38439 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -9610 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 9610 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 25629 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -6408 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 6408 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 17089 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -4272 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 4272 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 11389 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -2848 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2848 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 7589 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1898 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1898 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 5059 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1265 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1265 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 3379 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -845 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 845 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 2249 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -562 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 562 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 1499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -375 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 375 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 999 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -250 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 250 } }
+		}
+		if = {
+			limit = { has_equipment = { light_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -4928 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 4928 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -3285 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 3285 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -2190 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 2190 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1460 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1460 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -972 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 972 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -648 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 648 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -432 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 432 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -288 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 288 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -192 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 192 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -128 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 128 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -85 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 85 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -58 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 58 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -38 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 38 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -25 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 25 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -17 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 17 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -11 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 11 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -8 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 8 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -5 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 5 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -4928 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 4928 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -3285 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 3285 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -2190 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 2190 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1460 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1460 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -972 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 972 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -648 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 648 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -432 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 432 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -288 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 288 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -192 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 192 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -128 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 128 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -85 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 85 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -58 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 58 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -38 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 38 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -25 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 25 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -17 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 17 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -11 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 11 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -8 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 8 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -5 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 5 } }
+		}
+		if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -4928 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 4928 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -3285 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 3285 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -2190 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 2190 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1460 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1460 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -972 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 972 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -648 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 648 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -432 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 432 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -288 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 288 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -192 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 192 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -128 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 128 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -85 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 85 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -58 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 58 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -38 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 38 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -25 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 25 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -17 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 17 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -11 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 11 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -8 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 8 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -5 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 5 } }
+		}
+		if = {
+			limit = { has_equipment = { small_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -7390 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 7390 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -4928 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 4928 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -3285 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 3285 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -2190 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 2190 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1460 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1460 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -972 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 972 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -648 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 648 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -432 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 432 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -288 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 288 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -192 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 192 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -128 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 128 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -85 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 85 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -58 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 58 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -38 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 38 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -25 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 25 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -17 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 17 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -11 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 11 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -8 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 8 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -5 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 5 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -7390 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 7390 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -4928 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 4928 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -3285 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 3285 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -2190 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 2190 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1460 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1460 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -972 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 972 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -648 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 648 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -432 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 432 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -288 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 288 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -192 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 192 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -128 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 128 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -85 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 85 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -58 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 58 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -38 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 38 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -25 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 25 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -17 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 17 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -11 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 11 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -8 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 8 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -5 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 5 } }
+		}
+		if = {
+			limit = { has_equipment = { large_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -7390 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 7390 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -4928 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 4928 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -3285 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 3285 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -2190 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 2190 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1460 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1460 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -972 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 972 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -648 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 648 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -432 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 432 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -288 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 288 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -192 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 192 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -128 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 128 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -85 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 85 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -58 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 58 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -38 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 38 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -25 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 25 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -17 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 17 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -11 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 11 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -8 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 8 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -5 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 5 } }
+		}
+	}
+	else_if = {
+		limit = { check_variable = { ROOT.ddt_caid_sabotage_niveau > 4.5 } }
+		if = {
+			limit = { has_equipment = { infantry_equipment > 1477889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -443367 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 443367 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 985259 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -295578 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 295578 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 656839 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -197052 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 197052 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 437889 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -131367 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 131367 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 291929 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -87579 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 87579 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 194619 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -58386 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 58386 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 129749 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -38925 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 38925 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 86499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -25950 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 25950 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 57669 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -17301 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 17301 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 38439 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -11532 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 11532 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 25629 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -7689 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 7689 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 17089 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -5127 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 5127 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 11389 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -3417 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 3417 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 7589 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -2277 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 2277 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 5059 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1518 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1518 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 3379 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -1014 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 1014 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 2249 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -675 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 675 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 1499 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -450 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 450 } }
+		}
+		else_if = {
+			limit = { has_equipment = { infantry_equipment > 999 } }
+			add_equipment_to_stockpile = { type = infantry_equipment amount = -300 }
+			ROOT = { add_equipment_to_stockpile = { type = infantry_equipment amount = 300 } }
+		}
+		if = {
+			limit = { has_equipment = { light_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -5913 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 5913 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -1167 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 1167 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -777 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 777 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -519 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 519 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -345 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 345 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -231 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 231 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -153 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 153 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -69 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 69 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -45 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 45 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { light_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = light_tank_chassis amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = light_tank_chassis amount = 6 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -5913 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 5913 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -1167 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 1167 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -777 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 777 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -519 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 519 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -345 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 345 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -231 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 231 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -153 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 153 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -69 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 69 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -45 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 45 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = medium_tank_chassis amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_tank_chassis amount = 6 } }
+		}
+		if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19709 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -5913 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 5913 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 13139 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 8759 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 5839 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 3889 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -1167 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 1167 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 2589 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -777 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 777 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1729 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -519 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 519 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 1149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -345 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 345 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 769 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -231 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 231 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 509 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -153 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 153 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 339 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 229 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -69 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 69 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 149 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -45 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 45 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 99 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 67 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 44 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 29 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { heavy_tank_chassis > 19 } }
+			add_equipment_to_stockpile = { type = heavy_tank_chassis amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = heavy_tank_chassis amount = 6 } }
+		}
+		if = {
+			limit = { has_equipment = { small_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -8868 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 8868 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -5913 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 5913 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -1167 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 1167 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -777 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 777 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -519 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 519 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -345 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 345 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -231 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 231 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -153 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 153 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -69 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 69 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -45 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 45 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { small_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = small_plane_airframe amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = small_plane_airframe amount = 6 } }
+		}
+		if = {
+			limit = { has_equipment = { medium_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -8868 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 8868 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -5913 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 5913 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -1167 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 1167 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -777 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 777 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -519 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 519 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -345 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 345 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -231 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 231 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -153 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 153 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -69 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 69 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -45 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 45 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { medium_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = medium_plane_airframe amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = medium_plane_airframe amount = 6 } }
+		}
+		if = {
+			limit = { has_equipment = { large_plane_airframe > 29559 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -8868 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 8868 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19709 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -5913 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 5913 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 13139 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -3942 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 3942 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 8759 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -2628 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 2628 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 5839 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1752 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1752 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 3889 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -1167 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 1167 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 2589 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -777 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 777 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1729 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -519 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 519 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 1149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -345 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 345 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 769 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -231 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 231 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 509 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -153 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 153 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 339 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -102 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 102 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 229 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -69 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 69 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 149 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -45 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 45 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 99 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -30 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 30 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 67 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -20 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 20 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 44 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -14 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 14 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 29 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -9 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 9 } }
+		}
+		else_if = {
+			limit = { has_equipment = { large_plane_airframe > 19 } }
+			add_equipment_to_stockpile = { type = large_plane_airframe amount = -6 }
+			ROOT = { add_equipment_to_stockpile = { type = large_plane_airframe amount = 6 } }
+		}
+	}
+}

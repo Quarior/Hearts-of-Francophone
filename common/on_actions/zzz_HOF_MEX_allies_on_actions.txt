@@ -1,0 +1,49 @@
+# Hearts of Francophone : le Mexique suit les Etats-Unis chez les Allies (script cache, partie historique classique)
+# Si le Mexique est joue par l'IA et que les Etats-Unis sont dans la faction du Royaume-Uni (les Allies),
+# le Mexique rejoint cette faction le lendemain.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					HOF_partie_histo_classique = yes
+					country_exists = MEX
+					country_exists = USA
+					country_exists = ENG
+					USA = { is_in_faction_with = ENG }
+					MEX = {
+						is_ai = yes
+						is_in_faction = no
+						is_subject = no
+						NOT = { has_war_with = USA }
+						NOT = { has_war_with = ENG }
+					}
+				}
+				# 1er jour : on note la date
+				if = {
+					limit = { NOT = { has_global_flag = HOF_MEX_suit_USA } }
+					set_global_flag = HOF_MEX_suit_USA
+				}
+				# le lendemain : le chef de la faction des Etats-Unis fait entrer le Mexique
+				else_if = {
+					limit = { has_global_flag = { flag = HOF_MEX_suit_USA days > 0 } }
+					clr_global_flag = HOF_MEX_suit_USA
+					random_country = {
+						limit = {
+							is_faction_leader = yes
+							OR = {
+								tag = USA
+								is_in_faction_with = USA
+							}
+						}
+						add_to_faction = MEX
+					}
+				}
+			}
+			else_if = {
+				limit = { has_global_flag = HOF_MEX_suit_USA }
+				clr_global_flag = HOF_MEX_suit_USA
+			}
+		}
+	}
+}

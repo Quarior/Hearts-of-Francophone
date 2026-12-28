@@ -1,0 +1,365 @@
+# Charge apres 002 (Bonus & IA) : HoF - Configuration Carte puis HoF - Multijoueur
+
+# ===== HoF - Configuration Carte =====
+hearts_of_mod_annex_iraq = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_IRAQ"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_IRAQ_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_middle_east = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MIDDLE_EAST_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_congo = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_CONGO"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CONGO_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_ethiopia = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_ETHIOPIA"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_ETHIOPIA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_ETHIOPIA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_azores = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_AZORES"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_AZORES_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_spanish_morocco = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_SPANISH_MOROCCO_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_china = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_CHINA"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_CHINA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_burma = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_BURMA"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_BURMA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_malaysia = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_MALAYSIA"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_MALAYSIA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_new_zealand = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_NEW_ZEALAND_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_tahiti = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_TAHITI"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_annex_panama = {
+	name = "RULE_HEARTS_OF_MOD_ANNEX_PANAMA"
+	group = "RULE_GROUP_HOF_MAP"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_ANNEX_PANAMA_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+# ===== HoF - Multijoueur =====
+horst_host_country = {
+	name = "RULE_HOF_SELECT_HOST"
+	group = "RULE_GROUP_HOF_MULTIPLAYER"
+	icon = "GFX_volunteers"
+	default = {
+		name = GER
+		text = "RULE_HOF_HOST_GER"
+		desc = ""
+	}
+
+	option = {
+		name = ITA
+		text = "RULE_HOF_HOST_ITA"
+		desc = ""
+	}
+	option = {
+		name = ROM
+		text = "RULE_HOF_HOST_ROM"
+		desc = ""
+	}
+	option = {
+		name = HUN
+		text = "RULE_HOF_HOST_HUN"
+		desc = ""
+	}
+	option = {
+		name = BUL
+		text = "RULE_HOF_HOST_BUL"
+		desc = ""
+	}
+	option = {
+		name = FIN
+		text = "RULE_HOF_HOST_FIN"
+		desc = ""
+	}
+	option = {
+		name = ENG
+		text = "RULE_HOF_HOST_ENG"
+		desc = ""
+	}
+	option = {
+		name = USA
+		text = "RULE_HOF_HOST_USA"
+		desc = ""
+	}
+	option = {
+		name = CAN
+		text = "RULE_HOF_HOST_CAN"
+		desc = ""
+	}
+	option = {
+		name = SAF
+		text = "RULE_HOF_HOST_SAF"
+		desc = ""
+	}
+	option = {
+		name = RAJ
+		text = "RULE_HOF_HOST_RAJ"
+		desc = ""
+	}
+	option = {
+		name = AST
+		text = "RULE_HOF_HOST_AST"
+		desc = ""
+	}
+	option = {
+		name = JAP
+		text = "RULE_HOF_HOST_JAP"
+		desc = ""
+	}
+	option = {
+		name = SOV
+		text = "RULE_HOF_HOST_SOV"
+		desc = ""
+	}
+	option = {
+		name = FRA
+		text = "RULE_HOF_HOST_FRA"
+		desc = ""
+	}
+	option = {
+		name = SPR
+		text = "RULE_HOF_HOST_SPR"
+		desc = ""
+	}
+	option = {
+		name = BRA
+		text = "RULE_HOF_HOST_BRA"
+		desc = ""
+	}
+	option = {
+		name = SWE
+		text = "RULE_HOF_HOST_SWE"
+		desc = ""
+	}
+	option = {
+		name = AUS
+		text = "RULE_HOF_HOST_AUS"
+		desc = ""
+	}
+	option = {
+		name = SWI
+		text = "RULE_HOF_HOST_SWI"
+		desc = ""
+	}
+}
+
+hearts_of_mod_auto_decisions_bonus = {
+	name = "RULE_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS"
+	group = "RULE_GROUP_HOF_MULTIPLAYER"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_no_grind = {
+	name = "RULE_HEARTS_OF_MOD_NO_GRIND"
+	group = "RULE_GROUP_HOF_MULTIPLAYER"
+	option = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	default = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}
+
+hearts_of_mod_vichy_france_ai = {
+	name = "RULE_HEARTS_OF_MOD_VICHY_FRANCE_AI"
+	group = "RULE_GROUP_HOF_MULTIPLAYER"
+	default = {
+		name = ENABLED
+		text = "RULE_OPTION_ENABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_VICHY_FRANCE_AI_ENABLED_DESC"
+		allow_achievements = yes
+	}
+	option = {
+		name = DISABLED
+		text = "RULE_OPTION_DISABLED"
+		desc = "RULE_OPTION_HEARTS_OF_MOD_VICHY_FRANCE_AI_DISABLED_DESC"
+		allow_achievements = yes
+	}
+}

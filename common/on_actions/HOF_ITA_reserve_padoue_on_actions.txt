@@ -1,0 +1,174 @@
+# Hearts of Francophone : reserve italienne de Padoue (IA amelioree de l'Italie, partie historique classique)
+# Quand l'Italie perd Tripoli, Tobrouk, Palerme, Rome ou Cagliari : 15 divisions "Infanterie 1940 A" pleines, equipees et entrainees a Padoue
+# Une seule fois par ville, et seulement si Padoue (province 3604, etat 160) est controlee par l'Italie
+on_actions = {
+	on_daily = {
+		effect = {
+			# Perte de Tripoli (province 1149)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_reserve_tripoli_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { controls_province = 1149 }
+						controls_province = 3604 # Padoue
+					}
+				}
+				set_global_flag = HOF_ITA_reserve_tripoli_faite
+				ITA = { HOF_ITA_modele_infanterie_1940 = yes }
+				160 = {
+					create_unit = { division = "name = \"1a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"2a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"3a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"4a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"5a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"6a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"7a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"8a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"9a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"10a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"11a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"12a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"13a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"14a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"15a Divisione di Riserva Tripoli\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+				}
+			}
+			# Perte de Tobruk (province 1130)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_reserve_tobrouk_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { controls_province = 1130 }
+						controls_province = 3604 # Padoue
+					}
+				}
+				set_global_flag = HOF_ITA_reserve_tobrouk_faite
+				ITA = { HOF_ITA_modele_infanterie_1940 = yes }
+				160 = {
+					create_unit = { division = "name = \"1a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"2a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"3a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"4a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"5a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"6a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"7a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"8a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"9a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"10a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"11a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"12a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"13a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"14a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"15a Divisione di Riserva Tobruk\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+				}
+			}
+			# Perte de Palermo (province 10074)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_reserve_palerme_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { controls_province = 10074 }
+						controls_province = 3604 # Padoue
+					}
+				}
+				set_global_flag = HOF_ITA_reserve_palerme_faite
+				ITA = { HOF_ITA_modele_infanterie_1940 = yes }
+				160 = {
+					create_unit = { division = "name = \"1a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"2a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"3a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"4a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"5a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"6a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"7a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"8a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"9a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"10a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"11a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"12a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"13a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"14a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"15a Divisione di Riserva Palermo\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+				}
+			}
+			# Perte de Roma (province 9904)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_reserve_rome_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { controls_province = 9904 }
+						controls_province = 3604 # Padoue
+					}
+				}
+				set_global_flag = HOF_ITA_reserve_rome_faite
+				ITA = { HOF_ITA_modele_infanterie_1940 = yes }
+				160 = {
+					create_unit = { division = "name = \"1a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"2a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"3a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"4a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"5a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"6a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"7a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"8a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"9a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"10a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"11a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"12a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"13a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"14a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"15a Divisione di Riserva Roma\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+				}
+			}
+			# Perte de Cagliari (province 11773)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_reserve_cagliari_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						is_ai = yes
+						NOT = { controls_province = 11773 }
+						controls_province = 3604 # Padoue
+					}
+				}
+				set_global_flag = HOF_ITA_reserve_cagliari_faite
+				ITA = { HOF_ITA_modele_infanterie_1940 = yes }
+				160 = {
+					create_unit = { division = "name = \"1a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"2a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"3a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"4a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"5a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"6a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"7a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"8a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"9a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"10a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"11a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"12a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"13a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"14a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+					create_unit = { division = "name = \"15a Divisione di Riserva Cagliari\" division_template = \"Infanterie 1940 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 3604 }
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,16 @@
+# HoF - Battle Royale : esprit "Nation generique" pour les pays qui ont l'arbre de focus generique de base
+ideas = {
+	country = {
+		brc_nation_generique = {
+			picture = brc_nation_generique
+			allowed = { always = no }
+			allowed_civil_war = { always = yes }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.075
+				army_defence_factor = 0.075
+				industrial_capacity_factory = 0.10
+			}
+		}
+	}
+}

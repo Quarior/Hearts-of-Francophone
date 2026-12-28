@@ -1,0 +1,547 @@
+add_namespace = ddt_equipe
+
+# Defi du Tirage : evenements de l Agent Kingsman
+
+# ===== Comploter reussi : le pays vise rejoint notre alliance =====
+country_event = {
+	id = ddt_equipe.40
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.40.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.40.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.40.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.40.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.40.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.40.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.40.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.40.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.40.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.40.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.40.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.40.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.40.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.40.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.40.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.40.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.40.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.40.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.40.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.40.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.40.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.40.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.40.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.40.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.40.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.40.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.40.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.40.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.40.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.40.d15 }
+	picture = GFX_ddt_equipe_kingsman_succes
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_reussite" } } }
+	option = {
+		name = ddt_equipe.40.a
+		if = {
+			limit = {
+				has_event_target = ddt_dest_kingsman
+				event_target:ddt_dest_kingsman = { exists = yes }
+			}
+			if = {
+				limit = { has_country_flag = ddt_equipe_bleue }
+				event_target:ddt_dest_kingsman = { ddt_kingsman_passer_bleue = yes }
+			}
+			else_if = {
+				limit = { has_country_flag = ddt_equipe_rouge }
+				event_target:ddt_dest_kingsman = { ddt_kingsman_passer_rouge = yes }
+			}
+		}
+	}
+}
+
+# ===== Comploter rate : la honte (80 % des echecs) =====
+country_event = {
+	id = ddt_equipe.41
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.41.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.41.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.41.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.41.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.41.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.41.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.41.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.41.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.41.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.41.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.41.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.41.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.41.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.41.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.41.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.41.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.41.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.41.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.41.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.41.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.41.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.41.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.41.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.41.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.41.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.41.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.41.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.41.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.41.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.41.d15 }
+	picture = GFX_ddt_equipe_kingsman_glissade
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_echec" } } }
+	option = { name = ddt_equipe.41.a }
+}
+
+# ===== Comploter rate : arrestation, Kingsman part en prison (20 % des echecs) =====
+country_event = {
+	id = ddt_equipe.42
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.42.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.42.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.42.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.42.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.42.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.42.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.42.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.42.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.42.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.42.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.42.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.42.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.42.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.42.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.42.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.42.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.42.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.42.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.42.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.42.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.42.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.42.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.42.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.42.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.42.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.42.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.42.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.42.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.42.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.42.d15 }
+	picture = GFX_ddt_equipe_kingsman_arrestation
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_echec" } } }
+	option = {
+		name = ddt_equipe.42.a
+		custom_effect_tooltip = ddt_kingsman_prison_tt
+	}
+}
+
+# ===== Kingsman s evade de prison deguise en gardien =====
+country_event = {
+	id = ddt_equipe.43
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.43.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.43.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.43.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.43.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.43.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.43.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.43.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.43.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.43.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.43.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.43.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.43.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.43.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.43.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.43.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.43.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.43.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.43.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.43.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.43.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.43.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.43.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.43.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.43.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.43.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.43.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.43.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.43.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.43.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.43.d15 }
+	picture = GFX_ddt_equipe_kingsman_evasion
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_reussite" } } }
+	option = { name = ddt_equipe.43.a }
+}
+
+# ===== Caution payee : Kingsman nous remercie =====
+country_event = {
+	id = ddt_equipe.44
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.44.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.44.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.44.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.44.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.44.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.44.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.44.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.44.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.44.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.44.t10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.44.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.44.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.44.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.44.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.44.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.44.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.44.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.44.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.44.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.44.d10 }
+	picture = GFX_ddt_equipe_agent626
+	is_triggered_only = yes
+	option = { name = ddt_equipe.44.a }
+}
+
+# ===== Kingsman gagne un niveau (10 % apres une mission reussie, 15 recits) =====
+country_event = {
+	id = ddt_equipe.45
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > -0.5 } check_variable = { ddt_kingsman_recit_niveau < 0.5 } } text = ddt_equipe.45.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 0.5 } check_variable = { ddt_kingsman_recit_niveau < 1.5 } } text = ddt_equipe.45.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 1.5 } check_variable = { ddt_kingsman_recit_niveau < 2.5 } } text = ddt_equipe.45.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 2.5 } check_variable = { ddt_kingsman_recit_niveau < 3.5 } } text = ddt_equipe.45.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 3.5 } check_variable = { ddt_kingsman_recit_niveau < 4.5 } } text = ddt_equipe.45.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 4.5 } check_variable = { ddt_kingsman_recit_niveau < 5.5 } } text = ddt_equipe.45.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 5.5 } check_variable = { ddt_kingsman_recit_niveau < 6.5 } } text = ddt_equipe.45.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 6.5 } check_variable = { ddt_kingsman_recit_niveau < 7.5 } } text = ddt_equipe.45.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 7.5 } check_variable = { ddt_kingsman_recit_niveau < 8.5 } } text = ddt_equipe.45.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 8.5 } check_variable = { ddt_kingsman_recit_niveau < 9.5 } } text = ddt_equipe.45.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 9.5 } check_variable = { ddt_kingsman_recit_niveau < 10.5 } } text = ddt_equipe.45.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 10.5 } check_variable = { ddt_kingsman_recit_niveau < 11.5 } } text = ddt_equipe.45.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 11.5 } check_variable = { ddt_kingsman_recit_niveau < 12.5 } } text = ddt_equipe.45.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 12.5 } check_variable = { ddt_kingsman_recit_niveau < 13.5 } } text = ddt_equipe.45.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 13.5 } check_variable = { ddt_kingsman_recit_niveau < 14.5 } } text = ddt_equipe.45.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > -0.5 } check_variable = { ddt_kingsman_recit_niveau < 0.5 } } text = ddt_equipe.45.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 0.5 } check_variable = { ddt_kingsman_recit_niveau < 1.5 } } text = ddt_equipe.45.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 1.5 } check_variable = { ddt_kingsman_recit_niveau < 2.5 } } text = ddt_equipe.45.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 2.5 } check_variable = { ddt_kingsman_recit_niveau < 3.5 } } text = ddt_equipe.45.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 3.5 } check_variable = { ddt_kingsman_recit_niveau < 4.5 } } text = ddt_equipe.45.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 4.5 } check_variable = { ddt_kingsman_recit_niveau < 5.5 } } text = ddt_equipe.45.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 5.5 } check_variable = { ddt_kingsman_recit_niveau < 6.5 } } text = ddt_equipe.45.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 6.5 } check_variable = { ddt_kingsman_recit_niveau < 7.5 } } text = ddt_equipe.45.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 7.5 } check_variable = { ddt_kingsman_recit_niveau < 8.5 } } text = ddt_equipe.45.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 8.5 } check_variable = { ddt_kingsman_recit_niveau < 9.5 } } text = ddt_equipe.45.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 9.5 } check_variable = { ddt_kingsman_recit_niveau < 10.5 } } text = ddt_equipe.45.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 10.5 } check_variable = { ddt_kingsman_recit_niveau < 11.5 } } text = ddt_equipe.45.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 11.5 } check_variable = { ddt_kingsman_recit_niveau < 12.5 } } text = ddt_equipe.45.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 12.5 } check_variable = { ddt_kingsman_recit_niveau < 13.5 } } text = ddt_equipe.45.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit_niveau > 13.5 } check_variable = { ddt_kingsman_recit_niveau < 14.5 } } text = ddt_equipe.45.d15 }
+	picture = GFX_ddt_equipe_kingsman_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_niveau" } } }
+	option = { name = ddt_equipe.45.a }
+}
+
+# ===== Troubles interieurs reussis : un dirigeant est assassine, guerre civile dans 15 jours =====
+country_event = {
+	id = ddt_equipe.46
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.46.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.46.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.46.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.46.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.46.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.46.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.46.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.46.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.46.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.46.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.46.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.46.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.46.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.46.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.46.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.46.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.46.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.46.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.46.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.46.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.46.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.46.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.46.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.46.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.46.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.46.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.46.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.46.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.46.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.46.d15 }
+	picture = GFX_ddt_equipe_kingsman_troubles
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_reussite" } } }
+	option = {
+		name = ddt_equipe.46.a
+		custom_effect_tooltip = ddt_kingsman_troubles_tt
+	}
+}
+
+# ===== Cache, sur le pays vise, 15 jours apres : la guerre civile eclate =====
+country_event = {
+	id = ddt_equipe.48
+	hidden = yes
+	is_triggered_only = yes
+	immediate = {
+		if = {
+			limit = {
+				exists = yes
+				has_civil_war = no
+				num_of_controlled_states > 1
+			}
+			ddt_kingsman_guerre_civile = yes
+		}
+	}
+}
+
+# ===== Liberation reussie : sabrina =====
+country_event = {
+	id = ddt_equipe.50
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.50.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.50.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.50.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.50.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.50.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.50.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.50.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.50.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.50.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.50.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.50.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.50.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.50.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.50.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.50.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.50.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.50.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.50.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.50.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.50.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.50.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.50.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.50.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.50.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.50.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.50.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.50.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.50.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.50.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.50.d15 }
+	picture = GFX_ddt_equipe_kingsman_liberation
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_reussite" } } }
+	option = { name = ddt_equipe.50.a }
+}
+
+# ===== Liberation ratee : sabrina (Kingsman est arrete) =====
+country_event = {
+	id = ddt_equipe.53
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.53.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.53.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.53.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.53.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.53.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.53.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.53.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.53.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.53.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.53.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.53.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.53.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.53.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.53.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.53.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.53.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.53.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.53.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.53.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.53.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.53.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.53.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.53.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.53.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.53.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.53.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.53.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.53.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.53.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.53.d15 }
+	picture = GFX_ddt_equipe_kingsman_arrete_gardiens
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_echec" } } }
+	option = {
+		name = ddt_equipe.53.a
+		custom_effect_tooltip = ddt_kingsman_prison_tt
+	}
+}
+
+# ===== Liberation reussie : judith =====
+country_event = {
+	id = ddt_equipe.51
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.51.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.51.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.51.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.51.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.51.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.51.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.51.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.51.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.51.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.51.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.51.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.51.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.51.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.51.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.51.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.51.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.51.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.51.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.51.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.51.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.51.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.51.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.51.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.51.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.51.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.51.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.51.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.51.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.51.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.51.d15 }
+	picture = GFX_ddt_equipe_kingsman_liberation
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_reussite" } } }
+	option = { name = ddt_equipe.51.a }
+}
+
+# ===== Liberation ratee : judith (Kingsman est arrete) =====
+country_event = {
+	id = ddt_equipe.54
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.54.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.54.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.54.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.54.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.54.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.54.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.54.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.54.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.54.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.54.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.54.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.54.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.54.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.54.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.54.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.54.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.54.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.54.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.54.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.54.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.54.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.54.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.54.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.54.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.54.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.54.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.54.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.54.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.54.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.54.d15 }
+	picture = GFX_ddt_equipe_kingsman_arrete_gardiens
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_echec" } } }
+	option = {
+		name = ddt_equipe.54.a
+		custom_effect_tooltip = ddt_kingsman_prison_tt
+	}
+}
+
+# ===== Liberation reussie : caid =====
+country_event = {
+	id = ddt_equipe.52
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.52.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.52.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.52.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.52.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.52.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.52.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.52.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.52.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.52.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.52.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.52.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.52.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.52.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.52.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.52.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.52.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.52.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.52.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.52.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.52.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.52.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.52.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.52.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.52.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.52.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.52.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.52.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.52.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.52.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.52.d15 }
+	picture = GFX_ddt_equipe_kingsman_liberation
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_reussite" } } }
+	option = { name = ddt_equipe.52.a }
+}
+
+# ===== Liberation ratee : caid (Kingsman est arrete) =====
+country_event = {
+	id = ddt_equipe.55
+	title = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.55.t1 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.55.t2 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.55.t3 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.55.t4 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.55.t5 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.55.t6 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.55.t7 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.55.t8 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.55.t9 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.55.t10 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.55.t11 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.55.t12 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.55.t13 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.55.t14 }
+	title = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.55.t15 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > -0.5 } check_variable = { ddt_kingsman_recit < 0.5 } } text = ddt_equipe.55.d1 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 0.5 } check_variable = { ddt_kingsman_recit < 1.5 } } text = ddt_equipe.55.d2 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 1.5 } check_variable = { ddt_kingsman_recit < 2.5 } } text = ddt_equipe.55.d3 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 2.5 } check_variable = { ddt_kingsman_recit < 3.5 } } text = ddt_equipe.55.d4 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 3.5 } check_variable = { ddt_kingsman_recit < 4.5 } } text = ddt_equipe.55.d5 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 4.5 } check_variable = { ddt_kingsman_recit < 5.5 } } text = ddt_equipe.55.d6 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 5.5 } check_variable = { ddt_kingsman_recit < 6.5 } } text = ddt_equipe.55.d7 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 6.5 } check_variable = { ddt_kingsman_recit < 7.5 } } text = ddt_equipe.55.d8 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 7.5 } check_variable = { ddt_kingsman_recit < 8.5 } } text = ddt_equipe.55.d9 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 8.5 } check_variable = { ddt_kingsman_recit < 9.5 } } text = ddt_equipe.55.d10 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 9.5 } check_variable = { ddt_kingsman_recit < 10.5 } } text = ddt_equipe.55.d11 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 10.5 } check_variable = { ddt_kingsman_recit < 11.5 } } text = ddt_equipe.55.d12 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 11.5 } check_variable = { ddt_kingsman_recit < 12.5 } } text = ddt_equipe.55.d13 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 12.5 } check_variable = { ddt_kingsman_recit < 13.5 } } text = ddt_equipe.55.d14 }
+	desc = { trigger = { check_variable = { ddt_kingsman_recit > 13.5 } check_variable = { ddt_kingsman_recit < 14.5 } } text = ddt_equipe.55.d15 }
+	picture = GFX_ddt_equipe_kingsman_arrete_gardiens
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_echec" } } }
+	option = {
+		name = ddt_equipe.55.a
+		custom_effect_tooltip = ddt_kingsman_prison_tt
+	}
+}

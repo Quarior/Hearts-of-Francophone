@@ -1,0 +1,21 @@
+﻿# Hearts of Francophone : croiseurs legers pour la Roumanie (IA amelioree allemande), charges par load_oob le 6 octobre 1941
+units = {
+	fleet = {
+		name = "Flota Marii Negre"
+		naval_base = 657
+		task_force = {
+			name = "Divizia de Crucisatoare"
+			location = 657
+			ship = { name = "NMS Bucuresti" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Iasi" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Cluj" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Timisoara" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Craiova" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Brasov" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Galati" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Ploiesti" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Oradea" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+			ship = { name = "NMS Braila" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ROM version_name = "B Klasse" } } }
+		}
+	}
+}

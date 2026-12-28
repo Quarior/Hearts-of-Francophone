@@ -255,19 +255,19 @@ HOF_JAP_StrikeForce_Unique = {
 	}
 	optimal_composition = {
 		carrier = {
-			amount = 35
+			amount = 16
 		}
 		battleship = {
-			amount = 35
+			amount = 20
 		}
 		battle_cruiser = {
-			amount = 35
+			amount = 20
 		}
 		heavy_cruiser = {
-			amount = 35
+			amount = 25
 		}
 		light_cruiser = {
-			amount = 50
+			amount = 40
 		}
 		destroyer = {
 			amount = 100
@@ -292,6 +292,28 @@ HOF_JAP_PatrolDestroyers = {
 	optimal_composition = {
 		destroyer = {
 			amount = 5
+		}
+	}
+}
+
+# Hearts of Francophone : TEST patrouilles lourdes (IA amelioree) - suprematie navale avec des gros navires
+HOF_JAP_PatrolHeavy = {
+	allowed = {
+		original_tag = JAP
+		has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		light_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {	# HoF : croiseurs legers seuls (les destroyers partent tous dans le groupe de frappe, l IA attendait des destroyers et laissait les croiseurs au port)
+		light_cruiser = {
+			amount = 3
 		}
 	}
 }

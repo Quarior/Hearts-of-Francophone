@@ -1,0 +1,16 @@
+﻿# Hearts of Francophone : cuirasses super-lourds pour l'IA amelioree (USA), charges par load_oob le 14 juillet 1941
+units = {
+	fleet = {
+		name = "Montana Battle Group"
+		naval_base = 1562
+		task_force = {
+			name = "Montana Battle Group"
+			location = 1562
+			ship = { name = "USS John Kennedy" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = USA version_name = "Montana Class" } } }
+			ship = { name = "USS Joe Biden" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = USA version_name = "Montana Class" } } }
+			ship = { name = "USS Donald Trump" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = USA version_name = "Montana Class" } } }
+			ship = { name = "USS Eagle 1" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = USA version_name = "Montana Class" } } }
+			ship = { name = "USS Taylor Swift" definition = battleship equipment = { ship_hull_super_heavy_1 = { amount = 1 owner = USA version_name = "Montana Class" } } }
+		}
+	}
+}

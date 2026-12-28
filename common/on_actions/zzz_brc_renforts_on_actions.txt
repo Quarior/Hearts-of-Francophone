@@ -1,7 +1,8 @@
 # Hearts of Francophone - Battle Royale UNIQUEMENT (regle hearts_of_mod_game_mode_battle_royale)
 # 1) Armees de depart : les pays sans division recuperent celles du jeu de base, sinon 6 divisions d'infanterie (largeur 20)
 #    + 5 usines civiles et 5 militaires dans la capitale. Liberia : base ou 3 divisions + usines. Congo : 7 divisions + usines.
-# 2) Regle "Multijoueur" : chaque joueur humain est envoye sur un pays tire au sort au lendemain du lancement.
+#    + renforts supplementaires par pays (Congo +7, Ukraine +25, etc.), quelle que soit la difficulte.
+# 2) Mode "Multijoueur" (choisi dans l evenement de bienvenue) : chaque joueur humain est envoye sur un pays tire au sort au lendemain du lancement.
 on_actions = {
 	on_startup = {
 		effect = {
@@ -91,12 +92,438 @@ on_actions = {
 					set_country_flag = brc_renfort_fait
 					log = "BRC : [This.GetTag] sans armee -> 6 divisions + 5 usines civiles et 5 militaires"
 				}
+				# Renforts supplementaires (toutes difficultes) : divisions d'infanterie largeur 20 dans la capitale
+				# Costa Rica +7
+				if = { limit = { country_exists = COS }
+					COS = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Cuba +7
+				if = { limit = { country_exists = CUB }
+					CUB = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Centrafrique +7
+				if = { limit = { country_exists = CAR }
+					CAR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Serbie +15
+				if = { limit = { country_exists = SER }
+					SER = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Bosnie +5
+				if = { limit = { country_exists = BOS }
+					BOS = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Slovenie +7
+				if = { limit = { country_exists = SLV }
+					SLV = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Pays-Bas +7
+				if = { limit = { country_exists = HOL }
+					HOL = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Pologne +10
+				if = { limit = { country_exists = POL }
+					POL = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Afghanistan +5
+				if = { limit = { country_exists = AFG }
+					AFG = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Tibet +15
+				if = { limit = { country_exists = TIB }
+					TIB = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Tous les pays deviennent des puissances majeures (puis chaque semaine pour les nouveaux pays)
+				every_country = {
+					limit = { exists = yes NOT = { is_major = yes } }
+					set_major = yes
+				}
+				# Ressources supplementaires (Battle Royale uniquement)
+				468 = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 15 } } # Saint-Laurent
+				388 = { add_resource = { type = steel amount = 15 } } # Montana
+				385 = { add_resource = { type = steel amount = 15 } } # Oregon
+				378 = { add_resource = { type = steel amount = 15 } } # Californie
+				478 = { add_resource = { type = steel amount = 15 } } # Jalisco
+				316 = { add_resource = { type = steel amount = 20 } } # Costa Rica
+				493 = { add_resource = { type = steel amount = 15 } } # La Libertad
+				488 = { add_resource = { type = steel amount = 20 } add_resource = { type = oil amount = 15 } add_resource = { type = aluminium amount = 10 } } # Bolivar
+				492 = { add_resource = { type = steel amount = 15 } add_resource = { type = chromium amount = 10 } } # Arequipa
+				300 = { add_resource = { type = steel amount = 20 } add_resource = { type = aluminium amount = 15 } } # Montevideo
+				278 = { add_resource = { type = steel amount = 20 } } # Buenos Aires
+				301 = { add_resource = { type = tungsten amount = 20 } } # Paraguay
+				891 = { add_resource = { type = steel amount = 20 } } # Zambeze
+				545 = { add_resource = { type = coal amount = 20 } } # Rhodesie
+				295 = { add_resource = { type = steel amount = 35 } } # Leopoldville
+				905 = { add_resource = { type = steel amount = 25 } add_resource = { type = aluminium amount = 15 } } # Mombasa
+				660 = { add_resource = { type = oil amount = 25 } } # Afrique equatoriale
+				461 = { add_resource = { type = steel amount = 15 } add_resource = { type = tungsten amount = 20 } } # Casablanca
+				459 = { add_resource = { type = steel amount = 15 } } # Alger
+				513 = { add_resource = { type = oil amount = 50 } add_resource = { type = coal amount = 15 } } # Tlemcen
+				458 = { add_resource = { type = steel amount = 25 } } # Tunisie
+				665 = { add_resource = { type = rubber amount = 15 } } # Gabes
+				450 = { add_resource = { type = steel amount = 20 } } # Benghazi
+				907 = { add_resource = { type = steel amount = 20 } } # Le Caire
+				456 = { add_resource = { type = chromium amount = 25 } } # Assouan
+				549 = { add_resource = { type = tungsten amount = 20 } } # Kordofan
+				271 = { add_resource = { type = steel amount = 15 } } # Choa
+				559 = { add_resource = { type = coal amount = 15 } } # Somaliland
+				453 = { add_resource = { type = steel amount = 10 } } # Sinai
+				454 = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 5 } } # Palestine
+				293 = { add_resource = { type = steel amount = 20 } add_resource = { type = coal amount = 5 } } # Yemen du Nord
+				658 = { add_resource = { type = steel amount = 15 } } # Abou Dabi
+				292 = { add_resource = { type = oil amount = 15 } add_resource = { type = rubber amount = 5 } } # Nejd
+				656 = { add_resource = { type = steel amount = 15 } } # Koweit
+				554 = { add_resource = { type = tungsten amount = 25 } } # Damas
+				856 = { add_resource = { type = chromium amount = 7 } } # Assir-La Mecque
+				416 = { add_resource = { type = steel amount = 20 } add_resource = { type = oil amount = 75 } } # Khorassan
+				230 = { add_resource = { type = steel amount = 25 } add_resource = { type = tungsten amount = 10 } add_resource = { type = aluminium amount = 5 } } # Armenie
+				420 = { add_resource = { type = aluminium amount = 15 } } # Gilan
+				234 = { add_resource = { type = steel amount = 15 } } # Krasnodar
+				405 = { add_resource = { type = steel amount = 15 } } # Tachkent
+				443 = { add_resource = { type = steel amount = 25 } add_resource = { type = aluminium amount = 10 } } # Sind
+				440 = { add_resource = { type = steel amount = 15 } add_resource = { type = chromium amount = 5 } } # Pendjab occidental
+				324 = { add_resource = { type = steel amount = 10 } } # Bhoutan
+				323 = { add_resource = { type = steel amount = 10 } } # Nepal
+				119 = { add_resource = { type = oil amount = 15 } add_resource = { type = steel amount = 25 } } # Irlande du Nord
+				125 = { add_resource = { type = steel amount = 15 } } # Est-Anglie
+				14 = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 5 } add_resource = { type = coal amount = 3 } } # Bretagne
+				30 = { add_resource = { type = steel amount = 10 } add_resource = { type = coal amount = 10 } } # Loire
+				171 = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 5 } add_resource = { type = chromium amount = 15 } } # Galice
+				112 = { add_resource = { type = steel amount = 25 } } # Lisbonne
+				735 = { add_resource = { type = steel amount = 20 } add_resource = { type = aluminium amount = 5 } } # Savoie
+				1 = { add_resource = { type = steel amount = 25 } add_resource = { type = oil amount = 10 } } # Corse
+				114 = { add_resource = { type = steel amount = 10 } } # Sardaigne
+				2 = { add_resource = { type = steel amount = 10 } } # Latium
+				36 = { add_resource = { type = steel amount = 10 } } # Frise
+				100 = { add_resource = { type = steel amount = 15 } add_resource = { type = oil amount = 10 } add_resource = { type = coal amount = 5 } } # Islande
+				763 = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 5 } } # Konigsberg
+				812 = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 5 } } # Harju
+				919 = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 15 } } # Varmland
+				214 = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 15 } add_resource = { type = coal amount = 5 } } # Arkhangelsk
+				430 = { add_resource = { type = steel amount = 10 } } # Bengale oriental
+				995 = { add_resource = { type = steel amount = 15 } } # Pegou
+				1035 = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 5 } } # Nankin
+				616 = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 5 } } # Ningxia
+				562 = { add_resource = { type = steel amount = 25 } add_resource = { type = oil amount = 50 } add_resource = { type = coal amount = 10 } } # Okhotsk
+				522 = { add_resource = { type = steel amount = 25 } add_resource = { type = coal amount = 10 } add_resource = { type = rubber amount = 10 } } # Australie-Occidentale
+				206 = { add_resource = { type = steel amount = 20 } } # Minsk
+				195 = { add_resource = { type = steel amount = 10 } } # Leningrad
+				595 = { add_resource = { type = steel amount = 15 } } # Fujian
+				601 = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } } # Kham (Chamdo)
+				694 = { add_resource = { type = steel amount = 20 } add_resource = { type = oil amount = 25 } add_resource = { type = coal amount = 5 } add_resource = { type = aluminium amount = 10 } } # Antilles francaises
+				677 = { add_resource = { type = steel amount = 10 } } # Alep
+				if = { limit = { country_exists = SLV } SLV = { capital_scope = { add_resource = { type = steel amount = 15 } } } } # Slovenie (capitale)
+				539 = { add_resource = { type = steel amount = 15 } } # Gabon
+				if = { limit = { country_exists = COL } COL = { capital_scope = { add_resource = { type = steel amount = 15 } } } } # Colombie (capitale)
+				if = { limit = { country_exists = VEN } VEN = { capital_scope = { add_resource = { type = steel amount = 15 } } } } # Venezuela (capitale)
+				# Piraterie : +200 convois, +10 usines civiles et +10 militaires sur la capitale de depart
+				if = { limit = { country_exists = PIR }
+					PIR = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 200 } # +200 convois
+						capital_scope = {
+							add_extra_state_shared_building_slots = 20
+							add_building_construction = { type = industrial_complex level = 10 instant_build = yes }
+							add_building_construction = { type = arms_factory level = 10 instant_build = yes }
+						}
+					}
+				}
+				315 = { add_resource = { type = steel amount = 10 } add_resource = { type = aluminium amount = 10 } } # Cuba
+				# Capitales : Tannou Touva, Mongolie
+				if = { limit = { country_exists = TAN } TAN = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 10 } } } }
+				if = { limit = { country_exists = MON } MON = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = coal amount = 10 } } } }
+				# Capitales : Cameroun, Tchad, Niger, Nigeria, Liberia, Senegal
+				if = { limit = { country_exists = CMR } CMR = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } add_resource = { type = coal amount = 3 } } } }
+				if = { limit = { country_exists = CHA } CHA = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } add_resource = { type = coal amount = 3 } } } }
+				if = { limit = { country_exists = NGR } NGR = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } add_resource = { type = coal amount = 3 } } } }
+				if = { limit = { country_exists = NGA } NGA = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } add_resource = { type = coal amount = 3 } } } }
+				if = { limit = { country_exists = LIB } LIB = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } add_resource = { type = coal amount = 3 } } } }
+				if = { limit = { country_exists = SEN } SEN = { capital_scope = { add_resource = { type = steel amount = 15 } add_resource = { type = aluminium amount = 10 } add_resource = { type = coal amount = 3 } } } }
+				# Corse : flotte francaise copiee (fromages, alcools et specialites corses)
+				if = { limit = { country_exists = COR }
+					COR = {
+						if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_BR_COR_flotte_mtg" }
+						else = { load_oob = "HOF_BR_COR_flotte_legacy" }
+					}
+				}
+				# Flottes copiees (noms personnalises)
+				# Cuba : flotte anglaise, noms d alcools
+				if = { limit = { country_exists = CUB }
+					CUB = {
+						if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_BR_CUB_flotte_mtg" }
+						else = { load_oob = "HOF_BR_CUB_flotte_legacy" }
+					}
+				}
+				# Islande : flotte japonaise, noms d animaux marins
+				if = { limit = { country_exists = ICE }
+					ICE = {
+						if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_BR_ICE_flotte_mtg" }
+						else = { load_oob = "HOF_BR_ICE_flotte_legacy" }
+					}
+				}
+				# Indonesie : flotte francaise, noms de fleurs
+				if = { limit = { country_exists = INS }
+					INS = {
+						if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_BR_INS_flotte_mtg" }
+						else = { load_oob = "HOF_BR_INS_flotte_legacy" }
+					}
+				}
+				# Australie : flotte anglaise, noms de pierres precieuses
+				if = { limit = { country_exists = AST }
+					AST = {
+						if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_BR_AST_flotte_mtg" }
+						else = { load_oob = "HOF_BR_AST_flotte_legacy" }
+					}
+				}
+				# Nouvelle-Zelande : flotte anglaise, noms de couleurs
+				if = { limit = { country_exists = NZL }
+					NZL = {
+						if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_BR_NZL_flotte_mtg" }
+						else = { load_oob = "HOF_BR_NZL_flotte_legacy" }
+					}
+				}
+				# Quebec +10
+				if = { limit = { country_exists = QUE }
+					QUE = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Liberia +7
+				if = { limit = { country_exists = LIB }
+					LIB = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Congo +7
+				if = { limit = { country_exists = COG }
+					COG = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Palestine +4 (Palestine, ou Israel si c'est lui qui tient la Palestine)
+				if = { limit = { country_exists = PAL }
+					PAL = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				else_if = { limit = { country_exists = ISR }
+					ISR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Jordanie +3
+				if = { limit = { country_exists = JOR }
+					JOR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Emirats +2
+				if = { limit = { country_exists = UAE }
+					UAE = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Syrie +4
+				if = { limit = { country_exists = SYR }
+					SYR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Irak +8
+				if = { limit = { country_exists = IRQ }
+					IRQ = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Iran +8
+				if = { limit = { country_exists = PER }
+					PER = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Armenie +5
+				if = { limit = { country_exists = ARM }
+					ARM = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Azerbaidjan +5
+				if = { limit = { country_exists = AZR }
+					AZR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Ukraine +25
+				if = { limit = { country_exists = UKR }
+					UKR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Bielorussie +10
+				if = { limit = { country_exists = BLR }
+					BLR = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Ouzbekistan +15
+				if = { limit = { country_exists = UZB }
+					UZB = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Nepal +5
+				if = { limit = { country_exists = NEP }
+					NEP = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Bhoutan +5
+				if = { limit = { country_exists = BHU }
+					BHU = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Bangladesh +5
+				if = { limit = { country_exists = BAN }
+					BAN = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Birmanie +5
+				if = { limit = { country_exists = BRM }
+					BRM = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Siam +5
+				if = { limit = { country_exists = SIA }
+					SIA = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Malaisie +5
+				if = { limit = { country_exists = MAL }
+					MAL = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Mongolie +10
+				if = { limit = { country_exists = MON }
+					MON = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Tannou Touva +10
+				if = { limit = { country_exists = TAN }
+					TAN = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Uruguay +5
+				if = { limit = { country_exists = URG }
+					URG = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Argentine +5
+				if = { limit = { country_exists = ARG }
+					ARG = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Chili +5
+				if = { limit = { country_exists = CHL }
+					CHL = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Colombie +7
+				if = { limit = { country_exists = COL }
+					COL = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Venezuela +7
+				if = { limit = { country_exists = VEN }
+					VEN = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
+				# Estonie +5
+				if = { limit = { country_exists = EST }
+					EST = {
+						brc_modele_infanterie = yes
+						brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes brc_division_infanterie = yes
+					}
+				}
 			}
 			# Multijoueur : chaque joueur part sur un pays tire au sort (lendemain du lancement)
 			if = {
 				limit = {
 					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
-					has_game_rule = { rule = hearts_of_mod_br_multijoueur option = ENABLED }
+					OR = {
+						has_global_flag = brc_mode_multijoueur
+						has_global_flag = brc_mode_equipe_ligne	# Battle Royale en equipe en ligne : aussi un pays au hasard
+						has_global_flag = brc_mode_fiesta_ligne	# Fiesta : aussi un pays au hasard
+					}
+					NOT = { has_global_flag = brc_difficulte_dingooo } # deja tire au sort
 					NOT = { has_global_flag = brc_mj_tirage_fait }
 				}
 				set_global_flag = brc_mj_tirage_fait
@@ -118,9 +545,11 @@ on_actions = {
 							num_of_controlled_states > 0
 							NOT = { has_country_flag = brc_mj_pris }
 							NOT = { tag = ZZZ }
+							NOT = { brc_pays_non_tirable = yes }
 						}
 						set_country_flag = brc_mj_pris
 						set_country_flag = brc_mj_place
+						set_country_flag = brc_joueur_mj # evenement de presentation du pays
 						change_tag_from = PREV # le joueur (pays de la boucle every_country)
 						log = "BRC multijoueur : [brc_mj_joueur.GetTag] -> [This.GetTag]"
 					}

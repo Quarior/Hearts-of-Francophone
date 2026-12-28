@@ -1,0 +1,911 @@
+# Battle Royale en equipe : 4 equipes (vraies factions) qui se remplissent tous les 15 jours
+# Etape 1 a 4 : un pays forme une equipe. Ensuite : un pays rejoint l'equipe 1, puis 2, 3, 4, 1... tant qu'il reste des pays libres.
+# Les joueurs humains sont tires en premier (en solo : le joueur forme la 1re equipe ; en ligne : tous les joueurs passent avant les bots).
+# Deux pays en guerre qui se retrouvent dans la meme equipe font la paix. Les Etats captures sont nationaux (comme en Normale).
+
+# Message affiche a un joueur qui choisit quelque chose apres le lancement d'un mode en ligne
+brc_afficher_mode_en_ligne = {
+	if = {
+		limit = { has_global_flag = brc_mode_equipe_ligne }
+		country_event = { id = brc_jeu.9 }
+	}
+	else_if = {
+		limit = { has_global_flag = brc_mode_fiesta_ligne }
+		country_event = { id = brc_jeu.10 }
+	}
+	else = { country_event = { id = brc_jeu.6 } }
+}
+
+# Lancement (scope : le joueur qui a choisi). Parametre : flag global brc_mode_equipe_ligne pose avant l'appel si en ligne
+brc_equipe_lancer = {
+	if = {
+		limit = { NOT = { has_global_flag = brc_mode_equipe } }
+		set_global_flag = brc_mode_equipe
+		set_global_flag = brc_difficulte_choisie
+		set_global_flag = brc_difficulte_normale
+		hidden_effect = { brc_cores_partout = yes }
+		# 4 noms d'equipe tires parmi 10
+		random_list = {
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_1 } set_global_flag = brc_eq_nom_pris_1 set_variable = { global.brc_eq_nom_1 = 1 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_2 } set_global_flag = brc_eq_nom_pris_2 set_variable = { global.brc_eq_nom_1 = 2 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_3 } set_global_flag = brc_eq_nom_pris_3 set_variable = { global.brc_eq_nom_1 = 3 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_4 } set_global_flag = brc_eq_nom_pris_4 set_variable = { global.brc_eq_nom_1 = 4 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_5 } set_global_flag = brc_eq_nom_pris_5 set_variable = { global.brc_eq_nom_1 = 5 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_6 } set_global_flag = brc_eq_nom_pris_6 set_variable = { global.brc_eq_nom_1 = 6 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_7 } set_global_flag = brc_eq_nom_pris_7 set_variable = { global.brc_eq_nom_1 = 7 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_8 } set_global_flag = brc_eq_nom_pris_8 set_variable = { global.brc_eq_nom_1 = 8 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_9 } set_global_flag = brc_eq_nom_pris_9 set_variable = { global.brc_eq_nom_1 = 9 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_10 } set_global_flag = brc_eq_nom_pris_10 set_variable = { global.brc_eq_nom_1 = 10 } }
+		}
+		random_list = {
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_1 } set_global_flag = brc_eq_nom_pris_1 set_variable = { global.brc_eq_nom_2 = 1 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_2 } set_global_flag = brc_eq_nom_pris_2 set_variable = { global.brc_eq_nom_2 = 2 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_3 } set_global_flag = brc_eq_nom_pris_3 set_variable = { global.brc_eq_nom_2 = 3 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_4 } set_global_flag = brc_eq_nom_pris_4 set_variable = { global.brc_eq_nom_2 = 4 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_5 } set_global_flag = brc_eq_nom_pris_5 set_variable = { global.brc_eq_nom_2 = 5 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_6 } set_global_flag = brc_eq_nom_pris_6 set_variable = { global.brc_eq_nom_2 = 6 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_7 } set_global_flag = brc_eq_nom_pris_7 set_variable = { global.brc_eq_nom_2 = 7 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_8 } set_global_flag = brc_eq_nom_pris_8 set_variable = { global.brc_eq_nom_2 = 8 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_9 } set_global_flag = brc_eq_nom_pris_9 set_variable = { global.brc_eq_nom_2 = 9 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_10 } set_global_flag = brc_eq_nom_pris_10 set_variable = { global.brc_eq_nom_2 = 10 } }
+		}
+		random_list = {
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_1 } set_global_flag = brc_eq_nom_pris_1 set_variable = { global.brc_eq_nom_3 = 1 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_2 } set_global_flag = brc_eq_nom_pris_2 set_variable = { global.brc_eq_nom_3 = 2 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_3 } set_global_flag = brc_eq_nom_pris_3 set_variable = { global.brc_eq_nom_3 = 3 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_4 } set_global_flag = brc_eq_nom_pris_4 set_variable = { global.brc_eq_nom_3 = 4 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_5 } set_global_flag = brc_eq_nom_pris_5 set_variable = { global.brc_eq_nom_3 = 5 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_6 } set_global_flag = brc_eq_nom_pris_6 set_variable = { global.brc_eq_nom_3 = 6 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_7 } set_global_flag = brc_eq_nom_pris_7 set_variable = { global.brc_eq_nom_3 = 7 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_8 } set_global_flag = brc_eq_nom_pris_8 set_variable = { global.brc_eq_nom_3 = 8 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_9 } set_global_flag = brc_eq_nom_pris_9 set_variable = { global.brc_eq_nom_3 = 9 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_10 } set_global_flag = brc_eq_nom_pris_10 set_variable = { global.brc_eq_nom_3 = 10 } }
+		}
+		random_list = {
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_1 } set_global_flag = brc_eq_nom_pris_1 set_variable = { global.brc_eq_nom_4 = 1 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_2 } set_global_flag = brc_eq_nom_pris_2 set_variable = { global.brc_eq_nom_4 = 2 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_3 } set_global_flag = brc_eq_nom_pris_3 set_variable = { global.brc_eq_nom_4 = 3 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_4 } set_global_flag = brc_eq_nom_pris_4 set_variable = { global.brc_eq_nom_4 = 4 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_5 } set_global_flag = brc_eq_nom_pris_5 set_variable = { global.brc_eq_nom_4 = 5 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_6 } set_global_flag = brc_eq_nom_pris_6 set_variable = { global.brc_eq_nom_4 = 6 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_7 } set_global_flag = brc_eq_nom_pris_7 set_variable = { global.brc_eq_nom_4 = 7 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_8 } set_global_flag = brc_eq_nom_pris_8 set_variable = { global.brc_eq_nom_4 = 8 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_9 } set_global_flag = brc_eq_nom_pris_9 set_variable = { global.brc_eq_nom_4 = 9 } }
+			1 = { modifier = { factor = 0 has_global_flag = brc_eq_nom_pris_10 } set_global_flag = brc_eq_nom_pris_10 set_variable = { global.brc_eq_nom_4 = 10 } }
+		}
+		set_variable = { global.brc_eq_tour = 1 }
+		set_variable = { global.brc_eq_formees = 0 }
+		log = "BRC equipe : lancement du Battle Royale en equipe"
+		if = {
+			# En ligne : les joueurs sont d'abord envoyes sur un pays au hasard (le lendemain), les equipes commencent 2 jours apres
+			limit = { has_global_flag = brc_mode_equipe_ligne }
+			set_global_flag = { flag = brc_eq_attente value = 1 days = 3 }
+		}
+		# En solo : rien n'est forme tant que le temps n'a pas demarre. La 1re equipe se forme au 1er jour qui passe,
+		# avec le pays que le joueur controle a ce moment-la (s'il change de pays avant, l'equipe suit).
+	}
+}
+
+# Une etape : un pays libre forme ou rejoint une equipe
+brc_equipe_etape = {
+	clr_global_flag = brc_eq_tire
+	every_country = { clr_country_flag = brc_eq_choisi }
+	# 1) Joueurs humains d'abord
+	if = {
+		limit = { any_country = { brc_eq_candidat = yes is_ai = no } }
+		random_country = {
+			limit = { brc_eq_candidat = yes is_ai = no }
+			set_country_flag = brc_eq_choisi
+			set_global_flag = brc_eq_tire
+		}
+	}
+	# 2) Sinon un bot
+	if = {
+		limit = { NOT = { has_global_flag = brc_eq_tire } any_country = { brc_eq_candidat = yes } }
+		random_country = {
+			limit = { brc_eq_candidat = yes }
+			set_country_flag = brc_eq_choisi
+			set_global_flag = brc_eq_tire
+		}
+	}
+	if = {
+		limit = { has_global_flag = brc_eq_tire }
+		random_country = {
+			limit = { has_country_flag = brc_eq_choisi }
+			clr_country_flag = brc_eq_choisi
+			# Formation des 4 equipes
+			if = {
+				limit = { check_variable = { global.brc_eq_formees < 4 } }
+				add_to_variable = { global.brc_eq_formees = 1 }
+				if = {
+					limit = { check_variable = { global.brc_eq_formees = 1 } }
+					brc_equipe_former_1 = yes
+				}
+				if = {
+					limit = { check_variable = { global.brc_eq_formees = 2 } }
+					brc_equipe_former_2 = yes
+				}
+				if = {
+					limit = { check_variable = { global.brc_eq_formees = 3 } }
+					brc_equipe_former_3 = yes
+				}
+				if = {
+					limit = { check_variable = { global.brc_eq_formees = 4 } }
+					brc_equipe_former_4 = yes
+				}
+			}
+			# Puis tour par tour : equipe 1, 2, 3, 4, 1...
+			else = {
+				brc_equipe_rejoindre_tour = yes
+			}
+		}
+	}
+}
+
+# Rejoindre l'equipe du tour (saute les equipes eliminees)
+brc_equipe_rejoindre_tour = {
+	clr_global_flag = brc_eq_rejoint
+	# essai 1
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 1 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_1 } }
+			brc_equipe_rejoindre_1 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 2 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_2 } }
+			brc_equipe_rejoindre_2 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 3 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_3 } }
+			brc_equipe_rejoindre_3 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 4 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_4 } }
+			brc_equipe_rejoindre_4 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 1 }
+	}
+	# essai 2
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 1 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_1 } }
+			brc_equipe_rejoindre_1 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 2 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_2 } }
+			brc_equipe_rejoindre_2 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 3 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_3 } }
+			brc_equipe_rejoindre_3 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 4 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_4 } }
+			brc_equipe_rejoindre_4 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 1 }
+	}
+	# essai 3
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 1 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_1 } }
+			brc_equipe_rejoindre_1 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 2 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_2 } }
+			brc_equipe_rejoindre_2 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 3 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_3 } }
+			brc_equipe_rejoindre_3 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 4 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_4 } }
+			brc_equipe_rejoindre_4 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 1 }
+	}
+	# essai 4
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 1 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_1 } }
+			brc_equipe_rejoindre_1 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 2 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 2 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_2 } }
+			brc_equipe_rejoindre_2 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 3 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 3 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_3 } }
+			brc_equipe_rejoindre_3 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 4 }
+	}
+	if = {
+		limit = {
+			NOT = { has_global_flag = brc_eq_rejoint }
+			check_variable = { global.brc_eq_tour = 4 }
+		}
+		if = {
+			limit = { any_other_country = { exists = yes has_country_flag = brc_eq_equipe_4 } }
+			brc_equipe_rejoindre_4 = yes
+			set_global_flag = brc_eq_rejoint
+		}
+		set_variable = { global.brc_eq_tour = 1 }
+	}
+}
+
+# Le pays (scope) forme l'equipe 1
+brc_equipe_former_1 = {
+	set_country_flag = brc_eq_membre
+	set_country_flag = brc_eq_equipe_1
+	set_variable = { brc_eq_nom = global.brc_eq_nom_1 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	set_rule = { can_create_factions = yes }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 1 } } create_faction = brc_equipe_nom_1 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 2 } } create_faction = brc_equipe_nom_2 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 3 } } create_faction = brc_equipe_nom_3 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 4 } } create_faction = brc_equipe_nom_4 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 5 } } create_faction = brc_equipe_nom_5 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 6 } } create_faction = brc_equipe_nom_6 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 7 } } create_faction = brc_equipe_nom_7 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 8 } } create_faction = brc_equipe_nom_8 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 9 } } create_faction = brc_equipe_nom_9 }
+	if = { limit = { check_variable = { global.brc_eq_nom_1 = 10 } } create_faction = brc_equipe_nom_10 }
+	set_rule = { can_create_factions = no can_join_factions = no }
+	save_global_event_target_as = brc_eq_chef_1
+	set_variable = { brc_eq_notif_action = 1 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] forme l equipe 1"
+}
+
+# Le pays (scope) rejoint l'equipe 1
+brc_equipe_rejoindre_1 = {
+	set_country_flag = brc_eq_membre
+	set_variable = { brc_eq_nom = global.brc_eq_nom_1 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	# Paix avec les futurs coequipiers
+	every_other_country = {
+		limit = { has_country_flag = brc_eq_equipe_1 has_war_with = PREV }
+		white_peace = { tag = PREV }
+		log = "BRC equipe : paix entre [This.GetTag] et [Prev.GetTag] (meme equipe)"
+	}
+	set_rule = { can_join_factions = yes }
+	if = {
+		limit = { any_other_country = { has_country_flag = brc_eq_equipe_1 is_faction_leader = yes } }
+		random_other_country = {
+			limit = { has_country_flag = brc_eq_equipe_1 is_faction_leader = yes }
+			add_to_faction = PREV
+		}
+	}
+	else = {
+		# Plus de chef (faction dissoute) : un coequipier la recree
+		random_other_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_1 }
+			set_rule = { can_create_factions = yes }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 1 } } create_faction = brc_equipe_nom_1 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 2 } } create_faction = brc_equipe_nom_2 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 3 } } create_faction = brc_equipe_nom_3 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 4 } } create_faction = brc_equipe_nom_4 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 5 } } create_faction = brc_equipe_nom_5 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 6 } } create_faction = brc_equipe_nom_6 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 7 } } create_faction = brc_equipe_nom_7 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 8 } } create_faction = brc_equipe_nom_8 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 9 } } create_faction = brc_equipe_nom_9 }
+			if = { limit = { check_variable = { global.brc_eq_nom_1 = 10 } } create_faction = brc_equipe_nom_10 }
+			set_rule = { can_create_factions = no }
+			add_to_faction = PREV
+		}
+	}
+	set_country_flag = brc_eq_equipe_1
+	set_rule = { can_join_factions = no }
+	set_variable = { brc_eq_notif_action = 2 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] rejoint l equipe 1"
+}
+
+# Le pays (scope) forme l'equipe 2
+brc_equipe_former_2 = {
+	set_country_flag = brc_eq_membre
+	set_country_flag = brc_eq_equipe_2
+	set_variable = { brc_eq_nom = global.brc_eq_nom_2 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	set_rule = { can_create_factions = yes }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 1 } } create_faction = brc_equipe_nom_1 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 2 } } create_faction = brc_equipe_nom_2 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 3 } } create_faction = brc_equipe_nom_3 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 4 } } create_faction = brc_equipe_nom_4 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 5 } } create_faction = brc_equipe_nom_5 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 6 } } create_faction = brc_equipe_nom_6 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 7 } } create_faction = brc_equipe_nom_7 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 8 } } create_faction = brc_equipe_nom_8 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 9 } } create_faction = brc_equipe_nom_9 }
+	if = { limit = { check_variable = { global.brc_eq_nom_2 = 10 } } create_faction = brc_equipe_nom_10 }
+	set_rule = { can_create_factions = no can_join_factions = no }
+	save_global_event_target_as = brc_eq_chef_2
+	set_variable = { brc_eq_notif_action = 1 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] forme l equipe 2"
+}
+
+# Le pays (scope) rejoint l'equipe 2
+brc_equipe_rejoindre_2 = {
+	set_country_flag = brc_eq_membre
+	set_variable = { brc_eq_nom = global.brc_eq_nom_2 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	# Paix avec les futurs coequipiers
+	every_other_country = {
+		limit = { has_country_flag = brc_eq_equipe_2 has_war_with = PREV }
+		white_peace = { tag = PREV }
+		log = "BRC equipe : paix entre [This.GetTag] et [Prev.GetTag] (meme equipe)"
+	}
+	set_rule = { can_join_factions = yes }
+	if = {
+		limit = { any_other_country = { has_country_flag = brc_eq_equipe_2 is_faction_leader = yes } }
+		random_other_country = {
+			limit = { has_country_flag = brc_eq_equipe_2 is_faction_leader = yes }
+			add_to_faction = PREV
+		}
+	}
+	else = {
+		# Plus de chef (faction dissoute) : un coequipier la recree
+		random_other_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_2 }
+			set_rule = { can_create_factions = yes }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 1 } } create_faction = brc_equipe_nom_1 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 2 } } create_faction = brc_equipe_nom_2 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 3 } } create_faction = brc_equipe_nom_3 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 4 } } create_faction = brc_equipe_nom_4 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 5 } } create_faction = brc_equipe_nom_5 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 6 } } create_faction = brc_equipe_nom_6 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 7 } } create_faction = brc_equipe_nom_7 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 8 } } create_faction = brc_equipe_nom_8 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 9 } } create_faction = brc_equipe_nom_9 }
+			if = { limit = { check_variable = { global.brc_eq_nom_2 = 10 } } create_faction = brc_equipe_nom_10 }
+			set_rule = { can_create_factions = no }
+			add_to_faction = PREV
+		}
+	}
+	set_country_flag = brc_eq_equipe_2
+	set_rule = { can_join_factions = no }
+	set_variable = { brc_eq_notif_action = 2 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] rejoint l equipe 2"
+}
+
+# Le pays (scope) forme l'equipe 3
+brc_equipe_former_3 = {
+	set_country_flag = brc_eq_membre
+	set_country_flag = brc_eq_equipe_3
+	set_variable = { brc_eq_nom = global.brc_eq_nom_3 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	set_rule = { can_create_factions = yes }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 1 } } create_faction = brc_equipe_nom_1 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 2 } } create_faction = brc_equipe_nom_2 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 3 } } create_faction = brc_equipe_nom_3 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 4 } } create_faction = brc_equipe_nom_4 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 5 } } create_faction = brc_equipe_nom_5 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 6 } } create_faction = brc_equipe_nom_6 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 7 } } create_faction = brc_equipe_nom_7 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 8 } } create_faction = brc_equipe_nom_8 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 9 } } create_faction = brc_equipe_nom_9 }
+	if = { limit = { check_variable = { global.brc_eq_nom_3 = 10 } } create_faction = brc_equipe_nom_10 }
+	set_rule = { can_create_factions = no can_join_factions = no }
+	save_global_event_target_as = brc_eq_chef_3
+	set_variable = { brc_eq_notif_action = 1 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] forme l equipe 3"
+}
+
+# Le pays (scope) rejoint l'equipe 3
+brc_equipe_rejoindre_3 = {
+	set_country_flag = brc_eq_membre
+	set_variable = { brc_eq_nom = global.brc_eq_nom_3 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	# Paix avec les futurs coequipiers
+	every_other_country = {
+		limit = { has_country_flag = brc_eq_equipe_3 has_war_with = PREV }
+		white_peace = { tag = PREV }
+		log = "BRC equipe : paix entre [This.GetTag] et [Prev.GetTag] (meme equipe)"
+	}
+	set_rule = { can_join_factions = yes }
+	if = {
+		limit = { any_other_country = { has_country_flag = brc_eq_equipe_3 is_faction_leader = yes } }
+		random_other_country = {
+			limit = { has_country_flag = brc_eq_equipe_3 is_faction_leader = yes }
+			add_to_faction = PREV
+		}
+	}
+	else = {
+		# Plus de chef (faction dissoute) : un coequipier la recree
+		random_other_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_3 }
+			set_rule = { can_create_factions = yes }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 1 } } create_faction = brc_equipe_nom_1 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 2 } } create_faction = brc_equipe_nom_2 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 3 } } create_faction = brc_equipe_nom_3 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 4 } } create_faction = brc_equipe_nom_4 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 5 } } create_faction = brc_equipe_nom_5 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 6 } } create_faction = brc_equipe_nom_6 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 7 } } create_faction = brc_equipe_nom_7 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 8 } } create_faction = brc_equipe_nom_8 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 9 } } create_faction = brc_equipe_nom_9 }
+			if = { limit = { check_variable = { global.brc_eq_nom_3 = 10 } } create_faction = brc_equipe_nom_10 }
+			set_rule = { can_create_factions = no }
+			add_to_faction = PREV
+		}
+	}
+	set_country_flag = brc_eq_equipe_3
+	set_rule = { can_join_factions = no }
+	set_variable = { brc_eq_notif_action = 2 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] rejoint l equipe 3"
+}
+
+# Le pays (scope) forme l'equipe 4
+brc_equipe_former_4 = {
+	set_country_flag = brc_eq_membre
+	set_country_flag = brc_eq_equipe_4
+	set_variable = { brc_eq_nom = global.brc_eq_nom_4 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	set_rule = { can_create_factions = yes }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 1 } } create_faction = brc_equipe_nom_1 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 2 } } create_faction = brc_equipe_nom_2 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 3 } } create_faction = brc_equipe_nom_3 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 4 } } create_faction = brc_equipe_nom_4 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 5 } } create_faction = brc_equipe_nom_5 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 6 } } create_faction = brc_equipe_nom_6 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 7 } } create_faction = brc_equipe_nom_7 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 8 } } create_faction = brc_equipe_nom_8 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 9 } } create_faction = brc_equipe_nom_9 }
+	if = { limit = { check_variable = { global.brc_eq_nom_4 = 10 } } create_faction = brc_equipe_nom_10 }
+	set_rule = { can_create_factions = no can_join_factions = no }
+	save_global_event_target_as = brc_eq_chef_4
+	set_variable = { brc_eq_notif_action = 1 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] forme l equipe 4"
+}
+
+# Le pays (scope) rejoint l'equipe 4
+brc_equipe_rejoindre_4 = {
+	set_country_flag = brc_eq_membre
+	set_variable = { brc_eq_nom = global.brc_eq_nom_4 }
+	if = {
+		limit = { is_in_faction = yes }
+		if = { limit = { is_faction_leader = yes } dismantle_faction = yes }
+		else = { leave_faction = yes }
+	}
+	# Paix avec les futurs coequipiers
+	every_other_country = {
+		limit = { has_country_flag = brc_eq_equipe_4 has_war_with = PREV }
+		white_peace = { tag = PREV }
+		log = "BRC equipe : paix entre [This.GetTag] et [Prev.GetTag] (meme equipe)"
+	}
+	set_rule = { can_join_factions = yes }
+	if = {
+		limit = { any_other_country = { has_country_flag = brc_eq_equipe_4 is_faction_leader = yes } }
+		random_other_country = {
+			limit = { has_country_flag = brc_eq_equipe_4 is_faction_leader = yes }
+			add_to_faction = PREV
+		}
+	}
+	else = {
+		# Plus de chef (faction dissoute) : un coequipier la recree
+		random_other_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_4 }
+			set_rule = { can_create_factions = yes }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 1 } } create_faction = brc_equipe_nom_1 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 2 } } create_faction = brc_equipe_nom_2 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 3 } } create_faction = brc_equipe_nom_3 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 4 } } create_faction = brc_equipe_nom_4 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 5 } } create_faction = brc_equipe_nom_5 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 6 } } create_faction = brc_equipe_nom_6 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 7 } } create_faction = brc_equipe_nom_7 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 8 } } create_faction = brc_equipe_nom_8 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 9 } } create_faction = brc_equipe_nom_9 }
+			if = { limit = { check_variable = { global.brc_eq_nom_4 = 10 } } create_faction = brc_equipe_nom_10 }
+			set_rule = { can_create_factions = no }
+			add_to_faction = PREV
+		}
+	}
+	set_country_flag = brc_eq_equipe_4
+	set_rule = { can_join_factions = no }
+	set_variable = { brc_eq_notif_action = 2 }
+	brc_equipe_notifier = yes
+	log = "BRC equipe : [This.GetTag] rejoint l equipe 4"
+}
+
+
+# Equipe 1 : si un script (regles du Battle Royale, demarrage...) a dissous la faction, on la recree et on remet tous les membres
+brc_equipe_reparer_1 = {
+	if = {
+		limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_1 } }
+		# Plus de chef : un membre (de preference un joueur) recree la faction
+		if = {
+			limit = { NOT = { any_country = { exists = yes has_country_flag = brc_eq_equipe_1 is_faction_leader = yes } } }
+			clr_global_flag = brc_eq_chef_trouve
+			if = {
+				limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_1 is_ai = no } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_1 is_ai = no }
+					set_country_flag = brc_eq_rechef
+					set_global_flag = brc_eq_chef_trouve
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = brc_eq_chef_trouve } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_1 }
+					set_country_flag = brc_eq_rechef
+				}
+			}
+			random_country = {
+				limit = { has_country_flag = brc_eq_rechef }
+				clr_country_flag = brc_eq_rechef
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_create_factions = yes }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 1 } } create_faction = brc_equipe_nom_1 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 2 } } create_faction = brc_equipe_nom_2 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 3 } } create_faction = brc_equipe_nom_3 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 4 } } create_faction = brc_equipe_nom_4 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 5 } } create_faction = brc_equipe_nom_5 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 6 } } create_faction = brc_equipe_nom_6 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 7 } } create_faction = brc_equipe_nom_7 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 8 } } create_faction = brc_equipe_nom_8 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 9 } } create_faction = brc_equipe_nom_9 }
+				if = { limit = { check_variable = { global.brc_eq_nom_1 = 10 } } create_faction = brc_equipe_nom_10 }
+				set_rule = { can_create_factions = no }
+				log = "BRC equipe : faction de l equipe 1 recreee par [This.GetTag]"
+			}
+		}
+		# Membres sortis de la faction : le chef les reprend
+		random_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_1 is_faction_leader = yes }
+			every_other_country = {
+				limit = { exists = yes has_country_flag = brc_eq_equipe_1 NOT = { is_in_faction_with = PREV } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_join_factions = yes }
+				PREV = { add_to_faction = PREV }
+				set_rule = { can_join_factions = no }
+				log = "BRC equipe : [This.GetTag] remis dans l equipe 1"
+			}
+		}
+	}
+}
+
+# Equipe 2 : si un script (regles du Battle Royale, demarrage...) a dissous la faction, on la recree et on remet tous les membres
+brc_equipe_reparer_2 = {
+	if = {
+		limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_2 } }
+		# Plus de chef : un membre (de preference un joueur) recree la faction
+		if = {
+			limit = { NOT = { any_country = { exists = yes has_country_flag = brc_eq_equipe_2 is_faction_leader = yes } } }
+			clr_global_flag = brc_eq_chef_trouve
+			if = {
+				limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_2 is_ai = no } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_2 is_ai = no }
+					set_country_flag = brc_eq_rechef
+					set_global_flag = brc_eq_chef_trouve
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = brc_eq_chef_trouve } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_2 }
+					set_country_flag = brc_eq_rechef
+				}
+			}
+			random_country = {
+				limit = { has_country_flag = brc_eq_rechef }
+				clr_country_flag = brc_eq_rechef
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_create_factions = yes }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 1 } } create_faction = brc_equipe_nom_1 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 2 } } create_faction = brc_equipe_nom_2 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 3 } } create_faction = brc_equipe_nom_3 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 4 } } create_faction = brc_equipe_nom_4 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 5 } } create_faction = brc_equipe_nom_5 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 6 } } create_faction = brc_equipe_nom_6 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 7 } } create_faction = brc_equipe_nom_7 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 8 } } create_faction = brc_equipe_nom_8 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 9 } } create_faction = brc_equipe_nom_9 }
+				if = { limit = { check_variable = { global.brc_eq_nom_2 = 10 } } create_faction = brc_equipe_nom_10 }
+				set_rule = { can_create_factions = no }
+				log = "BRC equipe : faction de l equipe 2 recreee par [This.GetTag]"
+			}
+		}
+		# Membres sortis de la faction : le chef les reprend
+		random_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_2 is_faction_leader = yes }
+			every_other_country = {
+				limit = { exists = yes has_country_flag = brc_eq_equipe_2 NOT = { is_in_faction_with = PREV } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_join_factions = yes }
+				PREV = { add_to_faction = PREV }
+				set_rule = { can_join_factions = no }
+				log = "BRC equipe : [This.GetTag] remis dans l equipe 2"
+			}
+		}
+	}
+}
+
+# Equipe 3 : si un script (regles du Battle Royale, demarrage...) a dissous la faction, on la recree et on remet tous les membres
+brc_equipe_reparer_3 = {
+	if = {
+		limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_3 } }
+		# Plus de chef : un membre (de preference un joueur) recree la faction
+		if = {
+			limit = { NOT = { any_country = { exists = yes has_country_flag = brc_eq_equipe_3 is_faction_leader = yes } } }
+			clr_global_flag = brc_eq_chef_trouve
+			if = {
+				limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_3 is_ai = no } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_3 is_ai = no }
+					set_country_flag = brc_eq_rechef
+					set_global_flag = brc_eq_chef_trouve
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = brc_eq_chef_trouve } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_3 }
+					set_country_flag = brc_eq_rechef
+				}
+			}
+			random_country = {
+				limit = { has_country_flag = brc_eq_rechef }
+				clr_country_flag = brc_eq_rechef
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_create_factions = yes }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 1 } } create_faction = brc_equipe_nom_1 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 2 } } create_faction = brc_equipe_nom_2 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 3 } } create_faction = brc_equipe_nom_3 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 4 } } create_faction = brc_equipe_nom_4 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 5 } } create_faction = brc_equipe_nom_5 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 6 } } create_faction = brc_equipe_nom_6 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 7 } } create_faction = brc_equipe_nom_7 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 8 } } create_faction = brc_equipe_nom_8 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 9 } } create_faction = brc_equipe_nom_9 }
+				if = { limit = { check_variable = { global.brc_eq_nom_3 = 10 } } create_faction = brc_equipe_nom_10 }
+				set_rule = { can_create_factions = no }
+				log = "BRC equipe : faction de l equipe 3 recreee par [This.GetTag]"
+			}
+		}
+		# Membres sortis de la faction : le chef les reprend
+		random_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_3 is_faction_leader = yes }
+			every_other_country = {
+				limit = { exists = yes has_country_flag = brc_eq_equipe_3 NOT = { is_in_faction_with = PREV } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_join_factions = yes }
+				PREV = { add_to_faction = PREV }
+				set_rule = { can_join_factions = no }
+				log = "BRC equipe : [This.GetTag] remis dans l equipe 3"
+			}
+		}
+	}
+}
+
+# Equipe 4 : si un script (regles du Battle Royale, demarrage...) a dissous la faction, on la recree et on remet tous les membres
+brc_equipe_reparer_4 = {
+	if = {
+		limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_4 } }
+		# Plus de chef : un membre (de preference un joueur) recree la faction
+		if = {
+			limit = { NOT = { any_country = { exists = yes has_country_flag = brc_eq_equipe_4 is_faction_leader = yes } } }
+			clr_global_flag = brc_eq_chef_trouve
+			if = {
+				limit = { any_country = { exists = yes has_country_flag = brc_eq_equipe_4 is_ai = no } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_4 is_ai = no }
+					set_country_flag = brc_eq_rechef
+					set_global_flag = brc_eq_chef_trouve
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = brc_eq_chef_trouve } }
+				random_country = {
+					limit = { exists = yes has_country_flag = brc_eq_equipe_4 }
+					set_country_flag = brc_eq_rechef
+				}
+			}
+			random_country = {
+				limit = { has_country_flag = brc_eq_rechef }
+				clr_country_flag = brc_eq_rechef
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_create_factions = yes }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 1 } } create_faction = brc_equipe_nom_1 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 2 } } create_faction = brc_equipe_nom_2 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 3 } } create_faction = brc_equipe_nom_3 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 4 } } create_faction = brc_equipe_nom_4 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 5 } } create_faction = brc_equipe_nom_5 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 6 } } create_faction = brc_equipe_nom_6 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 7 } } create_faction = brc_equipe_nom_7 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 8 } } create_faction = brc_equipe_nom_8 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 9 } } create_faction = brc_equipe_nom_9 }
+				if = { limit = { check_variable = { global.brc_eq_nom_4 = 10 } } create_faction = brc_equipe_nom_10 }
+				set_rule = { can_create_factions = no }
+				log = "BRC equipe : faction de l equipe 4 recreee par [This.GetTag]"
+			}
+		}
+		# Membres sortis de la faction : le chef les reprend
+		random_country = {
+			limit = { exists = yes has_country_flag = brc_eq_equipe_4 is_faction_leader = yes }
+			every_other_country = {
+				limit = { exists = yes has_country_flag = brc_eq_equipe_4 NOT = { is_in_faction_with = PREV } }
+				if = { limit = { is_in_faction = yes } leave_faction = yes }
+				set_rule = { can_join_factions = yes }
+				PREV = { add_to_faction = PREV }
+				set_rule = { can_join_factions = no }
+				log = "BRC equipe : [This.GetTag] remis dans l equipe 4"
+			}
+		}
+	}
+}
+# Pop-up (sans son) pour les joueurs : scope = le pays qui forme / rejoint
+brc_equipe_notifier = {
+	clear_array = global.brc_eq_notif_pays
+	add_to_array = { array = global.brc_eq_notif_pays }
+	every_country = {
+		limit = { is_ai = no }
+		set_country_flag = { flag = brc_eq_notif_visible value = 1 days = 2 }
+	}
+}
+
+# Verification quotidienne
+brc_equipe_quotidien = {
+	if = {
+		limit = {
+			has_global_flag = brc_mode_equipe
+			NOT = { has_global_flag = brc_eq_attente }
+			any_country = { brc_eq_candidat = yes }
+		}
+		set_global_flag = { flag = brc_eq_attente value = 1 days = 15 }
+		brc_equipe_etape = yes
+	}
+	# Chaque jour : si le chef est tombe et que la faction a disparu, un coequipier la recree et reprend tout le monde
+	if = {
+		limit = { has_global_flag = brc_mode_equipe }
+		brc_equipe_reparer_1 = yes
+		brc_equipe_reparer_2 = yes
+		brc_equipe_reparer_3 = yes
+		brc_equipe_reparer_4 = yes
+	}
+}

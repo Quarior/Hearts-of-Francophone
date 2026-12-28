@@ -1,0 +1,24 @@
+leader_traits = {
+	# Zhannamodiff : Vehbi Koc, trois niveaux (ameliores par les focus lies a Koc Ticaret)
+	ZH_vehbi_koc_1 = {
+		random = no
+		sprite = 10
+		production_speed_industrial_complex_factor = 0.10
+		trade_opinion_factor = 0.10
+	}
+	ZH_vehbi_koc_2 = {
+		random = no
+		sprite = 10
+		production_speed_industrial_complex_factor = 0.15
+		trade_opinion_factor = 0.15
+		production_factory_max_efficiency_factor = 0.05
+	}
+	ZH_vehbi_koc_3 = {
+		random = no
+		sprite = 10
+		production_speed_industrial_complex_factor = 0.20
+		trade_opinion_factor = 0.20
+		production_factory_max_efficiency_factor = 0.10
+		production_factory_efficiency_gain_factor = 0.10
+	}
+}

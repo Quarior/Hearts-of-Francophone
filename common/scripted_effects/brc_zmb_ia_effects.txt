@@ -1,0 +1,477 @@
+# Battle Royale - Zomboss joue par les bots (pays IA)
+# - Tous les 30 jours : un bot qui a assez de poids politique calme Zomboss (s il en est voisin) ou l enerve (sinon), au prix normal.
+# - Tous les 90 jours : un bot recoit gratuitement une demande de pleine lune. 70 % d accord, puis -10 % a chaque accord (7 maximum).
+#   Il la demande sur le continent de sa capitale, sauf s il fait partie des 3 pays qui y possedent le plus d etats :
+#   dans ce cas, sur un continent tire au hasard.
+
+# Scope : le bot. Rang du bot sur un continent : pose brc_zmb_ia_top3 s il est dans les 3 plus gros
+brc_zmb_ia_rang_europe = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = europe }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+brc_zmb_ia_rang_north_america = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = north_america }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+brc_zmb_ia_rang_south_america = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = south_america }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+brc_zmb_ia_rang_australia = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = australia }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+brc_zmb_ia_rang_africa = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = africa }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+brc_zmb_ia_rang_asia = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = asia }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+brc_zmb_ia_rang_middle_east = {
+	save_event_target_as = brc_zmb_ia_bot
+	every_country = {
+		set_variable = { brc_zmb_ia_nb = 0 }
+		every_owned_state = {
+			limit = { is_on_continent = middle_east }
+			PREV = { add_to_variable = { brc_zmb_ia_nb = 1 } }
+		}
+	}
+	set_variable = { global.brc_zmb_ia_moi = brc_zmb_ia_nb }
+	set_variable = { global.brc_zmb_ia_plus_gros = 0 }
+	every_other_country = {
+		limit = { exists = yes check_variable = { brc_zmb_ia_nb > global.brc_zmb_ia_moi } }
+		add_to_variable = { global.brc_zmb_ia_plus_gros = 1 }
+	}
+	if = {
+		limit = { check_variable = { global.brc_zmb_ia_plus_gros < 3 } }
+		set_country_flag = brc_zmb_ia_top3
+	}
+}
+
+# Scope : le bot qui a accepte. Choisit le continent et lance la demande (gratuite)
+brc_zmb_ia_demander_lune = {
+	clr_country_flag = brc_zmb_ia_top3
+	clr_global_flag = brc_zmb_ia_lune_faite
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = europe } }
+		brc_zmb_ia_rang_europe = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_europe } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_europe
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 3 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (europe)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = north_america } }
+		brc_zmb_ia_rang_north_america = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_north_america } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_north_america
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 4 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (north_america)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = south_america } }
+		brc_zmb_ia_rang_south_america = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_south_america } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_south_america
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 5 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (south_america)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = australia } }
+		brc_zmb_ia_rang_australia = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_australia } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_australia
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 6 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (australia)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = africa } }
+		brc_zmb_ia_rang_africa = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_africa } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_africa
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 7 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (africa)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = asia } }
+		brc_zmb_ia_rang_asia = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_asia } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_asia
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 8 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (asia)"
+		}
+	}
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } capital_scope = { is_on_continent = middle_east } }
+		brc_zmb_ia_rang_middle_east = yes
+		if = {
+			limit = { NOT = { has_country_flag = brc_zmb_ia_top3 } NOT = { has_country_flag = brc_zmb_lune_demande_middle_east } }
+			set_global_flag = brc_zmb_ia_lune_faite
+			set_country_flag = brc_zmb_lune_demande_middle_east
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 9 }
+			brc_zmb_notifier = yes
+			log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (middle_east)"
+		}
+	}
+	# Bot dans le top 3 de son continent (ou capitale introuvable) : continent au hasard
+	if = {
+		limit = { NOT = { has_global_flag = brc_zmb_ia_lune_faite } }
+		set_global_flag = brc_zmb_ia_lune_faite
+		random_list = {
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_europe }
+				set_country_flag = brc_zmb_lune_demande_europe
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 3 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (europe)"
+			}
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_north_america }
+				set_country_flag = brc_zmb_lune_demande_north_america
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 4 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (north_america)"
+			}
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_south_america }
+				set_country_flag = brc_zmb_lune_demande_south_america
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 5 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (south_america)"
+			}
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_australia }
+				set_country_flag = brc_zmb_lune_demande_australia
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 6 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (australia)"
+			}
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_africa }
+				set_country_flag = brc_zmb_lune_demande_africa
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 7 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (africa)"
+			}
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_asia }
+				set_country_flag = brc_zmb_lune_demande_asia
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 8 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (asia)"
+			}
+			1 = {
+				modifier = { factor = 0 has_country_flag = brc_zmb_lune_demande_middle_east }
+				set_country_flag = brc_zmb_lune_demande_middle_east
+				random_list = {
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 10 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 15 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 20 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 25 } }
+					1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 30 } }
+				}
+				set_variable = { brc_zmb_notif_action = 9 }
+				brc_zmb_notifier = yes
+				log = "BRC Zomboss IA : [This.GetTag] demande une pleine lune (middle_east)"
+			}
+		}
+	}
+	clr_country_flag = brc_zmb_ia_top3
+	every_country = { clear_variable = brc_zmb_ia_nb }
+}
+
+# Verification quotidienne (globale)
+brc_zmb_ia_quotidien = {
+	if = {
+		limit = {
+			has_global_flag = brc_zmb_crise_ouverte
+			country_exists = ZMB
+		}
+		# --- Calmer / enerver : tous les 30 jours ---
+		if = {
+			limit = { NOT = { has_global_flag = brc_zmb_ia_humeur_attente } }
+			set_global_flag = { flag = brc_zmb_ia_humeur_attente value = 1 days = 30 }
+			random_country = {
+				limit = {
+					exists = yes
+					is_ai = yes
+					NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+					OR = {
+						AND = {
+							any_neighbor_country = { tag = ZMB }
+							ZMB = { NOT = { has_idea = brc_zmb_calme } }
+							check_variable = { var = political_power value = global.brc_zmb_cout_calmer compare = greater_than_or_equals }
+						}
+						AND = {
+							NOT = { any_neighbor_country = { tag = ZMB } }
+							ZMB = { NOT = { has_idea = brc_zmb_folie_meurtriere } }
+							check_variable = { var = political_power value = global.brc_zmb_cout_enrager compare = greater_than_or_equals }
+						}
+					}
+				}
+				if = {
+					limit = { any_neighbor_country = { tag = ZMB } }
+					set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_calmer }
+					multiply_temp_variable = { brc_zmb_paye = -1 }
+					add_political_power = brc_zmb_paye
+					add_to_variable = { global.brc_zmb_cout_calmer = 25 }
+					ZMB = { brc_zmb_calmer_effet = yes }
+					set_variable = { brc_zmb_notif_action = 1 }
+					brc_zmb_notifier = yes
+					log = "BRC Zomboss IA : [This.GetTag] calme Zomboss"
+				}
+				else = {
+					set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_enrager }
+					multiply_temp_variable = { brc_zmb_paye = -1 }
+					add_political_power = brc_zmb_paye
+					add_to_variable = { global.brc_zmb_cout_enrager = 25 }
+					ZMB = { brc_zmb_enrager_effet = yes }
+					set_variable = { brc_zmb_notif_action = 2 }
+					brc_zmb_notifier = yes
+					log = "BRC Zomboss IA : [This.GetTag] enerve Zomboss"
+				}
+			}
+		}
+		# --- Pleine lune : tous les 90 jours, 70 % d accord puis -10 % par accord ---
+		if = {
+			limit = {
+				NOT = { has_global_flag = brc_zmb_ia_lune_attente }
+				check_variable = { global.brc_zmb_ia_lunes < 7 }
+			}
+			set_global_flag = { flag = brc_zmb_ia_lune_attente value = 1 days = 90 }
+			# chance d accord en % : 70 - 10 x (accords deja donnes)
+			set_variable = { global.brc_zmb_ia_oui = global.brc_zmb_ia_lunes }
+			multiply_variable = { global.brc_zmb_ia_oui = -10 }
+			add_to_variable = { global.brc_zmb_ia_oui = 70 }
+			random_country = {
+				limit = {
+					exists = yes
+					is_ai = yes
+					NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+					num_of_controlled_states > 0
+				}
+				set_variable_to_random = { var = global.brc_zmb_ia_tirage min = 0 max = 100 }
+				if = {
+					limit = { check_variable = { global.brc_zmb_ia_tirage < global.brc_zmb_ia_oui } }
+					add_to_variable = { global.brc_zmb_ia_lunes = 1 }
+					brc_zmb_ia_demander_lune = yes
+				}
+				else = {
+					log = "BRC Zomboss IA : [This.GetTag] refuse de demander une pleine lune"
+				}
+			}
+		}
+	}
+}

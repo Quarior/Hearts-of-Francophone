@@ -1,0 +1,390 @@
+# Battle Royale - Decisions de la crise du Docteur Zomboss
+# Le cout monte pour tout le monde a chaque utilisation (variables globales). 30 jours de compte a rebours visible avant de pouvoir la reprendre (days_remove).
+brc_zmb_crise = {
+	brc_zmb_calmer = {
+		icon = GFX_decision_generic_research
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			ZMB = { NOT = { has_idea = brc_zmb_calme } }
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_calmer_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_calmer
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_calmer }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			add_to_variable = { global.brc_zmb_cout_calmer = 25 }
+			ZMB = { brc_zmb_calmer_effet = yes }
+			set_variable = { brc_zmb_notif_action = 1 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_enrager = {
+		icon = GFX_decision_generic_army_support
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			ZMB = { NOT = { has_idea = brc_zmb_folie_meurtriere } }
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_enrager_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_enrager
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_enrager }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			add_to_variable = { global.brc_zmb_cout_enrager = 25 }
+			ZMB = { brc_zmb_enrager_effet = yes }
+			set_variable = { brc_zmb_notif_action = 2 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_europe = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = europe is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_europe_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_europe = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_europe
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_europe value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 3 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_north_america = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = north_america is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_north_america_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_north_america = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_north_america
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_north_america value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 4 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_south_america = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = south_america is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_south_america_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_south_america = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_south_america
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_south_america value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 5 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_australia = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = australia is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_australia_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_australia = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_australia
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_australia value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 6 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_africa = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = africa is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_africa_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_africa = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_africa
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_africa value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 7 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_asia = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = asia is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_asia_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_asia = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_asia
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_asia value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 8 }
+			brc_zmb_notifier = yes
+		}
+	}
+	brc_zmb_lune_middle_east = {
+		icon = GFX_decision_infiltrate_state
+		allowed = { always = yes }
+		visible = {
+			is_ai = no
+			NOT = { tag = ZMB }
+			ZMB = { exists = yes }
+		}
+		available = {
+			any_country = {
+				exists = yes
+				NOT = { tag = ZMB tag = COV tag = THN tag = IST tag = ZZZ }
+				NOT = { has_country_flag = brc_zmb_lune_subie }
+				any_owned_state = { is_on_continent = middle_east is_capital = no }
+			}
+		}
+		fire_only_once = no
+		days_remove = 30
+		custom_cost_text = brc_zmb_lune_middle_east_cout
+		custom_cost_trigger = {
+			check_variable = {
+				var = political_power
+				value = global.brc_zmb_cout_lune
+				compare = greater_than_or_equals
+			}
+		}
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			set_temp_variable = { brc_zmb_paye = global.brc_zmb_cout_lune }
+			multiply_temp_variable = { brc_zmb_paye = -1 }
+			add_political_power = brc_zmb_paye
+			set_variable = { brc_zmb_lune_paye_middle_east = global.brc_zmb_cout_lune }
+			add_to_variable = { global.brc_zmb_cout_lune = 100 }
+			# La pleine lune arrive dans les 30 jours
+			set_country_flag = brc_zmb_lune_demande_middle_east
+			random_list = {
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 10 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 15 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 20 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 25 } }
+				1 = { set_country_flag = { flag = brc_zmb_lune_delai_middle_east value = 1 days = 30 } }
+			}
+			set_variable = { brc_zmb_notif_action = 9 }
+			brc_zmb_notifier = yes
+		}
+	}
+}

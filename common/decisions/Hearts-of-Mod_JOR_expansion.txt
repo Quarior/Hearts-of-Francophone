@@ -16,7 +16,7 @@ JOR_regional_settlement = {
 		complete_effect = {
 			every_other_country = {
 				limit = { JOR_can_receive_palestine_offer = yes }
-				set_country_flag = { flag = JOR_palestine_proposal_pending days = 60 }
+				set_country_flag = { flag = JOR_palestine_proposal_pending value = 1 days = 60 }
 				country_event = { id = hofr_jor_expansion.10 }
 			}
 		}
@@ -39,7 +39,7 @@ JOR_regional_settlement = {
 		complete_effect = {
 			every_other_country = {
 				limit = { JOR_can_receive_syria_offer = yes }
-				set_country_flag = { flag = JOR_syria_proposal_pending days = 60 }
+				set_country_flag = { flag = JOR_syria_proposal_pending value = 1 days = 60 }
 				country_event = { id = hofr_jor_expansion.11 }
 			}
 		}
@@ -62,7 +62,7 @@ JOR_regional_settlement = {
 		complete_effect = {
 			every_other_country = {
 				limit = { JOR_can_receive_lebanon_offer = yes }
-				set_country_flag = { flag = JOR_lebanon_proposal_pending days = 60 }
+				set_country_flag = { flag = JOR_lebanon_proposal_pending value = 1 days = 60 }
 				country_event = { id = hofr_jor_expansion.12 }
 			}
 		}
@@ -85,7 +85,7 @@ JOR_regional_settlement = {
 		complete_effect = {
 			every_other_country = {
 				limit = { JOR_can_receive_iraq_offer = yes }
-				set_country_flag = { flag = JOR_iraq_proposal_pending days = 60 }
+				set_country_flag = { flag = JOR_iraq_proposal_pending value = 1 days = 60 }
 				country_event = { id = hofr_jor_expansion.13 }
 			}
 		}
@@ -108,7 +108,7 @@ JOR_regional_settlement = {
 		complete_effect = {
 			every_other_country = {
 				limit = { JOR_can_receive_hejaz_offer = yes }
-				set_country_flag = { flag = JOR_hejaz_proposal_pending days = 60 }
+				set_country_flag = { flag = JOR_hejaz_proposal_pending value = 1 days = 60 }
 				country_event = { id = hofr_jor_expansion.14 }
 			}
 		}
@@ -131,7 +131,7 @@ JOR_regional_settlement = {
 		complete_effect = {
 			every_other_country = {
 				limit = { JOR_can_receive_suez_offer = yes }
-				set_country_flag = { flag = JOR_suez_proposal_pending days = 60 }
+				set_country_flag = { flag = JOR_suez_proposal_pending value = 1 days = 60 }
 				country_event = { id = hofr_jor_expansion.15 }
 			}
 		}

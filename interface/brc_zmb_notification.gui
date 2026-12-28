@@ -1,0 +1,153 @@
+guiTypes = {
+	# Battle Royale - crise du Docteur Zomboss : qui vient de calmer, enrager ou demander une pleine lune
+	containerWindowType = {
+		name = "brc_zmb_notification_window"
+		position = { x = -645 y = -474 }
+		size = { width = 350 height = 220 }
+		orientation = LOWER_RIGHT
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_titre"
+			position = { x = 20 y = 18 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_titre"
+			maxWidth = 310
+			maxHeight = 24
+			format = center
+		}
+
+		gridBoxType = {
+			name = "brc_zmb_notif_liste"
+			position = { x = 15 y = 54 }
+			size = { width = 320 height = 150 }
+			slotsize = { width = 320 height = 46 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 3
+			format = "UPPER_LEFT"
+		}
+
+		buttonType = {
+			name = "brc_zmb_notif_fermer"
+			position = { x = -42 y = 10 }
+			quadTextureSprite = "GFX_closebutton"
+			orientation = UPPER_RIGHT
+			clicksound = click_close
+		}
+	}
+
+	containerWindowType = {
+		name = "brc_zmb_notif_entree"
+		position = { x = 0 y = 0 }
+		size = { width = 320 height = 46 }
+
+		iconType = {
+			name = "brc_zmb_notif_drapeau"
+			spriteType = "GFX_flag_small2"
+			position = { x = 6 y = 4 }
+		}
+
+		iconType = {
+			name = "brc_zmb_notif_cadre"
+			spriteType = "GFX_small_flag_frame_thin2"
+			position = { x = 2 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_1"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_1"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_2"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_2"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_3"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_3"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_4"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_4"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_5"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_5"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_6"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_6"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_7"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_7"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_8"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_8"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+
+		instantTextBoxType = {
+			name = "brc_zmb_notif_txt_9"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_zmb_notif_txt_9"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+	}
+}

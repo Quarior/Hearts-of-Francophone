@@ -1,0 +1,33 @@
+# Hearts of Francophone : IA amelioree de l'Angleterre - flotte offensive a partir d'octobre 1941
+# Constat (save GER_1943_02_10_01) : seulement 3 patrouilles, toutes sur les cotes anglaises (mer du Nord, Manche, approches occidentales).
+# Ici : priorite a la suprematie la ou passent les debarquements, mer du Nord et approches occidentales moins prioritaires,
+# Mediterranee et Atlantique (golfe de Gascogne, cotes d'Espagne et d'Afrique) prioritaires.
+# La Manche n'est plus evitee (ENG_the_channel_is_dangerous desactive dans ENG.txt dans les memes conditions).
+# Flotte principale et groupe de frappe non modifies.
+HOF_ENG_patrouilles_offensives = {
+	allowed = { original_tag = ENG }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		date > 1941.9.30
+		has_war_with = GER
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_dominance_weight value = 100 }
+
+	# Cotes anglaises : moins prioritaires (la defense vanilla en cas d'attaque reelle reste active)
+	ai_strategy = { type = naval_dominance id = 16 value = -50 }	# Mer du Nord
+	ai_strategy = { type = naval_dominance id = 43 value = -50 }	# Approches occidentales
+
+	# Mediterranee et Atlantique : prioritaires
+	ai_strategy = { type = naval_dominance id = 68 value = 80 }	# Mediterranee occidentale
+	ai_strategy = { type = naval_dominance id = 29 value = 80 }	# Mediterranee centrale
+	ai_strategy = { type = naval_dominance id = 69 value = 80 }	# Mediterranee orientale
+	ai_strategy = { type = naval_dominance id = 169 value = 80 }	# Mer Tyrrhenienne
+	ai_strategy = { type = naval_dominance id = 202 value = 80 }	# Mer Egee
+	ai_strategy = { type = naval_dominance id = 42 value = 80 }	# Golfe de Gascogne
+	ai_strategy = { type = naval_dominance id = 47 value = 80 }	# Cotes d'Espagne
+	ai_strategy = { type = naval_dominance id = 48 value = 80 }	# Cotes d'Afrique
+}

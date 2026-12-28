@@ -1,0 +1,39 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de NXM_1936_sea, sans modeles de division)
+units = {
+	
+	division = {
+		name = "35th Division" 
+		location = 8127 
+		division_template = "Juntuán Reformed"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "1st Ningxia Calvary Brigade" 
+		location = 5031 
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+	}
+	division = {
+		name = "2nd Ningxia Cavalry Brigade"  
+		location = 4783  
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "3rd Ningxia Cavalry Brigade"  
+		location = 8081  
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "1st Ningxia Special Forces Regiment" 
+		location = 5025 
+		division_template = "Juntuán Reformed"		
+		start_equipment_factor = 0.2
+
+	}
+	
+}

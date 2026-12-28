@@ -1,0 +1,172 @@
+# Missions de Stephane le coach
+ddt_missions_stephane_categorie = {
+	ddt_stephane_coaching_sabrina = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_stephane
+			has_country_flag = ddt_rencontre_sabrina
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_stephane NOT = { has_country_flag = ddt_mission_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_greve_stephane NOT = { has_country_flag = ddt_greve_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_niveau_max_sabrina check_variable = { ddt_niveau_sabrina < 4.5 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_sabrina NOT = { has_country_flag = ddt_mission_sabrina } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_sabrina NOT = { has_country_flag = ddt_prison_sabrina } }
+		}
+		fire_only_once = no
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_STEPHANE"	# voix du coach (une des 5 au hasard)
+				set_variable = { ddt_jours_stephane = 90 }
+				set_country_flag = ddt_mission_stephane
+				set_country_flag = ddt_stephane_eleve_sabrina
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_stephane_fin_coaching = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_stephane_coaching_judith = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_stephane
+			has_country_flag = ddt_rencontre_judith
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_stephane NOT = { has_country_flag = ddt_mission_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_greve_stephane NOT = { has_country_flag = ddt_greve_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_niveau_max_judith check_variable = { ddt_niveau_judith < 4.5 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_judith NOT = { has_country_flag = ddt_mission_judith } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_psychiatrie_judith NOT = { has_country_flag = ddt_psychiatrie_judith } }
+		}
+		fire_only_once = no
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_STEPHANE"	# voix du coach (une des 5 au hasard)
+				set_variable = { ddt_jours_stephane = 90 }
+				set_country_flag = ddt_mission_stephane
+				set_country_flag = ddt_stephane_eleve_judith
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_stephane_fin_coaching = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_stephane_coaching_agent626 = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_stephane
+			has_country_flag = ddt_rencontre_agent626
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_stephane NOT = { has_country_flag = ddt_mission_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_greve_stephane NOT = { has_country_flag = ddt_greve_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_niveau_max_agent626 check_variable = { ddt_niveau_agent626 < 4.5 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_agent626 NOT = { has_country_flag = ddt_mission_agent626 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_agent626 NOT = { has_country_flag = ddt_prison_agent626 } }
+		}
+		fire_only_once = no
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_STEPHANE"	# voix du coach (une des 5 au hasard)
+				set_variable = { ddt_jours_stephane = 90 }
+				set_country_flag = ddt_mission_stephane
+				set_country_flag = ddt_stephane_eleve_agent626
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_stephane_fin_coaching = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_stephane_coaching_caid = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_stephane
+			has_country_flag = ddt_rencontre_caid
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_stephane NOT = { has_country_flag = ddt_mission_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_greve_stephane NOT = { has_country_flag = ddt_greve_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_niveau_max_caid check_variable = { ddt_niveau_caid < 4.5 } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_caid NOT = { has_country_flag = ddt_mission_caid } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_prison_caid NOT = { has_country_flag = ddt_prison_caid } }
+		}
+		fire_only_once = no
+		days_remove = 90
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_STEPHANE"	# voix du coach (une des 5 au hasard)
+				set_variable = { ddt_jours_stephane = 90 }
+				set_country_flag = ddt_mission_stephane
+				set_country_flag = ddt_stephane_eleve_caid
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_stephane_fin_coaching = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_stephane_grand_oral = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = ddt_rencontre_stephane
+			check_variable = { ddt_missions_max < 4.5 }
+		}
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_stephane NOT = { has_country_flag = ddt_mission_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_greve_stephane NOT = { has_country_flag = ddt_greve_stephane } }
+		}
+		fire_only_once = no
+		days_remove = 150
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_STEPHANE"	# voix du coach (une des 5 au hasard)
+				set_variable = { ddt_jours_stephane = 150 }
+				set_country_flag = ddt_mission_stephane
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_stephane_fin_grand_oral = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_stephane_tutoriel = {
+		icon = generic_political_discourse
+		allowed = { always = yes }
+		visible = { has_country_flag = ddt_rencontre_stephane }
+		available = {
+			custom_trigger_tooltip = { tooltip = ddt_place_libre_tt ddt_equipe_place_libre = yes }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_mission_stephane NOT = { has_country_flag = ddt_mission_stephane } }
+			custom_trigger_tooltip = { tooltip = ddt_tt_ddt_greve_stephane NOT = { has_country_flag = ddt_greve_stephane } }
+		}
+		fire_only_once = no
+		days_remove = 60
+		complete_effect = {
+			hidden_effect = {
+				scoped_sound_effect = "DDT_VOIX_STEPHANE"	# voix du coach (une des 5 au hasard)
+				set_variable = { ddt_jours_stephane = 60 }
+				set_country_flag = ddt_mission_stephane
+			}
+		}
+		remove_effect = { hidden_effect = { ddt_stephane_fin_tutoriel = yes } }
+		ai_will_do = { factor = 0 }
+	}
+	ddt_stephane_payer_greve = {
+		icon = generic_prepare_civil_war
+		allowed = { always = yes }
+		visible = { has_country_flag = ddt_greve_stephane }
+		cost = 350
+		fire_only_once = no
+		complete_effect = {
+			add_stability = -0.10
+			clr_country_flag = ddt_greve_stephane
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

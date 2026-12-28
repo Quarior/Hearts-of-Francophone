@@ -1,0 +1,410 @@
+# Battle Royal Claude - MDR : copie de la flotte ENG (noms personnalises)
+units = {
+	##### NAVAL UNITS #####
+	### HOME COMMAND ###
+	fleet = {
+		name = "Flotte du Mordor 1"
+		naval_base = 3151
+		task_force = {
+			name = "Home Fleet"
+			location = 3151
+			ship = { name = "Sauron" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Saroumane" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Nelson Class" } } }
+			ship = { name = "Le Roi-Sorcier" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Nelson Class" } } }
+			ship = { name = "Gothmog" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Azog" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bolg" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Lurtz" pride_of_the_fleet = yes definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG version_name = "Admiral Class" } } }
+			ship = { name = "Ugluk" definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grishnakh" definition = battle_cruiser equipment = { battle_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Shagrat" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Gorbag" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Arachne" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+			ship = { name = "Smaug" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+			ship = { name = "Le Balrog" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gollum" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			### 6th Destroyer Flotilla
+			ship = { name = "Grima Langue de Serpent" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			# Destroyer Division 11
+			ship = { name = "La Bouche de Sauron" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Morgoth" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Khamul" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Les Nazgul" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 12
+			ship = { name = "Mumakil" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Isengard" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Barad-dur" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Minas Morgul" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			### 8th Destroyer Flotilla
+			ship = { name = "Mont Destin" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 15
+			ship = { name = "Dark Vador" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } } 						# to RCN as Qu'Appelle, 1943	
+			ship = { name = "Dark Sidious" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Dark Maul" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Comte Dooku" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 16
+			ship = { name = "General Grievous" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Kylo Ren" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Snoke" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grand Moff Tarkin" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }							# to RCN as Saskatchewan, 1943	
+		}				
+		task_force = {				
+			name = "Reserve Fleet"			
+			location = 3151
+			ship = { name = "Boba Fett" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }
+			ship = { name = "Jango Fett" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }
+			ship = { name = "Jabba le Hutt" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grand Amiral Thrawn" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Capitaine Phasma" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "General Hux" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Reserve Destroyer Division
+			ship = { name = "Asajj Ventress" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Savage Opress" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Moff Gideon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Grand Inquisiteur" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Krennic" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Channel Force"			
+			location = 3151
+			ship = { name = "Death Star" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } }
+				
+			}
+			ship = { name = "Star Destroyer" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }			
+			ship = { name = "Executor" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG } } }					
+			ship = { name = "Tinky Winky" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Dipsy" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Laa-Laa" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# 5th Destroyer Flotilla
+			ship = { name = "Po" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }		# to RCN as Assiniboine, 1939
+			# Destroyer Division 9
+			ship = { name = "Noo-Noo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Le Bebe Soleil" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Tubbytoast" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Teletubbyland" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			# Destroyer Division 10
+			ship = { name = "Tubbycustard" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }				
+			ship = { name = "Bonjour Teletubbies" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Au revoir Teletubbies" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			ship = { name = "Encore Encore" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }		
+		}
+		task_force = {
+			name = "Humber Force"
+			location = 3151
+			### 7th Destroyer Flotilla
+			# Destroyer Division 13
+			ship = { name = "Sauron II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Saroumane II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Roi-Sorcier II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gothmog II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			# Destroyer Division 14
+			ship = { name = "Azog II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bolg II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Lurtz II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Ugluk II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}				
+		task_force = {
+			name = "Northern Patrol"
+			location = 3151
+			# 7th Cruiser Squadron
+			ship = { name = "Grishnakh II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Shagrat II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# 12th Cruiser Squadron
+			ship = { name = "Gorbag II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Arachne II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Smaug II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Balrog II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Rosyth Escort Force"
+			location = 3151
+			# Rosyth Destroyer Division
+			ship = { name = "Gollum II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grima Langue de Serpent II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "La Bouche de Sauron II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "Nore Fleet"
+			location = 3151
+			ship = { name = "Morgoth II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Khamul II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Nore Destroyer Division
+			ship = { name = "Les Nazgul II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mumakil II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Isengard II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Barad-dur II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Minas Morgul II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			### 14th Destroyer Flotilla
+			ship = { name = "Mont Destin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			# Destroyer Division 27
+			ship = { name = "Dark Vador II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Dark Sidious II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Dark Maul II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Comte Dooku II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			# Destroyer Division 28
+			ship = { name = "General Grievous II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Kylo Ren II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Snoke II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Grand Moff Tarkin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+		}
+		task_force = {
+			name = "Portsmouth Fleet"
+			location = 3151
+			ship = { name = "Boba Fett II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			### 9th Destroyer Flotilla
+			# Destroyer Division 17
+			ship = { name = "Jango Fett II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Jabba le Hutt II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grand Amiral Thrawn II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Capitaine Phasma II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 18
+			ship = { name = "General Hux II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Asajj Ventress II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}
+		task_force = {
+			name = "Western Approaches Fleet"
+			location = 3151
+			# Western Approaches Destroyer Division
+			ship = { name = "Savage Opress II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Moff Gideon II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Grand Inquisiteur II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Krennic II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Death Star II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# 11th Destroyer Flotilla
+			ship = { name = "Star Destroyer II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 21
+			ship = { name = "Executor II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tinky Winky II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Dipsy II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Laa-Laa II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 22
+			ship = { name = "Po II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Noo-Noo II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Bebe Soleil II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tubbytoast II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "North Atlantic Fleet"
+			location = 3151
+			ship = { name = "Teletubbyland II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Tubbycustard II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Bonjour Teletubbies II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			# 13th Destroyer Flotilla
+			ship = { name = "Au revoir Teletubbies II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 25
+			ship = { name = "Encore Encore II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Sauron III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Saroumane III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Roi-Sorcier III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 26
+			ship = { name = "Gothmog III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Azog III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Bolg III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Lurtz III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "2nd Submarine Flotilla"
+			location = 3151
+			# Submarine Division 21
+			ship = { name = "Ugluk III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Grishnakh III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Shagrat III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Gorbag III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			ship = { name = "Arachne III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }
+			# Submarine Division 22
+			ship = { name = "Smaug III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Le Balrog III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Gollum III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+		}
+		task_force = {
+			name = "5th Submarine Flotilla"
+			location = 3151
+			# Submarine Division 51
+			ship = { name = "Grima Langue de Serpent III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "La Bouche de Sauron III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			# Submarine Division 52
+			ship = { name = "Morgoth III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Khamul III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Les Nazgul III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mumakil III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Isengard III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Barad-dur III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Minas Morgul III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Mont Destin III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Dark Vador III" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG } } }
+		}
+	}
+
+	### MEDITERRANIAN FLEET ###			
+	fleet = {
+		name = "Flotte du Mordor 2"
+		naval_base = 3151
+		task_force = {
+			name = "Mediterranean Fleet"
+			location = 3151
+			ship = { name = "Dark Sidious III" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Dark Maul III" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }			
+			ship = { name = "Comte Dooku III" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }			
+			ship = { name = "General Grievous III" definition = battleship equipment = { battleship_1 = { amount = 1 owner = ENG version_name = "Queen Elizabeth Class" } } }				
+			ship = { name = "Kylo Ren III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Snoke III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Grand Moff Tarkin III" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }		
+			ship = { name = "Boba Fett III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Amphion Class" } } }	
+			ship = { name = "Jango Fett III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Amphion Class" } } }
+			ship = { name = "Jabba le Hutt III" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grand Amiral Thrawn III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Capitaine Phasma III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			### 1st Destroyer Flotilla
+			ship = { name = "General Hux III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			# Destroyer Division 1
+			ship = { name = "Asajj Ventress III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Restigouche, 1938
+			ship = { name = "Savage Opress III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Ottawa, 1938	
+			ship = { name = "Moff Gideon III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as St Laurent, 1937
+			ship = { name = "Le Grand Inquisiteur III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Fraser, 1937
+			# Destroyer Division 2
+			ship = { name = "Krennic III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Death Star III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Star Destroyer III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }			
+			### 2nd Destroyer Flotilla
+			# Destroyer Division 3
+			ship = { name = "Executor III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Tinky Winky III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Dipsy III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Laa-Laa III" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			### 3rd Destroyer Flotilla
+			ship = { name = "Po III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			# Destroyer Division 5
+			ship = { name = "Noo-Noo III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Le Bebe Soleil III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Tubbytoast III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Teletubbyland III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }											# to RCN as Gatineau, 1943	
+			# Destroyer Division 6
+			ship = { name = "Tubbycustard III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Bonjour Teletubbies III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Au revoir Teletubbies III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Encore Encore III" definition = destroyer equipment = { destroyer_2 = { amount = 1 owner = ENG } } }											# to GRE as Navarinon, 1944
+			### 4th Destroyer Flotilla
+			ship = { name = "Sauron IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			# Destroyer Division 7
+			ship = { name = "Saroumane IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Kootenay, 1943
+			ship = { name = "Le Roi-Sorcier IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }
+			ship = { name = "Gothmog IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Azog IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			
+			# Destroyer Division 8
+			ship = { name = "Bolg IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Lurtz IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Ugluk IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }	
+			ship = { name = "Grishnakh IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG version_name = "A/B/C/D Class" } } }			# to RCN as Margaree, 1940	
+		}				
+		task_force = {				
+			name = "1st Submarine Flotilla"			
+			location = 3151
+			# Submarine Division 11
+			ship = { name = "Shagrat IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Gorbag IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Arachne IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }	
+			ship = { name = "Smaug IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			ship = { name = "Le Balrog IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "S Class" } } }		
+			# Submarine Division 12
+			ship = { name = "Gollum IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Grima Langue de Serpent IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "La Bouche de Sauron IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }			
+		}				
+	}
+				
+	### NORTH AND SOUTH AMERICAS ###			
+	fleet = {
+		name = "Flotte du Mordor 3"
+		naval_base = 3151
+		task_force = {				
+			name = "America and West Indies Fleet"
+			location = 3151
+			ship = { name = "Morgoth IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Khamul IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Les Nazgul IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }
+		}				
+		task_force = {				
+			name = "South Atlantic Fleet"
+			location = 3151
+			ship = { name = "Mumakil IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }	
+			ship = { name = "Isengard IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Destroyer Division 4
+			ship = { name = "Barad-dur IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Minas Morgul IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+			ship = { name = "Mont Destin IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }	
+		}
+		task_force = {				
+			name = "South America Squadron"
+			location = 3151
+			ship = { name = "Dark Vador IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }		
+			ship = { name = "Dark Sidious IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }
+			ship = { name = "Dark Maul IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }	
+		}				
+		task_force = {				
+			name = "3rd Submarine Flotilla"			
+			location = 3151
+			# Submarine Division 71
+			ship = { name = "Comte Dooku IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "General Grievous IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+		}
+	}
+
+	### FAR EAST ###			
+	fleet = {
+		name = "Flotte du Mordor 4"
+		naval_base = 3151
+		task_force = {				
+			name = "East Indies Fleet"
+			location = 3151
+			ship = { name = "Kylo Ren IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Snoke IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "Grand Moff Tarkin IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+		}				
+		task_force = {				
+			name = "China Fleet"
+			location = 3151
+			ship = { name = "Boba Fett IV" definition = carrier equipment = { carrier_1 = { amount = 1 owner = ENG } } 
+				
+			}
+			ship = { name = "Jango Fett IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Jabba le Hutt IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } } }	
+			ship = { name = "Grand Amiral Thrawn IV" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = ENG version_name = "County Class" } }	}
+			ship = { name = "Capitaine Phasma IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			ship = { name = "General Hux IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG } } }
+			# Singapore & Hong Kong Division
+			ship = { name = "Asajj Ventress IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Savage Opress IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Moff Gideon IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+			ship = { name = "Le Grand Inquisiteur IV" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = ENG } } }		
+		}				
+		task_force = {				
+			name = "New Zealand Division"
+			location = 3151
+			ship = { name = "Krennic IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }		# to RNZN 1941
+			ship = { name = "Death Star IV" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = ENG version_name = "Emerald Class" } } }		# to RNZN 1941
+		}				
+		task_force = {				
+			name = "4th Submarine Flotilla"			
+			location = 3151
+			# Submarine Division 41
+			ship = { name = "Star Destroyer IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Executor IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Tinky Winky IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Dipsy IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Laa-Laa IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			# Submarine Division 42
+			ship = { name = "Po IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Noo-Noo IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Le Bebe Soleil IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Tubbytoast IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }
+			ship = { name = "Teletubbyland IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Tubbycustard IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }		
+			ship = { name = "Bonjour Teletubbies IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+			ship = { name = "Au revoir Teletubbies IV" definition = submarine equipment = { submarine_1 = { amount = 1 owner = ENG version_name = "O/P/R Class" } } }	
+		}				
+	}
+}

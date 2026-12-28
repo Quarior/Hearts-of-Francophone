@@ -52,3 +52,80 @@ HOF_GER_chars_1941_technologies = {
 		popup = no
 	}
 }
+
+HOF_ITA_chars_1938_technologies = {
+	set_technology = {
+		gwtank_chassis = 1 basic_heavy_tank_chassis = 1 improved_heavy_tank_chassis = 1
+		basic_medium_tank_chassis = 1 improved_medium_tank_chassis = 1
+		engine_tech_1 = 1 armor_tech_1 = 1 armor_tech_2 = 1
+		gw_artillery = 1 interwar_artillery = 1 artillery1 = 1 artillery2 = 1 artillery3 = 1
+		interwar_antitank = 1 antitank1 = 1 antitank2 = 1 antitank3 = 1
+		electronic_mechanical_engineering = 1 radio = 1 improved_radio = 1
+		popup = no
+	}
+}
+
+HOF_ITA_chars_1941_technologies = {
+	HOF_ITA_chars_1938_technologies = yes
+	set_technology = {
+		advanced_heavy_tank_chassis = 1 advanced_medium_tank_chassis = 1
+		engine_tech_2 = 1 engine_tech_3 = 1 engine_tech_4 = 1 armor_tech_3 = 1 armor_tech_4 = 1
+		antitank4 = 1 antitank5 = 1
+		advanced_radio = 1
+		mechanical_computing = 1 computing_machine = 1 improved_computing_machine = 1
+		tech_maintenance_company = 1 tech_maintenance_company2 = 1
+		popup = no
+	}
+}
+
+# Chars allies 1940 (S-35 / ARL 44 et equivalents) : memes recherches que les chars italiens de 1938
+HOF_allies_chars_1940_technologies = {
+	HOF_ITA_chars_1938_technologies = yes
+}
+
+# Chars allies 1941 (SARL 42 / AMX-M4 et equivalents) : memes recherches que les chars italiens de 1941
+HOF_allies_chars_1941_technologies = {
+	HOF_ITA_chars_1941_technologies = yes
+}
+
+# Chasseur 1943 (cellule avancee, moteur IV)
+HOF_modele_chasseur_1943_technologies = {
+	HOF_modele_chasseur_1939_technologies = yes
+	set_technology = {
+		advanced_small_airframe = 1 engines_4 = 1
+		popup = no
+	}
+}
+
+# CAS 1943 (cellule avancee, moteur IV, rails a roquettes, soute a bombes, canon antichar II)
+HOF_modele_aar_1943_technologies = {
+	HOF_modele_aar_1939_technologies = yes
+	set_technology = {
+		advanced_small_airframe = 1 engines_4 = 1
+		interwar_antitank = 1 antitank1 = 1 antitank2 = 1
+		interwar_artillery = 1 rocket_artillery = 1
+		popup = no
+	}
+}
+
+# Chasseur a reaction final (cellule avancee, double reacteur, canons II, tourelle canon, camera)
+HOF_modele_chasseur_jet_technologies = {
+	HOF_modele_chasseur_1943_technologies = yes
+	set_technology = {
+		jet_engines = 1
+		aa_cannon_1 = 1 aa_cannon_2 = 1 aa_cannon_3 = 1
+		photo_reconnaisance = 1
+		popup = no
+	}
+}
+
+# Bombardier naval 1943 (cellule avancee, moteur IV, torpille III, radionavigation II)
+HOF_modele_naval_1943_technologies = {
+	HOF_modele_naval_1939_technologies = yes
+	set_technology = {
+		advanced_small_airframe = 1 engines_4 = 1
+		air_torpedoe_3 = 1
+		electronic_mechanical_engineering = 1 radio = 1 improved_radio = 1
+		popup = no
+	}
+}

@@ -1,0 +1,36 @@
+﻿# Hearts of Francophone : renforts navals pour l'IA amelioree (ENG), vague 3 (1er aout 1942), load_oob
+units = {
+	fleet = {
+		name = "Home Fleet - Renforts 3"
+		naval_base = 11064
+		task_force = {
+			name = "Cruiser Squadron 3"
+			location = 11064
+			ship = { name = "HMS Naseby" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Marston Moor" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Salamanca" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Balaclava" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Inkerman" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+			ship = { name = "HMS Jutland" definition = light_cruiser equipment = { ship_hull_cruiser_2 = { amount = 1 owner = ENG version_name = "Leander-B Class" } } }
+		}
+		task_force = {
+			name = "Destroyer Flotilla 3"
+			location = 11064
+			ship = { name = "HMS Ulysses" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Undaunted" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Urania" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Urchin" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Ursa" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zambesi" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zealous" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zebra" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zenith" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zephyr" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zest" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Zodiac" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Caprice" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Cassandra" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+			ship = { name = "HMS Caesar" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ENG version_name = "Battle-B Class" } } }
+		}
+	}
+}

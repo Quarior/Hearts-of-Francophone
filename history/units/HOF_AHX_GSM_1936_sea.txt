@@ -1,0 +1,41 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de GSM_1936_sea, sans modeles de division)
+units = {
+
+	division = {
+		name = "Wuwei Jingbei" 
+		location = 5100 
+		division_template = "Juntuán Reformed"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "Wuwei Jingbei" 
+		location = 5100 
+		division_template = "Juntuán"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "Jiuquan Jingbei" 
+		location = 7971 
+		division_template = "Juntuán"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "4th Cavalry Division" 
+		location = 1630 
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "5th Cavalry Division" 
+		location = 5100 
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+
+	}
+
+	
+}

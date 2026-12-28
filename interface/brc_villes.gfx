@@ -315,4 +315,28 @@ spriteTypes = {
 		name = "GFX_brc_ville_104"
 		texturefile = "gfx/event_pictures/brc_ville_104.dds"
 	}
+	spriteType = {
+		name = "GFX_brc_ville_105"
+		texturefile = "gfx/event_pictures/brc_ville_105.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_1105"
+		texturefile = "gfx/event_pictures/brc_ville_1105.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_106"
+		texturefile = "gfx/event_pictures/brc_ville_106.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_1106"
+		texturefile = "gfx/event_pictures/brc_ville_1106.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_107"
+		texturefile = "gfx/event_pictures/brc_ville_107.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_ville_108"
+		texturefile = "gfx/event_pictures/brc_ville_108.dds"
+	}
 }

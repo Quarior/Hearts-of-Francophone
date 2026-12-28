@@ -1,0 +1,98 @@
+# Hearts of Francophone : Home Guard (IA amelioree de l'Angleterre, partie historique classique)
+# Si un etat national de Grande-Bretagne est occupe par un ennemi (hors Irlande du Nord, ile de Man et Shetland) :
+# 20 divisions "Home Guard" pleines, equipees, experience reguliere, a Glasgow (province 3273, etat 133). Une seule fois.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_home_guard_faite }
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+					133 = { is_controlled_by = ENG } # Glasgow
+					OR = {
+						120 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Highlands
+						121 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Lowlands
+						122 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Pays de Galles
+						123 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Cornouailles
+						125 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # East Anglia
+						126 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Londres
+						127 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Sud-Est
+						128 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # West Midlands
+						129 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # East Midlands
+						130 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Yorkshire
+						131 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Nord
+						132 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Nord-Ouest
+						133 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Strathclyde
+						136 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Aberdeenshire
+						338 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Gloucestershire
+						931 = { NOT = { is_controlled_by = ENG } controller = { has_war_with = ENG } } # Cumbria
+					}
+				}
+				set_global_flag = HOF_ENG_home_guard_faite
+				ENG = {
+					set_technology = {
+						tech_support = 1 tech_engineers = 1 tech_logistics_company = 1
+						gw_artillery = 1 interwar_antiair = 1 interwar_antitank = 1
+						popup = no
+					}
+					division_template = {
+						name = "Home Guard"
+						is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+						regiments = {
+							infantry = { x = 0 y = 0 }
+							infantry = { x = 0 y = 1 }
+							infantry = { x = 0 y = 2 }
+							infantry = { x = 0 y = 3 }
+							infantry = { x = 0 y = 4 }
+							infantry = { x = 1 y = 0 }
+							infantry = { x = 1 y = 1 }
+							infantry = { x = 1 y = 2 }
+							infantry = { x = 1 y = 3 }
+							infantry = { x = 1 y = 4 }
+							infantry = { x = 2 y = 0 }
+							infantry = { x = 2 y = 1 }
+							infantry = { x = 2 y = 2 }
+							infantry = { x = 2 y = 3 }
+							infantry = { x = 2 y = 4 }
+							infantry = { x = 3 y = 0 }
+							infantry = { x = 3 y = 1 }
+							infantry = { x = 3 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+							anti_air = { x = 0 y = 3 }
+							anti_tank = { x = 0 y = 4 }
+						}
+					}
+				}
+				133 = {
+					create_unit = { division = "name = \"Home Guard London\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Manchester\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Liverpool\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Birmingham\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Leeds\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Sheffield\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Bristol\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Edinburgh\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Glasgow\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Cardiff\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Newcastle\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Nottingham\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Leicester\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Coventry\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Southampton\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Portsmouth\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Plymouth\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard York\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Aberdeen\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+					create_unit = { division = "name = \"Home Guard Dundee\" division_template = \"Home Guard\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = ENG prioritize_location = 3273 }
+				}
+			}
+		}
+	}
+}

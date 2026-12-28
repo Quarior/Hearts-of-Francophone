@@ -1,0 +1,29 @@
+characters = {
+	# Zhannamodiff : Vehbi Koc, fondateur de Koc Ticaret A.S.
+	TUR_vehbi_koc = {
+		name = TUR_vehbi_koc
+		portraits = {
+			civilian = {
+				large = GFX_portrait_ZH_TUR_vehbi_koc
+				small = GFX_idea_ZH_TUR_vehbi_koc
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = TUR_vehbi_koc
+			allowed = {
+				original_tag = TUR
+			}
+			visible = {
+				has_country_flag = ZH_vehbi_koc_unlocked
+			}
+			traits = {
+				ZH_vehbi_koc_1
+			}
+			cost = 150
+			ai_will_do = {
+				factor = 1
+			}
+		}
+	}
+}

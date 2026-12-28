@@ -1,0 +1,427 @@
+# Battle Royal Claude - OUE : copie de la flotte USA (noms personnalises)
+units= {
+
+	##### NAVAL UNITS #####
+	##### PACIFIC FLEET #####
+	### BATTLE FLEET ###
+	### Split between San Pedro (Los Angeles) and San Diego ###
+	fleet = {
+		name = "Flotte du Far West 1"			
+		naval_base = 758
+		task_force = {				
+			name = "Battleships, Battle Force"
+			location = 758
+			### Battleship Division 1 ###			
+			ship = { name = "Le Bon la Brute et le Truand" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Il etait une fois dans l Ouest" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Pour une poignee de dollars" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			### Battleship Division 2 ###			
+			ship = { name = "Et pour quelques dollars de plus" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Pennsylvania Class" } } }				
+			ship = { name = "Impitoyable" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Josey Wales" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 3 ###			
+			ship = { name = "Pale Rider" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "L Homme des hautes plaines" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			ship = { name = "Rio Bravo" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "New Mexico Class" } } }				
+			### Battleship Division 4 ###			
+			ship = { name = "La Prisonniere du desert" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "Le Train sifflera trois fois" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+			ship = { name = "L Homme qui tua Liberty Valance" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA version_name = "Colorado Class" } } }				
+		}				
+		task_force = {					
+			name = "Carrier Division, Battle Force"		
+			location = 758
+			ship = { name = "La Chevauchee fantastique" definition = carrier equipment = { carrier_2 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Les Sept Mercenaires" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+			ship = { name = "Danse avec les loups" definition = carrier equipment = { carrier_1 = { amount = 1 owner = USA } } 
+				
+			}
+		}					
+		task_force = {					
+			name = "Cruisers, Battle Force"
+			location = 758
+			# Cruiser Division 2 #			
+			ship = { name = "Tombstone" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Django" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Django Unchained" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 6 #		
+			ship = { name = "Les Huit Salopards" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "True Grit" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Butch Cassidy" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Sundance Kid" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+		}					
+		task_force = {					
+			name = "Cruiser Division 3"				
+			base = 1562
+			location = 758
+			ship = { name = "La Horde sauvage" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Silverado" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+		}					
+		### Destroyer Flotilla 1 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 1"				
+			location = 758
+			ship = { name = "Open Range" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 1 ###				
+			# 1st Destroyer Division				
+			ship = { name = "Appaloosa" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "L Assassinat de Jesse James" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "3h10 pour Yuma" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Rio Grande" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			# 2nd Destroyer Division				
+			ship = { name = "Fort Apache" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "El Dorado" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Rio Lobo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			ship = { name = "Little Big Man" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA version_name = "Farragut Class" } } }
+			### Destroyer Squadron 9 ###				
+			# 17th Destroyer Division				
+			ship = { name = "Mon nom est Personne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "On l appelle Trinita" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Grand Silence" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Dernier Train de Gun Hill" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 19th Destroyer Division		
+			ship = { name = "Les Desperados" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Nevada Smith" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Johnny Guitar" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Shane" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 11 ###				
+			ship = { name = "Vera Cruz" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 25th Destroyer Division				
+			ship = { name = "Alamo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Hondo" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "McLintock" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Chisum" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 26th Destroyer Division				
+			ship = { name = "Big Jake" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Les Cavaliers" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Massacre de Fort Apache" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Winchester 73" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		### Destroyer Flotilla 2 ###				
+		task_force = {					
+			name = "Destroyer Flotilla 2"				
+			location = 758
+			ship = { name = "L Appat" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			### Destroyer Squadron 7 ###
+			# 24th Destroyer Division			
+			ship = { name = "Rawhide" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Bonanza" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gunsmoke" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Lucky Luke" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 28th Destroyer Division				
+			ship = { name = "Red Dead" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Westworld" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Wyatt Earp" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Doc Holliday" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			### Destroyer Squadron 8 ###
+			ship = { name = "Billy the Kid" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 9th Destroyer Division				
+			ship = { name = "Calamity Jane" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Buffalo Bill" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Jesse James" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Wild Bill Hickok" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 10th Destroyer Division				
+			ship = { name = "Annie Oakley" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pat Garrett" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Clint Eastwood" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "John Wayne" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}	
+		# Separate DESRONS #
+		task_force = {					
+			name = "Destroyer Division 20"				
+			location = 758
+			# 20th Destroyer Division				
+			ship = { name = "Lee Van Cleef" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Eli Wallach" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gary Cooper" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Henry Fonda" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SCOUTING FLEET ###
+	fleet = {
+		name = "Flotte du Far West 2"			
+		naval_base = 758
+		task_force = {				
+			name = "Scouting Force"				
+			location = 758
+			### Battleship Division 4 ###			
+			ship = { name = "James Stewart" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Charles Bronson" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Yul Brynner" definition = battleship equipment = { battleship_1 = { amount = 1 owner = USA } } }				
+			### Cruisers ###				
+			ship = { name = "Steve McQueen" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 4 #		
+			ship = { name = "Kirk Douglas" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Burt Lancaster" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Gregory Peck" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Randolph Scott" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			# Cruiser Division 5 #		
+			ship = { name = "Glenn Ford" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Robert Mitchum" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Lee Marvin" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }					
+			# Cruiser Division 7 #
+			ship = { name = "Jack Palance" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Kevin Costner" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			ship = { name = "Kurt Russell" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA version_name = "Portland Class" } } }				
+			### Destroyer Squadron 10 ###
+			ship = { name = "Val Kilmer" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 22nd Destroyer Division				
+			ship = { name = "Sam Elliott" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gene Hackman" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Morgan Freeman" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tommy Lee Jones" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 23rd Destroyer Division				
+			ship = { name = "Jeff Bridges" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Robert Duvall" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Paul Newman" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+	
+	### SUBMARINE FORCE ###
+	fleet = {
+		name = "Flotte du Far West 3"			
+		naval_base = 758
+		task_force = {				
+			name = "Submarine Base Force"			
+			location = 758
+			ship = { name = "Robert Redford" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Terence Hill" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "4th Submarine Squadron"			
+			location = 758
+			ship = { name = "Bud Spencer" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 7th Submarine Division				
+			ship = { name = "Franco Nero" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Giuliano Gemma" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tomas Milian" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Klaus Kinski" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Woody Strode" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Ben Johnson" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Audie Murphy" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 16th Submarine Division			
+			ship = { name = "Joel McCrea" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Dean Martin" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Ricky Nelson" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}
+		task_force = {					
+			name = "6th Submarine Squadron"			
+			location = 758
+			# 12th Submarine Division				
+			ship = { name = "Walter Brennan" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Richard Widmark" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "James Coburn" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Ernest Borgnine" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "William Holden" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			# 13th Submarine Division				
+			ship = { name = "Warren Oates" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Jamie Foxx" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Christoph Waltz" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA version_name = "Barracuda Class" } } }
+			ship = { name = "Leonardo DiCaprio" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Samuel L Jackson" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+			ship = { name = "Hailee Steinfeld" definition = submarine equipment = { submarine_2 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### PACIFIC RESERVES ###
+	fleet = {
+		name = "Flotte du Far West 4"			
+		naval_base = 758
+		task_force = {					
+			name = "Pacific Reserve Destroyers"			# Decommissioned ships docked in San Diego				
+			location = 758
+			ship = { name = "Matt Damon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Russell Crowe" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Christian Bale" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Ed Harris" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Viggo Mortensen" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Liam Neeson" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Ennio Morricone" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Sergio Leone" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "John Ford" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Howard Hawks" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Sam Peckinpah" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Arizona" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Monument Valley" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Tumbleweed" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# Mobile Target Division 1 #
+			ship = { name = "Colt Peacemaker" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Winchester" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Saloon" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+	}
+
+	##### ATLANTIC FLEET #####
+	fleet = {
+		name = "Flotte du Far West 5"			
+		naval_base = 758
+		# Independent Squadron #
+		task_force = {					
+			name = "Destroyer Squadron 12"				
+			location = 758
+			### Destroyer Squadron 12 ###
+			ship = { name = "Sherif" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 21st Destroyer Division				
+			ship = { name = "Diligence" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Ruee vers l Or" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "OK Corral" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Le Bon la Brute et le Truand II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 27th Destroyer Division				
+			ship = { name = "Il etait une fois dans l Ouest II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pour une poignee de dollars II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Et pour quelques dollars de plus II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		# ATLANTIC SUBMARINES #
+		task_force = {					
+			name = "2nd Submarine Squadron"		
+			location = 758
+			# 1st Experimental Division			
+			ship = { name = "Impitoyable II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Josey Wales II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 4th Submarine Division			
+			ship = { name = "Pale Rider II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "L Homme des hautes plaines II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rio Bravo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "La Prisonniere du desert II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Train sifflera trois fois II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "L Homme qui tua Liberty Valance II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			# 8th Submarine Division			
+			ship = { name = "La Chevauchee fantastique II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Les Sept Mercenaires II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Danse avec les loups II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Tombstone II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Django II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Django Unchained II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}	
+		# ATLANTIC RESERVES #
+		task_force = {					
+			name = "Atlantic Reserve Destroyers"		# Decommissioned ships docked in Philadelphia					
+			location = 758
+			ship = { name = "Les Huit Salopards II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }	
+			ship = { name = "True Grit II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Butch Cassidy II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Sundance Kid II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "La Horde sauvage II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Silverado II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Open Range II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Appaloosa II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "L Assassinat de Jesse James II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "3h10 pour Yuma II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Rio Grande II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Fort Apache II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "El Dorado II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Rio Lobo II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Little Big Man II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "Atlantic Reserve Submarines"		# Decommissioned ships docked in Philadelphia	
+			location = 758
+			ship = { name = "Mon nom est Personne II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "On l appelle Trinita II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Grand Silence II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Dernier Train de Gun Hill II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Les Desperados II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Nevada Smith II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Johnny Guitar II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Shane II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Vera Cruz II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Alamo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Hondo II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "McLintock II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Chisum II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Big Jake II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Les Cavaliers II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Le Massacre de Fort Apache II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Winchester 73 II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "L Appat II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Rawhide II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Bonanza II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Gunsmoke II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Lucky Luke II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Red Dead II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Westworld II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Wyatt Earp II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Doc Holliday II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Billy the Kid II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Calamity Jane II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Buffalo Bill II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Jesse James II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Wild Bill Hickok II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	### CARIBBEAN AND FOREIGN DEPLOYMENTS ###
+	fleet = {
+		name = "Flotte du Far West 6"			
+		naval_base = 758
+		task_force = {					
+			name = "Naval Detachment Atlantic"			# Historically based in France	
+			location = 758
+			ship = { name = "Annie Oakley II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Pat Garrett II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Clint Eastwood II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}		
+		task_force = {							
+			name = "Special Service Squadron"
+			location = 758
+			ship = { name = "John Wayne II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Lee Van Cleef II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}
+		task_force = {					
+			name = "3rd Submarine Squadron"	
+			location = 758
+			# 11th Submarine Division			
+			ship = { name = "Eli Wallach II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Gary Cooper II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Henry Fonda II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "James Stewart II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Charles Bronson II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Yul Brynner II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+	
+	##### ASIATIC FLEET #####
+	fleet = {
+		name = "Flotte du Far West 7"			
+		naval_base = 758
+		task_force = {					
+			name = "Asiatic Fleet"				
+			location = 758
+			ship = { name = "Steve McQueen II" definition = heavy_cruiser equipment = { heavy_cruiser_1 = { amount = 1 owner = USA } } }				
+			ship = { name = "Kirk Douglas II" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = USA } } }
+			### Destroyer Squadron 5 ###				
+			ship = { name = "Burt Lancaster II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 13th Destroyer Division				
+			ship = { name = "Gregory Peck II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Randolph Scott II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Glenn Ford II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Robert Mitchum II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 14th Destroyer Division				
+			ship = { name = "Lee Marvin II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Jack Palance II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kevin Costner II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Kurt Russell II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			# 15th Destroyer Division				
+			ship = { name = "Val Kilmer II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Sam Elliott II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Gene Hackman II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+			ship = { name = "Morgan Freeman II" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = USA } } }		
+		}					
+		task_force = {					
+			name = "5th Submarine Squadron"				
+			location = 758
+			# 10th Submarine Division				
+			ship = { name = "Tommy Lee Jones II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Jeff Bridges II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Robert Duvall II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Paul Newman II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Robert Redford II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+			ship = { name = "Terence Hill II" definition = submarine equipment = { submarine_1 = { amount = 1 owner = USA } } }
+		}					
+	}
+}

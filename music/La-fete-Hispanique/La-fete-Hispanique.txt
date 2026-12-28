@@ -13,25 +13,25 @@ music = {
 
 music = {
     song = "bad_bunny"
-}
-     chance = {
+    chance = {
         base = 0
         modifier = {
             add = 1
             has_war = no
         }
-        }
+    }
+}
 
 music = {
     song = "Bailar-"
-}
-     chance = {
+    chance = {
         base = 0
         modifier = {
             add = 1
             has_war = yes
         }
-        }
+    }
+}
 
 music = {
     song = "baile_de_verao"
@@ -174,4 +174,16 @@ music = {
 }
 music = {
     song = "bailedeverao"
+}
+music = {
+    song = "y_que_fue"
+}
+music = {
+    song = "power_pamplona"
+}
+music = {
+    song = "se_me_nota"
+}
+music = {
+    song = "taka_la_dentro"
 }

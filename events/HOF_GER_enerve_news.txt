@@ -1,0 +1,21 @@
+# Hearts of Francophone : l'Allemagne s'enerve (IA amelioree allemande, partie historique classique)
+# Envoye le 1er juillet 1940 a tous les pays hors Axe si la France n'a toujours pas capitule
+# (declenche depuis common/on_actions/zzz_HOF_axe_entree_guerre_on_actions.txt)
+add_namespace = HOF_ger_enerve
+
+news_event = {
+	id = HOF_ger_enerve.1
+	title = HOF_ger_enerve.1.t
+	desc = HOF_ger_enerve.1.d
+	picture = GFX_HOF_news_ger_enerve
+	is_triggered_only = yes
+
+	# La Marseillaise (radio Ondes Francaises) pour le joueur qui recoit la news (pays hors Axe uniquement)
+	immediate = {
+		hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "of_la_marseillaise_hymne_francaise" } } # regle Anti-Copyright
+	}
+
+	option = {
+		name = HOF_ger_enerve.1.a
+	}
+}

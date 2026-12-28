@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_focus_ZH_TUR_koc_ticaret"
+		texturefile = "gfx/interface/goals/focus_ZH_TUR_koc_ticaret.tga"
+	}
+}

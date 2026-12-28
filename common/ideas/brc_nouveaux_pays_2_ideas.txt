@@ -1,0 +1,64 @@
+# Battle Royal Claude - esprits nationaux des 7 pays supplementaires
+ideas = {
+	country = {
+		LEV_flat_eric_eternel = {
+			picture = brc_idee_lev_flat_eric_eternel
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.05
+				army_defence_factor = 0.05
+				army_speed_factor = 0.15
+				industrial_capacity_factory = 0.10
+			}
+		}
+		OUE_arme_du_sherif = {
+			picture = brc_idee_oue_arme_du_sherif
+			allowed = { always = no }
+			removal_cost = -1
+		}
+		WAD_habibi_grande_vie = {
+			picture = brc_idee_wad_habibi_grande_vie
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.35
+				production_lack_of_resource_penalty_factor = -0.5
+			}
+		}
+		DDP_festival_de_joie = {
+			picture = brc_idee_ddp_festival_de_joie
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.5
+				army_speed_factor = 0.25
+			}
+		}
+		HDR_crane_rouge = {
+			picture = brc_idee_hdr_crane_rouge
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.25
+			}
+		}
+		AGL_completement_givre = {
+			picture = brc_idee_agl_completement_givre
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.5
+				terrain_penalty_reduction = 0.5
+			}
+		}
+		MDR_oeil_de_sauron = {
+			picture = brc_idee_mdr_oeil_de_sauron
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.10
+			}
+		}
+	}
+}

@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = HLD_sens_du_devoir
 
-recruit_character = HLD_commandement_helldivers
+recruit_character = HLD_commandement_helldivers
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = HLD_brc_hc_cas
+recruit_character = HLD_brc_hc_cuir
+recruit_character = HLD_brc_hc_inf
+recruit_character = HLD_brc_hc_regr
+recruit_character = HLD_brc_hc_blind
+recruit_character = HLD_brc_chef_org
+recruit_character = HLD_brc_chef_def
+recruit_character = HLD_brc_marine_man
+recruit_character = HLD_brc_marine_raid
+recruit_character = HLD_brc_air_ref
+recruit_character = HLD_brc_air_sol
+recruit_character = HLD_brc_th_mil
+recruit_character = HLD_brc_th_nav
+recruit_character = HLD_brc_th_air
+recruit_character = HLD_brc_industrie
+recruit_character = HLD_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_HLD_kaz_Medet_Jeanev

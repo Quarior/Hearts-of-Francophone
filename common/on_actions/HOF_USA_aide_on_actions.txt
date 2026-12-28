@@ -1,0 +1,555 @@
+# Hearts of Francophone : aide navale aux USA (IA amelioree des USA, partie historique classique)
+# 6 juin 1941 : +30 croiseurs legers et +35 destroyers a San Diego
+# 24 decembre 1941 : 25 divisions Texas Ranger a Los Angeles, puis +50 le 1er juillet 1943
+# 5 avril 1942 / 5 avril 1943 : 20 puis 25 divisions blindees a Los Angeles
+# 14 juillet 1941 : 5 cuirasses super-lourds "Montana Class" a San Diego (province 1562)
+# 1er juin 1942 : 60 sous-marins "Angelina Jolie" a San Diego (memes composants que les U-Boote allemands)
+# 14 juillet 1942 : 30 croiseurs legers "Class Biden" (noms de films americains) a San Diego
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_cuirasses_faits }
+					date > 1941.7.13
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 1562 # San Diego
+					}
+				}
+				set_global_flag = HOF_USA_cuirasses_faits
+				USA = {
+					create_equipment_variant = {
+						name = "Montana Class"
+						type = ship_hull_super_heavy_1
+						name_group = USA_BB_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes # sans donner la recherche des cuirasses super-lourds
+						modules = {
+							fixed_ship_battery_slot = ship_super_heavy_battery_1
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = heavy_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_shbb
+							front_1_custom_slot = ship_super_heavy_battery_1
+							front_2_custom_slot = ship_super_heavy_battery_1
+							mid_1_custom_slot = dp_ship_secondaries_3
+							mid_2_custom_slot = dp_ship_secondaries_3
+							mid_3_custom_slot = dp_ship_secondaries_3
+							rear_1_custom_slot = ship_super_heavy_battery_1
+							rear_2_custom_slot = dp_ship_secondaries_3
+						}
+					}
+					load_oob = "HOF_USA_cuirasses"
+				}
+			}
+			# 6 juin 1941 : +30 croiseurs legers et +35 destroyers (USA, IA amelioree, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_renforts_navals_faits }
+					date > 1941.6.5
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 1562 # San Diego
+					}
+				}
+				set_global_flag = HOF_USA_renforts_navals_faits
+				USA = {
+					create_equipment_variant = {
+						name = "Cleveland-B Class"
+						type = ship_hull_cruiser_3
+						name_group = USA_CL_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							front_1_custom_slot = ship_light_battery_3
+							mid_1_custom_slot = ship_anti_air_2
+							mid_2_custom_slot = dp_ship_secondaries_3
+							rear_1_custom_slot = ship_light_battery_3
+							rear_2_custom_slot = dp_light_battery_3
+						}
+					}
+					create_equipment_variant = {
+						name = "Fletcher-B Class"
+						type = ship_hull_light_3
+						name_group = USA_DD_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = dp_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_3
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = light_ship_engine_3
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							front_1_custom_slot = ship_depth_charge_3
+							mid_1_custom_slot = ship_depth_charge_3
+							rear_1_custom_slot = ship_depth_charge_3
+						}
+					}
+					load_oob = "HOF_USA_renforts_navals"
+				}
+			}
+			# 24 decembre 1941 : 25 divisions "Texas Ranger" a Los Angeles (USA, IA amelioree, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_texas_rangers_faits }
+					date > 1941.12.23
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 9814 # Los Angeles
+					}
+				}
+				set_global_flag = HOF_USA_texas_rangers_faits
+				USA = {
+					set_technology = {
+						marines = 1 motorised_infantry = 1 mechanised_infantry = 1
+						tech_support = 1 tech_engineers = 1 tech_logistics_company = 1
+						gw_artillery = 1 interwar_antiair = 1 interwar_antitank = 1
+						popup = no
+					}
+					division_template = {
+						name = "Texas Ranger"
+						is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+						division_names_group = USA_MAR_01
+						priority = 2 # priorite de materiel haute
+						template_counter = 40 # symbole palmier avec ile (comme les Philippine Scouts)
+						regiments = {
+							mechanized = { x = 0 y = 0 }
+							mechanized = { x = 0 y = 1 }
+							mechanized = { x = 0 y = 2 }
+							marine = { x = 1 y = 0 }
+							marine = { x = 1 y = 1 }
+							marine = { x = 1 y = 2 }
+							marine = { x = 1 y = 3 }
+							marine = { x = 1 y = 4 }
+							marine = { x = 2 y = 0 }
+							marine = { x = 2 y = 1 }
+							marine = { x = 2 y = 2 }
+							marine = { x = 2 y = 3 }
+							marine = { x = 2 y = 4 }
+							marine = { x = 3 y = 0 }
+							marine = { x = 3 y = 1 }
+							marine = { x = 3 y = 2 }
+							marine = { x = 4 y = 0 }
+							marine = { x = 4 y = 1 }
+							marine = { x = 4 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+							anti_air = { x = 0 y = 3 }
+							anti_tank = { x = 0 y = 4 }
+						}
+					}
+				}
+				378 = { # Californie
+					create_unit = { division = "name = \"Ranger de New York\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Los Angeles\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Chicago\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Houston\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Dallas\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de San Antonio\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Phoenix\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Philadelphie\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de San Francisco\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Seattle\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Boston\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Miami\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Las Vegas\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de La Nouvelle-Orleans\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Detroit\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Denver\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Atlanta\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Washington\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Nashville\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Memphis\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Austin\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de San Diego\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Baltimore\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Pittsburgh\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Honolulu\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+				}
+			}
+			# 5 avril 1942 : 20 divisions blindees "Liberty Prime" (prenoms americains) a Los Angeles
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_chars_1942_faits }
+					date > 1942.4.4
+					has_dlc = "No Step Back"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 9814 # Los Angeles
+					}
+				}
+				set_global_flag = HOF_USA_chars_1942_faits
+				USA = {
+					if = {
+						limit = { NOT = { has_template = "Liberty Prime" } }
+						set_global_flag = HOF_USA_modele_chars_1941_fait
+						set_technology = {
+							motorised_infantry = 1 mechanised_infantry = 1 tech_engineers = 1
+							tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1 interwar_antiair = 1
+							popup = no
+						}
+						division_template = {
+							name = "Liberty Prime"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							template_counter = 32 # symbole choisi en jeu (modele Liberty Prime)
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								mechanized = { x = 0 y = 3 }
+								mechanized = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								field_hospital = { x = 0 y = 0 }
+								light_tank_recon = { x = 0 y = 1 }
+								engineer = { x = 0 y = 2 }
+								armored_signal = { x = 0 y = 3 }
+								anti_air = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				378 = { # Californie
+					create_unit = { division = "name = \"Division blindee Jennifer\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Jessica\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Ashley\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Emily\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Sarah\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Madison\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Brittany\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Amanda\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Megan\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Lauren\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Kimberly\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Stephanie\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Nicole\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Heather\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Rachel\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Samantha\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Hannah\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Taylor\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Kayla\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Brianna\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+				}
+			}
+			# 5 avril 1943 : 25 divisions blindees "Liberty Prime" (jeux video) a Los Angeles
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_chars_1943_faits }
+					date > 1943.4.4
+					has_dlc = "No Step Back"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 9814 # Los Angeles
+					}
+				}
+				set_global_flag = HOF_USA_chars_1943_faits
+				USA = {
+					if = {
+						limit = { NOT = { has_template = "Liberty Prime" } }
+						set_global_flag = HOF_USA_modele_chars_1941_fait
+						set_technology = {
+							motorised_infantry = 1 mechanised_infantry = 1 tech_engineers = 1
+							tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1 interwar_antiair = 1
+							popup = no
+						}
+						division_template = {
+							name = "Liberty Prime"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							template_counter = 32 # symbole choisi en jeu (modele Liberty Prime)
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								mechanized = { x = 0 y = 3 }
+								mechanized = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								field_hospital = { x = 0 y = 0 }
+								light_tank_recon = { x = 0 y = 1 }
+								engineer = { x = 0 y = 2 }
+								armored_signal = { x = 0 y = 3 }
+								anti_air = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				378 = { # Californie
+					create_unit = { division = "name = \"Division blindee GTA V\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Red Dead Redemption\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Call of Duty\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Halo\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Fortnite\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Doom\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Fallout\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Half-Life\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee World of Warcraft\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee StarCraft\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Diablo\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Overwatch\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Gears of War\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee BioShock\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Mortal Kombat\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee The Sims\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Portal\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Uncharted\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee The Last of Us\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee God of War\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Destiny\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Borderlands\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Counter-Strike\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee League of Legends\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Division blindee Skyrim\" division_template = \"Liberty Prime\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+				}
+			}
+			# 1er juillet 1943 : +50 divisions "Texas Ranger" a Los Angeles
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_texas_rangers_2_faits }
+					date > 1943.6.30
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 9814 # Los Angeles
+					}
+				}
+				set_global_flag = HOF_USA_texas_rangers_2_faits
+				# Si la 1re vague n'a jamais eu lieu, le modele "Texas Ranger" n'existe pas encore : on le cree
+				if = {
+					limit = { USA = { NOT = { has_template = "Texas Ranger" } } }
+					USA = {
+						set_technology = {
+							marines = 1 motorised_infantry = 1 mechanised_infantry = 1
+							tech_support = 1 tech_engineers = 1 tech_logistics_company = 1
+							gw_artillery = 1 interwar_antiair = 1 interwar_antitank = 1
+							popup = no
+						}
+						division_template = {
+							name = "Texas Ranger"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							division_names_group = USA_MAR_01
+							priority = 2 # priorite de materiel haute
+							template_counter = 40 # symbole palmier avec ile (comme les Philippine Scouts)
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								marine = { x = 1 y = 0 }
+								marine = { x = 1 y = 1 }
+								marine = { x = 1 y = 2 }
+								marine = { x = 1 y = 3 }
+								marine = { x = 1 y = 4 }
+								marine = { x = 2 y = 0 }
+								marine = { x = 2 y = 1 }
+								marine = { x = 2 y = 2 }
+								marine = { x = 2 y = 3 }
+								marine = { x = 2 y = 4 }
+								marine = { x = 3 y = 0 }
+								marine = { x = 3 y = 1 }
+								marine = { x = 3 y = 2 }
+								marine = { x = 4 y = 0 }
+								marine = { x = 4 y = 1 }
+								marine = { x = 4 y = 2 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								artillery = { x = 0 y = 1 }
+								logistics_company = { x = 0 y = 2 }
+								anti_air = { x = 0 y = 3 }
+								anti_tank = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				378 = { # Californie
+					create_unit = { division = "name = \"Ranger de Portland\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Sacramento\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Oakland\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Salt Lake City\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Albuquerque\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Tucson\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'El Paso\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Fort Worth\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Oklahoma City\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Kansas City\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Saint-Louis\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Minneapolis\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Milwaukee\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Indianapolis\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Columbus\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Cleveland\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Cincinnati\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Louisville\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Charlotte\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Raleigh\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Richmond\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Norfolk\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Charleston\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Savannah\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Jacksonville\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Orlando\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Tampa\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Birmingham\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Little Rock\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Omaha\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Des Moines\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Wichita\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Tulsa\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Buffalo\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Rochester\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Hartford\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Providence\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Newark\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Anchorage\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Boise\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Spokane\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Reno\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Santa Fe\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Cheyenne\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Fargo\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Madison\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Albany\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger d'Annapolis\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Key West\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+					create_unit = { division = "name = \"Ranger de Hollywood\" division_template = \"Texas Ranger\" start_experience_factor = 0.5 start_equipment_factor = 1.0" owner = USA prioritize_location = 9814 }
+				}
+			}
+			# 1er juin 1942 : 60 sous-marins "Angelina Jolie" a San Diego (USA, IA amelioree, partie historique classique)
+			# Memes composants que le U-Boot Typ VIIC donne a l'Allemagne
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_sous_marins_faits }
+					date > 1942.5.31
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 1562 # San Diego
+					}
+				}
+				set_global_flag = HOF_USA_sous_marins_faits
+				USA = {
+					create_equipment_variant = {
+						name = "Angelina Jolie"
+						type = ship_hull_submarine_3
+						name_group = USA_SS_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_torpedo_slot = ship_torpedo_sub_3
+							fixed_ship_engine_slot = sub_ship_engine_3
+							front_1_custom_slot = ship_torpedo_sub_3
+							mid_1_custom_slot = ship_sub_snorkel_1
+							rear_1_custom_slot = ship_torpedo_sub_3
+						}
+					}
+					load_oob = "HOF_USA_sous_marins"
+				}
+			}
+			# 14 juillet 1942 : +30 croiseurs legers "Class Biden" (noms de films americains) a San Diego
+			# pour les patrouilles et les debarquements navals (USA, IA amelioree, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_croiseurs_biden_faits }
+					date > 1942.7.13
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = {
+						is_ai = yes
+						controls_province = 1562 # San Diego
+					}
+				}
+				set_global_flag = HOF_USA_croiseurs_biden_faits
+				USA = {
+					create_equipment_variant = {
+						name = "Class Biden"
+						type = ship_hull_cruiser_3
+						name_group = USA_CL_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							front_1_custom_slot = ship_light_battery_3
+							mid_1_custom_slot = ship_light_battery_3
+							mid_2_custom_slot = dp_light_battery_3
+							rear_1_custom_slot = ship_light_battery_3
+							rear_2_custom_slot = ship_anti_air_3
+						}
+					}
+					load_oob = "HOF_USA_croiseurs_biden"
+				}
+			}
+		}
+	}
+}

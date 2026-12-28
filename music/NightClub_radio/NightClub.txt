@@ -42,5 +42,15 @@ music = {
 music = {
     song = "rompe_cintura"
 }
-
-
+music = {
+    song = "a_l_infini"
+}
+music = {
+    song = "la_tournee_du_patron"
+}
+music = {
+    song = "stereo_love"
+}
+music = {
+    song = "where_have_you_been"
+}

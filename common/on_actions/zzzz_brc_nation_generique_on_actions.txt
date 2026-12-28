@@ -1,0 +1,48 @@
+# HoF - Battle Royale : esprit "Nation generique" pour tout pays qui a l'arbre de focus generique de base
+# Fichier nomme zzzz_ pour passer apres zzz_HOF_on_actions.txt (qui donne l'arbre generique aux pays "IA desactivee")
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+					NOT = { has_global_flag = brc_nation_generique_faite }
+				}
+				set_global_flag = brc_nation_generique_faite
+				set_global_flag = { flag = brc_nation_generique_attente value = 1 days = 3 }
+				every_country = {
+					limit = {
+						has_focus_tree = generic_focus
+						NOT = { brc_pays_cree_par_le_mod = yes } # pays crees par le mod : pas de bonus
+						NOT = { has_idea = brc_nation_generique }
+					}
+					add_ideas = brc_nation_generique
+				}
+			}
+		}
+	}
+	# 2e passage 3 jours apres le lancement : les pays liberes au lancement (Serbie, Croatie, Slovenie, Bosnie...)
+	# n'ont pas encore leur arbre de focus au moment du on_startup
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_global_flag = brc_nation_generique_faite
+					NOT = { has_global_flag = brc_nation_generique_attente }
+					NOT = { has_global_flag = brc_nation_generique_2e }
+				}
+				set_global_flag = brc_nation_generique_2e
+				every_country = {
+					limit = {
+						exists = yes
+						has_focus_tree = generic_focus
+						NOT = { brc_pays_cree_par_le_mod = yes }
+						NOT = { has_idea = brc_nation_generique }
+					}
+					add_ideas = brc_nation_generique
+					log = "BRC : Nation generique (2e passage) -> [This.GetTag]"
+				}
+			}
+		}
+	}
+}

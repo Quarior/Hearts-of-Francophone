@@ -1,0 +1,23 @@
+# Hearts of Francophone : IA amelioree des USA - flotte principale dans le Pacifique contre le Japon
+# Constat (test du 22/12) : en guerre contre le Japon, la force de frappe restait sur la cote Est, sans doute a cause des U-Boote.
+# Tant que les USA sont en guerre contre le Japon, et jusqu'au 6 juin 1942 (ensuite l'IA decide seule) :
+# base de la force de frappe a Pearl Harbor et suprematie recherchee dans le Pacifique central.
+HOF_USA_flotte_pacifique = {
+	allowed = { original_tag = USA }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = JAP
+		date < 1942.6.6
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = strike_force_home_base id = 105 } # Hawaii Ridge (Pearl Harbor)
+	ai_strategy = { type = naval_dominance id = 105 value = 80 } # Hawaii Ridge
+	ai_strategy = { type = naval_dominance id = 111 value = 60 } # Pacifique centre-nord (Midway)
+	ai_strategy = { type = naval_dominance id = 175 value = 60 } # Pacifique central
+	ai_strategy = { type = naval_dominance id = 113 value = 50 } # Pacifique centre-sud
+	ai_strategy = { type = naval_dominance id = 94 value = 60 } # Mariannes (Guam)
+	ai_strategy = { type = naval_dominance id = 78 value = 60 } # Mer des Philippines
+}

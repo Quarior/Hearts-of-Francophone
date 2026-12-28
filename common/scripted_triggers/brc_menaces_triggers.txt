@@ -1,0 +1,143 @@
+# Battle Royale : etats sur une ile (Europe et Asie), calcule depuis la carte (provinces.bmp)
+# Une ile = etat dont la majorite des provinces terrestres ne touchent pas le grand continent Europe-Asie-Afrique.
+brc_etat_ile = {
+	OR = {
+		state = 1 state = 37 state = 100 state = 113 state = 114 state = 115 state = 116 state = 119 state = 120 state = 121
+		state = 122 state = 123 state = 124 state = 125 state = 126 state = 127 state = 128 state = 129 state = 130 state = 131
+		state = 132 state = 133 state = 134 state = 135 state = 136 state = 145 state = 164 state = 177 state = 182 state = 183
+		state = 187 state = 281 state = 282 state = 327 state = 333 state = 334 state = 335 state = 337 state = 338 state = 422
+		state = 524 state = 526 state = 528 state = 529 state = 530 state = 531 state = 532 state = 533 state = 534 state = 535
+		state = 536 state = 537 state = 555 state = 591 state = 623 state = 624 state = 625 state = 626 state = 627 state = 628
+		state = 629 state = 630 state = 631 state = 632 state = 633 state = 636 state = 638 state = 639 state = 641 state = 642
+		state = 643 state = 645 state = 646 state = 647 state = 648 state = 650 state = 655 state = 667 state = 668 state = 672
+		state = 673 state = 684 state = 698 state = 710 state = 711 state = 712 state = 721 state = 725 state = 726 state = 727
+		state = 733 state = 738 state = 811 state = 875 state = 910 state = 911 state = 914 state = 931 state = 932 state = 933
+		state = 1018 state = 1019 state = 1020 state = 1022 state = 1023 state = 1024 state = 1025 state = 1026 state = 1027 state = 1047
+		state = 1048 state = 1049 state = 1050 state = 1051 state = 1052 state = 1053 state = 1054 state = 1055 state = 1056 state = 1058
+		state = 1059 state = 1072
+	}
+}
+
+# Dr. Zomboss : etat ou il peut apparaitre (scope etat). Le pays teste porte le drapeau brc_zmb_test.
+# Europe ou Asie, pas une ile, pas une capitale, pas voisin d une capitale, possede et controle par le pays teste.
+brc_zmb_etat_possible = {
+	OR = { is_on_continent = europe is_on_continent = asia }
+	NOT = { brc_etat_ile = yes }
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+
+# Etat possible ET qui a un voisin possible chez le meme pays (2 etats cote a cote)
+brc_zmb_paire_possible = {
+	brc_zmb_etat_possible = yes
+	any_neighbor_state = { brc_zmb_etat_possible = yes }
+}
+
+# Etats qui contiennent un lieu legendaire du Battle Royale (ville bonus ou capitale renommee)
+brc_etat_lieu_legendaire = {
+	OR = {
+		state = 2 state = 25 state = 29 state = 30 state = 43 state = 56 state = 61 state = 64 state = 65 state = 76
+		state = 109 state = 114 state = 118 state = 119 state = 125 state = 128 state = 138 state = 166 state = 171 state = 182
+		state = 185 state = 190 state = 195 state = 211 state = 214 state = 234 state = 302 state = 316 state = 323 state = 328
+		state = 330 state = 341 state = 347 state = 357 state = 362 state = 366 state = 368 state = 378 state = 379 state = 388
+		state = 393 state = 398 state = 416 state = 433 state = 443 state = 448 state = 459 state = 472 state = 474 state = 483
+		state = 488 state = 490 state = 492 state = 493 state = 522 state = 529 state = 545 state = 551 state = 562 state = 587
+		state = 595 state = 616 state = 648 state = 675 state = 689 state = 694 state = 725 state = 735 state = 750 state = 763
+		state = 797 state = 847 state = 858 state = 860 state = 868 state = 873 state = 884 state = 898 state = 918 state = 924
+		state = 929 state = 958 state = 966 state = 1030 state = 1048 state = 1081
+	}
+}
+
+# Pleine lune (europe) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_europe = {
+	is_on_continent = europe
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_europe = {
+	brc_zmb_lune_etat_possible_europe = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_europe = yes }
+}
+
+# Pleine lune (north_america) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_north_america = {
+	is_on_continent = north_america
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_north_america = {
+	brc_zmb_lune_etat_possible_north_america = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_north_america = yes }
+}
+
+# Pleine lune (south_america) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_south_america = {
+	is_on_continent = south_america
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_south_america = {
+	brc_zmb_lune_etat_possible_south_america = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_south_america = yes }
+}
+
+# Pleine lune (australia) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_australia = {
+	is_on_continent = australia
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_australia = {
+	brc_zmb_lune_etat_possible_australia = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_australia = yes }
+}
+
+# Pleine lune (africa) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_africa = {
+	is_on_continent = africa
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_africa = {
+	brc_zmb_lune_etat_possible_africa = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_africa = yes }
+}
+
+# Pleine lune (asia) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_asia = {
+	is_on_continent = asia
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_asia = {
+	brc_zmb_lune_etat_possible_asia = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_asia = yes }
+}
+
+# Pleine lune (middle_east) : etat ou Zomboss peut envahir (les iles sont permises)
+brc_zmb_lune_etat_possible_middle_east = {
+	is_on_continent = middle_east
+	is_capital = no
+	NOT = { any_neighbor_state = { is_capital = yes } }
+	OWNER = { has_country_flag = brc_zmb_test }
+	is_fully_controlled_by = OWNER
+}
+brc_zmb_lune_paire_possible_middle_east = {
+	brc_zmb_lune_etat_possible_middle_east = yes
+	any_neighbor_state = { brc_zmb_lune_etat_possible_middle_east = yes }
+}
+

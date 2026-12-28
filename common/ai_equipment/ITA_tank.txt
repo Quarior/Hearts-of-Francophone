@@ -968,6 +968,10 @@ ITA_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : M16 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1938_faits
+			}
 		}
 
 		history = yes
@@ -1027,6 +1031,10 @@ ITA_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : M16 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1938_faits
+			}
 		}
 
 		history = yes
@@ -1069,6 +1077,10 @@ ITA_medium_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : M20/43 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -1131,6 +1143,10 @@ ITA_medium_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : M20/43 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -1812,6 +1828,10 @@ ITA_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : P26 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1938_faits
+			}
 		}
 
 		history = yes
@@ -1888,6 +1908,10 @@ ITA_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : P26 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1938_faits
+			}
 		}
 
 		history = yes
@@ -1934,6 +1958,10 @@ ITA_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : P43 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -2006,6 +2034,10 @@ ITA_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : P43 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ITA_chars_1941_faits
+			}
 		}
 
 		history = yes

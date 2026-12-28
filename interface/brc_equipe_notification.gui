@@ -1,0 +1,82 @@
+guiTypes = {
+	# Battle Royale en equipe : qui forme / rejoint une equipe (au-dessus de la fenetre Zomboss)
+	containerWindowType = {
+		name = "brc_equipe_notification_window"
+		position = { x = -365 y = -604 }
+		size = { width = 350 height = 120 }
+		orientation = LOWER_RIGHT
+		moveable = yes
+		clipping = no
+
+		background = {
+			name = "Background"
+			spriteType = "GFX_tiled_window_1b_border"
+		}
+
+		instantTextBoxType = {
+			name = "brc_eq_notif_titre"
+			position = { x = 20 y = 18 }
+			font = "hoi_18mbs"
+			text = "brc_eq_notif_titre"
+			maxWidth = 310
+			maxHeight = 24
+			format = center
+		}
+
+		gridBoxType = {
+			name = "brc_eq_notif_liste"
+			position = { x = 15 y = 54 }
+			size = { width = 320 height = 50 }
+			slotsize = { width = 320 height = 46 }
+			max_slots_horizontal = 1
+			max_slots_vertical = 1
+			format = "UPPER_LEFT"
+		}
+
+		buttonType = {
+			name = "brc_eq_notif_fermer"
+			position = { x = -42 y = 10 }
+			quadTextureSprite = "GFX_closebutton"
+			orientation = UPPER_RIGHT
+			clicksound = click_close
+		}
+	}
+
+	containerWindowType = {
+		name = "brc_eq_notif_entree"
+		position = { x = 0 y = 0 }
+		size = { width = 320 height = 46 }
+
+		iconType = {
+			name = "brc_eq_notif_drapeau"
+			spriteType = "GFX_flag_small2"
+			position = { x = 6 y = 4 }
+		}
+
+		iconType = {
+			name = "brc_eq_notif_cadre"
+			spriteType = "GFX_small_flag_frame_thin2"
+			position = { x = 2 y = 0 }
+			alwaystransparent = yes
+		}
+
+		instantTextBoxType = {
+			name = "brc_eq_notif_txt_1"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_eq_notif_txt_1"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+		instantTextBoxType = {
+			name = "brc_eq_notif_txt_2"
+			position = { x = 60 y = 4 }
+			font = "hoi_18mbs"
+			text = "brc_eq_notif_txt_2"
+			maxWidth = 260
+			maxHeight = 40
+			format = left
+		}
+	}
+}

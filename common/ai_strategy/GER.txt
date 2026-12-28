@@ -1798,7 +1798,7 @@ GER_area_priority = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		always = yes
 	}
 	abort_when_not_enabled = yes
@@ -2169,7 +2169,7 @@ GER_worry_about_barbarossa_before_africa = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		country_exists = SOV
 		NOT = {	is_in_faction_with = SOV }
 		has_war_with = ENG
@@ -2315,7 +2315,7 @@ GER_want_to_invade_FRA_without_ITA = {
 AXIS_stay_away_from_the_royal_navy = {
 	enable = {
 		# HoF : avec l'IA amelioree, l'Allemagne ne fuit plus la Royal Navy (voir HOF_GER_seelowe.txt)
-		NOT = { AND = { original_tag = GER has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } } }
+		NOT = { AND = { original_tag = GER has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } HOF_partie_histo_classique = yes } }
 		has_war_with = ENG
 		date < 1942.1.1
 		FRA = { has_capitulated = no }
@@ -2376,7 +2376,7 @@ AXIS_stay_away_from_the_royal_navy = {
 AXIS_raid_from_brest = {
 	enable = {
 		# HoF : avec l'IA amelioree, l'Allemagne ne fuit plus la Royal Navy (voir HOF_GER_seelowe.txt)
-		NOT = { AND = { original_tag = GER has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } } }
+		NOT = { AND = { original_tag = GER has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } HOF_partie_histo_classique = yes } }
 		has_war_with = ENG
 		date < 1942.1.1
 		FRA = { has_capitulated = yes }
@@ -2663,19 +2663,19 @@ GER_share_borders_with_ITA_against_SOV = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		is_in_faction_with = ITA
 		going_war_with_SOV = yes
 
 		GER_should_split_SOV_front_with_ITA = yes
 	}
-	abort = {
+	abort = { OR = { cmd_ordre_front_actif = yes AND = { 
 		not = {
 			is_in_faction_with = ITA
 			going_war_with_SOV = yes
 			GER_should_continue_split_SOV_front_with_ITA = yes
 		}
-	}
+	 } } }
 
 	ai_strategy = {
 		type = dont_defend_ally_borders
@@ -2703,21 +2703,21 @@ GER_share_romanian_border_with_ITA_against_SOV = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		NOT = { date > 1942.1.1 }
 		is_in_faction_with = ITA
 		going_war_with_SOV = yes
 
 		GER_should_split_SOV_front_with_ITA = yes
 	}
-	abort = {
+	abort = { OR = { cmd_ordre_front_actif = yes AND = { 
 		OR = {
 			date > 1942.1.1
 			NOT = { is_in_faction_with = ITA }
 			NOT = { going_war_with_SOV = yes }
 			NOT = { GER_should_continue_split_SOV_front_with_ITA = yes }
 		}
-	}
+	 } } }
 
 	ai_strategy = {
 		type = dont_defend_ally_borders
@@ -3061,7 +3061,7 @@ GER_let_italy_handle_french_front_alone = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		is_in_faction_with = ITA
 		OR = {
 			AND = {
@@ -3379,7 +3379,7 @@ GER_dont_invade_until_FRA_falls = {
 		is_historical_focus_on = yes
 	}
 
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		date < 1941.3.1
 		FRA = {
 			has_capitulated = no
@@ -3738,7 +3738,7 @@ GER_tanks_in_the_snow = {
 	}
 
 	abort = {
-		surrender_progress > 0.15 #Bring our metal bawkses home
+		AND = { surrender_progress > 0.15 NOT = { AND = { has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } HOF_partie_histo_classique = yes } } } # HoF : avec l'IA amelioree, les chars restent prioritaires a l'Est
 	}
 
 	ai_strategy = {
@@ -3801,13 +3801,13 @@ GER_abandon_ship = {
 		original_tag = GER
 	}
 
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		surrender_progress > 0.25 #Bring our metal bawkses home
 	}
 
-	abort = {
+	abort = { OR = { cmd_ordre_front_actif = yes AND = { 
 		surrender_progress < 0.25 #Bring our metal bawkses home
-	}
+	 } } }
 
 	ai_strategy = {
 		type = front_unit_request
@@ -3997,6 +3997,7 @@ GER_blitzkrieg_russia_soft  = { #Rolling incursions
 	}
 
 	enable = {
+		NOT = { AND = { has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED } HOF_partie_histo_classique = yes } } # HoF : remplace par HOF_GER_barbarossa (voir HOF_GER_barbarossa.txt)
 		#always = no #This isn't great
 		date < 1942.4.1 #To space!
 		date > 1941.8.1
@@ -4071,7 +4072,7 @@ GER_normandy_buffer = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		is_historical_focus_on = yes
 		FRA = {
 			has_capitulated = yes
@@ -4106,7 +4107,7 @@ GER_invasion_buffer = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		is_historical_focus_on = yes
 		FRA = {
 			has_capitulated = yes
@@ -4275,7 +4276,7 @@ GER_pause_in_SOV = { #We got this far but our home is under siege
 		original_tag = GER
 	}
 
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		is_historical_focus_on = yes
 		has_war_with = SOV
 		SOV = { has_capitulated = no }
@@ -4776,7 +4777,7 @@ GER_dont_send_half_the_army_to_finland_if_not_in_our_faction = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		FIN = { has_war_with = SOV }
 		has_war_with = SOV
 		NOT = { is_in_faction_with = FIN }
@@ -4827,7 +4828,7 @@ GER_protect_swedish_ore = {
 	allowed = {
 		original_tag = GER
 	}
-	enable = {
+	enable = { NOT = { cmd_ordre_front_actif = yes } 
 		NOT = { has_war_with = SWE }
 		SWE = { has_capitulated = no }
 

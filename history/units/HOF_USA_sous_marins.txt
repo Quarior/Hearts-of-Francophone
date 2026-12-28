@@ -1,0 +1,144 @@
+# Hearts of Francophone : sous-marins de renfort pour l IA amelioree des USA, charges par load_oob le 1er juin 1942
+# 60 sous-marins "Angelina Jolie" (noms : acteurs et actrices d Hollywood, moitie-moitie ; memes composants que le U-Boot Typ VIIC allemand), en 10 meutes de 6, chacune dans sa propre flotte, a San Diego (province 1562)
+units = {
+	fleet = {
+		name = "Meute Pacifique Nord"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Pacifique Nord"
+			location = 1562
+			ship = { name = "USS Meryl Streep" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Marlon Brando" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Marilyn Monroe" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Humphrey Bogart" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Audrey Hepburn" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS James Stewart" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Pacifique Sud"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Pacifique Sud"
+			location = 1562
+			ship = { name = "USS Katharine Hepburn" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Clark Gable" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Julia Roberts" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Cary Grant" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Nicole Kidman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Paul Newman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Hawaii"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Hawaii"
+			location = 1562
+			ship = { name = "USS Scarlett Johansson" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Robert De Niro" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Natalie Portman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Al Pacino" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Jennifer Lawrence" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Jack Nicholson" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Midway"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Midway"
+			location = 1562
+			ship = { name = "USS Sandra Bullock" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Tom Hanks" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Charlize Theron" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Denzel Washington" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Cate Blanchett" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Leonardo DiCaprio" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Aleoutiennes"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Aleoutiennes"
+			location = 1562
+			ship = { name = "USS Emma Stone" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Brad Pitt" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Grace Kelly" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Morgan Freeman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Elizabeth Taylor" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Harrison Ford" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Mer de Corail"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Mer de Corail"
+			location = 1562
+			ship = { name = "USS Ingrid Bergman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Clint Eastwood" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Bette Davis" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS John Wayne" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Jodie Foster" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Gregory Peck" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Philippines"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Philippines"
+			location = 1562
+			ship = { name = "USS Halle Berry" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Gene Kelly" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Kate Winslet" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Henry Fonda" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Reese Witherspoon" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Dustin Hoffman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Mariannes"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Mariannes"
+			location = 1562
+			ship = { name = "USS Anne Hathaway" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Robert Redford" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Viola Davis" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Tom Cruise" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Jessica Chastain" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Johnny Depp" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Wake"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Wake"
+			location = 1562
+			ship = { name = "USS Margot Robbie" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Keanu Reeves" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Sigourney Weaver" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Will Smith" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Jane Fonda" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Samuel L Jackson" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+	fleet = {
+		name = "Meute Californie"
+		naval_base = 1562
+		task_force = {
+			name = "Meute Californie"
+			location = 1562
+			ship = { name = "USS Uma Thurman" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Kirk Douglas" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Michelle Pfeiffer" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Steve McQueen" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS Rita Hayworth" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+			ship = { name = "USS James Dean" definition = submarine equipment = { ship_hull_submarine_3 = { amount = 1 owner = USA version_name = "Angelina Jolie" } } }
+		}
+	}
+}

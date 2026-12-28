@@ -1,0 +1,234 @@
+# Hearts of Francophone : renforts navals pour l'Angleterre (IA amelioree, partie historique classique)
+# 3 vagues a Scapa Flow (province 11064) : 6 croiseurs legers (modele allemand "B Klasse", ici "Leander-B Class")
+# + 15 destroyers ASM (modele americain, ici "Battle-B Class") le 1er novembre 1940, le 1er aout 1941 et le 1er aout 1942
+# + 14 decembre 1942 : 20 croiseurs legers "Poudlard" (meme modele que la Class Biden americaine), noms de cocktails et alcools anglais
+on_actions = {
+	on_daily = {
+		effect = {
+			# 1er novembre 1940 : +6 croiseurs legers et +15 destroyers ASM a Scapa Flow (vague 1)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_renforts_navals_1_faits }
+					date > 1940.10.31
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = {
+						is_ai = yes
+						controls_province = 11064 # Scapa Flow
+					}
+				}
+				set_global_flag = HOF_ENG_renforts_navals_1_faits
+				ENG = {
+					if = {
+						limit = { NOT = { has_global_flag = HOF_ENG_modeles_navals_faits } }
+						set_global_flag = HOF_ENG_modeles_navals_faits
+						create_equipment_variant = {
+							name = "Leander-B Class"
+							type = ship_hull_cruiser_2
+							name_group = ENG_CL_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_2
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_2
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_1
+								front_1_custom_slot = ship_light_battery_2
+								mid_1_custom_slot = dp_ship_secondaries_2
+								mid_2_custom_slot = dp_ship_secondaries_2
+								rear_1_custom_slot = ship_anti_air_2
+							}
+						}
+						create_equipment_variant = {
+							name = "Battle-B Class"
+							type = ship_hull_light_3
+							name_group = ENG_DD_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = dp_light_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_sonar_3
+								fixed_ship_radar_slot = ship_radar_2
+								fixed_ship_engine_slot = light_ship_engine_3
+								fixed_ship_torpedo_slot = ship_torpedo_2
+								front_1_custom_slot = ship_depth_charge_3
+								mid_1_custom_slot = ship_depth_charge_3
+								rear_1_custom_slot = ship_depth_charge_3
+							}
+						}
+					}
+					load_oob = "HOF_ENG_renforts_navals_1"
+				}
+			}
+			# 1er aout 1941 : +6 croiseurs legers et +15 destroyers ASM a Scapa Flow (vague 2)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_renforts_navals_2_faits }
+					date > 1941.7.31
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = {
+						is_ai = yes
+						controls_province = 11064 # Scapa Flow
+					}
+				}
+				set_global_flag = HOF_ENG_renforts_navals_2_faits
+				ENG = {
+					if = {
+						limit = { NOT = { has_global_flag = HOF_ENG_modeles_navals_faits } }
+						set_global_flag = HOF_ENG_modeles_navals_faits
+						create_equipment_variant = {
+							name = "Leander-B Class"
+							type = ship_hull_cruiser_2
+							name_group = ENG_CL_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_2
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_2
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_1
+								front_1_custom_slot = ship_light_battery_2
+								mid_1_custom_slot = dp_ship_secondaries_2
+								mid_2_custom_slot = dp_ship_secondaries_2
+								rear_1_custom_slot = ship_anti_air_2
+							}
+						}
+						create_equipment_variant = {
+							name = "Battle-B Class"
+							type = ship_hull_light_3
+							name_group = ENG_DD_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = dp_light_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_sonar_3
+								fixed_ship_radar_slot = ship_radar_2
+								fixed_ship_engine_slot = light_ship_engine_3
+								fixed_ship_torpedo_slot = ship_torpedo_2
+								front_1_custom_slot = ship_depth_charge_3
+								mid_1_custom_slot = ship_depth_charge_3
+								rear_1_custom_slot = ship_depth_charge_3
+							}
+						}
+					}
+					load_oob = "HOF_ENG_renforts_navals_2"
+				}
+			}
+			# 1er aout 1942 : +6 croiseurs legers et +15 destroyers ASM a Scapa Flow (vague 3)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_renforts_navals_3_faits }
+					date > 1942.7.31
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = {
+						is_ai = yes
+						controls_province = 11064 # Scapa Flow
+					}
+				}
+				set_global_flag = HOF_ENG_renforts_navals_3_faits
+				ENG = {
+					if = {
+						limit = { NOT = { has_global_flag = HOF_ENG_modeles_navals_faits } }
+						set_global_flag = HOF_ENG_modeles_navals_faits
+						create_equipment_variant = {
+							name = "Leander-B Class"
+							type = ship_hull_cruiser_2
+							name_group = ENG_CL_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_2
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_2
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_1
+								front_1_custom_slot = ship_light_battery_2
+								mid_1_custom_slot = dp_ship_secondaries_2
+								mid_2_custom_slot = dp_ship_secondaries_2
+								rear_1_custom_slot = ship_anti_air_2
+							}
+						}
+						create_equipment_variant = {
+							name = "Battle-B Class"
+							type = ship_hull_light_3
+							name_group = ENG_DD_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = dp_light_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_sonar_3
+								fixed_ship_radar_slot = ship_radar_2
+								fixed_ship_engine_slot = light_ship_engine_3
+								fixed_ship_torpedo_slot = ship_torpedo_2
+								front_1_custom_slot = ship_depth_charge_3
+								mid_1_custom_slot = ship_depth_charge_3
+								rear_1_custom_slot = ship_depth_charge_3
+							}
+						}
+					}
+					load_oob = "HOF_ENG_renforts_navals_3"
+				}
+			}
+			# 14 decembre 1942 : +20 croiseurs legers "Poudlard" (noms de cocktails et alcools anglais) a Scapa Flow
+			# pour aider aux debarquements (ENG, IA amelioree, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_croiseurs_poudlar_faits }
+					date > 1942.12.13
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = {
+						is_ai = yes
+						controls_province = 11064 # Scapa Flow
+					}
+				}
+				set_global_flag = HOF_ENG_croiseurs_poudlar_faits
+				ENG = {
+					create_equipment_variant = {
+						name = "Poudlard"
+						type = ship_hull_cruiser_3
+						name_group = ENG_CL_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_3
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_3
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							front_1_custom_slot = ship_light_battery_3
+							mid_1_custom_slot = ship_light_battery_3
+							mid_2_custom_slot = dp_light_battery_3
+							rear_1_custom_slot = ship_light_battery_3
+							rear_2_custom_slot = ship_anti_air_3
+						}
+					}
+					load_oob = "HOF_ENG_croiseurs_poudlar"
+				}
+			}
+		}
+	}
+}

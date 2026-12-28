@@ -1,0 +1,30 @@
+# HoF : en non historique, certains "pays en noir" perdent toutes leurs unites au lancement.
+# On leur redonne les unites du jeu de base (meme principe que HOF_AH_* dans zzz_HOF_on_actions.txt).
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				if = { limit = { country_exists = TUR TUR = { has_army_size = { size < 1 } } } TUR = { if = { limit = { NOT = { has_dlc = "No Step Back" } } load_oob = "HOF_AHX_TUR_1936" } if = { limit = { has_dlc = "No Step Back" } load_oob = "HOF_AHX_TUR_1936_nsb" } if = { limit = { has_dlc = "Man the Guns" } load_oob = "HOF_AHX_TUR_1936_naval_mtg" else = { load_oob = "HOF_AHX_TUR_1936_naval_legacy" } } if = { limit = { has_dlc = "By Blood Alone" } load_oob = "HOF_AHX_TUR_1936_air_bba" else = { load_oob = "HOF_AHX_TUR_1936_air_legacy" } } } }
+				if = { limit = { country_exists = IRQ IRQ = { has_army_size = { size < 1 } } } IRQ = { load_oob = "HOF_AHX_IRQ_1936" if = { limit = { has_dlc = "By Blood Alone" } load_oob = "HOF_AHX_IRQ_1936_air_bba" else = { load_oob = "HOF_AHX_IRQ_1936_air_legacy" } } } }
+				if = { limit = { country_exists = ETH ETH = { has_army_size = { size < 1 } } } ETH = { if = { limit = { has_dlc = "By Blood Alone" } load_oob = "HOF_AHX_ETH_1936_bba" } if = { limit = { NOT = { has_dlc = "By Blood Alone" } } load_oob = "HOF_AHX_ETH_1936" } } }
+				if = { limit = { country_exists = NZL NZL = { has_army_size = { size < 1 } } } NZL = { load_oob = "HOF_AHX_NZL_1936" if = { limit = { has_dlc = "By Blood Alone" } load_oob = "HOF_AHX_NZL_1936_air_bba" else = { load_oob = "HOF_AHX_NZL_1936_air_legacy" } } } }
+				if = { limit = { country_exists = PRC PRC = { has_army_size = { size < 1 } } } PRC = { if = { limit = { has_dlc = "No Compromise, No Surrender" } load_oob = "HOF_AHX_PRC_1936_TSR" else_if = { limit = { NOT = { has_dlc = "No Compromise, No Surrender" } } load_oob = "HOF_AHX_PRC_1936" } } } }
+				if = { limit = { country_exists = OMA OMA = { has_army_size = { size < 1 } } } OMA = { load_oob = "HOF_AHX_OMA_1936" } }
+				if = { limit = { country_exists = BRM BRM = { has_army_size = { size < 1 } } } BRM = { load_oob = "HOF_AHX_BRM_1936" } }
+				if = { limit = { country_exists = SND SND = { has_army_size = { size < 1 } } } SND = { load_oob = "HOF_AHX_SND_1936_sea" } }
+				if = { limit = { country_exists = SHX SHX = { has_army_size = { size < 1 } } } SHX = { if = { limit = { has_dlc = "No Compromise, No Surrender" } load_oob = "HOF_AHX_SHX_1936_sea" else = { load_oob = "HOF_AHX_SHX_1936" } } } }
+				if = { limit = { country_exists = XIC XIC = { has_army_size = { size < 1 } } } XIC = { load_oob = "HOF_AHX_XIC_1936_sea" } }
+				if = { limit = { country_exists = NXM NXM = { has_army_size = { size < 1 } } } NXM = { load_oob = "HOF_AHX_NXM_1936_sea" } }
+				if = { limit = { country_exists = GSM GSM = { has_army_size = { size < 1 } } } GSM = { load_oob = "HOF_AHX_GSM_1936_sea" } }
+				if = { limit = { country_exists = XSM XSM = { has_army_size = { size < 1 } } } XSM = { if = { limit = { has_dlc = "No Compromise, No Surrender" } load_oob = "HOF_AHX_XSM_1936_sea" else = { load_oob = "HOF_AHX_XSM_1936" } } } }
+				if = { limit = { country_exists = SIC SIC = { has_army_size = { size < 1 } } } SIC = { load_oob = "HOF_AHX_SIC_1936_sea" } }
+				if = { limit = { country_exists = YUN YUN = { has_army_size = { size < 1 } } } YUN = { if = { limit = { has_dlc = "No Compromise, No Surrender" } load_oob = "HOF_AHX_YUN_1936_sea" else = { load_oob = "HOF_AHX_YUN_1936" } } } }
+				if = { limit = { country_exists = GXC GXC = { has_army_size = { size < 1 } } } GXC = { if = { limit = { has_dlc = "No Compromise, No Surrender" } load_oob = "HOF_AHX_GXC_1936_sea" else = { load_oob = "HOF_AHX_GXC_1936" } } } }
+				if = { limit = { country_exists = GDC GDC = { has_army_size = { size < 1 } } } GDC = { load_oob = "HOF_AHX_GDC_1936_sea" if = { limit = { has_dlc = "By Blood Alone" } load_oob = "HOF_AHX_GDC_1936_air_bba" else = { load_oob = "HOF_AHX_GDC_1936_air_legacy" } } } }
+				if = { limit = { country_exists = KHM KHM = { has_army_size = { size < 1 } } } KHM = { load_oob = "HOF_AHX_KHM_1936_sea" } }
+				if = { limit = { country_exists = SIK SIK = { has_army_size = { size < 1 } } } SIK = { if = { limit = { has_dlc = "No Compromise, No Surrender" } load_oob = "HOF_AHX_SIK_1936_sea" else = { load_oob = "HOF_AHX_SIK_1936" } } } }
+			}
+		}
+	}
+}

@@ -1,0 +1,16 @@
+# Battle Royale en equipe : nom de l equipe du pays (variable brc_eq_nom)
+defined_text = {
+	name = GetBRCEquipeNom
+	text = { trigger = { check_variable = { brc_eq_nom = 1 } } localization_key = brc_equipe_nom_1 }
+	text = { trigger = { check_variable = { brc_eq_nom = 2 } } localization_key = brc_equipe_nom_2 }
+	text = { trigger = { check_variable = { brc_eq_nom = 3 } } localization_key = brc_equipe_nom_3 }
+	text = { trigger = { check_variable = { brc_eq_nom = 4 } } localization_key = brc_equipe_nom_4 }
+	text = { trigger = { check_variable = { brc_eq_nom = 5 } } localization_key = brc_equipe_nom_5 }
+	text = { trigger = { check_variable = { brc_eq_nom = 6 } } localization_key = brc_equipe_nom_6 }
+	text = { trigger = { check_variable = { brc_eq_nom = 7 } } localization_key = brc_equipe_nom_7 }
+	text = { trigger = { check_variable = { brc_eq_nom = 8 } } localization_key = brc_equipe_nom_8 }
+	text = { trigger = { check_variable = { brc_eq_nom = 9 } } localization_key = brc_equipe_nom_9 }
+	text = { trigger = { check_variable = { brc_eq_nom = 10 } } localization_key = brc_equipe_nom_10 }
+	text = { trigger = { check_variable = { brc_eq_nom = 11 } } localization_key = brc_equipe_nom_11 }
+	text = { trigger = { check_variable = { brc_eq_nom = 12 } } localization_key = brc_equipe_nom_12 }
+}

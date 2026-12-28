@@ -1,0 +1,19 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de SHX_1936, sans modeles de division)
+units = {
+	
+	division = {
+		name = "Suiyuan Jingbei"
+		location = 4174
+		division_template = "Juntuán"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "Chahar Jingbei"
+		location = 7158 
+		division_template = "Juntuán"		
+		start_equipment_factor = 0.2
+
+	}
+	
+}

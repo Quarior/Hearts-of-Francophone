@@ -1,0 +1,77 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de XSM_1936, sans modeles de division)
+units = {
+	
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 80
+		}
+		location = 12846
+		division_template = "Juntuán"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 81
+		}
+		location = 1647
+		division_template = "Juntuán"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 82
+		}
+		location = 1933
+		division_template = "Juntuán"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 7911
+		division_template = "Qibing Jun"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 531
+		division_template = "Qibing Jun"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 12846
+		division_template = "Qibing Jun"
+		start_experience_factor = 0.1
+		start_equipment_factor = 0.6
+
+	}
+	division = {
+		name = "Golmud Jingbei"
+		location = 12846
+		division_template = "Juntuán"		
+		start_equipment_factor = 0.3
+
+	}
+}

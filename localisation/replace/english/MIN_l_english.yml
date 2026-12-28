@@ -175,9 +175,9 @@ trait_skew_inflexible_strategist_desc: "Ne gagnera que de la défense et logisti
 trait_skew_default_desc: "Gagnera aléatoirement attaque, défense, planification et logistique par niveau. Nécessaire pour débloquer d'autres traits."
 
   # HOF - EVENTS
-france.36.title: "EXPLICATIONS GAMEPLAY FRANCE"
-france.36.desc: "Sur ce mod il est impossible pour le joueur Français de construire en france métropolitaine.\nPour ce faire les cases en france métropolitaine possèdent un énorme malus de construction.\n\nLorsque que vous avez capitulé, votre matos en stock sera transféré à Haiti vous avez une décision pour l'annexer et ainsi récuperer vos stocks.\n\nVous commencez avec une meilleure industrie qu'en vanilla afin de parvenir à bâtir une économie stable dans vos colonies, à partir de mi 36 pendant 3 ans vous aurez +10 militaires qui vont spawn en france métropolitaine chaque année."
-france.36.a: "FAITES HONNEUR À DE GAULLE !"  
+france.36.title: "France gameplay explanations"
+france.36.desc: "Welcome to France! In this mod, you have a slight construction penalty in metropolitan France to encourage fighting in Africa and playing with Free France. However, you can try to hold out as long as possible, or even avoid capitulating! (Good luck if the improved AI is enabled for Germany...)\n\nOnce you have capitulated, your stockpiled equipment and your army will be transferred to Morocco: you have a decision to annex it and recover your stockpiles and army as Free France.\nYour economy is slightly better than in vanilla, with a few small reinforcements. Good luck, general!"
+france.36.a: "Do honour to de Gaulle!"
 france.105.t: "PREMIÈRE PARTIE DU REARMEMENT !"
 france.105.d: "Comme expliqué au début de partie, du fait que vous ne pouvez pas construire chez vous vous recevrez en tout 4 events qui vous ajouteront à chaque fois +10 militaires."
 france.105.a: "EN AVANT !"

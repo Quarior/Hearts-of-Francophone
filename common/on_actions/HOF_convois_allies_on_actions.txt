@@ -1,0 +1,338 @@
+# Hearts of Francophone : aide secrete en convois (IA amelioree de l'Angleterre, des USA et du Japon, partie historique classique)
+# Chaque 1er janvier de 1941 a 1945 : +150 convois, ou +300 si le pays a moins de 50 convois en stock ce jour-la (besoin urgent)
+on_actions = {
+	on_daily = {
+		effect = {
+			# ENG - 1er janvier 1941
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_convois_1941_faits }
+					date > 1940.12.31
+					date < 1941.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_convois_1941_faits
+				ENG = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = ENG } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = ENG }
+					}
+				}
+			}
+			# ENG - 1er janvier 1942
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_convois_1942_faits }
+					date > 1941.12.31
+					date < 1942.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_convois_1942_faits
+				ENG = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = ENG } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = ENG }
+					}
+				}
+			}
+			# ENG - 1er janvier 1943
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_convois_1943_faits }
+					date > 1942.12.31
+					date < 1943.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_convois_1943_faits
+				ENG = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = ENG } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = ENG }
+					}
+				}
+			}
+			# ENG - 1er janvier 1944
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_convois_1944_faits }
+					date > 1943.12.31
+					date < 1944.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_convois_1944_faits
+				ENG = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = ENG } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = ENG }
+					}
+				}
+			}
+			# ENG - 1er janvier 1945
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ENG_convois_1945_faits }
+					date > 1944.12.31
+					date < 1945.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_eng option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ENG
+					ENG = { is_ai = yes }
+				}
+				set_global_flag = HOF_ENG_convois_1945_faits
+				ENG = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = ENG } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = ENG }
+					}
+				}
+			}
+			# USA - 1er janvier 1941
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_convois_1941_faits }
+					date > 1940.12.31
+					date < 1941.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_convois_1941_faits
+				USA = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = USA } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = USA }
+					}
+				}
+			}
+			# USA - 1er janvier 1942
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_convois_1942_faits }
+					date > 1941.12.31
+					date < 1942.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_convois_1942_faits
+				USA = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = USA } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = USA }
+					}
+				}
+			}
+			# USA - 1er janvier 1943
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_convois_1943_faits }
+					date > 1942.12.31
+					date < 1943.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_convois_1943_faits
+				USA = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = USA } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = USA }
+					}
+				}
+			}
+			# USA - 1er janvier 1944
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_convois_1944_faits }
+					date > 1943.12.31
+					date < 1944.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_convois_1944_faits
+				USA = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = USA } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = USA }
+					}
+				}
+			}
+			# USA - 1er janvier 1945
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_USA_convois_1945_faits }
+					date > 1944.12.31
+					date < 1945.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = USA
+					USA = { is_ai = yes }
+				}
+				set_global_flag = HOF_USA_convois_1945_faits
+				USA = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = USA } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = USA }
+					}
+				}
+			}
+			# JAP - 1er janvier 1941
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_convois_1941_faits }
+					date > 1940.12.31
+					date < 1941.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_convois_1941_faits
+				JAP = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = JAP } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = JAP }
+					}
+				}
+			}
+			# JAP - 1er janvier 1942
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_convois_1942_faits }
+					date > 1941.12.31
+					date < 1942.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_convois_1942_faits
+				JAP = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = JAP } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = JAP }
+					}
+				}
+			}
+			# JAP - 1er janvier 1943
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_convois_1943_faits }
+					date > 1942.12.31
+					date < 1943.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_convois_1943_faits
+				JAP = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = JAP } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = JAP }
+					}
+				}
+			}
+			# JAP - 1er janvier 1944
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_convois_1944_faits }
+					date > 1943.12.31
+					date < 1944.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_convois_1944_faits
+				JAP = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = JAP } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = JAP }
+					}
+				}
+			}
+			# JAP - 1er janvier 1945
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_convois_1945_faits }
+					date > 1944.12.31
+					date < 1945.2.1
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = { is_ai = yes }
+				}
+				set_global_flag = HOF_JAP_convois_1945_faits
+				JAP = {
+					if = {
+						limit = { has_equipment = { convoy < 50 } }
+						add_equipment_to_stockpile = { type = convoy_1 amount = 300 producer = JAP } # besoin urgent
+					}
+					else = {
+						add_equipment_to_stockpile = { type = convoy_1 amount = 150 producer = JAP }
+					}
+				}
+			}
+		}
+	}
+}

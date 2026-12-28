@@ -1,0 +1,36 @@
+﻿# Battle Royal Claude - LEV : copie de la flotte BRA (noms personnalises)
+
+units = {
+	
+	##### Naval OOB #####
+	fleet = {
+		name = "Flotte Flat Eric 1"			
+		naval_base = 719
+		task_force = {
+			name = "Marinha do Brasil"
+			location = 719
+			ship = { name = "Flat Eric Knacki" pride_of_the_fleet = yes definition = battleship equipment = { battleship_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Burger" definition = battleship equipment = { battleship_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Frites" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Pizza" definition = light_cruiser equipment = { light_cruiser_1 = { amount = 1 owner = BRA } } }
+			# 1a Flotilla de Contratorpedeiros
+			ship = { name = "Flat Eric Tacos" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Kebab" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Croissant" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Baguette" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+			# 2a Flotilla de Contratorpedeiros
+			ship = { name = "Flat Eric Raclette" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }	
+			ship = { name = "Flat Eric Fondue" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Cassoulet" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+			ship = { name = "Flat Eric Croque Monsieur" definition = destroyer equipment = { destroyer_1 = { amount = 1 owner = BRA } } }
+		}				
+		task_force = {				
+			name = "Flotilha de Submarinos"			
+			location = 719
+			ship = { name = "Flat Eric Nutella" definition = submarine equipment = { submarine_1 = { amount = 1 owner = BRA } } }
+		}				
+	}
+}
+
+
+

@@ -238,22 +238,22 @@ HOF_GER_StrikeForce_Unique = {
 	}
 	optimal_composition = {
 		carrier = {
-			amount = 35
+			amount = 3
 		}
 		battleship = {
-			amount = 35
+			amount = 8
 		}
 		battle_cruiser = {
-			amount = 35
+			amount = 5
 		}
 		heavy_cruiser = {
-			amount = 35
+			amount = 8
 		}
 		light_cruiser = {
-			amount = 50
+			amount = 15
 		}
 		destroyer = {
-			amount = 75
+			amount = 20
 		}
 	}
 }
@@ -275,6 +275,28 @@ HOF_GER_PatrolDestroyers = {
 	optimal_composition = {
 		destroyer = {
 			amount = 5
+		}
+	}
+}
+
+# Hearts of Francophone : patrouilles lourdes (IA amelioree) - suprematie navale avec des croiseurs legers et destroyers
+HOF_GER_PatrolHeavy = {
+	allowed = {
+		original_tag = GER
+		has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+	}
+	ai_will_do = {
+		factor = 5
+	}
+	mission = { naval_patrol }
+	min_composition = {
+		light_cruiser = {
+			amount = 1
+		}
+	}
+	optimal_composition = {	# HoF : croiseurs legers seuls (les destroyers partent tous dans le groupe de frappe, l IA attendait des destroyers et laissait les croiseurs au port)
+		light_cruiser = {
+			amount = 3
 		}
 	}
 }

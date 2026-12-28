@@ -1,0 +1,25 @@
+scripted_gui = {
+	brc_equipe_notification = {
+		context_type = player_context
+		window_name = "brc_equipe_notification_window"
+		visible = { has_country_flag = brc_eq_notif_visible }
+		ai_enabled = { always = no }
+		dynamic_lists = {
+			brc_eq_notif_liste = {
+				array = global.brc_eq_notif_pays
+				entry_container = brc_eq_notif_entree
+				change_scope = yes
+			}
+		}
+		properties = {
+			brc_eq_notif_drapeau = { image = [THIS.GetFlag] }
+		}
+		triggers = {
+			brc_eq_notif_txt_1_visible = { check_variable = { brc_eq_notif_action = 1 } }
+			brc_eq_notif_txt_2_visible = { check_variable = { brc_eq_notif_action = 2 } }
+		}
+		effects = {
+			brc_eq_notif_fermer_click = { clr_country_flag = brc_eq_notif_visible }
+		}
+	}
+}

@@ -1,0 +1,24 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de YUN_1936, sans modeles de division)
+units = {
+	division = {
+		name = "Kunming Jingbei"
+		location = 12789
+		division_template = "Juntuán"			
+		start_equipment_factor = 0.5
+
+	}
+	division = {
+		name = "Yunnan Baoan Ke"
+		location = 10346
+		division_template = "Juntuán"			
+		start_equipment_factor = 0.5
+
+	}
+	division = {
+		name = "Dali Baoan Ke"
+		location = 10346
+		division_template = "Juntuán"			
+		start_equipment_factor = 0.5
+
+	}
+}

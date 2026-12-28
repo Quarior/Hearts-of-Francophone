@@ -1,0 +1,655 @@
+# Hearts of Francophone : designs d'avions propres a FRA (sortis du generique pour le chasseur, le CAS et le bombardier naval)
+
+# Copie des designs generiques. Sans IA amelioree : identique au generique. Avec l'IA amelioree du pays : sur la cellule 1940 la reference est notre modele, et l'IA ne cree / ne modifie plus
+
+# de modele sur cette cellule une fois notre modele recu (drapeaux HOF_<TAG>_<role>_1939_fait). Les autres roles restent generiques.
+
+
+
+FRA_fighter = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = { FRA }
+
+	roles = {
+		air_fighter
+	}
+
+	priority = {
+		factor = 1000
+	}
+
+	FRA_great_war_fighter_default = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 1
+			modifier = { 
+				has_tech = basic_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = small_plane_airframe_0
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_1_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty	
+			}
+		}
+
+		allowed_modules = {
+			engine_1_1x
+			light_mg_4x
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_great_war_fighter_default_hom_improved = {
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 100
+			modifier = { 
+				has_tech = basic_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = small_plane_airframe_0
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			engine_1_1x
+			light_mg_4x
+		}
+	}
+
+	FRA_basic_fighter_default = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 100
+			modifier = { 
+				has_tech = improved_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_1x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty	
+			}
+		}
+
+		allowed_modules = {
+			light_mg_4x
+			aircraft_cannon_1_1x
+			engine_2_1x
+			armor_plate_small
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_basic_fighter_default_hom_improved = {
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 100
+			modifier = { 
+				has_tech = improved_small_airframe
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = small_plane_airframe_1
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = empty
+			}
+		}
+
+		allowed_modules = {
+			light_mg_4x
+			aircraft_cannon_1_1x
+			engine_2_1x
+			armor_plate_small
+		}
+	}
+
+	FRA_improved_fighter_default = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 10
+			modifier = { 
+				has_tech = advanced_small_airframe 
+				factor = 0 #let's not waste XP here
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = light_mg_4x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_1_2x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty	
+			}
+		}
+
+		allowed_modules = {
+			light_mg_4x
+			aircraft_cannon_1_2x
+			engine_3_1x
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_improved_fighter_default_hom_improved = { # HoF : design de reference = D.520
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 100
+			modifier = { 
+				has_tech = advanced_small_airframe 
+				factor = 0 #let's not waste XP here
+			}
+			modifier = { # HoF : modele D.520 recu -> ne plus creer ni modifier de modele sur cette cellule
+				factor = 0
+				has_global_flag = HOF_FRA_chasseur_1939_fait
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 3000
+			type = small_plane_airframe_2
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = armor_plate_small
+				special_type_slot_3 = self_sealing_fuel_tanks_small
+			}
+		}
+
+		allowed_modules = {
+			light_mg_4x
+			aircraft_cannon_1_2x
+			engine_3_1x
+			heavy_mg_4x
+			fuel_tanks_small
+			armor_plate_small
+			self_sealing_fuel_tanks_small
+		}
+	}
+
+	FRA_advanced_fighter_default = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 10
+			modifier = { # HoF : chasseur SE.535 Mistral recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chasseur_1943_fait
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_1_2x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				engine_type_slot = engine_4_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = empty	
+			}
+		}
+
+		allowed_modules = { 
+			aircraft_cannon_2_2x
+			heavy_mg_4x
+			engine_4_1x
+			armor_plate_small
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_advanced_fighter_default_hom_improved = {
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 10
+			modifier = { # HoF : chasseur SE.535 Mistral recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_chasseur_1943_fait
+			}
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_3
+			modules = {
+				fixed_main_weapon_slot = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_1 = heavy_mg_4x
+				fixed_auxiliary_weapon_slot_2 = heavy_mg_4x
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = self_sealing_fuel_tanks_small
+				special_type_slot_2 = armor_plate_small	
+				special_type_slot_3 = armor_plate_small	
+			}
+		}
+
+		allowed_modules = { 
+			aircraft_cannon_2_2x
+			heavy_mg_4x
+			engine_4_1x
+			armor_plate_small
+		}
+	}
+	FRA_jet_fighter_default = {
+		priority = {
+			factor = 10
+		}
+
+		history = yes
+		target_variant = {
+			match_value = 4000
+			type = small_plane_airframe_4
+			modules = {
+				fixed_main_weapon_slot = aircraft_cannon_2_2x
+				fixed_auxiliary_weapon_slot_1 = aircraft_cannon_2_2x
+				engine_type_slot = jet_engine_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = empty	
+			}
+		}
+
+		allowed_modules = { 
+			aircraft_cannon_2_2x
+			aircraft_cannon_2_2x
+			jet_engine_2x
+			armor_plate_small
+		}
+	}
+}
+
+FRA_cas = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = { FRA }
+
+	roles = {
+		air_cas
+	}
+
+	priority = {
+		factor = 100
+	}
+	FRA_cas_1 = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 100	
+		}
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = small_plane_cas_airframe_1
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+			
+		}
+
+		allowed_modules = {
+			bomb_locks
+			engine_2_1x
+			armor_plate_small
+			fuel_tanks_small
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_cas_1_hom_improved = {
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 100	
+		}
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = small_plane_cas_airframe_1
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+			
+		}
+
+		allowed_modules = {
+			bomb_locks
+			engine_2_1x
+			armor_plate_small
+			fuel_tanks_small
+		}
+	}
+	FRA_cas_2 = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 200
+		}
+		history = yes
+		target_variant = {
+			match_value = 1500
+			type = small_plane_cas_airframe_2
+			modules = {
+				fixed_main_weapon_slot = small_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = armor_plate_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+		}
+		allowed_modules = {
+			small_bomb_bay
+			bomb_locks
+			engine_2_2x
+			armor_plate_small
+			fuel_tanks_small
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_cas_2_hom_improved = { # HoF : design de reference = Br.693
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 200
+			modifier = { # HoF : modele Br.693 recu -> ne plus creer ni modifier de modele sur cette cellule
+				factor = 0
+				has_global_flag = HOF_FRA_aar_1939_fait
+			}
+		}
+		history = yes
+		target_variant = {
+			match_value = 1500
+			type = small_plane_cas_airframe_2
+			modules = {
+				fixed_main_weapon_slot = heavy_bomb_locks
+				fixed_auxiliary_weapon_slot_1 = heavy_bomb_locks
+				fixed_auxiliary_weapon_slot_2 = heavy_bomb_locks
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = empty
+				special_type_slot_3 = empty
+			}
+		}
+		allowed_modules = {
+			small_bomb_bay
+			bomb_locks
+			engine_2_2x
+			armor_plate_small
+			fuel_tanks_small
+			heavy_bomb_locks
+			engine_3_1x
+		}
+	}
+	FRA_cas_3 = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 200
+			modifier = { # HoF : CAS Br.695 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_aar_1943_fait
+			}
+		}
+		history = yes
+		target_variant = {
+			match_value = 2500
+			type = small_plane_cas_airframe_3
+			modules = {
+				fixed_main_weapon_slot = small_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty	
+			}
+		}
+
+		allowed_modules = {
+			small_bomb_bay
+			bomb_locks
+			engine_3_1x
+		}
+	}
+
+	# HOM - IA amelioree
+	FRA_cas_3_hom_improved = {
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 200
+			modifier = { # HoF : CAS Br.695 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_aar_1943_fait
+			}
+		}
+		history = yes
+		target_variant = {
+			match_value = 2500
+			type = small_plane_cas_airframe_3
+			modules = {
+				fixed_main_weapon_slot = bomb_locks
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				fixed_auxiliary_weapon_slot_2 = bomb_locks
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small	
+			}
+		}
+
+		allowed_modules = {
+			small_bomb_bay
+			bomb_locks
+			engine_3_1x
+		}
+	}
+}
+
+FRA_naval_bomber = {
+	category = air
+
+	blocked_for = {}
+
+	available_for = { FRA }
+
+	roles = {
+		air_naval_bomber
+	}
+	priority = {
+		factor = 500
+	}
+	FRA_naval_bomber_1 = {
+		priority = {
+			factor = 100
+		}
+		history = yes
+		target_variant = {
+			match_value = 1000
+			type = small_plane_naval_bomber_airframe_1
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = empty
+				engine_type_slot = engine_2_1x
+				special_type_slot_1 = empty
+				special_type_slot_2 = empty	
+			}
+		}
+		allowed_modules = {
+			torpedo_mounting
+			engine_2_1x
+		}
+	}
+	FRA_naval_bomber_2 = {
+		enable = {
+			NOT = { hom_uses_improved_ai = yes }
+		}
+		priority = {
+			factor = 200
+		}
+		history = yes
+		target_variant = {
+			match_value = 1500
+			type = small_plane_naval_bomber_airframe_2
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				engine_type_slot = engine_2_2x
+				special_type_slot_1 = lmg_defense_turret
+				special_type_slot_2 = empty	
+			}
+		}
+		allowed_modules = {
+			torpedo_mounting
+			lmg_defense_turret
+			bomb_locks
+			engine_2_2x
+		}
+	}
+
+	# HOM - IA amelioree (ajout HoF)
+	FRA_naval_bomber_2_hom_improved = {
+		enable = {
+			hom_uses_improved_ai = yes
+		}
+		priority = {
+			factor = 200
+			modifier = { # HoF : modele PL.108 recu -> ne plus creer ni modifier de modele sur cette cellule
+				factor = 0
+				has_global_flag = HOF_FRA_naval_1939_fait
+			}
+		}
+		history = yes
+		target_variant = {
+			match_value = 1500
+			type = small_plane_naval_bomber_airframe_2
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting_2
+				fixed_auxiliary_weapon_slot_1 = empty
+				fixed_auxiliary_weapon_slot_2 = empty
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = fuel_tanks_small
+				special_type_slot_2 = fuel_tanks_small
+				special_type_slot_3 = armor_plate_small
+			}
+		}
+		allowed_modules = {
+			torpedo_mounting
+			lmg_defense_turret
+			bomb_locks
+			engine_2_2x
+			torpedo_mounting_2
+			engine_3_1x
+			fuel_tanks_small
+			armor_plate_small
+		}
+	}
+
+	FRA_naval_bomber_3 = {
+		priority = {
+			factor = 200
+			modifier = { # HoF : bombardier naval PL.110 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_FRA_naval_1943_fait
+			}
+		}
+		history = yes
+		target_variant = {
+			match_value = 2000
+			type = small_plane_naval_bomber_airframe_3
+			modules = {
+				fixed_main_weapon_slot = torpedo_mounting
+				fixed_auxiliary_weapon_slot_1 = bomb_locks
+				fixed_auxiliary_weapon_slot_2 = empty
+				engine_type_slot = engine_3_1x
+				special_type_slot_1 = lmg_defense_turret
+				special_type_slot_2 = empty	
+			}
+
+		}
+
+		allowed_modules = {
+			torpedo_mounting
+			bomb_locks
+			engine_3_1x
+			lmg_defense_turret
+		}
+	}
+}

@@ -973,6 +973,10 @@ ENG_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Valentine recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1019,6 +1023,10 @@ ENG_medium_tanks = {
 	advanced_medium_tank_default = { #Comet
 		priority = {
 			factor = 100
+			modifier = { # HoF : Cromwell recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -1707,6 +1715,10 @@ ENG_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Churchill recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1773,6 +1785,10 @@ ENG_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Churchill recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1816,6 +1832,10 @@ ENG_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : Churchill VII recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chars_1941_faits
+			}
 		}
 
 		history = yes
@@ -1871,6 +1891,10 @@ ENG_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : Churchill VII recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_ENG_chars_1941_faits
+			}
 		}
 
 		history = yes

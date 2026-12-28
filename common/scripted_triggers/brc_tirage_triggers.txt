@@ -1,0 +1,41 @@
+# Battle Royale : pays trop mal places, jamais tires au sort (Dingooo et Multijoueur)
+brc_pays_non_tirable = {
+	OR = {
+		tag = PAR
+		tag = BOL
+		tag = PRU
+		tag = ECU
+		tag = HAI
+		tag = DOM
+		tag = PAN
+		tag = NIC
+		tag = ELS
+		tag = HON
+		tag = GUA
+		tag = OMA
+		tag = AFA
+		tag = KUW
+		tag = ALB
+		tag = CRO
+		tag = HUN
+		tag = SLO
+		tag = IRE
+		tag = DEN
+		tag = LIT
+		tag = LAT
+		tag = KHM
+		tag = SIK
+		tag = XSM
+		tag = GSM
+		tag = NXM
+		tag = XIC
+		tag = SHX
+		tag = SIC
+		tag = YUN
+		tag = GDC
+		tag = PHI
+		tag = HBC
+		tag = SND
+		tag = MAN
+	}
+}

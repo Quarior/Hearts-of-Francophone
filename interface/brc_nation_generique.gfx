@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_brc_nation_generique"
+		texturefile = "gfx/interface/ideas/brc_nation_generique.dds"
+	}
+}

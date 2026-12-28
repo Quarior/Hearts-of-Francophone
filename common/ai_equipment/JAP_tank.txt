@@ -969,6 +969,10 @@ JAP_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Chi-Ha Kai recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1038,6 +1042,10 @@ JAP_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : Chi-Ha Kai recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1083,6 +1091,10 @@ JAP_medium_tanks = {
 		}
 		priority = {
 			factor = 100
+			modifier = { # HoF : Type 4 Chi-To recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1942_faits
+			}
 		}
 
 		history = yes
@@ -1146,6 +1158,10 @@ JAP_medium_tanks = {
 		}
 		priority = {
 			factor = 100
+			modifier = { # HoF : Type 4 Chi-To recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1942_faits
+			}
 		}
 
 		history = yes
@@ -1842,6 +1858,10 @@ JAP_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : O-I recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1918,6 +1938,10 @@ JAP_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : O-I recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1964,6 +1988,10 @@ JAP_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : Type 100 O-I recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1942_faits
+			}
 		}
 
 		history = yes
@@ -2036,6 +2064,10 @@ JAP_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : Type 100 O-I recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_JAP_chars_1942_faits
+			}
 		}
 
 		history = yes

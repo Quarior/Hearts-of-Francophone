@@ -1,0 +1,9 @@
+# Hearts of Francophone : partie historique classique
+# (pas de partie non historique, ni Battle Royale, BR multijoueur, Conquete du Fuhrer ou Defi du Tirage)
+# Sert aux scripts de l'IA amelioree reserves a la partie historique classique
+HOF_partie_histo_classique = {
+	NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+	NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+	NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_fuhrer_conquest option = ENABLED } }
+	NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+}

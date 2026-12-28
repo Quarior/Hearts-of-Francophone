@@ -1,0 +1,11 @@
+﻿l_french:
+ brc_zmb_calme:0 "Calme"
+ brc_zmb_calme_desc:0 "Le docteur Zomboss est d'humeur tranquille. Il sirote une tisane de cervelle en relisant ses vieux plans. Profitez-en, ça ne durera pas."
+ brc_zmb_standard:0 "Standard"
+ brc_zmb_standard_desc:0 "Le docteur Zomboss est d'humeur ordinaire, c'est-à-dire qu'il veut quand même dévorer le monde, mais sans se presser."
+ brc_zmb_agressif:0 "Agressif"
+ brc_zmb_agressif_desc:0 "Le docteur Zomboss s'agace. Ses zombies avancent plus vite et mordent plus fort."
+ brc_zmb_extremement_agressif:0 "Extrêmement Agressif"
+ brc_zmb_extremement_agressif_desc:0 "Le docteur Zomboss est rouge de colère. Ses hordes se jettent sur tout ce qui bouge, et même sur ce qui ne bouge pas."
+ brc_zmb_folie_meurtriere:0 "Folie Meurtrière"
+ brc_zmb_folie_meurtriere_desc:0 "Le cerveau du docteur Zomboss vient littéralement d'exploser. Plus rien ne l'arrête : c'est la fin du monde, et il compte bien en profiter."

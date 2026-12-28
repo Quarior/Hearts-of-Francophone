@@ -1,0 +1,8 @@
+radio_categorie = {
+	priority = 50
+	allowed = { always = yes }
+	visible = {
+		is_ai = no
+		has_game_rule = { rule = hearts_of_mod_radio_guerre option = ENABLED }
+	}
+}

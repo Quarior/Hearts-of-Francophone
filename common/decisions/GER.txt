@@ -13470,7 +13470,7 @@ GER_austro_hungarian_empire = {
 				}
 				TUR = {
 					has_government = neutrality
-					has_completed_focus = TUR_press_the_austro_hungarian_claim
+					OR = { has_completed_focus = TUR_press_the_austro_hungarian_claim has_completed_focus = TUR_press_the_austro_hungarian_claim_ZH }
 				}
 			}
 			AUS = {

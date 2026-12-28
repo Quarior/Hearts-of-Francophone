@@ -1,6 +1,6 @@
 add_namespace = brc_jeu
 
-# 1) Bienvenue : choix de la difficulte (envoye aux joueurs humains au lancement, mode Battle Royale)
+# 1) Bienvenue : jouer en solo ou en ligne (envoye aux joueurs humains au lancement, mode Battle Royale)
 country_event = {
 	id = brc_jeu.1
 	title = brc_jeu.1.t
@@ -8,21 +8,156 @@ country_event = {
 	picture = GFX_brc_evt_battle_bus
 	is_triggered_only = yes
 
-	option = {	# Comment jouer ?
+	option = {	# Jouer en solo : ouvre le menu du mode solo (evenement 7)
+		name = brc_jeu.1.solo
+		if = {
+			limit = { brc_en_ligne_lance = yes }
+			brc_afficher_mode_en_ligne = yes
+		}
+		else = { country_event = { id = brc_jeu.7 } }
+	}
+	option = {	# Jouer en ligne : ouvre le menu du mode en ligne (evenement 8)
 		name = brc_jeu.1.a
-		country_event = { id = brc_jeu.2 }
-	}
-	option = {	# Difficulte Normale
-		name = brc_jeu.1.b
-		country_event = { id = brc_jeu.3 }
-	}
-	option = {	# Difficulte Dingooo
-		name = brc_jeu.1.c
-		country_event = { id = brc_jeu.4 }
+		if = {
+			limit = { brc_en_ligne_lance = yes }
+			brc_afficher_mode_en_ligne = yes
+		}
+		else = { country_event = { id = brc_jeu.8 } }
 	}
 }
 
-# 2) Reglement (retour a l'evenement 1)
+# 7) Menu du mode solo : Partie Normale / Partie en Dingooo / Battle Royale en equipe
+country_event = {
+	id = brc_jeu.7
+	title = brc_jeu.7.t
+	desc = brc_jeu.7.d
+	picture = GFX_brc_evt_battle_bus
+	is_triggered_only = yes
+
+	option = {	# Partie Normale
+		name = brc_jeu.7.a
+		if = {
+			limit = { brc_en_ligne_lance = yes }
+			brc_afficher_mode_en_ligne = yes
+		}
+		else = { country_event = { id = brc_jeu.3 } }
+	}
+	option = {	# Partie en Dingooo
+		name = brc_jeu.7.b
+		if = {
+			limit = { brc_en_ligne_lance = yes }
+			brc_afficher_mode_en_ligne = yes
+		}
+		else = { country_event = { id = brc_jeu.4 } }
+	}
+	option = {	# Battle Royale en equipe (solo)
+		name = brc_jeu.7.c
+		if = {
+			limit = { brc_en_ligne_lance = yes }
+			brc_afficher_mode_en_ligne = yes
+		}
+		else = {
+			custom_effect_tooltip = brc_jeu.7.c.tt
+			hidden_effect = { brc_equipe_lancer = yes }
+		}
+	}
+}
+
+# 8) Menu du mode en ligne : Battle Royale Standard / en equipe / Fiesta
+country_event = {
+	id = brc_jeu.8
+	title = brc_jeu.8.t
+	desc = brc_jeu.8.d
+	picture = GFX_brc_evt_battle_bus
+	is_triggered_only = yes
+
+	option = {	# Battle Royale Standard = Multijoueur : s'applique a TOUS les joueurs, quoi qu'ils aient choisi
+		name = brc_jeu.8.a
+		if = {
+			limit = { NOT = { brc_en_ligne_lance = yes } NOT = { has_global_flag = brc_mode_equipe } }
+			set_global_flag = brc_mode_multijoueur
+			set_global_flag = brc_difficulte_choisie
+			hidden_effect = { brc_cores_partout = yes }	# chaque Etat capture est national
+			every_country = {
+				limit = { is_ai = no }
+				country_event = { id = brc_jeu.6 }
+			}
+		}
+		else = { brc_afficher_mode_en_ligne = yes }
+	}
+	option = {	# Battle Royale en equipe (en ligne) : s'applique a TOUS les joueurs
+		name = brc_jeu.8.b
+		if = {
+			limit = { NOT = { brc_en_ligne_lance = yes } NOT = { has_global_flag = brc_mode_equipe } }
+			custom_effect_tooltip = brc_jeu.8.b.tt
+			hidden_effect = {
+				set_global_flag = brc_mode_equipe_ligne
+				every_country = {
+					limit = { is_ai = no }
+					country_event = { id = brc_jeu.9 }
+				}
+				brc_equipe_lancer = yes
+			}
+		}
+		else = { brc_afficher_mode_en_ligne = yes }
+	}
+	option = {	# Fiesta (en ligne) : s'applique a TOUS les joueurs
+		name = brc_jeu.8.c
+		if = {
+			limit = { NOT = { brc_en_ligne_lance = yes } NOT = { has_global_flag = brc_mode_equipe } }
+			custom_effect_tooltip = brc_jeu.8.c.tt
+			hidden_effect = {
+				brc_fiesta_lancer = yes
+				every_country = {
+					limit = { is_ai = no }
+					country_event = { id = brc_jeu.10 }
+				}
+			}
+		}
+		else = { brc_afficher_mode_en_ligne = yes }
+	}
+}
+
+# 9) Battle Royale en equipe en ligne lance (envoye a tous les joueurs humains)
+country_event = {
+	id = brc_jeu.9
+	title = brc_jeu.9.t
+	desc = brc_jeu.9.d
+	picture = GFX_brc_evt_battle_bus
+	is_triggered_only = yes
+
+	option = {
+		name = brc_jeu.9.a
+	}
+}
+
+# 10) Fiesta lancee (envoye a tous les joueurs humains)
+country_event = {
+	id = brc_jeu.10
+	title = brc_jeu.10.t
+	desc = brc_jeu.10.d
+	picture = GFX_brc_evt_battle_bus
+	is_triggered_only = yes
+
+	option = {
+		name = brc_jeu.10.a
+	}
+}
+
+# 6) Mode Multijoueur active (envoye a tous les joueurs humains)
+country_event = {
+	id = brc_jeu.6
+	title = brc_jeu.6.t
+	desc = brc_jeu.6.d
+	picture = GFX_brc_evt_battle_bus
+	is_triggered_only = yes
+
+	option = {
+		name = brc_jeu.6.a
+	}
+}
+
+# 2) Reglement (plus appele depuis l'evenement 1, remplace par le Multijoueur)
 country_event = {
 	id = brc_jeu.2
 	title = brc_jeu.2.t
@@ -46,6 +181,7 @@ country_event = {
 
 	option = {
 		name = brc_jeu.3.a
+		hidden_effect = { scoped_play_song = "sh_la_sortie_du_bus" }	# musique "La sortie du Bus"
 		if = {
 			limit = { NOT = { has_global_flag = brc_difficulte_choisie } }
 			set_global_flag = brc_difficulte_choisie
@@ -83,6 +219,7 @@ country_event = {
 						num_of_controlled_states > 0
 						NOT = { has_country_flag = brc_etait_joueur }
 						NOT = { has_country_flag = brc_joueur_dingooo }
+						NOT = { brc_pays_non_tirable = yes }
 					}
 					set_country_flag = brc_joueur_dingooo
 					change_tag_from = PREV
@@ -108,6 +245,9 @@ country_event = {
 
 	immediate = {
 		if = {
+			limit = { has_country_flag = brc_eq_membre }	# Battle Royale en equipe : les 4 equipes sont autorisees
+		}
+		else_if = {
 			limit = { is_faction_leader = yes }
 			dismantle_faction = yes
 		}
@@ -5468,7 +5608,16 @@ country_event = {
 	picture = GFX_brc_evt_lama
 	is_triggered_only = yes
 
-	immediate = { log = "BRC : texte d'atterrissage affiche pour [Root.GetTag]" }
+	immediate = {
+		log = "BRC : texte d'atterrissage affiche pour [Root.GetTag]"
+		# Musique "La sortie du Bus" quand le pays a ete tire au sort (Dingooo, en ligne)
+		hidden_effect = {
+			if = {
+				limit = { OR = { has_country_flag = brc_joueur_dingooo has_country_flag = brc_joueur_mj } }
+				scoped_play_song = "sh_la_sortie_du_bus"
+			}
+		}
+	}
 
 	option = {
 		name = brc_jeu.5.a

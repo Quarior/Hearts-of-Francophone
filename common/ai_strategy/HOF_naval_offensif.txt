@@ -1,0 +1,66 @@
+# Hearts of Francophone : IA amelioree USA / Japon - patrouilles offensives au lieu de garder les cotes
+# Constat (save JAP_1942_02_15_01) : les patrouilles US restaient sur les cotes americaines (strategie vanilla
+# USA_west_coast_defense, naval_dominance 100 sur us_west_coast des que les USA sont en guerre) et la moitie des
+# patrouilles japonaises gardaient l'archipel et le nord (strategies vanilla JAP_raid_*_approach).
+# Ici : priorite a la suprematie la ou passent les debarquements, cotes de l'arriere moins prioritaires,
+# zones d'operation du Pacifique prioritaires. Flottes principales et groupes de frappe non modifies.
+
+HOF_USA_patrouilles_offensives = {
+	allowed = { original_tag = USA }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = JAP
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_dominance_weight value = 100 }
+
+	# Cotes americaines : moins prioritaires
+	ai_strategy = { type = naval_dominance id = 89 value = -100 }	# Seaboard Ouest
+	ai_strategy = { type = naval_dominance id = 114 value = -100 }	# Pacifique Nord
+	ai_strategy = { type = naval_dominance id = 171 value = -100 }	# Cote Nord-Ouest
+	ai_strategy = { type = naval_dominance id = 52 value = -100 }	# Golfe du Mexique
+	ai_strategy = { type = naval_dominance id = 54 value = -100 }	# Seaboard Est
+	ai_strategy = { type = naval_dominance id = 170 value = -100 }	# Cote de Floride
+
+	# Pacifique ouest : prioritaire
+	ai_strategy = { type = naval_dominance id = 94 value = 80 }	# Pacifique ouest (Mariannes)
+	ai_strategy = { type = naval_dominance id = 95 value = 80 }	# Pacifique ouest 2
+	ai_strategy = { type = naval_dominance id = 78 value = 80 }	# Mer des Philippines
+	ai_strategy = { type = naval_dominance id = 180 value = 80 }	# Micronesie
+	ai_strategy = { type = naval_dominance id = 84 value = 80 }	# Mer de Bismarck
+	ai_strategy = { type = naval_dominance id = 81 value = 80 }	# Mer de Corail
+	ai_strategy = { type = naval_dominance id = 83 value = 80 }	# Mer des Salomon
+}
+
+HOF_JAP_patrouilles_offensives = {
+	allowed = { original_tag = JAP }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_ai = yes
+		has_war_with = USA
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = { type = naval_invasion_dominance_weight value = 100 }
+
+	# Arriere : moins prioritaire (les cotes memes du Japon gardent leur defense vanilla en cas d'attaque)
+	ai_strategy = { type = naval_dominance id = 87 value = -60 }	# Mer d'Okhotsk
+	ai_strategy = { type = naval_dominance id = 88 value = -60 }	# Mer de Bering
+	ai_strategy = { type = naval_dominance id = 96 value = -60 }	# Pacifique Nord-Ouest
+	ai_strategy = { type = naval_dominance id = 177 value = -60 }	# Pacifique Nord occidental
+	ai_strategy = { type = naval_dominance id = 79 value = -60 }	# Mer du Japon
+
+	# Sud et Pacifique : prioritaire
+	ai_strategy = { type = naval_dominance id = 75 value = 80 }	# Mer de Chine meridionale
+	ai_strategy = { type = naval_dominance id = 80 value = 80 }	# Mer de Celebes
+	ai_strategy = { type = naval_dominance id = 72 value = 80 }	# Detroit de Malacca
+	ai_strategy = { type = naval_dominance id = 93 value = 80 }	# Mer de Banda
+	ai_strategy = { type = naval_dominance id = 84 value = 80 }	# Mer de Bismarck
+	ai_strategy = { type = naval_dominance id = 83 value = 80 }	# Mer des Salomon
+	ai_strategy = { type = naval_dominance id = 81 value = 80 }	# Mer de Corail
+	ai_strategy = { type = naval_dominance id = 94 value = 80 }	# Pacifique ouest (Mariannes)
+}

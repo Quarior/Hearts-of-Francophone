@@ -1,0 +1,26 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_brc_idee_zmb_calme"
+		texturefile = "gfx/interface/ideas/brc_idee_zmb_calme.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_zmb_standart"
+		texturefile = "gfx/interface/ideas/brc_idee_zmb_standart.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_zmb_agressif"
+		texturefile = "gfx/interface/ideas/brc_idee_zmb_agressif.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_zmb_enerve"
+		texturefile = "gfx/interface/ideas/brc_idee_zmb_enerve.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_zmb_folie"
+		texturefile = "gfx/interface/ideas/brc_idee_zmb_folie.dds"
+	}
+	spriteType = {
+		name = "GFX_idea_brc_idee_zmb_cerveau_fou"
+		texturefile = "gfx/interface/ideas/brc_idee_zmb_cerveau_fou.dds"
+	}
+}

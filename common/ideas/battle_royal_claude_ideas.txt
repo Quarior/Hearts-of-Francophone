@@ -5,8 +5,8 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = 0.3
-				army_defence_factor = 0.3
+				army_attack_factor = 0.2
+				army_defence_factor = 0.2
 				army_speed_factor = 0.2
 			}
 		}
@@ -82,9 +82,9 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_speed_factor = 0.3
-				army_attack_factor = 0.15
-				army_defence_factor = 0.15
+				army_speed_factor = 0.15
+				army_attack_factor = 0.1
+				army_defence_factor = 0.1
 			}
 		}
 		EMP_etoile_noire = {
@@ -92,7 +92,7 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = 0.5
+				army_attack_factor = 0.25
 			}
 		}
 		EDN_culte_secte = {
@@ -136,8 +136,8 @@ ideas = {
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
-				industrial_capacity_factory = 1.0
-				industrial_capacity_dockyard = 1.0
+				industrial_capacity_factory = 0.35
+				industrial_capacity_dockyard = 0.35
 			}
 		}
 		UNC_esprit_de_feu = {

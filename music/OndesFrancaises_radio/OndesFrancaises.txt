@@ -1,0 +1,68 @@
+music_station = "Hearts-of-Mod_OndesFrancaises_radio"
+
+music = {
+    song = "of_alford_le_soleil_brille"
+}
+music = {
+    song = "of_chant_de_l_oignon_armee_de_terre"
+}
+music = {
+    song = "of_chevalier_mult_estes_guariz"
+}
+music = {
+    song = "of_debout_les_paras_chant_militaire"
+}
+music = {
+    song = "of_en_traineau_chant_militaire"
+}
+music = {
+    song = "of_la_blanche_hermine_armee_de_terre"
+}
+music = {
+    song = "of_la_galette_14_juillet"
+}
+music = {
+    song = "of_la_marseillaise_hymne_francaise"
+}
+music = {
+    song = "of_larmes_d_ivoire_le_chur_de_saint_cyr"
+}
+music = {
+    song = "of_le_boudin_musique_de_la_legion_etrangere"
+}
+music = {
+    song = "of_le_regiment_de_sambre_et_meuse"
+}
+music = {
+    song = "of_marche_du_royal_soissonais"
+}
+music = {
+    song = "of_marche_pour_le_regiment_zurlauben"
+}
+music = {
+    song = "of_non_je_ne_regrette_rien_dumont"
+}
+music = {
+    song = "of_on_ira_pendre_notre_linge_sur_la_ligne_s"
+}
+music = {
+    song = "of_opium_chant_militaire"
+}
+music = {
+    song = "of_ravel_bolero"
+}
+music = {
+    song = "of_santiano_les_marins_d_iroise"
+}
+music = {
+    song = "of_sous_le_ciel_de_paris_giraud"
+}
+music = {
+    song = "of_tiomkin_el_deguello"
+}
+music = {
+    song = "of_verdun_on_ne_passe_pas"
+}
+music = {
+    song = "of_chant_des_partisans"
+}

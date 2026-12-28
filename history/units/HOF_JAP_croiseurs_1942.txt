@@ -1,0 +1,36 @@
+# Hearts of Francophone : +25 croiseurs legers pour l'IA amelioree (JAP), charges par load_oob le 5 janvier 1942
+units = {
+	fleet = {
+		name = "Kure Junyo Kantai II"
+		naval_base = 1092
+		task_force = {
+			name = "Kure Junyo Kantai II - Croiseurs"
+			location = 1092
+			ship = { name = "Bulbasaur" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Squirtle" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Charmander" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Raichu" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Ninetales" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Vaporeon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Jolteon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Flareon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Umbreon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Espeon" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Gardevoir" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Blaziken" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Sceptile" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Swampert" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Metagross" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Salamence" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Dialga" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Palkia" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Giratina" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Arceus" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Darkrai" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Zekrom" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Reshiram" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Infernape" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+			ship = { name = "Togepi" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = JAP version_name = "Agano-B Class" } } }
+		}
+	}
+}

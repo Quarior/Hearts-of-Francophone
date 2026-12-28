@@ -1,0 +1,68 @@
+# Hearts of Francophone : "Free Bird" a la fin de la premiere grande bataille navale entre Americains et Japonais
+# Le jeu n'a pas de declencheur "debut de bataille navale" : on utilise la fin de bataille (amiral vainqueur ou vaincu).
+# Conditions : USA contre Japon, au moins un cuirasse ou porte-avions dans chaque camp.
+# La musique "freebird" (radio US-Power) ne se lance qu'une seule fois par partie.
+# Seulement en partie historique classique, avec l'IA amelioree des USA ou du Japon.
+on_actions = {
+	# THIS est l'amiral, FROM le pays de l'amiral, FROM.FROM le camp en combat
+	on_navy_leader_won_combat = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_freebird_fait }
+					HOF_partie_histo_classique = yes
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+					OR = {
+						has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					}
+					FROM.FROM = {
+						owner = { OR = { original_tag = USA original_tag = JAP } }
+						OR = { has_unit_type = battleship has_unit_type = carrier }
+						opponent = {
+							owner = { OR = { original_tag = USA original_tag = JAP } }
+							OR = { has_unit_type = battleship has_unit_type = carrier }
+						}
+					}
+					# Americain contre Japonais (et pas un camp contre lui-meme)
+					OR = {
+						AND = { FROM.FROM = { owner = { original_tag = USA } opponent = { owner = { original_tag = JAP } } } }
+						AND = { FROM.FROM = { owner = { original_tag = JAP } opponent = { owner = { original_tag = USA } } } }
+					}
+				}
+				set_global_flag = HOF_freebird_fait
+				play_song = "freebird"
+			}
+		}
+	}
+	on_navy_leader_lost_combat = {
+		effect = {
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_freebird_fait }
+					HOF_partie_histo_classique = yes
+					NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } # regle Anti-Copyright
+					OR = {
+						has_game_rule = { rule = hearts_of_mod_better_ai_usa option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					}
+					FROM.FROM = {
+						owner = { OR = { original_tag = USA original_tag = JAP } }
+						OR = { has_unit_type = battleship has_unit_type = carrier }
+						opponent = {
+							owner = { OR = { original_tag = USA original_tag = JAP } }
+							OR = { has_unit_type = battleship has_unit_type = carrier }
+						}
+					}
+					# Americain contre Japonais (et pas un camp contre lui-meme)
+					OR = {
+						AND = { FROM.FROM = { owner = { original_tag = USA } opponent = { owner = { original_tag = JAP } } } }
+						AND = { FROM.FROM = { owner = { original_tag = JAP } opponent = { owner = { original_tag = USA } } } }
+					}
+				}
+				set_global_flag = HOF_freebird_fait
+				play_song = "freebird"
+			}
+		}
+	}
+}

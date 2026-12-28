@@ -1,0 +1,3 @@
+cmd_aviation = {
+	ai_focus_aviation_factor = 0.35
+}

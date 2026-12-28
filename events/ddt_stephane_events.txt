@@ -1,0 +1,354 @@
+add_namespace = ddt_equipe
+
+# Defi du Tirage : evenements de Stephane le coach
+
+# ===== Cours de charisme reussi : sabrina gagne un niveau =====
+country_event = {
+	id = ddt_equipe.60
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.60.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.60.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.60.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.60.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.60.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.60.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.60.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.60.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.60.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.60.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.60.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.60.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.60.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.60.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.60.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.60.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.60.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.60.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.60.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.60.d10 }
+	picture = GFX_ddt_equipe_sabrina_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_niveau" } } }
+	option = { name = ddt_equipe.60.a }
+}
+
+# ===== Cours de charisme rate avec sabrina : c est le coach qui gagne un niveau =====
+country_event = {
+	id = ddt_equipe.64
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.64.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.64.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.64.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.64.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.64.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.64.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.64.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.64.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.64.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.64.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.64.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.64.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.64.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.64.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.64.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.64.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.64.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.64.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.64.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.64.d10 }
+	picture = GFX_ddt_equipe_stephane_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_niveau" } } }
+	option = { name = ddt_equipe.64.a }
+}
+
+# ===== Cours de charisme reussi : judith gagne un niveau =====
+country_event = {
+	id = ddt_equipe.61
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.61.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.61.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.61.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.61.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.61.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.61.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.61.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.61.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.61.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.61.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.61.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.61.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.61.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.61.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.61.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.61.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.61.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.61.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.61.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.61.d10 }
+	picture = GFX_ddt_equipe_judith_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_niveau" } } }
+	option = { name = ddt_equipe.61.a }
+}
+
+# ===== Cours de charisme rate avec judith : c est le coach qui gagne un niveau =====
+country_event = {
+	id = ddt_equipe.65
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.65.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.65.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.65.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.65.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.65.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.65.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.65.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.65.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.65.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.65.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.65.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.65.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.65.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.65.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.65.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.65.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.65.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.65.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.65.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.65.d10 }
+	picture = GFX_ddt_equipe_stephane_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_niveau" } } }
+	option = { name = ddt_equipe.65.a }
+}
+
+# ===== Cours de charisme reussi : agent626 gagne un niveau =====
+country_event = {
+	id = ddt_equipe.62
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.62.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.62.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.62.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.62.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.62.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.62.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.62.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.62.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.62.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.62.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.62.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.62.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.62.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.62.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.62.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.62.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.62.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.62.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.62.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.62.d10 }
+	picture = GFX_ddt_equipe_kingsman_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_niveau" } } }
+	option = { name = ddt_equipe.62.a }
+}
+
+# ===== Cours de charisme rate avec agent626 : c est le coach qui gagne un niveau =====
+country_event = {
+	id = ddt_equipe.66
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.66.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.66.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.66.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.66.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.66.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.66.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.66.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.66.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.66.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.66.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.66.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.66.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.66.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.66.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.66.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.66.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.66.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.66.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.66.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.66.d10 }
+	picture = GFX_ddt_equipe_stephane_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_niveau" } } }
+	option = { name = ddt_equipe.66.a }
+}
+
+# ===== Cours de charisme reussi : caid gagne un niveau =====
+country_event = {
+	id = ddt_equipe.63
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.63.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.63.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.63.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.63.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.63.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.63.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.63.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.63.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.63.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.63.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.63.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.63.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.63.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.63.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.63.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.63.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.63.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.63.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.63.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.63.d10 }
+	picture = GFX_ddt_equipe_caid_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_niveau" } } }
+	option = { name = ddt_equipe.63.a }
+}
+
+# ===== Cours de charisme rate avec caid : c est le coach qui gagne un niveau =====
+country_event = {
+	id = ddt_equipe.67
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.67.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.67.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.67.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.67.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.67.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.67.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.67.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.67.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.67.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.67.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.67.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.67.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.67.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.67.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.67.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.67.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.67.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.67.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.67.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.67.d10 }
+	picture = GFX_ddt_equipe_stephane_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_niveau" } } }
+	option = { name = ddt_equipe.67.a }
+}
+
+# ===== Grand Oral reussi : 3 agents en mission en meme temps =====
+country_event = {
+	id = ddt_equipe.70
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.70.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.70.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.70.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.70.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.70.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.70.t6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.70.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.70.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.70.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.70.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.70.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.70.d6 }
+	picture = GFX_ddt_equipe_stephane_oral
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_reussite" } } }
+	option = { name = ddt_equipe.70.a }
+}
+
+# ===== Grand Oral reussi : 4 agents en mission en meme temps =====
+country_event = {
+	id = ddt_equipe.71
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.71.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.71.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.71.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.71.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.71.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.71.t6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.71.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.71.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.71.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.71.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.71.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.71.d6 }
+	picture = GFX_ddt_equipe_stephane_oral
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_reussite" } } }
+	option = { name = ddt_equipe.71.a }
+}
+
+# ===== Grand Oral reussi : 5 agents en mission en meme temps =====
+country_event = {
+	id = ddt_equipe.72
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.72.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.72.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.72.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.72.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.72.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.72.t6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.72.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.72.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.72.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.72.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.72.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.72.d6 }
+	picture = GFX_ddt_equipe_stephane_oral
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_reussite" } } }
+	option = { name = ddt_equipe.72.a }
+}
+
+# ===== Grand Oral rate : le coach se met en greve =====
+country_event = {
+	id = ddt_equipe.73
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.73.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.73.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.73.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.73.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.73.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.73.t6 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.73.t7 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.73.t8 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.73.t9 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.73.t10 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.73.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.73.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.73.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.73.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.73.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.73.d6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 5.5 } check_variable = { ddt_stephane_recit < 6.5 } } text = ddt_equipe.73.d7 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 6.5 } check_variable = { ddt_stephane_recit < 7.5 } } text = ddt_equipe.73.d8 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 7.5 } check_variable = { ddt_stephane_recit < 8.5 } } text = ddt_equipe.73.d9 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 8.5 } check_variable = { ddt_stephane_recit < 9.5 } } text = ddt_equipe.73.d10 }
+	picture = GFX_ddt_equipe_stephane_greve
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_echec" } } }
+	option = {
+		name = ddt_equipe.73.a
+		custom_effect_tooltip = ddt_stephane_greve_tt
+	}
+}
+
+# ===== Tutoriel du charisme reussi : une recompense au hasard =====
+country_event = {
+	id = ddt_equipe.74
+	title = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.74.t1 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.74.t2 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.74.t3 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.74.t4 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.74.t5 }
+	title = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.74.t6 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > -0.5 } check_variable = { ddt_stephane_recit < 0.5 } } text = ddt_equipe.74.d1 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 0.5 } check_variable = { ddt_stephane_recit < 1.5 } } text = ddt_equipe.74.d2 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 1.5 } check_variable = { ddt_stephane_recit < 2.5 } } text = ddt_equipe.74.d3 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 2.5 } check_variable = { ddt_stephane_recit < 3.5 } } text = ddt_equipe.74.d4 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 3.5 } check_variable = { ddt_stephane_recit < 4.5 } } text = ddt_equipe.74.d5 }
+	desc = { trigger = { check_variable = { ddt_stephane_recit > 4.5 } check_variable = { ddt_stephane_recit < 5.5 } } text = ddt_equipe.74.d6 }
+	picture = GFX_ddt_equipe_stephane
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_reussite" } } }
+	option = {
+		name = ddt_equipe.74.a
+		ddt_stephane_tuto_recompense = yes
+	}
+}

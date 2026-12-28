@@ -398,7 +398,7 @@ ideas = {
 				weekly_manpower = 1000
 				mobilization_speed = 0.15
 				training_time_army_factor = -0.1
-				army_strength_factor = 0.35
+				army_strength_factor = 0.10 # HoF : 0.35 -> 0.10
 			}
 		}
 		FRA_start_WW2 = {

@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = SKI_tasty_crousty
 
-recruit_character = SKI_brainrot_boy
+recruit_character = SKI_brainrot_boy
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = SKI_brc_hc_cas
+recruit_character = SKI_brc_hc_cuir
+recruit_character = SKI_brc_hc_inf
+recruit_character = SKI_brc_hc_regr
+recruit_character = SKI_brc_hc_blind
+recruit_character = SKI_brc_chef_org
+recruit_character = SKI_brc_chef_def
+recruit_character = SKI_brc_marine_man
+recruit_character = SKI_brc_marine_raid
+recruit_character = SKI_brc_air_ref
+recruit_character = SKI_brc_air_sol
+recruit_character = SKI_brc_th_mil
+recruit_character = SKI_brc_th_nav
+recruit_character = SKI_brc_th_air
+recruit_character = SKI_brc_industrie
+recruit_character = SKI_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_SKI_BRA_roi_pele

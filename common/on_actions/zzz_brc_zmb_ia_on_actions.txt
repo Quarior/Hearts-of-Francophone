@@ -1,0 +1,11 @@
+# Battle Royale : Zomboss joue par les bots (voir common/scripted_effects/brc_zmb_ia_effects.txt)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+				brc_zmb_ia_quotidien = yes
+			}
+		}
+	}
+}

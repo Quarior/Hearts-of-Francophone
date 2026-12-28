@@ -1,0 +1,94 @@
+# Battle Royal Claude - dirigeants des 7 pays supplementaires
+characters = {
+	OUE_clint_eastwood = {
+		name = OUE_clint_eastwood
+		portraits = {
+			civilian = {
+				large = GFX_portrait_OUE_clint_eastwood
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	WAD_le_dictateur = {
+		name = WAD_le_dictateur
+		portraits = {
+			civilian = {
+				large = GFX_portrait_WAD_le_dictateur
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	DDP_deadpool = {
+		name = DDP_deadpool
+		portraits = {
+			civilian = {
+				large = GFX_portrait_DDP_deadpool
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	HDR_soldat_hiver = {
+		name = HDR_soldat_hiver
+		portraits = {
+			civilian = {
+				large = GFX_portrait_HDR_soldat_hiver
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	LEV_flat_eric = {
+		name = LEV_flat_eric
+		portraits = {
+			civilian = {
+				large = GFX_portrait_LEV_flat_eric
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	MDR_sauron = {
+		name = MDR_sauron
+		portraits = {
+			civilian = {
+				large = GFX_portrait_MDR_sauron
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+	AGL_sid = {
+		name = AGL_sid
+		portraits = {
+			civilian = {
+				large = GFX_portrait_AGL_sid
+			}
+		}
+		country_leader = {
+			ideology = despotism
+			expire = "1965.1.1.1"
+			id = -1
+		}
+	}
+}

@@ -1,0 +1,145 @@
+music = {
+    name = "sh_barbarossa_ia_amelioree"
+    file = "sh_barbarossa_ia_amelioree.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_entree_en_guerre_de_l_allemagne"
+    file = "sh_entree_en_guerre_de_l_allemagne.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_fond_d_ambiance_battle_royale"
+    file = "sh_fond_d_ambiance_battle_royale.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_la_percee_italienne"
+    file = "sh_la_percee_italienne.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_la_sortie_du_bus"
+    file = "sh_la_sortie_du_bus.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ouverture_ia_amelioree"
+    file = "sh_ouverture_ia_amelioree.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_l_arrivee_de_dr_zomboss"
+    file = "sh_l_arrivee_de_dr_zomboss.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_wii_party_spin_off"
+    file = "sh_wii_party_spin_off.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_lash_s_power"
+    file = "sh_lash_s_power.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_sabrina_theme"
+    file = "sh_ddt_sabrina_theme.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_sabrina_reussite"
+    file = "sh_ddt_sabrina_reussite.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_sabrina_echec"
+    file = "sh_ddt_sabrina_echec.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_sabrina_niveau"
+    file = "sh_ddt_sabrina_niveau.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_agent626_theme"
+    file = "sh_ddt_agent626_theme.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_agent626_reussite"
+    file = "sh_ddt_agent626_reussite.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_agent626_echec"
+    file = "sh_ddt_agent626_echec.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_agent626_niveau"
+    file = "sh_ddt_agent626_niveau.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_stephane_theme"
+    file = "sh_ddt_stephane_theme.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_stephane_reussite"
+    file = "sh_ddt_stephane_reussite.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_stephane_echec"
+    file = "sh_ddt_stephane_echec.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_stephane_niveau"
+    file = "sh_ddt_stephane_niveau.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_judith_theme"
+    file = "sh_ddt_judith_theme.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_judith_reussite"
+    file = "sh_ddt_judith_reussite.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_judith_echec"
+    file = "sh_ddt_judith_echec.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_judith_niveau"
+    file = "sh_ddt_judith_niveau.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_caid_theme"
+    file = "sh_ddt_caid_theme.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_caid_reussite"
+    file = "sh_ddt_caid_reussite.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_caid_echec"
+    file = "sh_ddt_caid_echec.ogg"
+    volume = 1.0
+}
+music = {
+    name = "sh_ddt_caid_niveau"
+    file = "sh_ddt_caid_niveau.ogg"
+    volume = 1.0
+}

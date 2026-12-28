@@ -1,0 +1,18 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_idea_ZH_TUR_anatolian_rail"
+		texturefile = "gfx/interface/ideas/idea_ZH_TUR_anatolian_rail.tga"
+	}
+	spriteType = {
+		name = "GFX_idea_ZH_TUR_gateway_of_the_aegean"
+		texturefile = "gfx/interface/ideas/idea_ZH_TUR_gateway_of_the_aegean.tga"
+	}
+	spriteType = {
+		name = "GFX_portrait_ZH_TUR_vehbi_koc"
+		texturefile = "gfx/leaders/TUR/portrait_ZH_TUR_vehbi_koc.tga"
+	}
+	spriteType = {
+		name = "GFX_idea_ZH_TUR_vehbi_koc"
+		texturefile = "gfx/interface/ideas/idea_ZH_TUR_vehbi_koc.tga"
+	}
+}

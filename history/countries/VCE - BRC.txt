@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = VCE_hype_gta6
 
-recruit_character = VCE_jason_lucia
+recruit_character = VCE_jason_lucia
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = VCE_brc_hc_cas
+recruit_character = VCE_brc_hc_cuir
+recruit_character = VCE_brc_hc_inf
+recruit_character = VCE_brc_hc_regr
+recruit_character = VCE_brc_hc_blind
+recruit_character = VCE_brc_chef_org
+recruit_character = VCE_brc_chef_def
+recruit_character = VCE_brc_marine_man
+recruit_character = VCE_brc_marine_raid
+recruit_character = VCE_brc_air_ref
+recruit_character = VCE_brc_air_sol
+recruit_character = VCE_brc_th_mil
+recruit_character = VCE_brc_th_nav
+recruit_character = VCE_brc_th_air
+recruit_character = VCE_brc_industrie
+recruit_character = VCE_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_VCE_SAF_thibault_bambini

@@ -1,0 +1,134 @@
+# Hearts of Francophone : revanche navale allemande (IA amelioree de l'Allemagne, partie historique classique)
+# Entre le 1er juillet 1939 et le 30 juin 1940, si l'Allemagne tombe a 1 cuirasse ou moins (apres en avoir eu au moins 2) :
+# (le jeu ne sait pas reconnaitre un cuirasse super-lourd : "Le Fuhrer" compte comme un cuirasse parmi les autres)
+# le 20 juillet 1940 a Wilhelmshaven (province 241) : 2 cuirasses super-lourds "Classe H" ("Erich Ludendorff", "Paul von Hindenburg"),
+# 10 croiseurs legers "B Klasse" et 15 destroyers "D Klasse" (noms de villes allemandes). Une seule fois.
+# on_daily tourne pour chaque pays : le script ne s'execute que dans celui de l'Allemagne (tag = GER).
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER
+					is_ai = yes
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+				}
+				# Surveillance de la flotte entre le 1er juillet 1939 et le 30 juin 1940
+				if = {
+					limit = {
+						date > 1939.6.30
+						date < 1940.7.1
+						NOT = { has_global_flag = HOF_GER_revanche_due }
+					}
+					if = {
+						limit = { has_navy_size = { size > 1 unit = battleship } }
+						set_global_flag = HOF_GER_cuirasses_vus	# au moins 2 cuirasses en service
+					}
+					if = {
+						limit = {
+							has_global_flag = HOF_GER_cuirasses_vus
+							has_navy_size = { size < 2 unit = battleship }
+						}
+						set_global_flag = HOF_GER_revanche_due
+					}
+				}
+				# 20 juillet 1940 : la revanche
+				if = {
+					limit = {
+						has_global_flag = HOF_GER_revanche_due
+						NOT = { has_global_flag = HOF_GER_revanche_faite }
+						date > 1940.7.19
+						56 = { is_controlled_by = GER } # etat de Weser-Ems (Wilhelmshaven, province 241)
+					}
+					set_global_flag = HOF_GER_revanche_faite
+					# Modele "Classe H" : deja cree avec "Le Fuhrer" (1er mars 1940), sinon on le cree ici
+					if = {
+						limit = {
+							NOT = { has_global_flag = HOF_GER_cuirasse_fait }
+							NOT = { has_global_flag = HOF_GER_classe_h_creee }
+						}
+						set_global_flag = HOF_GER_classe_h_creee
+						set_technology = {
+							ship_hull_super_heavy = 1
+							early_ship_hull_heavy = 1 basic_ship_hull_heavy = 1
+							basic_battery = 1 basic_heavy_battery = 1
+							basic_light_battery = 1 basic_light_shell = 1 improved_light_battery = 1 basic_dp_light_battery = 1 improved_dp_light_battery = 1
+							gw_artillery = 1 interwar_antiair = 1 electronic_mechanical_engineering = 1
+							popup = no
+						}
+						create_equipment_variant = {
+							name = "Classe H"
+							type = ship_hull_super_heavy_1
+							name_group = GER_BB_HISTORICAL
+							parent_version = 0
+							modules = {
+								fixed_ship_battery_slot = ship_super_heavy_battery_1
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+								fixed_ship_radar_slot = empty
+								fixed_ship_engine_slot = heavy_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_3
+								fixed_ship_armor_slot = ship_armor_shbb
+								front_1_custom_slot = ship_super_heavy_battery_1
+								front_2_custom_slot = ship_super_heavy_battery_1
+								mid_1_custom_slot = dp_ship_secondaries_3
+								mid_2_custom_slot = dp_ship_secondaries_3
+								mid_3_custom_slot = dp_ship_secondaries_3
+								rear_1_custom_slot = ship_super_heavy_battery_1
+								rear_2_custom_slot = dp_ship_secondaries_3
+							}
+						}
+					}
+					# Modeles "B Klasse" et "D Klasse" : deja crees le 10 decembre 1938, sinon on les cree ici
+					if = {
+						limit = {
+							NOT = { has_global_flag = HOF_GER_renforts_surface_faits }
+							NOT = { has_global_flag = HOF_GER_bd_klasse_crees }
+						}
+						set_global_flag = HOF_GER_bd_klasse_crees
+						create_equipment_variant = {
+							name = "B Klasse"
+							type = ship_hull_cruiser_2
+							name_group = GER_CL_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_2
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_2
+								fixed_ship_engine_slot = cruiser_ship_engine_2
+								fixed_ship_secondaries_slot = dp_ship_secondaries_2
+								fixed_ship_armor_slot = ship_armor_cruiser_1
+								front_1_custom_slot = ship_light_battery_2
+								mid_1_custom_slot = dp_ship_secondaries_2
+								mid_2_custom_slot = dp_ship_secondaries_2
+								rear_1_custom_slot = ship_anti_air_2
+							}
+						}
+						create_equipment_variant = {
+							name = "D Klasse"
+							type = ship_hull_light_2
+							name_group = GER_DD_HISTORICAL
+							parent_version = 0
+							allow_without_tech = yes
+							modules = {
+								fixed_ship_battery_slot = ship_light_battery_3
+								fixed_ship_anti_air_slot = ship_anti_air_2
+								fixed_ship_fire_control_system_slot = ship_fire_control_system_1
+								fixed_ship_radar_slot = ship_sonar_2
+								fixed_ship_torpedo_slot = ship_torpedo_2
+								fixed_ship_engine_slot = light_ship_engine_2
+								mid_1_custom_slot = ship_anti_air_2
+								rear_1_custom_slot = ship_light_battery_3
+							}
+						}
+					}
+					load_oob = "HOF_GER_revanche_navale"
+				}
+			}
+		}
+	}
+}

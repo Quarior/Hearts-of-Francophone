@@ -972,6 +972,10 @@ SOV_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : T-34 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1034,6 +1038,10 @@ SOV_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : T-34 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1081,6 +1089,10 @@ SOV_medium_tanks = {
 			modifier = {
 				has_tech = advanced_medium_tank_chassis
 				factor = 0 #let's not waste XP here
+			}
+			modifier = { # HoF : T-34 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1940_faits
 			}
 		}
 
@@ -1145,6 +1157,10 @@ SOV_medium_tanks = {
 				has_tech = advanced_medium_tank_chassis
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : T-34 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -1195,6 +1211,10 @@ SOV_medium_tanks = {
 				is_historical_focus_on = yes
 				has_war_with = GER #wait a bit before building more modern tanks
 				factor = 0
+			}
+			modifier = { # HoF : T-34-85 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1942_faits
 			}
 		}
 
@@ -1267,6 +1287,10 @@ SOV_medium_tanks = {
 				is_historical_focus_on = yes
 				has_war_with = GER #wait a bit before building more modern tanks
 				factor = 0
+			}
+			modifier = { # HoF : T-34-85 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1942_faits
 			}
 		}
 
@@ -1946,6 +1970,10 @@ SOV_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : KV-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -2006,6 +2034,10 @@ SOV_heavy_tanks = {
 				has_tech = advanced_heavy_tank_chassis 
 				factor = 0 #let's not waste XP here
 			}
+			modifier = { # HoF : KV-1 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1940_faits
+			}
 		}
 
 		history = yes
@@ -2049,6 +2081,10 @@ SOV_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : IS-2 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1942_faits
+			}
 		}
 
 		history = yes
@@ -2113,6 +2149,10 @@ SOV_heavy_tanks = {
 		}
 		priority = {
 			factor = 10
+			modifier = { # HoF : IS-2 recu -> l'IA ne cree plus et ne modifie plus de modele sur ce type
+				factor = 0
+				has_global_flag = HOF_SOV_chars_1942_faits
+			}
 		}
 
 		history = yes

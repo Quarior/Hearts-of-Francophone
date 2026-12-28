@@ -1,0 +1,11 @@
+# Battle Royale en ligne - Fiesta (voir common/scripted_effects/brc_fiesta_effects.txt)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+				brc_fiesta_quotidien = yes
+			}
+		}
+	}
+}

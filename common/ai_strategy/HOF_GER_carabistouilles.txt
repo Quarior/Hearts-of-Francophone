@@ -1,0 +1,30 @@
+# Hearts of Francophone : plan K des "Carabistouilles du Fuhrer"
+# Pendant 120 jours (drapeau HOF_GER_carab_assaut pose par common/on_actions/zzz_HOF_GER_carabistouilles_on_actions.txt),
+# l'IA allemande attaque sans arret la France en mode "rush", meme face aux forts et aux grosses defenses.
+HOF_GER_carabistouilles_assaut = {
+	allowed = {
+		original_tag = GER
+	}
+	enable = {
+		has_country_flag = HOF_GER_carab_assaut
+		has_war_with = FRA
+		FRA = { has_capitulated = no }
+	}
+	abort_when_not_enabled = yes
+
+	ai_strategy = {
+		type = front_control
+		tag = FRA
+		ratio = 0.0
+		priority = 200
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+		manual_attack = yes
+	}
+	ai_strategy = {
+		type = front_unit_request
+		tag = FRA
+		value = 100
+	}
+}

@@ -1,0 +1,89 @@
+music_station = "Hearts-of-Mod_ScriptHoF_radio"
+
+music = {
+    song = "sh_barbarossa_ia_amelioree"
+}
+music = {
+    song = "sh_entree_en_guerre_de_l_allemagne"
+}
+music = {
+    song = "sh_fond_d_ambiance_battle_royale"
+}
+music = {
+    song = "sh_la_percee_italienne"
+}
+music = {
+    song = "sh_la_sortie_du_bus"
+}
+music = {
+    song = "sh_ouverture_ia_amelioree"
+}
+music = {
+    song = "sh_l_arrivee_de_dr_zomboss"
+}
+music = {
+    song = "sh_wii_party_spin_off"
+}
+music = {
+    song = "sh_lash_s_power"
+}
+music = {
+    song = "sh_ddt_sabrina_theme"
+}
+music = {
+    song = "sh_ddt_sabrina_reussite"
+}
+music = {
+    song = "sh_ddt_sabrina_echec"
+}
+music = {
+    song = "sh_ddt_sabrina_niveau"
+}
+music = {
+    song = "sh_ddt_agent626_theme"
+}
+music = {
+    song = "sh_ddt_agent626_reussite"
+}
+music = {
+    song = "sh_ddt_agent626_echec"
+}
+music = {
+    song = "sh_ddt_agent626_niveau"
+}
+music = {
+    song = "sh_ddt_stephane_theme"
+}
+music = {
+    song = "sh_ddt_stephane_reussite"
+}
+music = {
+    song = "sh_ddt_stephane_echec"
+}
+music = {
+    song = "sh_ddt_stephane_niveau"
+}
+music = {
+    song = "sh_ddt_judith_theme"
+}
+music = {
+    song = "sh_ddt_judith_reussite"
+}
+music = {
+    song = "sh_ddt_judith_echec"
+}
+music = {
+    song = "sh_ddt_judith_niveau"
+}
+music = {
+    song = "sh_ddt_caid_theme"
+}
+music = {
+    song = "sh_ddt_caid_reussite"
+}
+music = {
+    song = "sh_ddt_caid_echec"
+}
+music = {
+    song = "sh_ddt_caid_niveau"
+}

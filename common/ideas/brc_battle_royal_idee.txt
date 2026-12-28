@@ -1,0 +1,22 @@
+# HoF - Battle Royale : esprit national "Battle Royal" donne a tous les pays au depart
+# (remplace la "Formation en temps de paix", qui saute vite a cause des guerres). Disparait pour tous le 1er janvier 1939.
+ideas = {
+	country = {
+		brc_battle_royal_idee = {
+			allowed = {
+				always = no
+			}
+			cancel = {
+				date > 1938.12.31
+			}
+			removal_cost = -1
+			picture = generic_infantry_bonus
+			modifier = {
+				experience_gain_army = 0.30
+				experience_gain_navy = 0.15
+				experience_gain_air = 0.15
+				training_time_army_factor = -0.25
+			}
+		}
+	}
+}

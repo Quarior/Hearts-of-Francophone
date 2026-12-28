@@ -1,0 +1,110 @@
+music = {
+    name = "of_alford_le_soleil_brille"
+    file = "of_alford_le_soleil_brille.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_chant_de_l_oignon_armee_de_terre"
+    file = "of_chant_de_l_oignon_armee_de_terre.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_chevalier_mult_estes_guariz"
+    file = "of_chevalier_mult_estes_guariz.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_debout_les_paras_chant_militaire"
+    file = "of_debout_les_paras_chant_militaire.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_en_traineau_chant_militaire"
+    file = "of_en_traineau_chant_militaire.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_la_blanche_hermine_armee_de_terre"
+    file = "of_la_blanche_hermine_armee_de_terre.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_la_galette_14_juillet"
+    file = "of_la_galette_14_juillet.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_la_marseillaise_hymne_francaise"
+    file = "of_la_marseillaise_hymne_francaise.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_larmes_d_ivoire_le_chur_de_saint_cyr"
+    file = "of_larmes_d_ivoire_le_chur_de_saint_cyr.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_le_boudin_musique_de_la_legion_etrangere"
+    file = "of_le_boudin_musique_de_la_legion_etrangere.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_le_regiment_de_sambre_et_meuse"
+    file = "of_le_regiment_de_sambre_et_meuse.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_marche_du_royal_soissonais"
+    file = "of_marche_du_royal_soissonais.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_marche_pour_le_regiment_zurlauben"
+    file = "of_marche_pour_le_regiment_zurlauben.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_non_je_ne_regrette_rien_dumont"
+    file = "of_non_je_ne_regrette_rien_dumont.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_on_ira_pendre_notre_linge_sur_la_ligne_s"
+    file = "of_on_ira_pendre_notre_linge_sur_la_ligne_s.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_opium_chant_militaire"
+    file = "of_opium_chant_militaire.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_ravel_bolero"
+    file = "of_ravel_bolero.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_santiano_les_marins_d_iroise"
+    file = "of_santiano_les_marins_d_iroise.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_sous_le_ciel_de_paris_giraud"
+    file = "of_sous_le_ciel_de_paris_giraud.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_tiomkin_el_deguello"
+    file = "of_tiomkin_el_deguello.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_verdun_on_ne_passe_pas"
+    file = "of_verdun_on_ne_passe_pas.ogg"
+    volume = 1.0
+}
+music = {
+    name = "of_chant_des_partisans"
+    file = "of_chant_des_partisans.ogg"
+    volume = 1.0
+}

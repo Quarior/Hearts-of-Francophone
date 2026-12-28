@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Orques du Mordor"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Orques du Mordor"
+		location = 79
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Orques du Mordor"
+		location = 149
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Orques du Mordor"
+		location = 3151
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Orques du Mordor"
+		location = 6174
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Orques du Mordor"
+		location = 11068
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Orques du Mordor"
+		location = 79
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Orques du Mordor"
+		location = 149
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Orques du Mordor"
+		location = 3151
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Orques du Mordor"
+		location = 6174
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Orques du Mordor"
+		location = 11068
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Orques du Mordor"
+		location = 79
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Orques du Mordor"
+		location = 149
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Orques du Mordor"
+		location = 3151
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Orques du Mordor"
+		location = 6174
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Orques du Mordor"
+		location = 11068
+		division_template = "Orques du Mordor"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

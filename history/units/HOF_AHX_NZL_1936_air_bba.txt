@@ -1,0 +1,13 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de NZL_1936_air_bba, sans modeles de division)
+air_wings = {
+	
+	284 = {
+		
+		small_plane_naval_bomber_airframe_0 =  {
+			owner = "NZL" 
+			amount = 12
+			creator = "ENG"
+			version_name = "Vickers Vildebeest"
+		}
+	}
+}

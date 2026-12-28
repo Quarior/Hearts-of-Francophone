@@ -1,0 +1,16 @@
+# Battle Royale en equipe
+# Un mode en ligne a deja ete lance par l'hote (les autres choix sont alors ignores)
+brc_en_ligne_lance = {
+	OR = {
+		has_global_flag = brc_mode_multijoueur
+		has_global_flag = brc_mode_equipe_ligne
+		has_global_flag = brc_mode_fiesta_ligne
+	}
+}
+# Pays qui peut encore etre tire pour une equipe
+brc_eq_candidat = {
+	exists = yes
+	num_of_controlled_states > 0
+	NOT = { tag = ZZZ tag = ZMB tag = COV tag = THN tag = IST }
+	NOT = { has_country_flag = brc_eq_membre }
+}

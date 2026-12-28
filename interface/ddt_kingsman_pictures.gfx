@@ -1,0 +1,34 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_succes"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_succes.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_glissade"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_glissade.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_arrestation"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_arrestation.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_evasion"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_evasion.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_troubles"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_troubles.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_niveau"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_niveau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_liberation"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_liberation.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_kingsman_arrete_gardiens"
+		texturefile = "gfx/event_pictures/ddt_equipe_kingsman_arrete_gardiens.dds"
+	}
+}

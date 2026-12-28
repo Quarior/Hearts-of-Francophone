@@ -1,0 +1,69 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de PRC_1936_TSR, sans modeles de division)
+units = {
+	
+	division = {
+		name = "115 Bubing Shi"
+		location = 12356
+		division_template = "Juntuán"
+		start_experience_factor = 0.3
+		start_equipment_factor = 0.3
+
+	}
+	
+	
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 10880
+		division_template = "Renmin Jundui"		
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 7314
+		division_template = "Renmin Jundui"		
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 3
+		}
+		location = 7659
+		division_template = "Renmin Jundui"		
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 4
+		}
+		location = 12356
+		division_template = "Renmin Jundui"		
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+	division = { 
+		division_name = {
+			is_name_ordered = yes
+			name_order = 5
+		}
+		location = 7314
+		division_template = "Renmin Jundui"		
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.3
+
+	}
+}

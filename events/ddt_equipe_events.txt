@@ -1,0 +1,595 @@
+add_namespace = ddt_equipe
+
+# ===== Rencontres des membres de l equipe (sans consequence) =====
+
+country_event = {
+	id = ddt_equipe.1
+	title = ddt_equipe.1.t
+	desc = ddt_equipe.1.d
+	picture = GFX_ddt_equipe_sabrina
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_theme" }
+			set_country_flag = ddt_rencontre_sabrina
+			set_variable = { ddt_niveau_sabrina = 1 }
+		}
+	}
+
+	option = {
+		name = ddt_equipe.1.a
+	}
+}
+
+country_event = {
+	id = ddt_equipe.2
+	title = ddt_equipe.2.t
+	desc = ddt_equipe.2.d
+	picture = GFX_ddt_equipe_agent626
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_agent626_theme" }
+			set_country_flag = ddt_rencontre_agent626
+			set_variable = { ddt_niveau_agent626 = 1 }
+		}
+	}
+
+	option = {
+		name = ddt_equipe.2.a
+	}
+}
+
+country_event = {
+	id = ddt_equipe.3
+	title = ddt_equipe.3.t
+	desc = ddt_equipe.3.d
+	picture = GFX_ddt_equipe_stephane
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_stephane_theme" }
+			set_country_flag = ddt_rencontre_stephane
+			set_variable = { ddt_niveau_stephane = 1 }
+		}
+	}
+
+	option = {
+		name = ddt_equipe.3.a
+	}
+}
+
+country_event = {
+	id = ddt_equipe.4
+	title = ddt_equipe.4.t
+	desc = ddt_equipe.4.d
+	picture = GFX_ddt_equipe_judith
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_theme" }
+			set_country_flag = ddt_rencontre_judith
+			set_variable = { ddt_niveau_judith = 1 }
+		}
+	}
+
+	option = {
+		name = ddt_equipe.4.a
+	}
+}
+
+country_event = {
+	id = ddt_equipe.5
+	title = ddt_equipe.5.t
+	desc = ddt_equipe.5.d
+	picture = GFX_ddt_equipe_caid
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_caid_theme" }
+			set_country_flag = ddt_rencontre_caid
+			set_variable = { ddt_niveau_caid = 1 }
+		}
+	}
+
+	option = {
+		name = ddt_equipe.5.a
+	}
+}
+
+# ===== Sabrina : importer une cargaison (depart en mission, 4 recits) =====
+country_event = {
+	id = ddt_equipe.10
+	title = ddt_equipe.10.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.10.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.10.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } check_variable = { ddt_sabrina_recit < 2.5 } } text = ddt_equipe.10.d3 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 2.5 } } text = ddt_equipe.10.d4 }
+	picture = GFX_ddt_equipe_sabrina_import
+	is_triggered_only = yes
+
+	option = {
+		name = ddt_equipe.10.a
+	}
+}
+
+# ===== Sabrina : fin de mission =====
+# Reussite
+country_event = {
+	id = ddt_equipe.11
+	title = ddt_equipe.11.t
+	desc = ddt_equipe.11.d
+	picture = GFX_ddt_equipe_sabrina
+	is_triggered_only = yes
+	option = { name = ddt_equipe.11.a }
+}
+# Echec
+country_event = {
+	id = ddt_equipe.12
+	title = ddt_equipe.12.t
+	desc = ddt_equipe.12.d
+	picture = GFX_ddt_equipe_sabrina
+	is_triggered_only = yes
+	option = { name = ddt_equipe.12.a }
+}
+
+# ===== Sabrina : importation reussie =====
+country_event = {
+	id = ddt_equipe.13
+	title = ddt_equipe.13.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.13.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.13.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.13.d3 }
+	picture = GFX_ddt_equipe_sabrina
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_reussite" } } }
+
+	option = {
+		name = ddt_equipe.13.a
+		ddt_sabrina_recompense = yes
+	}
+}
+country_event = {
+	id = ddt_equipe.14
+	title = ddt_equipe.14.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.14.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.14.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.14.d3 }
+	picture = GFX_ddt_equipe_sabrina
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_reussite" } } }
+
+	option = {
+		name = ddt_equipe.14.a
+		ddt_sabrina_recompense_b = yes
+	}
+}
+country_event = {
+	id = ddt_equipe.15
+	title = ddt_equipe.15.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.15.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.15.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.15.d3 }
+	picture = GFX_ddt_equipe_sabrina
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_reussite" } } }
+
+	option = {
+		name = ddt_equipe.15.a
+		ddt_sabrina_recompense_enorme = yes
+	}
+}
+
+# ===== Sabrina : importation ratee =====
+country_event = {
+	id = ddt_equipe.16
+	title = ddt_equipe.16.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.16.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.16.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.16.d3 }
+	picture = GFX_ddt_equipe_sabrina_eau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_echec" } } }
+	option = { name = ddt_equipe.16.a }
+}
+country_event = {
+	id = ddt_equipe.17
+	title = ddt_equipe.17.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.17.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.17.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.17.d3 }
+	picture = GFX_ddt_equipe_sabrina_bistrot
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_echec" } } }
+	option = { name = ddt_equipe.17.a }
+}
+country_event = {
+	id = ddt_equipe.18
+	title = ddt_equipe.18.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.18.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.18.d2 }
+	picture = GFX_ddt_equipe_sabrina_prison
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_echec" } } }
+	option = { name = ddt_equipe.18.a }
+}
+
+# ===== Sabrina en prison (20 % apres un echec) =====
+country_event = {
+	id = ddt_equipe.19
+	title = ddt_equipe.19.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_prison < 0.5 } } text = ddt_equipe.19.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_prison > 0.5 } check_variable = { ddt_sabrina_recit_prison < 1.5 } } text = ddt_equipe.19.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_prison > 1.5 } } text = ddt_equipe.19.d3 }
+	picture = GFX_ddt_equipe_sabrina_prison
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_echec" } set_country_flag = ddt_prison_sabrina } }
+	option = {
+		name = ddt_equipe.19.a
+		custom_effect_tooltip = ddt_sabrina_prison_tt
+	}
+}
+
+# ===== Sabrina gagne un niveau (10 % apres une mission reussie) =====
+country_event = {
+	id = ddt_equipe.20
+	title = ddt_equipe.20.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_niveau < 0.5 } } text = ddt_equipe.20.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_niveau > 0.5 } check_variable = { ddt_sabrina_recit_niveau < 1.5 } } text = ddt_equipe.20.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_niveau > 1.5 } check_variable = { ddt_sabrina_recit_niveau < 2.5 } } text = ddt_equipe.20.d3 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_niveau > 2.5 } check_variable = { ddt_sabrina_recit_niveau < 3.5 } } text = ddt_equipe.20.d4 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit_niveau > 3.5 } } text = ddt_equipe.20.d5 }
+	picture = GFX_ddt_equipe_sabrina_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_niveau" } } }
+	option = { name = ddt_equipe.20.a }
+}
+
+# ===== Sabrina : exportation (depart + reussites, la recompense va au pays destinataire) =====
+country_event = {
+	id = ddt_equipe.24
+	title = ddt_equipe.24.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.10.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.10.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } check_variable = { ddt_sabrina_recit < 2.5 } } text = ddt_equipe.10.d3 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 2.5 } } text = ddt_equipe.10.d4 }
+	picture = GFX_ddt_equipe_sabrina_import
+	is_triggered_only = yes
+	option = { name = ddt_equipe.10.a }
+}
+country_event = {
+	id = ddt_equipe.21
+	title = ddt_equipe.21.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.13.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.13.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.13.d3 }
+	picture = GFX_ddt_equipe_sabrina_export
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_reussite" } } }
+	option = {
+		name = ddt_equipe.13.a
+		if = {
+			limit = { has_event_target = ddt_dest_sabrina }
+			event_target:ddt_dest_sabrina = { ddt_sabrina_recompense = yes }
+		}
+	}
+}
+country_event = {
+	id = ddt_equipe.22
+	title = ddt_equipe.22.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.14.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.14.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.14.d3 }
+	picture = GFX_ddt_equipe_sabrina_export
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_reussite" } } }
+	option = {
+		name = ddt_equipe.14.a
+		if = {
+			limit = { has_event_target = ddt_dest_sabrina }
+			event_target:ddt_dest_sabrina = { ddt_sabrina_recompense_b = yes }
+		}
+	}
+}
+country_event = {
+	id = ddt_equipe.23
+	title = ddt_equipe.23.t
+	desc = { trigger = { check_variable = { ddt_sabrina_recit < 0.5 } } text = ddt_equipe.15.d1 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 0.5 } check_variable = { ddt_sabrina_recit < 1.5 } } text = ddt_equipe.15.d2 }
+	desc = { trigger = { check_variable = { ddt_sabrina_recit > 1.5 } } text = ddt_equipe.15.d3 }
+	picture = GFX_ddt_equipe_sabrina_export
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_sabrina_reussite" } } }
+	option = {
+		name = ddt_equipe.15.a
+		if = {
+			limit = { has_event_target = ddt_dest_sabrina }
+			event_target:ddt_dest_sabrina = { ddt_sabrina_recompense_enorme = yes }
+		}
+	}
+}
+
+# ===== Judith : depart en mission (5 recits) =====
+country_event = {
+	id = ddt_equipe.30
+	title = ddt_equipe.30.t
+	desc = { trigger = { check_variable = { ddt_judith_recit < 0.5 } } text = ddt_equipe.30.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit > 0.5 } check_variable = { ddt_judith_recit < 1.5 } } text = ddt_equipe.30.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit > 1.5 } check_variable = { ddt_judith_recit < 2.5 } } text = ddt_equipe.30.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit > 2.5 } check_variable = { ddt_judith_recit < 3.5 } } text = ddt_equipe.30.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit > 3.5 } } text = ddt_equipe.30.d5 }
+	picture = GFX_ddt_equipe_judith_travail
+	is_triggered_only = yes
+	option = { name = ddt_equipe.30.a }
+}
+
+# ===== Judith : fin de mission (PROVISOIRE, resultats a definir) =====
+country_event = {
+	id = ddt_equipe.31
+	title = ddt_equipe.31.t
+	desc = ddt_equipe.31.d
+	picture = GFX_ddt_equipe_judith
+	is_triggered_only = yes
+	option = { name = ddt_equipe.31.a }
+}
+
+# ===== Judith : le progres scientifique reussi (15 recits, 3 paliers de recompense) =====
+country_event = {
+	id = ddt_equipe.32
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > -0.5 } check_variable = { ddt_judith_recit_victoire < 0.5 } } text = ddt_equipe.32.t1 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 0.5 } check_variable = { ddt_judith_recit_victoire < 1.5 } } text = ddt_equipe.32.t2 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 1.5 } check_variable = { ddt_judith_recit_victoire < 2.5 } } text = ddt_equipe.32.t3 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 2.5 } check_variable = { ddt_judith_recit_victoire < 3.5 } } text = ddt_equipe.32.t4 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 3.5 } check_variable = { ddt_judith_recit_victoire < 4.5 } } text = ddt_equipe.32.t5 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 4.5 } check_variable = { ddt_judith_recit_victoire < 5.5 } } text = ddt_equipe.32.t6 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 5.5 } check_variable = { ddt_judith_recit_victoire < 6.5 } } text = ddt_equipe.32.t7 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 6.5 } check_variable = { ddt_judith_recit_victoire < 7.5 } } text = ddt_equipe.32.t8 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 7.5 } check_variable = { ddt_judith_recit_victoire < 8.5 } } text = ddt_equipe.32.t9 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 8.5 } check_variable = { ddt_judith_recit_victoire < 9.5 } } text = ddt_equipe.32.t10 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 9.5 } check_variable = { ddt_judith_recit_victoire < 10.5 } } text = ddt_equipe.32.t11 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 10.5 } check_variable = { ddt_judith_recit_victoire < 11.5 } } text = ddt_equipe.32.t12 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 11.5 } check_variable = { ddt_judith_recit_victoire < 12.5 } } text = ddt_equipe.32.t13 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 12.5 } check_variable = { ddt_judith_recit_victoire < 13.5 } } text = ddt_equipe.32.t14 }
+	title = { trigger = { check_variable = { ddt_judith_recit_victoire > 13.5 } check_variable = { ddt_judith_recit_victoire < 14.5 } } text = ddt_equipe.32.t15 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > -0.5 } check_variable = { ddt_judith_recit_victoire < 0.5 } } text = ddt_equipe.32.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 0.5 } check_variable = { ddt_judith_recit_victoire < 1.5 } } text = ddt_equipe.32.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 1.5 } check_variable = { ddt_judith_recit_victoire < 2.5 } } text = ddt_equipe.32.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 2.5 } check_variable = { ddt_judith_recit_victoire < 3.5 } } text = ddt_equipe.32.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 3.5 } check_variable = { ddt_judith_recit_victoire < 4.5 } } text = ddt_equipe.32.d5 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 4.5 } check_variable = { ddt_judith_recit_victoire < 5.5 } } text = ddt_equipe.32.d6 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 5.5 } check_variable = { ddt_judith_recit_victoire < 6.5 } } text = ddt_equipe.32.d7 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 6.5 } check_variable = { ddt_judith_recit_victoire < 7.5 } } text = ddt_equipe.32.d8 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 7.5 } check_variable = { ddt_judith_recit_victoire < 8.5 } } text = ddt_equipe.32.d9 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 8.5 } check_variable = { ddt_judith_recit_victoire < 9.5 } } text = ddt_equipe.32.d10 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 9.5 } check_variable = { ddt_judith_recit_victoire < 10.5 } } text = ddt_equipe.32.d11 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 10.5 } check_variable = { ddt_judith_recit_victoire < 11.5 } } text = ddt_equipe.32.d12 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 11.5 } check_variable = { ddt_judith_recit_victoire < 12.5 } } text = ddt_equipe.32.d13 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 12.5 } check_variable = { ddt_judith_recit_victoire < 13.5 } } text = ddt_equipe.32.d14 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_victoire > 13.5 } check_variable = { ddt_judith_recit_victoire < 14.5 } } text = ddt_equipe.32.d15 }
+	picture = GFX_ddt_equipe_judith
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_reussite" } } }
+	option = {
+		name = ddt_equipe.32.a
+		if = {
+			limit = { check_variable = { ddt_judith_palier > 2.5 } }
+			add_timed_idea = { idea = ddt_judith_progres_c days = 100 }
+		}
+		else_if = {
+			limit = { check_variable = { ddt_judith_palier > 1.5 } }
+			add_timed_idea = { idea = ddt_judith_progres_b days = 100 }
+		}
+		else = {
+			add_timed_idea = { idea = ddt_judith_progres_a days = 100 }
+		}
+	}
+}
+
+# ===== Judith : echec, explosion de la recherche (80 %, 15 recits) =====
+country_event = {
+	id = ddt_equipe.33
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > -0.5 } check_variable = { ddt_judith_recit_echec < 0.5 } } text = ddt_equipe.33.t1 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 0.5 } check_variable = { ddt_judith_recit_echec < 1.5 } } text = ddt_equipe.33.t2 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 1.5 } check_variable = { ddt_judith_recit_echec < 2.5 } } text = ddt_equipe.33.t3 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 2.5 } check_variable = { ddt_judith_recit_echec < 3.5 } } text = ddt_equipe.33.t4 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 3.5 } check_variable = { ddt_judith_recit_echec < 4.5 } } text = ddt_equipe.33.t5 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 4.5 } check_variable = { ddt_judith_recit_echec < 5.5 } } text = ddt_equipe.33.t6 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 5.5 } check_variable = { ddt_judith_recit_echec < 6.5 } } text = ddt_equipe.33.t7 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 6.5 } check_variable = { ddt_judith_recit_echec < 7.5 } } text = ddt_equipe.33.t8 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 7.5 } check_variable = { ddt_judith_recit_echec < 8.5 } } text = ddt_equipe.33.t9 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 8.5 } check_variable = { ddt_judith_recit_echec < 9.5 } } text = ddt_equipe.33.t10 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 9.5 } check_variable = { ddt_judith_recit_echec < 10.5 } } text = ddt_equipe.33.t11 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 10.5 } check_variable = { ddt_judith_recit_echec < 11.5 } } text = ddt_equipe.33.t12 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 11.5 } check_variable = { ddt_judith_recit_echec < 12.5 } } text = ddt_equipe.33.t13 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 12.5 } check_variable = { ddt_judith_recit_echec < 13.5 } } text = ddt_equipe.33.t14 }
+	title = { trigger = { check_variable = { ddt_judith_recit_echec > 13.5 } check_variable = { ddt_judith_recit_echec < 14.5 } } text = ddt_equipe.33.t15 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > -0.5 } check_variable = { ddt_judith_recit_echec < 0.5 } } text = ddt_equipe.33.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 0.5 } check_variable = { ddt_judith_recit_echec < 1.5 } } text = ddt_equipe.33.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 1.5 } check_variable = { ddt_judith_recit_echec < 2.5 } } text = ddt_equipe.33.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 2.5 } check_variable = { ddt_judith_recit_echec < 3.5 } } text = ddt_equipe.33.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 3.5 } check_variable = { ddt_judith_recit_echec < 4.5 } } text = ddt_equipe.33.d5 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 4.5 } check_variable = { ddt_judith_recit_echec < 5.5 } } text = ddt_equipe.33.d6 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 5.5 } check_variable = { ddt_judith_recit_echec < 6.5 } } text = ddt_equipe.33.d7 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 6.5 } check_variable = { ddt_judith_recit_echec < 7.5 } } text = ddt_equipe.33.d8 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 7.5 } check_variable = { ddt_judith_recit_echec < 8.5 } } text = ddt_equipe.33.d9 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 8.5 } check_variable = { ddt_judith_recit_echec < 9.5 } } text = ddt_equipe.33.d10 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 9.5 } check_variable = { ddt_judith_recit_echec < 10.5 } } text = ddt_equipe.33.d11 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 10.5 } check_variable = { ddt_judith_recit_echec < 11.5 } } text = ddt_equipe.33.d12 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 11.5 } check_variable = { ddt_judith_recit_echec < 12.5 } } text = ddt_equipe.33.d13 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 12.5 } check_variable = { ddt_judith_recit_echec < 13.5 } } text = ddt_equipe.33.d14 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_echec > 13.5 } check_variable = { ddt_judith_recit_echec < 14.5 } } text = ddt_equipe.33.d15 }
+	picture = GFX_ddt_equipe_judith_explosion
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_echec" } } }
+	option = { name = ddt_equipe.33.a1 }
+}
+
+# ===== Judith : echec, elle part en psychiatrie (20 %, 15 recits, missions bloquees) =====
+country_event = {
+	id = ddt_equipe.35
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > -0.5 } check_variable = { ddt_judith_recit_psy < 0.5 } } text = ddt_equipe.35.t1 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 0.5 } check_variable = { ddt_judith_recit_psy < 1.5 } } text = ddt_equipe.35.t2 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 1.5 } check_variable = { ddt_judith_recit_psy < 2.5 } } text = ddt_equipe.35.t3 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 2.5 } check_variable = { ddt_judith_recit_psy < 3.5 } } text = ddt_equipe.35.t4 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 3.5 } check_variable = { ddt_judith_recit_psy < 4.5 } } text = ddt_equipe.35.t5 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 4.5 } check_variable = { ddt_judith_recit_psy < 5.5 } } text = ddt_equipe.35.t6 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 5.5 } check_variable = { ddt_judith_recit_psy < 6.5 } } text = ddt_equipe.35.t7 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 6.5 } check_variable = { ddt_judith_recit_psy < 7.5 } } text = ddt_equipe.35.t8 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 7.5 } check_variable = { ddt_judith_recit_psy < 8.5 } } text = ddt_equipe.35.t9 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 8.5 } check_variable = { ddt_judith_recit_psy < 9.5 } } text = ddt_equipe.35.t10 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 9.5 } check_variable = { ddt_judith_recit_psy < 10.5 } } text = ddt_equipe.35.t11 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 10.5 } check_variable = { ddt_judith_recit_psy < 11.5 } } text = ddt_equipe.35.t12 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 11.5 } check_variable = { ddt_judith_recit_psy < 12.5 } } text = ddt_equipe.35.t13 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 12.5 } check_variable = { ddt_judith_recit_psy < 13.5 } } text = ddt_equipe.35.t14 }
+	title = { trigger = { check_variable = { ddt_judith_recit_psy > 13.5 } check_variable = { ddt_judith_recit_psy < 14.5 } } text = ddt_equipe.35.t15 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > -0.5 } check_variable = { ddt_judith_recit_psy < 0.5 } } text = ddt_equipe.35.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 0.5 } check_variable = { ddt_judith_recit_psy < 1.5 } } text = ddt_equipe.35.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 1.5 } check_variable = { ddt_judith_recit_psy < 2.5 } } text = ddt_equipe.35.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 2.5 } check_variable = { ddt_judith_recit_psy < 3.5 } } text = ddt_equipe.35.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 3.5 } check_variable = { ddt_judith_recit_psy < 4.5 } } text = ddt_equipe.35.d5 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 4.5 } check_variable = { ddt_judith_recit_psy < 5.5 } } text = ddt_equipe.35.d6 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 5.5 } check_variable = { ddt_judith_recit_psy < 6.5 } } text = ddt_equipe.35.d7 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 6.5 } check_variable = { ddt_judith_recit_psy < 7.5 } } text = ddt_equipe.35.d8 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 7.5 } check_variable = { ddt_judith_recit_psy < 8.5 } } text = ddt_equipe.35.d9 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 8.5 } check_variable = { ddt_judith_recit_psy < 9.5 } } text = ddt_equipe.35.d10 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 9.5 } check_variable = { ddt_judith_recit_psy < 10.5 } } text = ddt_equipe.35.d11 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 10.5 } check_variable = { ddt_judith_recit_psy < 11.5 } } text = ddt_equipe.35.d12 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 11.5 } check_variable = { ddt_judith_recit_psy < 12.5 } } text = ddt_equipe.35.d13 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 12.5 } check_variable = { ddt_judith_recit_psy < 13.5 } } text = ddt_equipe.35.d14 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_psy > 13.5 } check_variable = { ddt_judith_recit_psy < 14.5 } } text = ddt_equipe.35.d15 }
+	picture = GFX_ddt_equipe_judith_folle
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_echec" } set_country_flag = ddt_psychiatrie_judith } }
+	option = {
+		name = ddt_equipe.35.a
+		custom_effect_tooltip = ddt_judith_psychiatrie_tt
+	}
+}
+
+# ===== Judith gagne un niveau (10 % apres une mission reussie, 15 recits) =====
+country_event = {
+	id = ddt_equipe.34
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > -0.5 } check_variable = { ddt_judith_recit_niveau < 0.5 } } text = ddt_equipe.34.t1 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 0.5 } check_variable = { ddt_judith_recit_niveau < 1.5 } } text = ddt_equipe.34.t2 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 1.5 } check_variable = { ddt_judith_recit_niveau < 2.5 } } text = ddt_equipe.34.t3 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 2.5 } check_variable = { ddt_judith_recit_niveau < 3.5 } } text = ddt_equipe.34.t4 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 3.5 } check_variable = { ddt_judith_recit_niveau < 4.5 } } text = ddt_equipe.34.t5 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 4.5 } check_variable = { ddt_judith_recit_niveau < 5.5 } } text = ddt_equipe.34.t6 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 5.5 } check_variable = { ddt_judith_recit_niveau < 6.5 } } text = ddt_equipe.34.t7 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 6.5 } check_variable = { ddt_judith_recit_niveau < 7.5 } } text = ddt_equipe.34.t8 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 7.5 } check_variable = { ddt_judith_recit_niveau < 8.5 } } text = ddt_equipe.34.t9 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 8.5 } check_variable = { ddt_judith_recit_niveau < 9.5 } } text = ddt_equipe.34.t10 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 9.5 } check_variable = { ddt_judith_recit_niveau < 10.5 } } text = ddt_equipe.34.t11 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 10.5 } check_variable = { ddt_judith_recit_niveau < 11.5 } } text = ddt_equipe.34.t12 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 11.5 } check_variable = { ddt_judith_recit_niveau < 12.5 } } text = ddt_equipe.34.t13 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 12.5 } check_variable = { ddt_judith_recit_niveau < 13.5 } } text = ddt_equipe.34.t14 }
+	title = { trigger = { check_variable = { ddt_judith_recit_niveau > 13.5 } check_variable = { ddt_judith_recit_niveau < 14.5 } } text = ddt_equipe.34.t15 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > -0.5 } check_variable = { ddt_judith_recit_niveau < 0.5 } } text = ddt_equipe.34.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 0.5 } check_variable = { ddt_judith_recit_niveau < 1.5 } } text = ddt_equipe.34.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 1.5 } check_variable = { ddt_judith_recit_niveau < 2.5 } } text = ddt_equipe.34.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 2.5 } check_variable = { ddt_judith_recit_niveau < 3.5 } } text = ddt_equipe.34.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 3.5 } check_variable = { ddt_judith_recit_niveau < 4.5 } } text = ddt_equipe.34.d5 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 4.5 } check_variable = { ddt_judith_recit_niveau < 5.5 } } text = ddt_equipe.34.d6 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 5.5 } check_variable = { ddt_judith_recit_niveau < 6.5 } } text = ddt_equipe.34.d7 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 6.5 } check_variable = { ddt_judith_recit_niveau < 7.5 } } text = ddt_equipe.34.d8 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 7.5 } check_variable = { ddt_judith_recit_niveau < 8.5 } } text = ddt_equipe.34.d9 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 8.5 } check_variable = { ddt_judith_recit_niveau < 9.5 } } text = ddt_equipe.34.d10 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 9.5 } check_variable = { ddt_judith_recit_niveau < 10.5 } } text = ddt_equipe.34.d11 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 10.5 } check_variable = { ddt_judith_recit_niveau < 11.5 } } text = ddt_equipe.34.d12 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 11.5 } check_variable = { ddt_judith_recit_niveau < 12.5 } } text = ddt_equipe.34.d13 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 12.5 } check_variable = { ddt_judith_recit_niveau < 13.5 } } text = ddt_equipe.34.d14 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_niveau > 13.5 } check_variable = { ddt_judith_recit_niveau < 14.5 } } text = ddt_equipe.34.d15 }
+	picture = GFX_ddt_equipe_judith_niveau
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_niveau" } } }
+	option = { name = ddt_equipe.34.a }
+}
+
+# ===== Judith : clonage de ressource reussi (15 recits) =====
+country_event = {
+	id = ddt_equipe.36
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > -0.5 } check_variable = { ddt_judith_recit_clone < 0.5 } } text = ddt_equipe.36.t1 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 0.5 } check_variable = { ddt_judith_recit_clone < 1.5 } } text = ddt_equipe.36.t2 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 1.5 } check_variable = { ddt_judith_recit_clone < 2.5 } } text = ddt_equipe.36.t3 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 2.5 } check_variable = { ddt_judith_recit_clone < 3.5 } } text = ddt_equipe.36.t4 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 3.5 } check_variable = { ddt_judith_recit_clone < 4.5 } } text = ddt_equipe.36.t5 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 4.5 } check_variable = { ddt_judith_recit_clone < 5.5 } } text = ddt_equipe.36.t6 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 5.5 } check_variable = { ddt_judith_recit_clone < 6.5 } } text = ddt_equipe.36.t7 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 6.5 } check_variable = { ddt_judith_recit_clone < 7.5 } } text = ddt_equipe.36.t8 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 7.5 } check_variable = { ddt_judith_recit_clone < 8.5 } } text = ddt_equipe.36.t9 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 8.5 } check_variable = { ddt_judith_recit_clone < 9.5 } } text = ddt_equipe.36.t10 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 9.5 } check_variable = { ddt_judith_recit_clone < 10.5 } } text = ddt_equipe.36.t11 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 10.5 } check_variable = { ddt_judith_recit_clone < 11.5 } } text = ddt_equipe.36.t12 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 11.5 } check_variable = { ddt_judith_recit_clone < 12.5 } } text = ddt_equipe.36.t13 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 12.5 } check_variable = { ddt_judith_recit_clone < 13.5 } } text = ddt_equipe.36.t14 }
+	title = { trigger = { check_variable = { ddt_judith_recit_clone > 13.5 } check_variable = { ddt_judith_recit_clone < 14.5 } } text = ddt_equipe.36.t15 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > -0.5 } check_variable = { ddt_judith_recit_clone < 0.5 } } text = ddt_equipe.36.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 0.5 } check_variable = { ddt_judith_recit_clone < 1.5 } } text = ddt_equipe.36.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 1.5 } check_variable = { ddt_judith_recit_clone < 2.5 } } text = ddt_equipe.36.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 2.5 } check_variable = { ddt_judith_recit_clone < 3.5 } } text = ddt_equipe.36.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 3.5 } check_variable = { ddt_judith_recit_clone < 4.5 } } text = ddt_equipe.36.d5 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 4.5 } check_variable = { ddt_judith_recit_clone < 5.5 } } text = ddt_equipe.36.d6 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 5.5 } check_variable = { ddt_judith_recit_clone < 6.5 } } text = ddt_equipe.36.d7 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 6.5 } check_variable = { ddt_judith_recit_clone < 7.5 } } text = ddt_equipe.36.d8 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 7.5 } check_variable = { ddt_judith_recit_clone < 8.5 } } text = ddt_equipe.36.d9 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 8.5 } check_variable = { ddt_judith_recit_clone < 9.5 } } text = ddt_equipe.36.d10 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 9.5 } check_variable = { ddt_judith_recit_clone < 10.5 } } text = ddt_equipe.36.d11 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 10.5 } check_variable = { ddt_judith_recit_clone < 11.5 } } text = ddt_equipe.36.d12 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 11.5 } check_variable = { ddt_judith_recit_clone < 12.5 } } text = ddt_equipe.36.d13 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 12.5 } check_variable = { ddt_judith_recit_clone < 13.5 } } text = ddt_equipe.36.d14 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_clone > 13.5 } check_variable = { ddt_judith_recit_clone < 14.5 } } text = ddt_equipe.36.d15 }
+	picture = GFX_ddt_equipe_judith_clone
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_reussite" } } }
+	option = {
+		name = ddt_equipe.36.a
+		ddt_judith_cloner_recompense = yes
+	}
+}
+
+# ===== Judith : emplacement de recherche supplementaire reussi (15 recits) =====
+country_event = {
+	id = ddt_equipe.37
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > -0.5 } check_variable = { ddt_judith_recit_slot < 0.5 } } text = ddt_equipe.37.t1 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 0.5 } check_variable = { ddt_judith_recit_slot < 1.5 } } text = ddt_equipe.37.t2 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 1.5 } check_variable = { ddt_judith_recit_slot < 2.5 } } text = ddt_equipe.37.t3 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 2.5 } check_variable = { ddt_judith_recit_slot < 3.5 } } text = ddt_equipe.37.t4 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 3.5 } check_variable = { ddt_judith_recit_slot < 4.5 } } text = ddt_equipe.37.t5 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 4.5 } check_variable = { ddt_judith_recit_slot < 5.5 } } text = ddt_equipe.37.t6 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 5.5 } check_variable = { ddt_judith_recit_slot < 6.5 } } text = ddt_equipe.37.t7 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 6.5 } check_variable = { ddt_judith_recit_slot < 7.5 } } text = ddt_equipe.37.t8 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 7.5 } check_variable = { ddt_judith_recit_slot < 8.5 } } text = ddt_equipe.37.t9 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 8.5 } check_variable = { ddt_judith_recit_slot < 9.5 } } text = ddt_equipe.37.t10 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 9.5 } check_variable = { ddt_judith_recit_slot < 10.5 } } text = ddt_equipe.37.t11 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 10.5 } check_variable = { ddt_judith_recit_slot < 11.5 } } text = ddt_equipe.37.t12 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 11.5 } check_variable = { ddt_judith_recit_slot < 12.5 } } text = ddt_equipe.37.t13 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 12.5 } check_variable = { ddt_judith_recit_slot < 13.5 } } text = ddt_equipe.37.t14 }
+	title = { trigger = { check_variable = { ddt_judith_recit_slot > 13.5 } check_variable = { ddt_judith_recit_slot < 14.5 } } text = ddt_equipe.37.t15 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > -0.5 } check_variable = { ddt_judith_recit_slot < 0.5 } } text = ddt_equipe.37.d1 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 0.5 } check_variable = { ddt_judith_recit_slot < 1.5 } } text = ddt_equipe.37.d2 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 1.5 } check_variable = { ddt_judith_recit_slot < 2.5 } } text = ddt_equipe.37.d3 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 2.5 } check_variable = { ddt_judith_recit_slot < 3.5 } } text = ddt_equipe.37.d4 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 3.5 } check_variable = { ddt_judith_recit_slot < 4.5 } } text = ddt_equipe.37.d5 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 4.5 } check_variable = { ddt_judith_recit_slot < 5.5 } } text = ddt_equipe.37.d6 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 5.5 } check_variable = { ddt_judith_recit_slot < 6.5 } } text = ddt_equipe.37.d7 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 6.5 } check_variable = { ddt_judith_recit_slot < 7.5 } } text = ddt_equipe.37.d8 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 7.5 } check_variable = { ddt_judith_recit_slot < 8.5 } } text = ddt_equipe.37.d9 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 8.5 } check_variable = { ddt_judith_recit_slot < 9.5 } } text = ddt_equipe.37.d10 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 9.5 } check_variable = { ddt_judith_recit_slot < 10.5 } } text = ddt_equipe.37.d11 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 10.5 } check_variable = { ddt_judith_recit_slot < 11.5 } } text = ddt_equipe.37.d12 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 11.5 } check_variable = { ddt_judith_recit_slot < 12.5 } } text = ddt_equipe.37.d13 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 12.5 } check_variable = { ddt_judith_recit_slot < 13.5 } } text = ddt_equipe.37.d14 }
+	desc = { trigger = { check_variable = { ddt_judith_recit_slot > 13.5 } check_variable = { ddt_judith_recit_slot < 14.5 } } text = ddt_equipe.37.d15 }
+	picture = GFX_ddt_equipe_judith_recherche
+	is_triggered_only = yes
+	immediate = { hidden_effect = { if = { limit = { NOT = { has_game_rule = { rule = hearts_of_mod_anti_copyright option = ENABLED } } } scoped_play_song = "sh_ddt_judith_reussite" } } }
+	option = {
+		name = ddt_equipe.37.a
+		add_research_slot = 1
+	}
+}

@@ -1,0 +1,26 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de KHM_1936_sea, sans modeles de division)
+units = {
+	
+	division = {
+		name = "New 36th Division" 
+		location = 4973 
+		division_template = "Sanjiao Jun"	
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "24th Uyghur Regiment" 
+		location = 1970
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+
+	}
+	division = {
+		name = "25th Uyghur Regiment" 
+		location = 1970
+		division_template = "Qibing Jun"		
+		start_equipment_factor = 0.2
+
+	}
+	
+}

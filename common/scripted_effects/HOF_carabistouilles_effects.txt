@@ -1,0 +1,177 @@
+# Hearts of Francophone : modeles de divisions des "Carabistouilles du Fuhrer"
+# (copies exactes des modeles envoyes par Pierre : Parachutistes 1939 A, Chars lourds 1937 B, Infanterie de montagne 1937 B, Infanterie 1940 A)
+# Chaque modele n'est cree qu'une fois par pays (drapeau de pays).
+
+HOF_carab_modele_para = {
+	if = {
+		limit = { NOT = { has_country_flag = HOF_carab_modele_para_fait } }
+		set_country_flag = HOF_carab_modele_para_fait
+		division_template = {
+			name = "Parachutistes Carabistouilles"
+			regiments = {
+				paratrooper = { x = 0 y = 0 }
+				paratrooper = { x = 0 y = 1 }
+				paratrooper = { x = 0 y = 2 }
+				paratrooper = { x = 0 y = 3 }
+				paratrooper = { x = 0 y = 4 }
+				paratrooper = { x = 1 y = 0 }
+				paratrooper = { x = 1 y = 1 }
+				paratrooper = { x = 1 y = 2 }
+				paratrooper = { x = 1 y = 3 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				recon = { x = 0 y = 1 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+			}
+		}
+	}
+}
+HOF_carab_modele_chars = {
+	if = {
+		limit = { NOT = { has_country_flag = HOF_carab_modele_chars_fait } }
+		set_country_flag = HOF_carab_modele_chars_fait
+		division_template = {
+			name = "Chars Carabistouilles"
+			regiments = {
+				cavalry = { x = 0 y = 0 }
+				cavalry = { x = 0 y = 1 }
+				cavalry = { x = 0 y = 2 }
+				cavalry = { x = 0 y = 3 }
+				cavalry = { x = 1 y = 0 }
+				cavalry = { x = 1 y = 1 }
+				cavalry = { x = 1 y = 2 }
+				cavalry = { x = 1 y = 3 }
+				medium_armor = { x = 2 y = 0 }
+				medium_armor = { x = 2 y = 1 }
+				medium_armor = { x = 2 y = 2 }
+				heavy_armor = { x = 2 y = 3 }
+				heavy_armor = { x = 3 y = 0 }
+				heavy_armor = { x = 3 y = 1 }
+				heavy_armor = { x = 3 y = 2 }
+				heavy_armor = { x = 3 y = 3 }
+				heavy_armor = { x = 4 y = 0 }
+				heavy_armor = { x = 4 y = 1 }
+				heavy_armor = { x = 4 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+				anti_tank = { x = 0 y = 4 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+			}
+		}
+	}
+}
+HOF_carab_modele_montagne = {
+	if = {
+		limit = { NOT = { has_country_flag = HOF_carab_modele_montagne_fait } }
+		set_country_flag = HOF_carab_modele_montagne_fait
+		division_template = {
+			name = "Montagnards Carabistouilles"
+			regiments = {
+				mountaineers = { x = 0 y = 0 }
+				mountaineers = { x = 0 y = 1 }
+				mountaineers = { x = 0 y = 2 }
+				mountaineers = { x = 0 y = 3 }
+				mountaineers = { x = 1 y = 0 }
+				mountaineers = { x = 1 y = 1 }
+				mountaineers = { x = 1 y = 2 }
+				mountaineers = { x = 1 y = 3 }
+				mountaineers = { x = 2 y = 0 }
+				mountaineers = { x = 2 y = 1 }
+				mountaineers = { x = 2 y = 2 }
+				mountaineers = { x = 2 y = 3 }
+				mountaineers = { x = 3 y = 0 }
+				mountaineers = { x = 3 y = 1 }
+				mountaineers = { x = 3 y = 2 }
+				mountaineers = { x = 3 y = 3 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+				anti_tank = { x = 0 y = 4 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+				field_guns = { x = 3 y = 0 }
+			}
+		}
+	}
+}
+HOF_carab_modele_infanterie = {
+	if = {
+		limit = { NOT = { has_country_flag = HOF_carab_modele_infanterie_fait } }
+		set_country_flag = HOF_carab_modele_infanterie_fait
+		division_template = {
+			name = "Infanterie Carabistouilles"
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 0 y = 3 }
+				infantry = { x = 0 y = 4 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+				infantry = { x = 1 y = 3 }
+				infantry = { x = 1 y = 4 }
+				infantry = { x = 2 y = 0 }
+				infantry = { x = 2 y = 1 }
+				infantry = { x = 2 y = 2 }
+				infantry = { x = 2 y = 3 }
+				infantry = { x = 2 y = 4 }
+				infantry = { x = 3 y = 0 }
+				infantry = { x = 3 y = 1 }
+				infantry = { x = 3 y = 2 }
+			}
+			support = {
+				engineer = { x = 0 y = 0 }
+				artillery = { x = 0 y = 1 }
+				logistics_company = { x = 0 y = 2 }
+				anti_air = { x = 0 y = 3 }
+				anti_tank = { x = 0 y = 4 }
+			}
+			regimental_support = {
+				field_guns = { x = 0 y = 0 }
+				field_guns = { x = 1 y = 0 }
+				field_guns = { x = 2 y = 0 }
+				field_guns = { x = 3 y = 0 }
+			}
+		}
+	}
+}
+# Bombardier "Fuhrer de l'air" : copie exacte du modele "Claude" de Pierre (sauvegarde GER_1940_10_04_11)
+HOF_carab_bombardier = {
+	if = {
+		limit = { NOT = { has_country_flag = HOF_carab_bombardier_fait } }
+		set_country_flag = HOF_carab_bombardier_fait
+		create_equipment_variant = {
+			name = "Fuhrer de l'air"
+			type = medium_plane_airframe_1
+			allow_without_tech = yes
+			parent_version = 0
+			modules = {
+				fixed_main_weapon_slot = medium_bomb_bay
+				fixed_auxiliary_weapon_slot_1 = medium_bomb_bay
+				engine_type_slot = engine_3_2x
+				special_type_slot_1 = armor_plate_medium
+				special_type_slot_2 = fuel_tanks_medium
+				special_type_slot_3 = self_sealing_fuel_tanks_medium
+				special_type_slot_4 = hmg_defense_turret_2x
+			}
+		}
+	}
+}

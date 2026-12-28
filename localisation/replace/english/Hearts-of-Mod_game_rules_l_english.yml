@@ -8,6 +8,9 @@
     RULE_GROUP_HOF_BETTER_AI:0 "HoF - Improved AI"
     RULE_GROUP_HOF_BONUS_AI:0 "HoF - Bonuses & AI"
     RULE_GROUP_HOF_GAME_MODES:0 "HoF - Game Modes"
+    RULE_GROUP_HOF_MAP:0 "HoF - Map Configuration"
+    RULE_GROUP_HOF_MULTIPLAYER:0 "HoF - Multiplayer"
+    RULE_HOF_SELECT_HOST:0 "Select Game Host"
 
     RULE_HEARTS_OF_MOD_FALL_OF_MOSCOW:0 "Fall of Moscow"
 
@@ -26,6 +29,8 @@
     RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_ENABLED_DESC:0 "Enables decisions that allow automatic annexation of territories."
     RULE_OPTION_HEARTS_OF_MOD_AUTO_DECISIONS_BONUS_DISABLED_DESC:0 "Disables decisions for automatic annexation of territories."
 
+    RULE_OPTION_HOF_NON:0 "No"
+    RULE_OPTION_HOF_OUI:0 "Yes"
     # No Grind
     RULE_HEARTS_OF_MOD_NO_GRIND:0 "No Grind (until 1938.9.27)"
     RULE_OPTION_HEARTS_OF_MOD_NO_GRIND_ENABLED_DESC:0 "Prevents all characters from gaining experience until a certain date."
@@ -82,16 +87,23 @@
 
     
     # Game modes
-    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "@GER Fuhrer's Conquest"
+    RULE_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST:0 "Führer's Conquest Mod"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_ENABLED_DESC:0 "States controlled by Germany automatically become core states."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_FUHRER_CONQUEST_DISABLED_DESC:0 "States controlled by Germany do not automatically become core states."
-    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale"
+    RULE_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE:0 "Battle Royale Mod"
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_ENABLED_DESC:0 "Changes the map and places countries at war with one another to conquer the world."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_BATTLE_ROYALE_DISABLED_DESC:0 "Disables Battle Royale mode and keeps the normal course of the game."
     RULE_HEARTS_OF_MOD_BR_MULTIJOUEUR:0 "Multiplayer option (tick IN ADDITION to the Battle Royale rule)"
     RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_ENABLED_DESC:0 "Does nothing alone: the Battle Royale rule must also be enabled. At start, each player is moved to a random country, and opening wars start with the players' countries."
     RULE_OPTION_HEARTS_OF_MOD_BR_MULTIJOUEUR_DISABLED_DESC:0 "Each player keeps the country chosen in the lobby."
-    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Draw"
+    RULE_HEARTS_OF_MOD_GAME_MODE_DRAW:0 "Draw Challenge Mod"
+    # Commandement de l equipe / Radio de guerre
+    RULE_CMD_COMMANDEMENT_EQUIPE:0 "Team command"
+    RULE_CMD_COMMANDEMENT_EQUIPE_DISABLED_DESC:0 "You cannot give orders to your team."
+    RULE_CMD_COMMANDEMENT_EQUIPE_ENABLED_DESC:0 "Allows you to give orders to your team."
+    RULE_HEARTS_OF_MOD_RADIO_GUERRE:0 "War radio"
+    RULE_HEARTS_OF_MOD_RADIO_GUERRE_DISABLED_DESC:0 "You cannot listen to the countries' radio waves."
+    RULE_HEARTS_OF_MOD_RADIO_GUERRE_ENABLED_DESC:0 "Allows you to listen to the countries' radio waves."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_ENABLED_DESC:0 "At regular intervals, two countries belonging to enemy factions can access draw decisions to obtain rewards."
     RULE_OPTION_HEARTS_OF_MOD_GAME_MODE_DRAW_DISABLED_DESC:0 "Disables the draw system and its reward decisions."
 
@@ -152,10 +164,12 @@
     RULE_OPTION_HEARTS_OF_MOD_ANNEX_TAHITI_DISABLED_DESC:0 "France does not automatically annex Tahiti."
 
     # Disabled nations
-    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Disable nations"
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "Disables the affected countries by assigning them the $MIN_AI_disabled$ national idea."
-    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries are not disabled and do not receive the $MIN_AI_disabled$ national idea."
-    
+    RULE_HEARTS_OF_MOD_DISABLED_NATIONS:0 "Black countries enabled?"
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_ENABLED_DESC:0 "The affected countries are disabled (shown in black) and receive the national spirit $MIN_AI_disabled$. Made for historical games: the game moves faster, non-historical countries are avoided and performance is better.\n\nIf \"Enable Non-Historical\" is on, this rule will be set to Yes no matter what."
+    RULE_OPTION_HEARTS_OF_MOD_DISABLED_NATIONS_DISABLED_DESC:0 "The affected countries stay active and do not receive the national spirit $MIN_AI_disabled$.\n\nFor historical games, it is better to keep this on No: the game moves faster, non-historical countries are avoided and performance is better.\n\nIf \"Enable Non-Historical\" is on, this rule will be set to Yes no matter what."
+    RULE_HEARTS_OF_MOD_ANTI_COPYRIGHT:0 "Anti-Copyright Music"
+    RULE_OPTION_HEARTS_OF_MOD_ANTI_COPYRIGHT_ENABLED_DESC:0 "Disables every song triggered by the mod (game start, improved AI, Barbarossa, La Marseillaise, Free Bird, Dr Zomboss...) to protect streamers from copyright claims.\n\nOnly royalty-free songs stay active (Battle Royale Fortnite songs, Wii Party, Lash's Power)."
+    RULE_OPTION_HEARTS_OF_MOD_ANTI_COPYRIGHT_DISABLED_DESC:0 "Songs triggered by the mod play normally."
     # Better AI
     RULE_HEARTS_OF_MOD_BETTER_AI:0 "Improved Generic AI"
     RULE_OPTION_HEARTS_OF_MOD_BETTER_AI_ENABLED_DESC:0 "Improves the AI's military behavior, particularly the design and use of its divisions, tank designs, aircraft designs, and ships."

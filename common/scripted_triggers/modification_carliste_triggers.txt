@@ -158,7 +158,7 @@ FRA_holy_alliance_eligible = {
 		# Turquie : retour du Sultan
 		AND = {
 			original_tag = TUR
-			has_completed_focus = TUR_return_of_the_sultan
+			OR = { has_completed_focus = TUR_return_of_the_sultan has_completed_focus = TUR_return_of_the_sultan_ZH }
 		}
 	}
 }

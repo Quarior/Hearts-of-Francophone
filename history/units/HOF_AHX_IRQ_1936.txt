@@ -1,0 +1,38 @@
+# HoF : unites du jeu de base pour le mode non historique (copie de IRQ_1936, sans modeles de division)
+units = {
+	
+	division = {
+		
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 2097
+		division_template = "Firqat Mushaa"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.5
+
+	}
+	division = {
+		
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 2
+		}
+		location = 10106
+		division_template = "Firqat Mushaa"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.5
+
+	}
+	division = {
+		division_name = {    
+			is_name_ordered = yes
+			name_order = 1
+		}
+		location = 8001
+		division_template = "Silah Alfursan"	
+		start_experience_factor = 0.2
+		start_equipment_factor = 0.5
+	}
+}

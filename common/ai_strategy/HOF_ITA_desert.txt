@@ -1,0 +1,58 @@
+# Hearts of Francophone : IA amelioree de l'Italie (regle hearts_of_mod_better_ai_ita)
+# Remplace ITA_hold_in_north_africa_early, ITA_push_towards_alexandria et ITA_be_careful_transporting_through_the_med
+# (desactives dans common/ai_strategy/ITA.txt quand la regle est active)
+# L'Italie attaque l'Egypte des son entree en guerre contre le Royaume-Uni, avec beaucoup plus de troupes.
+HOF_ITA_offensive_egypte = {
+	allowed = { original_tag = ITA }
+	enable = {
+		has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+		HOF_partie_histo_classique = yes
+		is_historical_focus_on = yes
+		is_ai = yes
+		has_war_with = ENG
+	}
+	abort = {
+		OR = {
+			NOT = { has_war_with = ENG }
+			any_owned_state = { is_core_of = ITA is_on_continent = europe NOT = { is_controlled_by = ITA } }
+		}
+	}
+
+	# Offensive sur tout le front egyptien (Marsa Matruh, Alexandrie, Le Caire, Sinai, Louxor)
+	# ratio = part minimale du front qui doit toucher ces regions pour que l'ordre s'applique (seuil bas = s'applique facilement)
+	ai_strategy = {
+		type = front_control
+		state = 452 # Marsa Matruh
+		state = 447 # Alexandrie
+		state = 446 # Le Caire
+		state = 453 # Sinai
+		state = 456 # Louxor
+		state = 907 # Le Caire (etat du mod)
+		state = 552 # Egypte occidentale
+		ratio = 0.1
+		priority = 90
+		ordertype = front
+		execution_type = rush
+		execute_order = yes
+	}
+
+	# Plus de divisions envoyees sur le front contre les Anglais
+	ai_strategy = {
+		type = front_unit_request
+		tag = ENG
+		value = 40
+	}
+
+	ai_strategy = {
+		type = front_armor_score
+		id = ENG
+		value = 200
+	}
+
+	# Priorite a l'Afrique du Nord
+	ai_strategy = {
+		type = area_priority
+		id = central_north_africa
+		value = 150
+	}
+}

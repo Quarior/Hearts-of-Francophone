@@ -1,0 +1,179 @@
+category = {
+	name = "Voices"
+	soundeffects = {
+		DDT_VOIX_SABRINA
+		DDT_VOIX_AGENT626
+		DDT_VOIX_STEPHANE
+		DDT_VOIX_JUDITH
+		DDT_VOIX_CAID
+	}
+}
+
+# Defi du Tirage : voix des agents quand on clique sur une de leurs missions (une des 5 au hasard)
+
+sound = {
+	name = "ddt_voix_sabrina_1"
+	file = "ddt_voix/ddt_voix_sabrina_1.wav"
+}
+sound = {
+	name = "ddt_voix_sabrina_2"
+	file = "ddt_voix/ddt_voix_sabrina_2.wav"
+}
+sound = {
+	name = "ddt_voix_sabrina_3"
+	file = "ddt_voix/ddt_voix_sabrina_3.wav"
+}
+sound = {
+	name = "ddt_voix_sabrina_4"
+	file = "ddt_voix/ddt_voix_sabrina_4.wav"
+}
+sound = {
+	name = "ddt_voix_sabrina_5"
+	file = "ddt_voix/ddt_voix_sabrina_5.wav"
+}
+sound = {
+	name = "ddt_voix_agent626_1"
+	file = "ddt_voix/ddt_voix_agent626_1.wav"
+}
+sound = {
+	name = "ddt_voix_agent626_2"
+	file = "ddt_voix/ddt_voix_agent626_2.wav"
+}
+sound = {
+	name = "ddt_voix_agent626_3"
+	file = "ddt_voix/ddt_voix_agent626_3.wav"
+}
+sound = {
+	name = "ddt_voix_agent626_4"
+	file = "ddt_voix/ddt_voix_agent626_4.wav"
+}
+sound = {
+	name = "ddt_voix_agent626_5"
+	file = "ddt_voix/ddt_voix_agent626_5.wav"
+}
+sound = {
+	name = "ddt_voix_stephane_1"
+	file = "ddt_voix/ddt_voix_stephane_1.wav"
+}
+sound = {
+	name = "ddt_voix_stephane_2"
+	file = "ddt_voix/ddt_voix_stephane_2.wav"
+}
+sound = {
+	name = "ddt_voix_stephane_3"
+	file = "ddt_voix/ddt_voix_stephane_3.wav"
+}
+sound = {
+	name = "ddt_voix_stephane_4"
+	file = "ddt_voix/ddt_voix_stephane_4.wav"
+}
+sound = {
+	name = "ddt_voix_stephane_5"
+	file = "ddt_voix/ddt_voix_stephane_5.wav"
+}
+sound = {
+	name = "ddt_voix_judith_1"
+	file = "ddt_voix/ddt_voix_judith_1.wav"
+}
+sound = {
+	name = "ddt_voix_judith_2"
+	file = "ddt_voix/ddt_voix_judith_2.wav"
+}
+sound = {
+	name = "ddt_voix_judith_3"
+	file = "ddt_voix/ddt_voix_judith_3.wav"
+}
+sound = {
+	name = "ddt_voix_judith_4"
+	file = "ddt_voix/ddt_voix_judith_4.wav"
+}
+sound = {
+	name = "ddt_voix_judith_5"
+	file = "ddt_voix/ddt_voix_judith_5.wav"
+}
+sound = {
+	name = "ddt_voix_caid_1"
+	file = "ddt_voix/ddt_voix_caid_1.wav"
+}
+sound = {
+	name = "ddt_voix_caid_2"
+	file = "ddt_voix/ddt_voix_caid_2.wav"
+}
+sound = {
+	name = "ddt_voix_caid_3"
+	file = "ddt_voix/ddt_voix_caid_3.wav"
+}
+sound = {
+	name = "ddt_voix_caid_4"
+	file = "ddt_voix/ddt_voix_caid_4.wav"
+}
+sound = {
+	name = "ddt_voix_caid_5"
+	file = "ddt_voix/ddt_voix_caid_5.wav"
+}
+
+soundeffect = {
+	name = "DDT_VOIX_SABRINA"
+	sounds = {
+		sound = "ddt_voix_sabrina_1"
+		sound = "ddt_voix_sabrina_2"
+		sound = "ddt_voix_sabrina_3"
+		sound = "ddt_voix_sabrina_4"
+		sound = "ddt_voix_sabrina_5"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+soundeffect = {
+	name = "DDT_VOIX_AGENT626"
+	sounds = {
+		sound = "ddt_voix_agent626_1"
+		sound = "ddt_voix_agent626_2"
+		sound = "ddt_voix_agent626_3"
+		sound = "ddt_voix_agent626_4"
+		sound = "ddt_voix_agent626_5"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+soundeffect = {
+	name = "DDT_VOIX_STEPHANE"
+	sounds = {
+		sound = "ddt_voix_stephane_1"
+		sound = "ddt_voix_stephane_2"
+		sound = "ddt_voix_stephane_3"
+		sound = "ddt_voix_stephane_4"
+		sound = "ddt_voix_stephane_5"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+soundeffect = {
+	name = "DDT_VOIX_JUDITH"
+	sounds = {
+		sound = "ddt_voix_judith_1"
+		sound = "ddt_voix_judith_2"
+		sound = "ddt_voix_judith_3"
+		sound = "ddt_voix_judith_4"
+		sound = "ddt_voix_judith_5"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}
+soundeffect = {
+	name = "DDT_VOIX_CAID"
+	sounds = {
+		sound = "ddt_voix_caid_1"
+		sound = "ddt_voix_caid_2"
+		sound = "ddt_voix_caid_3"
+		sound = "ddt_voix_caid_4"
+		sound = "ddt_voix_caid_5"
+	}
+	max_audible = 1
+	max_audible_behaviour = fail
+	volume = 0.85
+}

@@ -1,0 +1,38 @@
+# Battle Royal Claude - technologie cachee de l'esprit "L'arme du sherif" (Une fois dans l'Ouest)
+# Compense environ 75 % des penalites de terrain (montagne, collines, rivieres et fleuves)
+technologies = {
+	brc_oue_arme_sherif_tech = {
+		research_cost = 1
+		allow = { always = no }
+		category_all_infantry = {
+			mountain = { attack = 0.375 movement = 0.25 }
+			hills = { attack = 0.19 movement = 0.15 }
+			river = { attack = 0.34 movement = 0.25 }
+		}
+		category_all_armor = {
+			mountain = { attack = 0.375 movement = 0.25 }
+			hills = { attack = 0.19 movement = 0.15 }
+			river = { attack = 0.34 movement = 0.25 }
+		}
+		category_artillery = {
+			mountain = { attack = 0.375 movement = 0.25 }
+			hills = { attack = 0.19 movement = 0.15 }
+			river = { attack = 0.34 movement = 0.25 }
+		}
+		cavalry = {
+			mountain = { attack = 0.375 movement = 0.25 }
+			hills = { attack = 0.19 movement = 0.15 }
+			river = { attack = 0.34 movement = 0.25 }
+		}
+		motorized = {
+			mountain = { attack = 0.375 movement = 0.25 }
+			hills = { attack = 0.19 movement = 0.15 }
+			river = { attack = 0.34 movement = 0.25 }
+		}
+		mechanized = {
+			mountain = { attack = 0.375 movement = 0.25 }
+			hills = { attack = 0.19 movement = 0.15 }
+			river = { attack = 0.34 movement = 0.25 }
+		}
+	}
+}

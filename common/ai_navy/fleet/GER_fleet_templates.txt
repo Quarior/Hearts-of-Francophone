@@ -43,5 +43,26 @@ HOF_GER_dominance_fleet = {
 	}
 	optional_taskforces = {
 		HOF_GER_PatrolDestroyers = 4
+		HOF_GER_PatrolHeavy = 7
+	}
+}
+
+# Hearts of Francophone : meutes de sous-marins (une flotte par meute) pour que l'IA utilise aussi les sous-marins livres par script
+HOF_GER_wolfpack_fleet = {
+	required_taskforces = {
+		GER_ConvoyRaiding_1 = 1
+	}
+	optional_taskforces = {
+		GER_ConvoyRaiding_1 = 2
+	}
+}
+
+# Hearts of Francophone : flotte de patrouille lourde a part (IA amelioree)
+HOF_GER_patrol_fleet = {
+	required_taskforces = {
+		HOF_GER_PatrolHeavy = 1
+	}
+	optional_taskforces = {
+		HOF_GER_PatrolHeavy = 7
 	}
 }

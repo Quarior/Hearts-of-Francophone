@@ -1104,70 +1104,87 @@ focus_tree = {
 			set_technology = {
 				early_destroyer = 1
 				basic_destroyer = 1
+				# HoF : recherches du modele "Dubai Class" (coque de destroyer 1936, Man the Guns)
+				early_ship_hull_light = 1 basic_ship_hull_light = 1
+				basic_battery = 1 basic_light_battery = 1 basic_dp_light_battery = 1
+				interwar_antiair = 1
+				sonar = 1 improved_sonar = 1
+				basic_depth_charges = 1 improved_depth_charges = 1
+				basic_torpedo = 1 improved_ship_torpedo_launcher = 1
 			}
 			create_equipment_variant = {
-				name = "Patrouilleur d'Abou Dabi"
+				name = "Dubai Class"
 				type = ship_hull_light_2
 				allow_without_tech = yes
 				modules = {
-					fixed_ship_battery_slot = ship_light_battery_2
-					fixed_ship_anti_air_slot = ship_anti_air_1
-					fixed_ship_fire_control_system_slot = ship_fire_control_system_1
-					fixed_ship_radar_slot = ship_radar_1
+					fixed_ship_battery_slot = dp_light_battery_1
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = ship_sonar_2
 					fixed_ship_torpedo_slot = ship_torpedo_2
 					fixed_ship_engine_slot = light_ship_engine_2
-					mid_1_custom_slot = ship_depth_charge_1
-					rear_1_custom_slot = ship_anti_air_1
+					mid_1_custom_slot = ship_depth_charge_2
+					rear_1_custom_slot = ship_depth_charge_2
 				}
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Abu Dhabi"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Dubai"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Sharjah"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Ajman"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Ras Al Khaimah"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Fujairah"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Umm Al Quwain"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Al Ain"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Khor Fakkan"
 				amount = 1
 			}
 			create_ship = {
 				type = ship_hull_light_2
-				equipment_variant = "Patrouilleur d'Abou Dabi"
+				equipment_variant = "Dubai Class"
+				name = "Kalba"
 				amount = 1
 			}
 		}

@@ -1,0 +1,47 @@
+# Defi du Tirage : pays majeurs (pour les cargaisons de Sabrina)
+ddt_est_majeur = {
+	OR = { tag = USA tag = FRA tag = JAP tag = ITA tag = SOV tag = ENG tag = ROM tag = HUN tag = AST tag = RAJ tag = GER tag = CAN }
+}
+
+# Nombre d agents en mission en meme temps : 2 de base, +1 par Grand Oral reussi (jusqu a 5)
+# ddt_missions_max = 0 (jamais modifie) compte comme 2
+ddt_equipe_place_libre = {
+	OR = {
+		AND = {
+			check_variable = { ddt_missions_max < 2.5 }
+			NOT = { count_triggers = {
+				amount = 2
+				has_country_flag = ddt_mission_sabrina
+				has_country_flag = ddt_mission_judith
+				has_country_flag = ddt_mission_agent626
+				has_country_flag = ddt_mission_stephane
+				has_country_flag = ddt_mission_caid
+			} }
+		}
+		AND = {
+			check_variable = { ddt_missions_max > 2.5 }
+			check_variable = { ddt_missions_max < 3.5 }
+			NOT = { count_triggers = {
+				amount = 3
+				has_country_flag = ddt_mission_sabrina
+				has_country_flag = ddt_mission_judith
+				has_country_flag = ddt_mission_agent626
+				has_country_flag = ddt_mission_stephane
+				has_country_flag = ddt_mission_caid
+			} }
+		}
+		AND = {
+			check_variable = { ddt_missions_max > 3.5 }
+			check_variable = { ddt_missions_max < 4.5 }
+			NOT = { count_triggers = {
+				amount = 4
+				has_country_flag = ddt_mission_sabrina
+				has_country_flag = ddt_mission_judith
+				has_country_flag = ddt_mission_agent626
+				has_country_flag = ddt_mission_stephane
+				has_country_flag = ddt_mission_caid
+			} }
+		}
+		check_variable = { ddt_missions_max > 4.5 }
+	}
+}

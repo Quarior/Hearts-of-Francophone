@@ -33,7 +33,26 @@ set_popularities = {
 
 add_ideas = MCR_a_jamais
 
-recruit_character = MCR_steve_prime
+recruit_character = MCR_steve_prime
+
+### Battle Royale : conseillers generiques (etat-major, theoriciens, industrie) ###
+recruit_character = MCR_brc_hc_cas
+recruit_character = MCR_brc_hc_cuir
+recruit_character = MCR_brc_hc_inf
+recruit_character = MCR_brc_hc_regr
+recruit_character = MCR_brc_hc_blind
+recruit_character = MCR_brc_chef_org
+recruit_character = MCR_brc_chef_def
+recruit_character = MCR_brc_marine_man
+recruit_character = MCR_brc_marine_raid
+recruit_character = MCR_brc_air_ref
+recruit_character = MCR_brc_air_sol
+recruit_character = MCR_brc_th_mil
+recruit_character = MCR_brc_th_nav
+recruit_character = MCR_brc_th_air
+recruit_character = MCR_brc_industrie
+recruit_character = MCR_brc_chef_off
+
 
 ### HOF : généraux, amiraux et espions (distribution aléatoire) ###
 recruit_character = BRC_HOF_MCR_FRA_lucien_dalsace

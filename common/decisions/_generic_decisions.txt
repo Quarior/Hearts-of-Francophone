@@ -65,7 +65,7 @@ political_actions = {
 	FRA_join_allies = {
 		priority = 99
 		
-		name = "Join Allies"
+		name = HOF_dec_FRA_join_allies # HoF : nom traduit (localisation)
 		
 		icon = GFX_decision_JAP_army_faction
 		
@@ -90,6 +90,8 @@ political_actions = {
 		
 		visible = {
 			tag = FRA
+			NOT = { is_in_faction_with = ENG } # HoF : seulement si la France n'est plus dans les Allies
+			NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # HoF : pas en partie non-historique
 		}
 		
 		allowed = {
@@ -251,7 +253,7 @@ political_actions = {
 				}
 				add_named_threat = { 
 					threat = 4.3
-					name = "Annexation of Greece"
+					name = HOF_menace_annexion_grece
 				}
 			}
 			every_state = {
@@ -324,6 +326,7 @@ political_actions = {
 		
 		visible = {
 			tag = ITA
+			NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } # HoF : pas d'annexion automatique de l'Albanie en Battle Royale
 			has_game_rule = {
 				rule = hearts_of_mod_auto_decisions_bonus
 				option = ENABLED
@@ -359,7 +362,7 @@ political_actions = {
 				}
 				add_named_threat = { 
 					threat = 4.3
-					name = "Annexation of Albania"
+					name = HOF_menace_annexion_albanie
 				}
 			}
 			every_state = {
@@ -437,9 +440,9 @@ political_actions = {
 	}
 	
 	ROOT_add_spy = {
-		name = " Unlock a new spy "
+		name = HOF_dec_nouvel_espion
 		icon = GFX_decision_SWI_expand_covert_operations
-		cost = 200
+		cost = 125
 		priority = 10
 		available = {
 			has_intelligence_agency = yes
@@ -461,9 +464,9 @@ political_actions = {
 		}
 	}
 	ROOT_add_spy_2 = {
-		name = " Unlock a new spy"
+		name = HOF_dec_nouvel_espion
 		icon = GFX_decision_SWI_expand_covert_operations
-		cost = 200
+		cost = 125
 		priority = 10
 		available = {
 			has_intelligence_agency = yes
@@ -486,7 +489,7 @@ political_actions = {
 	}
 	
 	GER_rom_annex_hungary = {
-		name = " No Hungarians ?  No problem "
+		name = HOF_dec_pas_de_hongrois
 		icon = GFX_decision_eng_trade_unions_demand
 		cost = 0
 		priority = 11
@@ -534,7 +537,7 @@ political_actions = {
 	}
 	
 	JAP_annex_manchuria = {
-		name = " No Manchu ?  No problem "
+		name = HOF_dec_pas_de_mandchous
 		icon = GFX_decision_eng_trade_unions_demand
 		cost = 0
 		priority = 11
@@ -614,7 +617,7 @@ political_actions = {
 	}
 	
 	GER_sharing_yug = {
-		name = " No Yugoslav ?  No problem "
+		name = HOF_dec_pas_de_yougoslaves
 		icon = GFX_decision_eng_trade_unions_demand
 		cost = 0
 		priority = 11
@@ -755,7 +758,7 @@ political_actions = {
 	}
 	
 	USA_annex_philippines = {
-		name = " Annex Philippines "
+		name = HOF_dec_annexer_philippines
 		icon = GFX_decision_generic_USA_flag
 		cost = 0
 		priority = 11
@@ -790,7 +793,7 @@ political_actions = {
 	}
 	
 	FRA_continue_the_fight = {
-		name = " Continue the fight "
+		name = HOF_dec_FRA_continue_the_fight # HoF : nom traduit (localisation)
 		icon = GFX_decision_jap_conquer_china
 		cost = 0
 		priority = 11
@@ -808,6 +811,10 @@ political_actions = {
 		}
 		visible = {
 			tag = FRA
+			has_capitulated = yes # HoF : seulement si la France a capitule
+			NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } # HoF : pas en Battle Royale
+			NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } } # HoF : pas en Tirage
+			NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # HoF : pas en partie non-historique
 		}
 		allowed = {
 			original_tag = FRA
@@ -815,6 +822,7 @@ political_actions = {
 		fire_only_once = yes
 		complete_effect = {
 			annex_country = { target = FFL transfer_troops = yes }
+			news_event = { id = hof_fra_demission.3 days = 3 } # HoF : "Le combat continue pour la France !"
 		}
 	}
 	
@@ -2353,7 +2361,7 @@ special_projects = {
 war_measures = {
 	
 	ROOT_add_civilian_boats = {
-		name = " Requisitioning civilian boats (command power cost) "
+		name = HOF_dec_requisition_bateaux
 		icon = GFX_decision_SWE_set_navy_budget
 		cost = 0
 		priority = 10
@@ -2379,7 +2387,7 @@ war_measures = {
 	}
 	
 	ROOT_add_civilian_truck = {
-		name = " Requisitioning civilian trucks (command power cost) "
+		name = HOF_dec_requisition_camions
 		icon = GFX_decision_generic_motorized
 		cost = 0
 		priority = 10
@@ -2405,7 +2413,7 @@ war_measures = {
 	}
 	
 	ROOT_civilian_propaganda = {
-		name = " Civil propaganda"
+		name = HOF_dec_propagande_civile
 		icon = GFX_decision_ger_mefo_bills
 		cost = 0
 		priority = 12
@@ -2430,7 +2438,7 @@ war_measures = {
 	}
 	
 	ROOT_war_propaganda = {
-		name = " War propaganda"
+		name = HOF_dec_propagande_guerre
 		icon = GFX_decision_generic_prepare_civil_war
 		cost = 0
 		priority = 12

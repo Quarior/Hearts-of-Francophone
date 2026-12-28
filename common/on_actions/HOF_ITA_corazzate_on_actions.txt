@@ -1,0 +1,145 @@
+# Hearts of Francophone : IA amelioree de l'Italie (partie historique)
+# 20 jours apres l'entree en guerre de l'Italie contre la France ou le Royaume-Uni :
+# 7 divisions "Chars lourds 1939 A" pleines, equipees et entrainees a Foggia (province 883, etat 849) si l'etat est controle par l'Italie
+on_actions = {
+	on_daily = {
+		effect = {
+			# Date d'entree en guerre de l'Italie contre la France ou le Royaume-Uni
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_guerre_FRA_ENG }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = {
+						OR = {
+							has_war_with = FRA
+							has_war_with = ENG
+						}
+					}
+				}
+				set_global_flag = HOF_ITA_guerre_FRA_ENG
+			}
+			# 20 jours plus tard : les 7 divisions blindees
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_corazzate_faites }
+					has_global_flag = { flag = HOF_ITA_guerre_FRA_ENG days > 19 }
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = { is_ai = yes }
+					849 = { is_controlled_by = ITA } # Pouilles (Foggia, province 883)
+				}
+				set_global_flag = HOF_ITA_corazzate_faites
+				ITA = {
+					division_template = {
+						name = "Chars lourds 1939 A"
+						is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+						regiments = {
+							cavalry = { x = 0 y = 0 }
+							cavalry = { x = 0 y = 1 }
+							cavalry = { x = 0 y = 2 }
+							cavalry = { x = 0 y = 3 }
+							cavalry = { x = 0 y = 4 }
+							cavalry = { x = 1 y = 0 }
+							cavalry = { x = 1 y = 1 }
+							cavalry = { x = 1 y = 2 }
+							medium_armor = { x = 2 y = 0 }
+							medium_armor = { x = 2 y = 1 }
+							medium_armor = { x = 2 y = 2 }
+							heavy_armor = { x = 2 y = 3 }
+							heavy_armor = { x = 2 y = 4 }
+							heavy_armor = { x = 3 y = 0 }
+							heavy_armor = { x = 3 y = 1 }
+							heavy_armor = { x = 3 y = 2 }
+							heavy_armor = { x = 4 y = 0 }
+							heavy_armor = { x = 4 y = 1 }
+							heavy_armor = { x = 4 y = 2 }
+						}
+						support = {
+							engineer = { x = 0 y = 0 }
+							artillery = { x = 0 y = 1 }
+							logistics_company = { x = 0 y = 2 }
+							anti_air = { x = 0 y = 3 }
+							anti_tank = { x = 0 y = 4 }
+						}
+					}
+				}
+				849 = {
+					create_unit = { division = "name = \"1a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"2a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"3a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"4a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"5a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"6a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"7a Divisione Corazzata Foggia\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+				}
+			}
+			# 8 decembre 1940 : +10 divisions blindees "Chars lourds 1939 A" a Foggia (noms d'oiseaux)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_ITA_corazzate_2_faites }
+					date > 1940.12.7
+					has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = ITA
+					ITA = { is_ai = yes }
+					849 = { is_controlled_by = ITA } # Pouilles (Foggia, province 883)
+				}
+				set_global_flag = HOF_ITA_corazzate_2_faites
+				# Si les 7 premieres divisions ne sont jamais venues, le modele "Chars lourds 1939 A" n'existe pas encore : on le cree
+				if = {
+					limit = { ITA = { NOT = { has_template = "Chars lourds 1939 A" } } }
+					ITA = {
+						division_template = {
+							name = "Chars lourds 1939 A"
+							is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+							regiments = {
+								cavalry = { x = 0 y = 0 }
+								cavalry = { x = 0 y = 1 }
+								cavalry = { x = 0 y = 2 }
+								cavalry = { x = 0 y = 3 }
+								cavalry = { x = 0 y = 4 }
+								cavalry = { x = 1 y = 0 }
+								cavalry = { x = 1 y = 1 }
+								cavalry = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								engineer = { x = 0 y = 0 }
+								artillery = { x = 0 y = 1 }
+								logistics_company = { x = 0 y = 2 }
+								anti_air = { x = 0 y = 3 }
+								anti_tank = { x = 0 y = 4 }
+							}
+						}
+					}
+				}
+				849 = {
+					create_unit = { division = "name = \"Divisione Corazzata Aquila\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Falco\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Gabbiano\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Rondine\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Passero\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Gufo\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Civetta\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Airone\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Cicogna\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+					create_unit = { division = "name = \"Divisione Corazzata Pellicano\" division_template = \"Chars lourds 1939 A\" start_experience_factor = 0.2 start_equipment_factor = 1.0" owner = ITA prioritize_location = 883 }
+				}
+			}
+		}
+	}
+}

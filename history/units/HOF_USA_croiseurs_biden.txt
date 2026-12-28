@@ -1,0 +1,41 @@
+# Hearts of Francophone : 30 croiseurs legers "Class Biden" (noms de films americains) pour l'IA amelioree (USA), charges par load_oob le 14 juillet 1942
+units = {
+	fleet = {
+		name = "Hollywood Task Force"
+		naval_base = 1562
+		task_force = {
+			name = "Hollywood Task Force"
+			location = 1562
+			ship = { name = "USS Casablanca" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Citizen Kane" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS The Godfather" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Star Wars" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Jaws" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Rocky" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Titanic" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Forrest Gump" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Back to the Future" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Top Gun" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Jurassic Park" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Indiana Jones" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS The Wizard of Oz" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Gone with the Wind" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Pulp Fiction" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS The Terminator" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Die Hard" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Ghostbusters" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Rambo" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS The Matrix" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Gladiator" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Alien" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Apocalypse Now" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Scarface" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Taxi Driver" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Fight Club" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Toy Story" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS The Lion King" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Pirates of the Caribbean" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+			ship = { name = "USS Men in Black" definition = light_cruiser equipment = { ship_hull_cruiser_3 = { amount = 1 owner = USA version_name = "Class Biden" } } }
+		}
+	}
+}

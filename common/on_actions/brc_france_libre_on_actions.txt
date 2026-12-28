@@ -1,0 +1,37 @@
+# HoF - Battle Royale, Tirage et partie non-historique : pas de France libre separee. Si la France libre (FFL) existe, la France l'annexe
+# (au lancement, puis chaque jour si elle apparait en cours de partie). Uniquement dans ces trois modes.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					OR = {
+						has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+						has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					}
+					country_exists = FFL
+					country_exists = FRA
+				}
+				FRA = { annex_country = { target = FFL transfer_troops = yes } }
+			}
+		}
+	}
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = FFL
+					exists = yes
+					OR = {
+						has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED }
+						has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }
+					}
+					country_exists = FRA
+				}
+				FRA = { annex_country = { target = FFL transfer_troops = yes } }
+			}
+		}
+	}
+}

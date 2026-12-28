@@ -1,0 +1,198 @@
+# Defi du Tirage : Stephane le coach
+
+# Fin d un cours de charisme (scope = pays du joueur)
+# 30 % de reussite de base + bonus de niveau du coach ; au niveau 5 (Expert) le coach ne peut plus echouer
+# Reussite : l eleve gagne un niveau. Echec : c est le coach qui gagne un niveau.
+ddt_stephane_fin_coaching = {
+	clr_country_flag = ddt_mission_stephane
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 30 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_stephane }
+	if = { limit = { check_variable = { ddt_niveau_stephane > 4.5 } } set_temp_variable = { ddt_chance = 101 } }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	set_variable_to_random = { var = ddt_stephane_recit min = 0 max = 10 integer = yes }
+	clamp_variable = { var = ddt_stephane_recit min = 0 max = 9 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		if = {
+			limit = { has_country_flag = ddt_stephane_eleve_sabrina }
+			set_variable = { ddt_sabrina_ancien_niveau = ddt_niveau_sabrina }
+			if = { limit = { check_variable = { ddt_niveau_sabrina < 4.5 } } add_to_variable = { ddt_niveau_sabrina = 1 } }
+			country_event = { id = ddt_equipe.60 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_stephane_eleve_judith }
+			set_variable = { ddt_judith_ancien_niveau = ddt_niveau_judith }
+			if = { limit = { check_variable = { ddt_niveau_judith < 4.5 } } add_to_variable = { ddt_niveau_judith = 1 } }
+			country_event = { id = ddt_equipe.61 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_stephane_eleve_agent626 }
+			set_variable = { ddt_agent626_ancien_niveau = ddt_niveau_agent626 }
+			if = { limit = { check_variable = { ddt_niveau_agent626 < 4.5 } } add_to_variable = { ddt_niveau_agent626 = 1 } }
+			country_event = { id = ddt_equipe.62 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_stephane_eleve_caid }
+			set_variable = { ddt_caid_ancien_niveau = ddt_niveau_caid }
+			if = { limit = { check_variable = { ddt_niveau_caid < 4.5 } } add_to_variable = { ddt_niveau_caid = 1 } }
+			country_event = { id = ddt_equipe.63 }
+		}
+	}
+	else = {
+		set_variable = { ddt_stephane_ancien_niveau = ddt_niveau_stephane }
+		if = { limit = { check_variable = { ddt_niveau_stephane < 4.5 } } add_to_variable = { ddt_niveau_stephane = 1 } }
+		if = {
+			limit = { has_country_flag = ddt_stephane_eleve_sabrina }
+			country_event = { id = ddt_equipe.64 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_stephane_eleve_judith }
+			country_event = { id = ddt_equipe.65 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_stephane_eleve_agent626 }
+			country_event = { id = ddt_equipe.66 }
+		}
+		else_if = {
+			limit = { has_country_flag = ddt_stephane_eleve_caid }
+			country_event = { id = ddt_equipe.67 }
+		}
+	}
+	ddt_equipe_calcul_bonus = yes
+	clr_country_flag = ddt_stephane_eleve_sabrina
+	clr_country_flag = ddt_stephane_eleve_judith
+	clr_country_flag = ddt_stephane_eleve_agent626
+	clr_country_flag = ddt_stephane_eleve_caid
+}
+
+# Fin du Grand Oral du charisme (scope = pays du joueur)
+# 20 % de reussite de base + bonus de niveau du coach
+# Reussite : un agent de plus peut partir en mission en meme temps (2 -> 3 -> 4 -> 5)
+# Echec : le coach se met en greve (il faut payer 350 PP et -10 % de stabilite pour le faire revenir)
+ddt_stephane_fin_grand_oral = {
+	clr_country_flag = ddt_mission_stephane
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 20 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_stephane }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	set_variable_to_random = { var = ddt_stephane_recit min = 0 max = 6 integer = yes }
+	clamp_variable = { var = ddt_stephane_recit min = 0 max = 5 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		if = {
+			limit = { check_variable = { ddt_missions_max < 2.5 } }
+			set_variable = { ddt_missions_max = 3 }
+			country_event = { id = ddt_equipe.70 }
+		}
+		else_if = {
+			limit = { check_variable = { ddt_missions_max < 3.5 } }
+			set_variable = { ddt_missions_max = 4 }
+			country_event = { id = ddt_equipe.71 }
+		}
+		else = {
+			set_variable = { ddt_missions_max = 5 }
+			country_event = { id = ddt_equipe.72 }
+		}
+	}
+	else = {
+		set_country_flag = ddt_greve_stephane
+		set_variable_to_random = { var = ddt_stephane_recit min = 0 max = 10 integer = yes }
+		clamp_variable = { var = ddt_stephane_recit min = 0 max = 9 }
+		country_event = { id = ddt_equipe.73 }
+	}
+}
+
+# Fin du Tutoriel du charisme (scope = pays du joueur)
+# 30 % de reussite de base + bonus de niveau du coach
+# Reussite : une recompense au hasard (pouvoir politique / stabilite / soutien a la guerre), plus forte avec le niveau du coach
+# Echec : le coach se met en greve (comme apres le Grand Oral)
+ddt_stephane_fin_tutoriel = {
+	clr_country_flag = ddt_mission_stephane
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = 30 }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_stephane }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		random_list = {
+			34 = { set_variable = { ddt_stephane_tuto_type = 1 } }
+			33 = { set_variable = { ddt_stephane_tuto_type = 2 } }
+			33 = { set_variable = { ddt_stephane_tuto_type = 3 } }
+		}
+		set_variable = { ddt_stephane_tuto_niveau = ddt_niveau_stephane }
+		set_variable_to_random = { var = ddt_stephane_recit min = 0 max = 6 integer = yes }
+		clamp_variable = { var = ddt_stephane_recit min = 0 max = 5 }
+		country_event = { id = ddt_equipe.74 }
+	}
+	else = {
+		set_country_flag = ddt_greve_stephane
+		set_variable_to_random = { var = ddt_stephane_recit min = 0 max = 10 integer = yes }
+		clamp_variable = { var = ddt_stephane_recit min = 0 max = 9 }
+		country_event = { id = ddt_equipe.73 }
+	}
+}
+
+# Recompense du tutoriel : 1 = +50 PP (+25 par niveau), 2 = +5 % stabilite (+5 % par niveau), 3 = +5 % soutien a la guerre (+5 % par niveau)
+ddt_stephane_tuto_recompense = {
+	if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 1 } check_variable = { ddt_stephane_tuto_niveau < 1.5 } }
+		add_political_power = 50
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 1 } check_variable = { ddt_stephane_tuto_niveau > 1.5 } check_variable = { ddt_stephane_tuto_niveau < 2.5 } }
+		add_political_power = 75
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 1 } check_variable = { ddt_stephane_tuto_niveau > 2.5 } check_variable = { ddt_stephane_tuto_niveau < 3.5 } }
+		add_political_power = 100
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 1 } check_variable = { ddt_stephane_tuto_niveau > 3.5 } check_variable = { ddt_stephane_tuto_niveau < 4.5 } }
+		add_political_power = 125
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 1 } check_variable = { ddt_stephane_tuto_niveau > 4.5 } }
+		add_political_power = 150
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 2 } check_variable = { ddt_stephane_tuto_niveau < 1.5 } }
+		add_stability = 0.05
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 2 } check_variable = { ddt_stephane_tuto_niveau > 1.5 } check_variable = { ddt_stephane_tuto_niveau < 2.5 } }
+		add_stability = 0.10
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 2 } check_variable = { ddt_stephane_tuto_niveau > 2.5 } check_variable = { ddt_stephane_tuto_niveau < 3.5 } }
+		add_stability = 0.15
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 2 } check_variable = { ddt_stephane_tuto_niveau > 3.5 } check_variable = { ddt_stephane_tuto_niveau < 4.5 } }
+		add_stability = 0.20
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 2 } check_variable = { ddt_stephane_tuto_niveau > 4.5 } }
+		add_stability = 0.25
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 3 } check_variable = { ddt_stephane_tuto_niveau < 1.5 } }
+		add_war_support = 0.05
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 3 } check_variable = { ddt_stephane_tuto_niveau > 1.5 } check_variable = { ddt_stephane_tuto_niveau < 2.5 } }
+		add_war_support = 0.10
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 3 } check_variable = { ddt_stephane_tuto_niveau > 2.5 } check_variable = { ddt_stephane_tuto_niveau < 3.5 } }
+		add_war_support = 0.15
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 3 } check_variable = { ddt_stephane_tuto_niveau > 3.5 } check_variable = { ddt_stephane_tuto_niveau < 4.5 } }
+		add_war_support = 0.20
+	}
+	else_if = {
+		limit = { check_variable = { ddt_stephane_tuto_type = 3 } check_variable = { ddt_stephane_tuto_niveau > 4.5 } }
+		add_war_support = 0.25
+	}
+}

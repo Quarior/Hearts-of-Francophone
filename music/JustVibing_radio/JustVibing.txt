@@ -1,0 +1,128 @@
+music_station = "Hearts-of-Mod_JustVibing_radio"
+
+music = {
+    song = "jv_all_about_that_bass"
+}
+music = {
+    song = "jv_always_remember_us_this_way"
+}
+music = {
+    song = "jv_babydoll"
+}
+music = {
+    song = "jv_bazovyi_minimum"
+}
+music = {
+    song = "jv_chanson_sur_ma_drole_de_vie"
+}
+music = {
+    song = "jv_close_to_you"
+}
+music = {
+    song = "jv_criminal"
+}
+music = {
+    song = "jv_dandelions"
+}
+music = {
+    song = "jv_dans_les_yeux_d_emilie"
+}
+music = {
+    song = "jv_death_bed"
+}
+music = {
+    song = "jv_dis_moi_que_l_amour"
+}
+music = {
+    song = "jv_dracula"
+}
+music = {
+    song = "jv_eksponat"
+}
+music = {
+    song = "jv_espresso"
+}
+music = {
+    song = "jv_good_luck_babe"
+}
+music = {
+    song = "jv_i_knew_it_i_knew_you"
+}
+music = {
+    song = "jv_i_love_it"
+}
+music = {
+    song = "jv_i_wont_back_down"
+}
+music = {
+    song = "jv_l_amitie"
+}
+music = {
+    song = "jv_la_montagne"
+}
+music = {
+    song = "jv_la_seine"
+}
+music = {
+    song = "jv_love_story"
+}
+music = {
+    song = "jv_love_you_like_a_love_song"
+}
+music = {
+    song = "jv_mamma_mia"
+}
+music = {
+    song = "jv_mon_amour_mon_ami"
+}
+music = {
+    song = "jv_obsesion"
+}
+music = {
+    song = "jv_pink_pony_club"
+}
+music = {
+    song = "jv_run_away_with_me"
+}
+music = {
+    song = "jv_shut_up_and_dance"
+}
+music = {
+    song = "jv_sierra_nevada"
+}
+music = {
+    song = "jv_stay"
+}
+music = {
+    song = "jv_stop_the_wedding"
+}
+music = {
+    song = "jv_strangers"
+}
+music = {
+    song = "jv_take_on_me"
+}
+music = {
+    song = "jv_the_end_of_the_world"
+}
+music = {
+    song = "jv_the_letter"
+}
+music = {
+    song = "jv_top_of_the_world"
+}
+music = {
+    song = "jv_until_i_found_you"
+}
+music = {
+    song = "jv_we_cant_be_friends"
+}
+music = {
+    song = "jv_weve_only_just_begun"
+}
+music = {
+    song = "jv_words"
+}
+music = {
+    song = "jv_yesterday_once_more"
+}

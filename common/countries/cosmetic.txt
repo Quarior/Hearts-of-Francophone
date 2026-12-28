@@ -2025,3 +2025,9 @@ JOR_palestinian_religious_authority = {
 
 JOR_arab_jordanian_junta = { color = rgb { 125 112 72 } color_ui = rgb { 155 140 90 } }
 JOR_parliamentary_republic_tag = { color = rgb { 201 56 93 } color_ui = rgb { 255 73 121 } }
+
+# Modification Carliste : Union Republicaine Socialiste Europeenne (rouge, distinct de l'URSS)
+EUR_SOCIALIST = {
+	color = rgb { 190 25 40 }
+	color_ui = rgb { 215 45 55 }
+}

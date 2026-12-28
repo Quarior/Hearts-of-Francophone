@@ -1,0 +1,1846 @@
+# Hearts of Francophone : logistique de Barbarossa (IA amelioree de l'Allemagne, partie historique classique)
+# Pour chaque etat national sovietique d'Europe tenu 35 jours d'affilee par l'Allemagne ou un pays de sa faction :
+# voie ferree niveau 5 entre cet etat et l'arriere allemand (Koenigsberg 6332, Varsovie 3544 ou Cracovie 9427, le plus proche),
+# uniquement en territoire controle par l'Axe ; + depot de ravitaillement dans les grandes villes (point de victoire >= 10).
+# Seulement tant que l'Allemagne est en guerre contre l'URSS (compteurs figes sinon).
+# Une seule fois par etat ; si l'etat est perdu avant 35 jours, le compteur repart a zero.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = GER
+					GER = { is_ai = yes }
+					country_exists = SOV
+					GER = { has_war_with = SOV } # seulement pendant la guerre contre l'URSS
+				}
+			# 137 Crimea -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_137_fait } }
+				if = {
+					limit = { 137 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_137_tient } } set_global_flag = HOF_GER_rail_137_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_137_tient }
+					clr_global_flag = HOF_GER_rail_137_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_137_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_137_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3686 target_province = 9427 }
+					}
+					137 = {
+						add_building_construction = { type = supply_node level = 1 province = 3686 instant_build = yes }
+					}
+				}
+			}
+			# 192 Odessa -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_192_fait } }
+				if = {
+					limit = { 192 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_192_tient } } set_global_flag = HOF_GER_rail_192_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_192_tient }
+					clr_global_flag = HOF_GER_rail_192_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_192_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_192_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11670 target_province = 9427 }
+					}
+					192 = {
+						add_building_construction = { type = supply_node level = 1 province = 11670 instant_build = yes }
+					}
+				}
+			}
+			# 193 Kiev -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_193_fait } }
+				if = {
+					limit = { 193 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_193_tient } } set_global_flag = HOF_GER_rail_193_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_193_tient }
+					clr_global_flag = HOF_GER_rail_193_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_193_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_193_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3568 target_province = 9427 }
+					}
+				}
+			}
+			# 194 Pinsk Marches -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_194_fait } }
+				if = {
+					limit = { 194 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_194_tient } } set_global_flag = HOF_GER_rail_194_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_194_tient }
+					clr_global_flag = HOF_GER_rail_194_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_194_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_194_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6232 target_province = 3544 }
+					}
+				}
+			}
+			# 195 Leningrad Area -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_195_fait } }
+				if = {
+					limit = { 195 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_195_tient } } set_global_flag = HOF_GER_rail_195_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_195_tient }
+					clr_global_flag = HOF_GER_rail_195_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_195_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_195_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3151 target_province = 6332 }
+					}
+					195 = {
+						add_building_construction = { type = supply_node level = 1 province = 3151 instant_build = yes }
+					}
+				}
+			}
+			# 196 Kherson -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_196_fait } }
+				if = {
+					limit = { 196 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_196_tient } } set_global_flag = HOF_GER_rail_196_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_196_tient }
+					clr_global_flag = HOF_GER_rail_196_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_196_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_196_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 721 target_province = 9427 }
+					}
+				}
+			}
+			# 197 Mykolaiv -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_197_fait } }
+				if = {
+					limit = { 197 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_197_tient } } set_global_flag = HOF_GER_rail_197_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_197_tient }
+					clr_global_flag = HOF_GER_rail_197_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_197_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_197_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11683 target_province = 9427 }
+					}
+				}
+			}
+			# 198 Vinnytsia -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_198_fait } }
+				if = {
+					limit = { 198 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_198_tient } } set_global_flag = HOF_GER_rail_198_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_198_tient }
+					clr_global_flag = HOF_GER_rail_198_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_198_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_198_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 476 target_province = 9427 }
+					}
+				}
+			}
+			# 199 Khmelnytskyi -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_199_fait } }
+				if = {
+					limit = { 199 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_199_tient } } set_global_flag = HOF_GER_rail_199_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_199_tient }
+					clr_global_flag = HOF_GER_rail_199_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_199_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_199_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3457 target_province = 9427 }
+					}
+				}
+			}
+			# 200 Rivne -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_200_fait } }
+				if = {
+					limit = { 200 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_200_tient } } set_global_flag = HOF_GER_rail_200_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_200_tient }
+					clr_global_flag = HOF_GER_rail_200_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_200_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_200_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11405 target_province = 9427 }
+					}
+				}
+			}
+			# 201 Zhytomyr -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_201_fait } }
+				if = {
+					limit = { 201 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_201_tient } } set_global_flag = HOF_GER_rail_201_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_201_tient }
+					clr_global_flag = HOF_GER_rail_201_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_201_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_201_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6593 target_province = 9427 }
+					}
+				}
+			}
+			# 202 Western Kiev -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_202_fait } }
+				if = {
+					limit = { 202 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_202_tient } } set_global_flag = HOF_GER_rail_202_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_202_tient }
+					clr_global_flag = HOF_GER_rail_202_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_202_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_202_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 525 target_province = 9427 }
+					}
+					202 = {
+						add_building_construction = { type = supply_node level = 1 province = 525 instant_build = yes }
+					}
+				}
+			}
+			# 203 Cherkasy -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_203_fait } }
+				if = {
+					limit = { 203 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_203_tient } } set_global_flag = HOF_GER_rail_203_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_203_tient }
+					clr_global_flag = HOF_GER_rail_203_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_203_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_203_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 488 target_province = 9427 }
+					}
+				}
+			}
+			# 204 Brest -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_204_fait } }
+				if = {
+					limit = { 204 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_204_tient } } set_global_flag = HOF_GER_rail_204_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_204_tient }
+					clr_global_flag = HOF_GER_rail_204_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_204_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_204_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3350 target_province = 3544 }
+					}
+				}
+			}
+			# 205 Hrodna -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_205_fait } }
+				if = {
+					limit = { 205 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_205_tient } } set_global_flag = HOF_GER_rail_205_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_205_tient }
+					clr_global_flag = HOF_GER_rail_205_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_205_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_205_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 382 target_province = 6332 }
+					}
+				}
+			}
+			# 206 Minsk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_206_fait } }
+				if = {
+					limit = { 206 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_206_tient } } set_global_flag = HOF_GER_rail_206_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_206_tient }
+					clr_global_flag = HOF_GER_rail_206_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_206_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_206_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11370 target_province = 6332 }
+					}
+					206 = {
+						add_building_construction = { type = supply_node level = 1 province = 11370 instant_build = yes }
+					}
+				}
+			}
+			# 207 Viciebsk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_207_fait } }
+				if = {
+					limit = { 207 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_207_tient } } set_global_flag = HOF_GER_rail_207_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_207_tient }
+					clr_global_flag = HOF_GER_rail_207_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_207_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_207_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11241 target_province = 6332 }
+					}
+				}
+			}
+			# 208 Pskov -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_208_fait } }
+				if = {
+					limit = { 208 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_208_tient } } set_global_flag = HOF_GER_rail_208_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_208_tient }
+					clr_global_flag = HOF_GER_rail_208_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_208_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_208_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9098 target_province = 6332 }
+					}
+				}
+			}
+			# 209 Smolensk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_209_fait } }
+				if = {
+					limit = { 209 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_209_tient } } set_global_flag = HOF_GER_rail_209_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_209_tient }
+					clr_global_flag = HOF_GER_rail_209_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_209_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_209_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11202 target_province = 6332 }
+					}
+				}
+			}
+			# 210 Bryansk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_210_fait } }
+				if = {
+					limit = { 210 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_210_tient } } set_global_flag = HOF_GER_rail_210_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_210_tient }
+					clr_global_flag = HOF_GER_rail_210_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_210_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_210_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11234 target_province = 6332 }
+					}
+				}
+			}
+			# 213 Murmansk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_213_fait } }
+				if = {
+					limit = { 213 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_213_tient } } set_global_flag = HOF_GER_rail_213_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_213_tient }
+					clr_global_flag = HOF_GER_rail_213_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_213_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_213_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3134 target_province = 6332 }
+					}
+				}
+			}
+			# 214 Arkhangelsk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_214_fait } }
+				if = {
+					limit = { 214 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_214_tient } } set_global_flag = HOF_GER_rail_214_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_214_tient }
+					clr_global_flag = HOF_GER_rail_214_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_214_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_214_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3338 target_province = 6332 }
+					}
+				}
+			}
+			# 215 Eastern Karelia -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_215_fait } }
+				if = {
+					limit = { 215 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_215_tient } } set_global_flag = HOF_GER_rail_215_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_215_tient }
+					clr_global_flag = HOF_GER_rail_215_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_215_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_215_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 36 target_province = 6332 }
+					}
+				}
+			}
+			# 216 Below Zero -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_216_fait } }
+				if = {
+					limit = { 216 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_216_tient } } set_global_flag = HOF_GER_rail_216_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_216_tient }
+					clr_global_flag = HOF_GER_rail_216_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_216_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_216_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11159 target_province = 6332 }
+					}
+				}
+			}
+			# 217 Stalingrad Area -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_217_fait } }
+				if = {
+					limit = { 217 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_217_tient } } set_global_flag = HOF_GER_rail_217_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_217_tient }
+					clr_global_flag = HOF_GER_rail_217_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_217_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_217_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3529 target_province = 9427 }
+					}
+					217 = {
+						add_building_construction = { type = supply_node level = 1 province = 3529 instant_build = yes }
+					}
+				}
+			}
+			# 218 Rostov Area -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_218_fait } }
+				if = {
+					limit = { 218 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_218_tient } } set_global_flag = HOF_GER_rail_218_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_218_tient }
+					clr_global_flag = HOF_GER_rail_218_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_218_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_218_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9417 target_province = 9427 }
+					}
+					218 = {
+						add_building_construction = { type = supply_node level = 1 province = 9417 instant_build = yes }
+					}
+				}
+			}
+			# 219 Moscow Area -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_219_fait } }
+				if = {
+					limit = { 219 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_219_tient } } set_global_flag = HOF_GER_rail_219_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_219_tient }
+					clr_global_flag = HOF_GER_rail_219_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_219_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_219_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6380 target_province = 6332 }
+					}
+					219 = {
+						add_building_construction = { type = supply_node level = 1 province = 6380 instant_build = yes }
+					}
+				}
+			}
+			# 220 Kursk Area -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_220_fait } }
+				if = {
+					limit = { 220 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_220_tient } } set_global_flag = HOF_GER_rail_220_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_220_tient }
+					clr_global_flag = HOF_GER_rail_220_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_220_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_220_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3580 target_province = 9427 }
+					}
+				}
+			}
+			# 221 Kharkov -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_221_fait } }
+				if = {
+					limit = { 221 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_221_tient } } set_global_flag = HOF_GER_rail_221_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_221_tient }
+					clr_global_flag = HOF_GER_rail_221_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_221_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_221_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 418 target_province = 9427 }
+					}
+					221 = {
+						add_building_construction = { type = supply_node level = 1 province = 418 instant_build = yes }
+					}
+				}
+			}
+			# 222 Orel -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_222_fait } }
+				if = {
+					limit = { 222 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_222_tient } } set_global_flag = HOF_GER_rail_222_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_222_tient }
+					clr_global_flag = HOF_GER_rail_222_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_222_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_222_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9355 target_province = 3544 }
+					}
+					222 = {
+						add_building_construction = { type = supply_node level = 1 province = 9355 instant_build = yes }
+					}
+				}
+			}
+			# 223 tula -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_223_fait } }
+				if = {
+					limit = { 223 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_223_tient } } set_global_flag = HOF_GER_rail_223_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_223_tient }
+					clr_global_flag = HOF_GER_rail_223_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_223_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_223_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6262 target_province = 6332 }
+					}
+				}
+			}
+			# 224 Bryansk -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_224_fait } }
+				if = {
+					limit = { 224 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_224_tient } } set_global_flag = HOF_GER_rail_224_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_224_tient }
+					clr_global_flag = HOF_GER_rail_224_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_224_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_224_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3335 target_province = 3544 }
+					}
+					224 = {
+						add_building_construction = { type = supply_node level = 1 province = 3335 instant_build = yes }
+					}
+				}
+			}
+			# 225 Glukhov -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_225_fait } }
+				if = {
+					limit = { 225 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_225_tient } } set_global_flag = HOF_GER_rail_225_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_225_tient }
+					clr_global_flag = HOF_GER_rail_225_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_225_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_225_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3520 target_province = 9427 }
+					}
+				}
+			}
+			# 226 Nikopol -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_226_fait } }
+				if = {
+					limit = { 226 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_226_tient } } set_global_flag = HOF_GER_rail_226_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_226_tient }
+					clr_global_flag = HOF_GER_rail_226_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_226_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_226_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11437 target_province = 9427 }
+					}
+					226 = {
+						add_building_construction = { type = supply_node level = 1 province = 11437 instant_build = yes }
+					}
+				}
+			}
+			# 227 Stalino -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_227_fait } }
+				if = {
+					limit = { 227 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_227_tient } } set_global_flag = HOF_GER_rail_227_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_227_tient }
+					clr_global_flag = HOF_GER_rail_227_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_227_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_227_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6474 target_province = 9427 }
+					}
+					227 = {
+						add_building_construction = { type = supply_node level = 1 province = 6474 instant_build = yes }
+					}
+				}
+			}
+			# 228 Taganrog -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_228_fait } }
+				if = {
+					limit = { 228 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_228_tient } } set_global_flag = HOF_GER_rail_228_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_228_tient }
+					clr_global_flag = HOF_GER_rail_228_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_228_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_228_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9461 target_province = 9427 }
+					}
+				}
+			}
+			# 229 baku -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_229_fait } }
+				if = {
+					limit = { 229 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_229_tient } } set_global_flag = HOF_GER_rail_229_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_229_tient }
+					clr_global_flag = HOF_GER_rail_229_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_229_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_229_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 7661 target_province = 9427 }
+					}
+					229 = {
+						add_building_construction = { type = supply_node level = 1 province = 7661 instant_build = yes }
+					}
+				}
+			}
+			# 230 Armenia -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_230_fait } }
+				if = {
+					limit = { 230 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_230_tient } } set_global_flag = HOF_GER_rail_230_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_230_tient }
+					clr_global_flag = HOF_GER_rail_230_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_230_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_230_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 12320 target_province = 9427 }
+					}
+				}
+			}
+			# 231 Georgia -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_231_fait } }
+				if = {
+					limit = { 231 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_231_tient } } set_global_flag = HOF_GER_rail_231_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_231_tient }
+					clr_global_flag = HOF_GER_rail_231_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_231_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_231_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 1599 target_province = 9427 }
+					}
+				}
+			}
+			# 232 Grozny -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_232_fait } }
+				if = {
+					limit = { 232 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_232_tient } } set_global_flag = HOF_GER_rail_232_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_232_tient }
+					clr_global_flag = HOF_GER_rail_232_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_232_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_232_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6701 target_province = 9427 }
+					}
+				}
+			}
+			# 233 Caucasus Mountains -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_233_fait } }
+				if = {
+					limit = { 233 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_233_tient } } set_global_flag = HOF_GER_rail_233_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_233_tient }
+					clr_global_flag = HOF_GER_rail_233_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_233_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_233_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9663 target_province = 9427 }
+					}
+				}
+			}
+			# 234 Krasodar -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_234_fait } }
+				if = {
+					limit = { 234 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_234_tient } } set_global_flag = HOF_GER_rail_234_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_234_tient }
+					clr_global_flag = HOF_GER_rail_234_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_234_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_234_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3734 target_province = 9427 }
+					}
+				}
+			}
+			# 235 Stravropol -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_235_fait } }
+				if = {
+					limit = { 235 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_235_tient } } set_global_flag = HOF_GER_rail_235_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_235_tient }
+					clr_global_flag = HOF_GER_rail_235_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_235_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_235_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11696 target_province = 9427 }
+					}
+				}
+			}
+			# 236 Astrakhan -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_236_fait } }
+				if = {
+					limit = { 236 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_236_tient } } set_global_flag = HOF_GER_rail_236_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_236_tient }
+					clr_global_flag = HOF_GER_rail_236_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_236_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_236_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9753 target_province = 9427 }
+					}
+				}
+			}
+			# 237 Elista -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_237_fait } }
+				if = {
+					limit = { 237 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_237_tient } } set_global_flag = HOF_GER_rail_237_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_237_tient }
+					clr_global_flag = HOF_GER_rail_237_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_237_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_237_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11724 target_province = 9427 }
+					}
+				}
+			}
+			# 238 volgodonsk -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_238_fait } }
+				if = {
+					limit = { 238 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_238_tient } } set_global_flag = HOF_GER_rail_238_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_238_tient }
+					clr_global_flag = HOF_GER_rail_238_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_238_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_238_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 775 target_province = 9427 }
+					}
+				}
+			}
+			# 239 Saratov -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_239_fait } }
+				if = {
+					limit = { 239 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_239_tient } } set_global_flag = HOF_GER_rail_239_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_239_tient }
+					clr_global_flag = HOF_GER_rail_239_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_239_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_239_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3578 target_province = 9427 }
+					}
+				}
+			}
+			# 240 Voronezh -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_240_fait } }
+				if = {
+					limit = { 240 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_240_tient } } set_global_flag = HOF_GER_rail_240_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_240_tient }
+					clr_global_flag = HOF_GER_rail_240_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_240_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_240_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9449 target_province = 9427 }
+					}
+				}
+			}
+			# 241 Pochep -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_241_fait } }
+				if = {
+					limit = { 241 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_241_tient } } set_global_flag = HOF_GER_rail_241_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_241_tient }
+					clr_global_flag = HOF_GER_rail_241_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_241_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_241_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9288 target_province = 3544 }
+					}
+					241 = {
+						add_building_construction = { type = supply_node level = 1 province = 9288 instant_build = yes }
+					}
+				}
+			}
+			# 242 Smolensk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_242_fait } }
+				if = {
+					limit = { 242 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_242_tient } } set_global_flag = HOF_GER_rail_242_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_242_tient }
+					clr_global_flag = HOF_GER_rail_242_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_242_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_242_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 306 target_province = 6332 }
+					}
+					242 = {
+						add_building_construction = { type = supply_node level = 1 province = 306 instant_build = yes }
+					}
+				}
+			}
+			# 243 Roslavl -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_243_fait } }
+				if = {
+					limit = { 243 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_243_tient } } set_global_flag = HOF_GER_rail_243_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_243_tient }
+					clr_global_flag = HOF_GER_rail_243_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_243_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_243_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11336 target_province = 6332 }
+					}
+				}
+			}
+			# 244 Gatchina -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_244_fait } }
+				if = {
+					limit = { 244 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_244_tient } } set_global_flag = HOF_GER_rail_244_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_244_tient }
+					clr_global_flag = HOF_GER_rail_244_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_244_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_244_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9197 target_province = 6332 }
+					}
+				}
+			}
+			# 245 Donetsk -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_245_fait } }
+				if = {
+					limit = { 245 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_245_tient } } set_global_flag = HOF_GER_rail_245_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_245_tient }
+					clr_global_flag = HOF_GER_rail_245_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_245_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_245_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11476 target_province = 9427 }
+					}
+				}
+			}
+			# 246 Rzhev -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_246_fait } }
+				if = {
+					limit = { 246 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_246_tient } } set_global_flag = HOF_GER_rail_246_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_246_tient }
+					clr_global_flag = HOF_GER_rail_246_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_246_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_246_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11349 target_province = 6332 }
+					}
+				}
+			}
+			# 247 Tver -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_247_fait } }
+				if = {
+					limit = { 247 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_247_tient } } set_global_flag = HOF_GER_rail_247_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_247_tient }
+					clr_global_flag = HOF_GER_rail_247_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_247_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_247_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6245 target_province = 6332 }
+					}
+					247 = {
+						add_building_construction = { type = supply_node level = 1 province = 6245 instant_build = yes }
+					}
+				}
+			}
+			# 248 Yaroslavl -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_248_fait } }
+				if = {
+					limit = { 248 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_248_tient } } set_global_flag = HOF_GER_rail_248_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_248_tient }
+					clr_global_flag = HOF_GER_rail_248_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_248_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_248_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 121 target_province = 6332 }
+					}
+				}
+			}
+			# 249 Kazan -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_249_fait } }
+				if = {
+					limit = { 249 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_249_tient } } set_global_flag = HOF_GER_rail_249_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_249_tient }
+					clr_global_flag = HOF_GER_rail_249_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_249_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_249_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6338 target_province = 6332 }
+					}
+					249 = {
+						add_building_construction = { type = supply_node level = 1 province = 6338 instant_build = yes }
+					}
+				}
+			}
+			# 250 ulyanovsky -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_250_fait } }
+				if = {
+					limit = { 250 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_250_tient } } set_global_flag = HOF_GER_rail_250_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_250_tient }
+					clr_global_flag = HOF_GER_rail_250_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_250_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_250_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 392 target_province = 6332 }
+					}
+				}
+			}
+			# 251 Samara -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_251_fait } }
+				if = {
+					limit = { 251 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_251_tient } } set_global_flag = HOF_GER_rail_251_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_251_tient }
+					clr_global_flag = HOF_GER_rail_251_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_251_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_251_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11225 target_province = 6332 }
+					}
+				}
+			}
+			# 252 Nizhny Novogrod -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_252_fait } }
+				if = {
+					limit = { 252 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_252_tient } } set_global_flag = HOF_GER_rail_252_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_252_tient }
+					clr_global_flag = HOF_GER_rail_252_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_252_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_252_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11375 target_province = 6332 }
+					}
+					252 = {
+						add_building_construction = { type = supply_node level = 1 province = 11375 instant_build = yes }
+					}
+				}
+			}
+			# 253 Ivanovo -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_253_fait } }
+				if = {
+					limit = { 253 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_253_tient } } set_global_flag = HOF_GER_rail_253_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_253_tient }
+					clr_global_flag = HOF_GER_rail_253_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_253_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_253_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6269 target_province = 6332 }
+					}
+				}
+			}
+			# 254 Ryazan -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_254_fait } }
+				if = {
+					limit = { 254 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_254_tient } } set_global_flag = HOF_GER_rail_254_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_254_tient }
+					clr_global_flag = HOF_GER_rail_254_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_254_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_254_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11248 target_province = 6332 }
+					}
+				}
+			}
+			# 255 Penza -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_255_fait } }
+				if = {
+					limit = { 255 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_255_tient } } set_global_flag = HOF_GER_rail_255_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_255_tient }
+					clr_global_flag = HOF_GER_rail_255_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_255_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_255_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9258 target_province = 6332 }
+					}
+				}
+			}
+			# 256 Cheboksary -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_256_fait } }
+				if = {
+					limit = { 256 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_256_tient } } set_global_flag = HOF_GER_rail_256_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_256_tient }
+					clr_global_flag = HOF_GER_rail_256_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_256_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_256_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9259 target_province = 6332 }
+					}
+				}
+			}
+			# 257 Livny -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_257_fait } }
+				if = {
+					limit = { 257 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_257_tient } } set_global_flag = HOF_GER_rail_257_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_257_tient }
+					clr_global_flag = HOF_GER_rail_257_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_257_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_257_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11351 target_province = 3544 }
+					}
+				}
+			}
+			# 258 lipetsk -> Warsaw
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_258_fait } }
+				if = {
+					limit = { 258 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_258_tient } } set_global_flag = HOF_GER_rail_258_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_258_tient }
+					clr_global_flag = HOF_GER_rail_258_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_258_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_258_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6398 target_province = 3544 }
+					}
+				}
+			}
+			# 259 Liski -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_259_fait } }
+				if = {
+					limit = { 259 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_259_tient } } set_global_flag = HOF_GER_rail_259_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_259_tient }
+					clr_global_flag = HOF_GER_rail_259_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_259_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_259_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11504 target_province = 9427 }
+					}
+				}
+			}
+			# 260 Borisoglbsk -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_260_fait } }
+				if = {
+					limit = { 260 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_260_tient } } set_global_flag = HOF_GER_rail_260_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_260_tient }
+					clr_global_flag = HOF_GER_rail_260_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_260_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_260_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 413 target_province = 9427 }
+					}
+				}
+			}
+			# 262 Torzhok -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_262_fait } }
+				if = {
+					limit = { 262 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_262_tient } } set_global_flag = HOF_GER_rail_262_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_262_tient }
+					clr_global_flag = HOF_GER_rail_262_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_262_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_262_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 154 target_province = 6332 }
+					}
+				}
+			}
+			# 263 Veliky Novogrod -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_263_fait } }
+				if = {
+					limit = { 263 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_263_tient } } set_global_flag = HOF_GER_rail_263_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_263_tient }
+					clr_global_flag = HOF_GER_rail_263_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_263_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_263_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 117 target_province = 6332 }
+					}
+				}
+			}
+			# 264 Tikhvin -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_264_fait } }
+				if = {
+					limit = { 264 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_264_tient } } set_global_flag = HOF_GER_rail_264_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_264_tient }
+					clr_global_flag = HOF_GER_rail_264_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_264_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_264_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3140 target_province = 6332 }
+					}
+				}
+			}
+			# 265 Mikhaylovka -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_265_fait } }
+				if = {
+					limit = { 265 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_265_tient } } set_global_flag = HOF_GER_rail_265_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_265_tient }
+					clr_global_flag = HOF_GER_rail_265_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_265_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_265_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 487 target_province = 9427 }
+					}
+				}
+			}
+			# 351 Vologda -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_351_fait } }
+				if = {
+					limit = { 351 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_351_tient } } set_global_flag = HOF_GER_rail_351_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_351_tient }
+					clr_global_flag = HOF_GER_rail_351_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_351_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_351_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9131 target_province = 6332 }
+					}
+				}
+			}
+			# 397 Syktyvkar -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_397_fait } }
+				if = {
+					limit = { 397 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_397_tient } } set_global_flag = HOF_GER_rail_397_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_397_tient }
+					clr_global_flag = HOF_GER_rail_397_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_397_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_397_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 108 target_province = 6332 }
+					}
+				}
+			}
+			# 398 Perm -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_398_fait } }
+				if = {
+					limit = { 398 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_398_tient } } set_global_flag = HOF_GER_rail_398_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_398_tient }
+					clr_global_flag = HOF_GER_rail_398_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_398_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_398_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 7375 target_province = 6332 }
+					}
+				}
+			}
+			# 399 Izhevsk -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_399_fait } }
+				if = {
+					limit = { 399 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_399_tient } } set_global_flag = HOF_GER_rail_399_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_399_tient }
+					clr_global_flag = HOF_GER_rail_399_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_399_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_399_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6278 target_province = 6332 }
+					}
+				}
+			}
+			# 400 Kirov -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_400_fait } }
+				if = {
+					limit = { 400 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_400_tient } } set_global_flag = HOF_GER_rail_400_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_400_tient }
+					clr_global_flag = HOF_GER_rail_400_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_400_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_400_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6124 target_province = 6332 }
+					}
+				}
+			}
+			# 401 Engels -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_401_fait } }
+				if = {
+					limit = { 401 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_401_tient } } set_global_flag = HOF_GER_rail_401_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_401_tient }
+					clr_global_flag = HOF_GER_rail_401_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_401_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_401_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 6502 target_province = 9427 }
+					}
+				}
+			}
+			# 406 Krasnyy Yar -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_406_fait } }
+				if = {
+					limit = { 406 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_406_tient } } set_global_flag = HOF_GER_rail_406_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_406_tient }
+					clr_global_flag = HOF_GER_rail_406_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_406_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_406_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3618 target_province = 9427 }
+					}
+				}
+			}
+			# 407 Uralsk -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_407_fait } }
+				if = {
+					limit = { 407 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_407_tient } } set_global_flag = HOF_GER_rail_407_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_407_tient }
+					clr_global_flag = HOF_GER_rail_407_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_407_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_407_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11537 target_province = 9427 }
+					}
+				}
+			}
+			# 587 Western Kazakstan -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_587_fait } }
+				if = {
+					limit = { 587 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_587_tient } } set_global_flag = HOF_GER_rail_587_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_587_tient }
+					clr_global_flag = HOF_GER_rail_587_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_587_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_587_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 1517 target_province = 9427 }
+					}
+				}
+			}
+			# 651 Sov state 5 -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_651_fait } }
+				if = {
+					limit = { 651 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_651_tient } } set_global_flag = HOF_GER_rail_651_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_651_tient }
+					clr_global_flag = HOF_GER_rail_651_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_651_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_651_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 1278 target_province = 6332 }
+					}
+				}
+			}
+			# 652 Sov state 6 -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_652_fait } }
+				if = {
+					limit = { 652 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_652_tient } } set_global_flag = HOF_GER_rail_652_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_652_tient }
+					clr_global_flag = HOF_GER_rail_652_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_652_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_652_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 227 target_province = 9427 }
+					}
+				}
+			}
+			# 821 Chenchnya-Ingushetia -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_821_fait } }
+				if = {
+					limit = { 821 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_821_tient } } set_global_flag = HOF_GER_rail_821_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_821_tient }
+					clr_global_flag = HOF_GER_rail_821_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_821_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_821_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3672 target_province = 9427 }
+					}
+				}
+			}
+			# 825 Nenetsia -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_825_fait } }
+				if = {
+					limit = { 825 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_825_tient } } set_global_flag = HOF_GER_rail_825_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_825_tient }
+					clr_global_flag = HOF_GER_rail_825_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_825_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_825_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 105 target_province = 6332 }
+					}
+				}
+			}
+			# 826 Abkhazia -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_826_fait } }
+				if = {
+					limit = { 826 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_826_tient } } set_global_flag = HOF_GER_rail_826_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_826_tient }
+					clr_global_flag = HOF_GER_rail_826_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_826_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_826_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11617 target_province = 9427 }
+					}
+				}
+			}
+			# 827 Kabardino-Balkaria -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_827_fait } }
+				if = {
+					limit = { 827 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_827_tient } } set_global_flag = HOF_GER_rail_827_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_827_tient }
+					clr_global_flag = HOF_GER_rail_827_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_827_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_827_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11614 target_province = 9427 }
+					}
+				}
+			}
+			# 828 North Ossetia -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_828_fait } }
+				if = {
+					limit = { 828 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_828_tient } } set_global_flag = HOF_GER_rail_828_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_828_tient }
+					clr_global_flag = HOF_GER_rail_828_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_828_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_828_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9628 target_province = 9427 }
+					}
+				}
+			}
+			# 829 Volga Germany -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_829_fait } }
+				if = {
+					limit = { 829 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_829_tient } } set_global_flag = HOF_GER_rail_829_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_829_tient }
+					clr_global_flag = HOF_GER_rail_829_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_829_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_829_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11523 target_province = 9427 }
+					}
+				}
+			}
+			# 833 Mari El -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_833_fait } }
+				if = {
+					limit = { 833 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_833_tient } } set_global_flag = HOF_GER_rail_833_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_833_tient }
+					clr_global_flag = HOF_GER_rail_833_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_833_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_833_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 9402 target_province = 6332 }
+					}
+				}
+			}
+			# 834 Balta -> Krakow
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_834_fait } }
+				if = {
+					limit = { 834 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_834_tient } } set_global_flag = HOF_GER_rail_834_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_834_tient }
+					clr_global_flag = HOF_GER_rail_834_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_834_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_834_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 3757 target_province = 9427 }
+					}
+				}
+			}
+			# 879 Kargopol -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_879_fait } }
+				if = {
+					limit = { 879 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_879_tient } } set_global_flag = HOF_GER_rail_879_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_879_tient }
+					clr_global_flag = HOF_GER_rail_879_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_879_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_879_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 138 target_province = 6332 }
+					}
+				}
+			}
+			# 880 Kotlas -> Konigsberg
+			if = {
+				limit = { NOT = { has_global_flag = HOF_GER_rail_880_fait } }
+				if = {
+					limit = { 880 = { OR = { is_controlled_by = GER controller = { is_in_faction_with = GER } } } }
+					if = { limit = { NOT = { has_global_flag = HOF_GER_rail_880_tient } } set_global_flag = HOF_GER_rail_880_tient }
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_GER_rail_880_tient }
+					clr_global_flag = HOF_GER_rail_880_tient
+				}
+				if = {
+					limit = { has_global_flag = { flag = HOF_GER_rail_880_tient days > 34 } }
+					set_global_flag = HOF_GER_rail_880_fait
+					GER = {
+						build_railway = { level = 5 build_only_on_allied = yes fallback = yes start_province = 11061 target_province = 6332 }
+					}
+				}
+			}
+			}
+		}
+	}
+}

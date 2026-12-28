@@ -1,0 +1,210 @@
+music = {
+    name = "jv_all_about_that_bass"
+    file = "jv_all_about_that_bass.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_always_remember_us_this_way"
+    file = "jv_always_remember_us_this_way.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_babydoll"
+    file = "jv_babydoll.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_bazovyi_minimum"
+    file = "jv_bazovyi_minimum.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_chanson_sur_ma_drole_de_vie"
+    file = "jv_chanson_sur_ma_drole_de_vie.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_close_to_you"
+    file = "jv_close_to_you.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_criminal"
+    file = "jv_criminal.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_dandelions"
+    file = "jv_dandelions.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_dans_les_yeux_d_emilie"
+    file = "jv_dans_les_yeux_d_emilie.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_death_bed"
+    file = "jv_death_bed.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_dis_moi_que_l_amour"
+    file = "jv_dis_moi_que_l_amour.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_dracula"
+    file = "jv_dracula.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_eksponat"
+    file = "jv_eksponat.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_espresso"
+    file = "jv_espresso.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_good_luck_babe"
+    file = "jv_good_luck_babe.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_i_knew_it_i_knew_you"
+    file = "jv_i_knew_it_i_knew_you.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_i_love_it"
+    file = "jv_i_love_it.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_i_wont_back_down"
+    file = "jv_i_wont_back_down.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_l_amitie"
+    file = "jv_l_amitie.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_la_montagne"
+    file = "jv_la_montagne.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_la_seine"
+    file = "jv_la_seine.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_love_story"
+    file = "jv_love_story.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_love_you_like_a_love_song"
+    file = "jv_love_you_like_a_love_song.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_mamma_mia"
+    file = "jv_mamma_mia.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_mon_amour_mon_ami"
+    file = "jv_mon_amour_mon_ami.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_obsesion"
+    file = "jv_obsesion.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_pink_pony_club"
+    file = "jv_pink_pony_club.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_run_away_with_me"
+    file = "jv_run_away_with_me.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_shut_up_and_dance"
+    file = "jv_shut_up_and_dance.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_sierra_nevada"
+    file = "jv_sierra_nevada.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_stay"
+    file = "jv_stay.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_stop_the_wedding"
+    file = "jv_stop_the_wedding.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_strangers"
+    file = "jv_strangers.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_take_on_me"
+    file = "jv_take_on_me.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_the_end_of_the_world"
+    file = "jv_the_end_of_the_world.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_the_letter"
+    file = "jv_the_letter.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_top_of_the_world"
+    file = "jv_top_of_the_world.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_until_i_found_you"
+    file = "jv_until_i_found_you.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_we_cant_be_friends"
+    file = "jv_we_cant_be_friends.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_weve_only_just_begun"
+    file = "jv_weve_only_just_begun.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_words"
+    file = "jv_words.ogg"
+    volume = 1.0
+}
+music = {
+    name = "jv_yesterday_once_more"
+    file = "jv_yesterday_once_more.ogg"
+    volume = 1.0
+}

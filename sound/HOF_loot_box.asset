@@ -1,0 +1,21 @@
+# Bruitage "Loot Box" (Battle Royale) : annonce et chute des loots
+category = {
+	name = "Voices"
+	soundeffects = {
+		HOF_loot_box
+	}
+}
+
+sound = {
+	name = "hof_loot_box_son"
+	file = "HOF_loot_box.wav"
+}
+
+soundeffect = {
+	name = "HOF_loot_box"
+	sounds = {
+		sound = "hof_loot_box_son"
+	}
+	volume = 1.0
+	max_audible = 1
+}

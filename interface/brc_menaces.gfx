@@ -15,4 +15,20 @@ spriteTypes = {
 		name = "GFX_brc_menace_zomboss"
 		texturefile = "gfx/event_pictures/brc_menace_zomboss.dds"
 	}
+	spriteType = {
+		name = "GFX_brc_menace_zomboss_evasion"
+		texturefile = "gfx/event_pictures/brc_menace_zomboss_evasion.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_menace_zomboss_apparition"
+		texturefile = "gfx/event_pictures/brc_menace_zomboss_apparition.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_menace_zomboss_crise"
+		texturefile = "gfx/event_pictures/brc_menace_zomboss_crise.dds"
+	}
+	spriteType = {
+		name = "GFX_brc_menace_zomboss_manoir"
+		texturefile = "gfx/event_pictures/brc_menace_zomboss_manoir.dds"
+	}
 }

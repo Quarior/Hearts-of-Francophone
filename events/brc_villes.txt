@@ -2371,3 +2371,123 @@ news_event = {
 		name = brc_villes.a
 	}
 }
+
+# 105) Q.G. de Crane Rouge (Hydra) : premiere prise
+news_event = {
+	id = brc_villes.105
+	title = brc_villes.105.t
+	desc = brc_villes.105.d
+	picture = GFX_brc_ville_105
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 105) Q.G. de Crane Rouge (Hydra) : bonus encore vole
+news_event = {
+	id = brc_villes.1105
+	title = brc_villes.1105.t
+	desc = brc_villes.1105.d
+	picture = GFX_brc_ville_1105
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 106) Bureau du Sherif (Une fois dans l Ouest) : premiere prise
+news_event = {
+	id = brc_villes.106
+	title = brc_villes.106.t
+	desc = brc_villes.106.d
+	picture = GFX_brc_ville_106
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 106) Bureau du Sherif (Une fois dans l Ouest) : bonus encore vole
+news_event = {
+	id = brc_villes.1106
+	title = brc_villes.1106.t
+	desc = brc_villes.1106.d
+	picture = GFX_brc_ville_1106
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 107) Le Mordor (Mordor) : premiere prise
+news_event = {
+	id = brc_villes.107
+	title = brc_villes.107.t
+	desc = brc_villes.107.d
+	picture = GFX_brc_ville_107
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 107) Le Mordor (Mordor) : bonus encore vole
+news_event = {
+	id = brc_villes.1107
+	title = brc_villes.1107.t
+	desc = brc_villes.1107.d
+	picture = GFX_brc_ville_107
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 108) Bureau de Flat (Republique Levi s) : premiere prise
+news_event = {
+	id = brc_villes.108
+	title = brc_villes.108.t
+	desc = brc_villes.108.d
+	picture = GFX_brc_ville_108
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}
+
+# 108) Bureau de Flat (Republique Levi s) : bonus encore vole
+news_event = {
+	id = brc_villes.1108
+	title = brc_villes.1108.t
+	desc = brc_villes.1108.d
+	picture = GFX_brc_ville_108
+	is_triggered_only = yes
+	timeout_days = 60
+	immediate = { log = "BRC : news de ville recue par [Root.GetTag]" }
+
+	option = {
+		name = brc_villes.a
+	}
+}

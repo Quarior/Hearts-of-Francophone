@@ -63,4 +63,16 @@ spriteTypes = {
 		name = "GFX_ddt_news_allie"
 		texturefile = "gfx/event_pictures/ddt_news_allie.dds"
 	}
+	spriteType = {
+		name = "GFX_ddt_news_drapeau_orange"
+		texturefile = "gfx/event_pictures/ddt_news_drapeau_orange.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_news_drapeau_rouge"
+		texturefile = "gfx/event_pictures/ddt_news_drapeau_rouge.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_en_ligne"
+		texturefile = "gfx/event_pictures/ddt_en_ligne.dds"
+	}
 }

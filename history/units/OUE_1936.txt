@@ -1,0 +1,124 @@
+# Battle Royal Claude - armee de depart
+	division_template = {
+		name = "Cow-boys de l Ouest"
+		regiments = {
+			infantry = { x = 0 y = 0 }
+			infantry = { x = 0 y = 1 }
+			infantry = { x = 0 y = 2 }
+			infantry = { x = 0 y = 3 }
+			infantry = { x = 0 y = 4 }
+			infantry = { x = 1 y = 0 }
+			infantry = { x = 1 y = 1 }
+			infantry = { x = 1 y = 2 }
+			infantry = { x = 1 y = 3 }
+			infantry = { x = 1 y = 4 }
+		}
+	}
+
+units = {
+	division = {
+		name = "1e Cow-boys de l Ouest"
+		location = 11840
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "2e Cow-boys de l Ouest"
+		location = 729
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "3e Cow-boys de l Ouest"
+		location = 758
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "4e Cow-boys de l Ouest"
+		location = 3761
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "5e Cow-boys de l Ouest"
+		location = 6734
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "6e Cow-boys de l Ouest"
+		location = 6764
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "7e Cow-boys de l Ouest"
+		location = 6955
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "8e Cow-boys de l Ouest"
+		location = 9686
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "9e Cow-boys de l Ouest"
+		location = 9689
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "10e Cow-boys de l Ouest"
+		location = 11675
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "11e Cow-boys de l Ouest"
+		location = 11677
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "12e Cow-boys de l Ouest"
+		location = 11692
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "13e Cow-boys de l Ouest"
+		location = 11710
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "14e Cow-boys de l Ouest"
+		location = 11840
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+	division = {
+		name = "15e Cow-boys de l Ouest"
+		location = 729
+		division_template = "Cow-boys de l Ouest"
+		start_experience_factor = 0.3
+		start_equipment_factor = 1.0
+	}
+}

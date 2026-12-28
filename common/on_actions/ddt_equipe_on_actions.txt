@@ -1,0 +1,89 @@
+# Defi du Tirage : equipe d agents
+on_actions = {
+	# Compte a rebours des missions (affiche dans le tableau de l equipe)
+	on_daily = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_mission_sabrina
+					}
+					subtract_from_variable = { ddt_jours_sabrina = 1 }
+					if = {
+						limit = { check_variable = { ddt_jours_sabrina < 0 } }
+						set_variable = { ddt_jours_sabrina = 0 }
+						# Filet de securite : mission terminee depuis 5 jours sans retour de Sabrina -> on la fait revenir
+						add_to_variable = { ddt_retard_sabrina = 1 }
+						if = {
+							limit = { check_variable = { ddt_retard_sabrina > 5 } }
+							set_variable = { ddt_retard_sabrina = 0 }
+							ddt_sabrina_fin_mission = yes
+						}
+					}
+				}
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_mission_judith
+					}
+					subtract_from_variable = { ddt_jours_judith = 1 }
+					if = { limit = { check_variable = { ddt_jours_judith < 0 } } set_variable = { ddt_jours_judith = 0 } }
+				}
+			}
+		}
+	}
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+				if = {
+					limit = {
+						is_ai = no
+						has_country_flag = ddt_joueur
+					}
+					ddt_equipe_calcul_bonus = yes
+					# --- Ressource que Judith peut cloner : nouveau tirage tous les 90 jours ---
+					if = {
+						limit = { NOT = { has_country_flag = ddt_judith_ressource_attente } }
+						set_country_flag = { flag = ddt_judith_ressource_attente value = 1 days = 90 }
+						ddt_judith_tirer_ressource = yes
+					}
+					# --- Rencontres : une tous les 200 jours, ordre aleatoire (la 1re environ 200 jours apres le debut) ---
+					if = {
+						limit = {
+							has_country_flag = ddt_membre	# en ligne : seulement une fois dans une equipe
+							NOT = { has_country_flag = ddt_equipe_attente }
+							NOT = { has_country_flag = ddt_rencontre_due }
+							NOT = { AND = { has_country_flag = ddt_rencontre_sabrina has_country_flag = ddt_rencontre_agent626 has_country_flag = ddt_rencontre_stephane has_country_flag = ddt_rencontre_judith has_country_flag = ddt_rencontre_caid } }
+						}
+						if = {
+							limit = { NOT = { has_country_flag = ddt_equipe_lancee } }
+							set_country_flag = ddt_equipe_lancee
+						}
+						else = {
+							# Le choix du personnage se fait dans un evenement relais (ddt_alea.2) pour un vrai tirage aleatoire
+							set_country_flag = ddt_rencontre_due
+						}
+						set_country_flag = { flag = ddt_equipe_attente value = 1 days = 200 }
+					}
+					# --- Destinations des cargaisons : nouveau tirage tous les 200 jours ---
+					if = {
+						limit = {
+							# Pas de nouveau tirage tant qu une cargaison de Sabrina est en route
+							NOT = { any_country = { has_country_flag = ddt_destination_sabrina } }
+							OR = {
+								NOT = { has_global_flag = ddt_cibles_attente }
+								AND = { has_country_flag = ddt_equipe_bleue NOT = { AND = { any_country = { has_country_flag = ddt_cible_mineur_bleue } any_country = { has_country_flag = ddt_cible_majeur_bleue } } } }
+								AND = { has_country_flag = ddt_equipe_rouge NOT = { AND = { any_country = { has_country_flag = ddt_cible_mineur_rouge } any_country = { has_country_flag = ddt_cible_majeur_rouge } } } }
+							}
+						}
+						set_global_flag = { flag = ddt_cibles_attente value = 1 days = 200 }
+						ddt_cibles_tirer = yes
+					}
+				}
+			}
+		}
+	}
+}

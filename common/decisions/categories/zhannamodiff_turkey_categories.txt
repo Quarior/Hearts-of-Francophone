@@ -1,0 +1,30 @@
+# Zhannamodiff : categories de decisions turques
+ZH_TUR_bilad_el_cham_category = {
+	icon = tur_unifying_the_country
+	priority = 100
+
+	allowed = {
+		original_tag = TUR
+	}
+
+	visible = {
+		has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+		has_completed_focus = TUR_bilad_el_cham
+		country_exists = IRQ
+		IRQ = { is_subject_of = ROOT }
+	}
+}
+
+ZH_TUR_saadabad_integration_category = {
+	icon = tur_unifying_the_country
+	priority = 100
+
+	allowed = {
+		original_tag = TUR
+	}
+
+	visible = {
+		has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : non historique uniquement
+		OR = { has_completed_focus = TUR_the_pan_national_association_of_ulemas_ZH has_completed_focus = TUR_the_pan_national_association_of_ulemas }
+	}
+}

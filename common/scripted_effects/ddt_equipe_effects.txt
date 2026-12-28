@@ -1,0 +1,460 @@
+# Defi du Tirage : equipe d agents
+
+# Tire au sort les destinations des cargaisons de Sabrina (1 mineur + 1 majeur par equipe)
+ddt_cibles_tirer = {
+	every_country = { clr_country_flag = ddt_cible_mineur_bleue clr_country_flag = ddt_cible_mineur_rouge clr_country_flag = ddt_cible_majeur_bleue clr_country_flag = ddt_cible_majeur_rouge }
+	random_country = {
+		limit = {
+			exists = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			NOT = { has_idea = MIN_AI_disabled }
+			has_faction_template = ddt_faction_bleue
+			NOT = { has_country_flag = ddt_joueur }
+			ddt_est_majeur = no
+		}
+		set_country_flag = ddt_cible_mineur_bleue
+	}
+	random_country = {
+		limit = {
+			exists = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			NOT = { has_idea = MIN_AI_disabled }
+			has_faction_template = ddt_faction_bleue
+			NOT = { has_country_flag = ddt_joueur }
+			ddt_est_majeur = yes
+		}
+		set_country_flag = ddt_cible_majeur_bleue
+	}
+	random_country = {
+		limit = {
+			exists = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			NOT = { has_idea = MIN_AI_disabled }
+			has_faction_template = ddt_faction_rouge
+			NOT = { has_country_flag = ddt_joueur }
+			ddt_est_majeur = no
+		}
+		set_country_flag = ddt_cible_mineur_rouge
+	}
+	random_country = {
+		limit = {
+			exists = yes
+			NOT = { tag = ZZZ }
+			NOT = { tag = FFL }
+			NOT = { has_idea = MIN_AI_disabled }
+			has_faction_template = ddt_faction_rouge
+			NOT = { has_country_flag = ddt_joueur }
+			ddt_est_majeur = yes
+		}
+		set_country_flag = ddt_cible_majeur_rouge
+	}
+}
+
+# Bonus de niveau d un agent : Amateur +0 %, Novice +10 %, Competent +20 %, Confirme +30 %, Expert +40 %
+# (scope = pays du joueur, recalcule chaque semaine pour l affichage dans les decisions)
+ddt_equipe_calcul_bonus = {
+	set_variable = { ddt_bonus_sabrina = ddt_niveau_sabrina }
+	subtract_from_variable = { ddt_bonus_sabrina = 1 }
+	multiply_variable = { ddt_bonus_sabrina = 10 }
+	clamp_variable = { var = ddt_bonus_sabrina min = 0 max = 40 }
+	set_variable = { ddt_bonus_judith = ddt_niveau_judith }
+	subtract_from_variable = { ddt_bonus_judith = 1 }
+	multiply_variable = { ddt_bonus_judith = 10 }
+	clamp_variable = { var = ddt_bonus_judith min = 0 max = 40 }
+	set_variable = { ddt_bonus_agent626 = ddt_niveau_agent626 }
+	subtract_from_variable = { ddt_bonus_agent626 = 1 }
+	multiply_variable = { ddt_bonus_agent626 = 10 }
+	clamp_variable = { var = ddt_bonus_agent626 min = 0 max = 40 }
+	set_variable = { ddt_bonus_stephane = ddt_niveau_stephane }
+	subtract_from_variable = { ddt_bonus_stephane = 1 }
+	multiply_variable = { ddt_bonus_stephane = 10 }
+	clamp_variable = { var = ddt_bonus_stephane min = 0 max = 40 }
+	set_variable = { ddt_bonus_caid = ddt_niveau_caid }
+	subtract_from_variable = { ddt_bonus_caid = 1 }
+	multiply_variable = { ddt_bonus_caid = 10 }
+	clamp_variable = { var = ddt_bonus_caid min = 0 max = 40 }
+}
+
+# Fin d une mission de Sabrina (scope = pays du joueur)
+# Chance de reussite = chance de base de la decision (ddt_sabrina_base) + bonus de niveau
+ddt_sabrina_fin_mission = {
+	clr_country_flag = ddt_mission_sabrina
+	set_variable = { ddt_retard_sabrina = 0 }
+	# Destination d une exportation (recoit la recompense)
+	clear_global_event_target = ddt_dest_sabrina
+	random_country = {
+		limit = { has_country_flag = ddt_destination_sabrina }
+		save_global_event_target_as = ddt_dest_sabrina
+	}
+	every_country = {
+		limit = { has_country_flag = ddt_destination_sabrina }
+		clr_country_flag = ddt_destination_sabrina
+	}
+	ddt_equipe_calcul_bonus = yes
+	set_temp_variable = { ddt_chance = ddt_sabrina_base }
+	add_to_temp_variable = { ddt_chance = ddt_bonus_sabrina }
+	set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+	set_variable_to_random = { var = ddt_sabrina_recit min = 0 max = 3 integer = yes }
+	if = {
+		limit = { check_variable = { ddt_jet < ddt_chance } }
+		ddt_sabrina_tenter_niveau = yes
+		if = {
+			limit = { has_country_flag = ddt_sabrina_type_import }
+			random_list = {
+				50 = { country_event = { id = ddt_equipe.13 } }
+				35 = { country_event = { id = ddt_equipe.14 } }
+				15 = { country_event = { id = ddt_equipe.15 } }
+			}
+		}
+		else = {
+			random_list = {
+				50 = { country_event = { id = ddt_equipe.21 } }
+				35 = { country_event = { id = ddt_equipe.22 } }
+				15 = { country_event = { id = ddt_equipe.23 } }
+			}
+		}
+	}
+	else = {
+		random_list = {
+			3 = { country_event = { id = ddt_equipe.16 } }
+			3 = { country_event = { id = ddt_equipe.17 } }
+			2 = { country_event = { id = ddt_equipe.18 } }
+		}
+		# Risque de prison apres l echec : 20 % (Amateur, Novice, Competent), 10 % (Confirme), 0 % (Expert)
+		if = {
+			limit = { check_variable = { ddt_niveau_sabrina < 4.5 } }
+			if = {
+				limit = { check_variable = { ddt_niveau_sabrina > 3.5 } }
+				set_temp_variable = { ddt_risque_prison = 10 }
+			}
+			else = {
+				set_temp_variable = { ddt_risque_prison = 20 }
+			}
+			set_temp_variable_to_random = { var = ddt_jet_prison min = 0 max = 100 }
+			if = {
+				limit = { check_variable = { ddt_jet_prison < ddt_risque_prison } }
+				set_variable_to_random = { var = ddt_sabrina_recit_prison min = 0 max = 3 integer = yes }
+				country_event = { id = ddt_equipe.19 days = 3 }
+			}
+		}
+	}
+	clr_country_flag = ddt_sabrina_type_import
+}
+
+# Ajoute 1 industrial_complex dans un etat du pays (un emplacement est ajoute a la capitale si tout est plein)
+ddt_ajouter_usine_civile = {
+	if = {
+		limit = { any_owned_state = { is_controlled_by = PREV free_building_slots = { building = industrial_complex size > 0 include_locked = no } } }
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = industrial_complex size > 0 include_locked = no } }
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+	else = {
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+	}
+}
+# Ajoute 1 arms_factory dans un etat du pays (un emplacement est ajoute a la capitale si tout est plein)
+ddt_ajouter_usine_militaire = {
+	if = {
+		limit = { any_owned_state = { is_controlled_by = PREV free_building_slots = { building = arms_factory size > 0 include_locked = no } } }
+		random_owned_controlled_state = {
+			limit = { free_building_slots = { building = arms_factory size > 0 include_locked = no } }
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+	}
+	else = {
+		capital_scope = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+		}
+	}
+}
+
+ddt_sabrina_recompense = {
+	add_manpower = 65000
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	add_timed_idea = { idea = ddt_cargaison_sabrina days = 90 }
+}
+
+ddt_sabrina_recompense_enorme = {
+	add_manpower = 145000
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	add_timed_idea = { idea = ddt_lourde_cargaison_sabrina days = 150 }
+}
+
+ddt_sabrina_recompense_b = {
+	add_manpower = 45000
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_civile = yes
+	ddt_ajouter_usine_militaire = yes
+	ddt_ajouter_usine_militaire = yes
+	add_timed_idea = { idea = ddt_cargaison_sabrina_b days = 90 }
+}
+
+# Apres une mission reussie : 10 % de chance que Sabrina gagne un niveau (sauf si deja Expert)
+ddt_sabrina_tenter_niveau = {
+	if = {
+		limit = { check_variable = { ddt_niveau_sabrina < 4.5 } }
+		random_list = {
+			10 = {
+				set_variable = { ddt_sabrina_ancien_niveau = ddt_niveau_sabrina }
+				add_to_variable = { ddt_niveau_sabrina = 1 }
+				ddt_equipe_calcul_bonus = yes
+				set_variable_to_random = { var = ddt_sabrina_recit_niveau min = 0 max = 5 integer = yes }
+				country_event = { id = ddt_equipe.20 days = 2 }
+			}
+			90 = { }
+		}
+	}
+}
+
+# Fin d une mission de Judith (scope = pays du joueur)
+# Le progres scientifique : 30 % de reussite de base + bonus de niveau (+10 % par niveau)
+# Cloner une ressource : 40 % de reussite de base + bonus de niveau ; +8 de la ressource sur la capitale, +3 par niveau gagne
+# Emplacement de recherche : 20 % de reussite de base + bonus de niveau ; +1 emplacement de recherche permanent
+ddt_judith_fin_mission = {
+	clr_country_flag = ddt_mission_judith
+	ddt_equipe_calcul_bonus = yes
+	if = {
+		limit = { OR = { has_country_flag = ddt_judith_type_progres has_country_flag = ddt_judith_type_cloner has_country_flag = ddt_judith_type_recherche } }
+		set_temp_variable = { ddt_chance = 30 }
+		if = { limit = { has_country_flag = ddt_judith_type_cloner } set_temp_variable = { ddt_chance = 40 } }
+		if = { limit = { has_country_flag = ddt_judith_type_recherche } set_temp_variable = { ddt_chance = 20 } }
+		add_to_temp_variable = { ddt_chance = ddt_bonus_judith }
+		set_temp_variable_to_random = { var = ddt_jet min = 0 max = 100 }
+		if = {
+			limit = {
+				check_variable = { ddt_jet < ddt_chance }
+				has_country_flag = ddt_judith_type_recherche
+			}
+			set_variable_to_random = { var = ddt_judith_recit_slot min = 0 max = 15 integer = yes }
+			clamp_variable = { var = ddt_judith_recit_slot min = 0 max = 14 }
+			country_event = { id = ddt_equipe.37 }
+			ddt_judith_tenter_niveau = yes
+		}
+		else_if = {
+			limit = {
+				check_variable = { ddt_jet < ddt_chance }
+				has_country_flag = ddt_judith_type_cloner
+			}
+			# Quantite clonee : 8 + 3 par niveau deja atteint (calculee avant un eventuel passage de niveau)
+			set_variable = { ddt_judith_quantite = ddt_niveau_judith }
+			subtract_from_variable = { ddt_judith_quantite = 1 }
+			multiply_variable = { ddt_judith_quantite = 3 }
+			add_to_variable = { ddt_judith_quantite = 8 }
+			set_variable_to_random = { var = ddt_judith_recit_clone min = 0 max = 15 integer = yes }
+			clamp_variable = { var = ddt_judith_recit_clone min = 0 max = 14 }
+			country_event = { id = ddt_equipe.36 }
+			ddt_judith_tenter_niveau = yes
+		}
+		else_if = {
+			limit = { check_variable = { ddt_jet < ddt_chance } }
+			# Palier de la recompense : A 50 / B 35 / C 15 (+10 sur C par niveau au-dessus d Amateur)
+			random_list = {
+				50 = { set_variable = { ddt_judith_palier = 1 } }
+				35 = { set_variable = { ddt_judith_palier = 2 } }
+				15 = {
+					modifier = { add = 10 check_variable = { ddt_niveau_judith > 1.5 } }
+					modifier = { add = 10 check_variable = { ddt_niveau_judith > 2.5 } }
+					modifier = { add = 10 check_variable = { ddt_niveau_judith > 3.5 } }
+					modifier = { add = 10 check_variable = { ddt_niveau_judith > 4.5 } }
+					set_variable = { ddt_judith_palier = 3 }
+				}
+			}
+			set_variable_to_random = { var = ddt_judith_recit_victoire min = 0 max = 15 integer = yes }
+			clamp_variable = { var = ddt_judith_recit_victoire min = 0 max = 14 }
+			country_event = { id = ddt_equipe.32 }
+			ddt_judith_tenter_niveau = yes
+		}
+		else = {
+			# Echec : 80 % explosion de la recherche, 20 % Judith part en psychiatrie (missions bloquees)
+			random_list = {
+				80 = {
+					set_variable_to_random = { var = ddt_judith_recit_echec min = 0 max = 15 integer = yes }
+					clamp_variable = { var = ddt_judith_recit_echec min = 0 max = 14 }
+					country_event = { id = ddt_equipe.33 }
+				}
+				20 = {
+					set_variable_to_random = { var = ddt_judith_recit_psy min = 0 max = 15 integer = yes }
+					clamp_variable = { var = ddt_judith_recit_psy min = 0 max = 14 }
+					country_event = { id = ddt_equipe.35 }
+				}
+			}
+		}
+	}
+	else = {
+		country_event = { id = ddt_equipe.31 }
+	}
+	clr_country_flag = ddt_judith_type_progres
+	clr_country_flag = ddt_judith_type_cloner
+	clr_country_flag = ddt_judith_type_recherche
+}
+
+# Apres une mission reussie : 10 % de chance que Judith gagne un niveau (sauf si deja Experte)
+ddt_judith_tenter_niveau = {
+	if = {
+		limit = { check_variable = { ddt_niveau_judith < 4.5 } }
+		random_list = {
+			10 = {
+				set_variable = { ddt_judith_ancien_niveau = ddt_niveau_judith }
+				add_to_variable = { ddt_niveau_judith = 1 }
+				ddt_equipe_calcul_bonus = yes
+				set_variable_to_random = { var = ddt_judith_recit_niveau min = 0 max = 15 integer = yes }
+				clamp_variable = { var = ddt_judith_recit_niveau min = 0 max = 14 }
+				country_event = { id = ddt_equipe.34 days = 2 }
+			}
+			90 = { }
+		}
+	}
+}
+
+# Tire au sort la ressource que Judith peut cloner (change tous les 90 jours)
+ddt_judith_tirer_ressource = {
+	set_variable_to_random = { var = ddt_judith_ressource min = 0 max = 6 integer = yes }
+	clamp_variable = { var = ddt_judith_ressource min = 0 max = 5 }
+}
+
+# Recompense du clonage : la ressource de la mission (ddt_judith_ressource_mission) en quantite ddt_judith_quantite, sur la capitale
+ddt_judith_cloner_recompense = {
+	if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 0 } check_variable = { ddt_judith_quantite = 8 } }
+		capital_scope = { add_resource = { type = oil amount = 8 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 0 } check_variable = { ddt_judith_quantite = 11 } }
+		capital_scope = { add_resource = { type = oil amount = 11 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 0 } check_variable = { ddt_judith_quantite = 14 } }
+		capital_scope = { add_resource = { type = oil amount = 14 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 0 } check_variable = { ddt_judith_quantite = 17 } }
+		capital_scope = { add_resource = { type = oil amount = 17 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 0 } check_variable = { ddt_judith_quantite = 20 } }
+		capital_scope = { add_resource = { type = oil amount = 20 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 1 } check_variable = { ddt_judith_quantite = 8 } }
+		capital_scope = { add_resource = { type = aluminium amount = 8 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 1 } check_variable = { ddt_judith_quantite = 11 } }
+		capital_scope = { add_resource = { type = aluminium amount = 11 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 1 } check_variable = { ddt_judith_quantite = 14 } }
+		capital_scope = { add_resource = { type = aluminium amount = 14 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 1 } check_variable = { ddt_judith_quantite = 17 } }
+		capital_scope = { add_resource = { type = aluminium amount = 17 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 1 } check_variable = { ddt_judith_quantite = 20 } }
+		capital_scope = { add_resource = { type = aluminium amount = 20 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 2 } check_variable = { ddt_judith_quantite = 8 } }
+		capital_scope = { add_resource = { type = rubber amount = 8 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 2 } check_variable = { ddt_judith_quantite = 11 } }
+		capital_scope = { add_resource = { type = rubber amount = 11 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 2 } check_variable = { ddt_judith_quantite = 14 } }
+		capital_scope = { add_resource = { type = rubber amount = 14 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 2 } check_variable = { ddt_judith_quantite = 17 } }
+		capital_scope = { add_resource = { type = rubber amount = 17 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 2 } check_variable = { ddt_judith_quantite = 20 } }
+		capital_scope = { add_resource = { type = rubber amount = 20 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 3 } check_variable = { ddt_judith_quantite = 8 } }
+		capital_scope = { add_resource = { type = tungsten amount = 8 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 3 } check_variable = { ddt_judith_quantite = 11 } }
+		capital_scope = { add_resource = { type = tungsten amount = 11 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 3 } check_variable = { ddt_judith_quantite = 14 } }
+		capital_scope = { add_resource = { type = tungsten amount = 14 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 3 } check_variable = { ddt_judith_quantite = 17 } }
+		capital_scope = { add_resource = { type = tungsten amount = 17 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 3 } check_variable = { ddt_judith_quantite = 20 } }
+		capital_scope = { add_resource = { type = tungsten amount = 20 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 4 } check_variable = { ddt_judith_quantite = 8 } }
+		capital_scope = { add_resource = { type = steel amount = 8 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 4 } check_variable = { ddt_judith_quantite = 11 } }
+		capital_scope = { add_resource = { type = steel amount = 11 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 4 } check_variable = { ddt_judith_quantite = 14 } }
+		capital_scope = { add_resource = { type = steel amount = 14 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 4 } check_variable = { ddt_judith_quantite = 17 } }
+		capital_scope = { add_resource = { type = steel amount = 17 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 4 } check_variable = { ddt_judith_quantite = 20 } }
+		capital_scope = { add_resource = { type = steel amount = 20 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 5 } check_variable = { ddt_judith_quantite = 8 } }
+		capital_scope = { add_resource = { type = chromium amount = 8 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 5 } check_variable = { ddt_judith_quantite = 11 } }
+		capital_scope = { add_resource = { type = chromium amount = 11 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 5 } check_variable = { ddt_judith_quantite = 14 } }
+		capital_scope = { add_resource = { type = chromium amount = 14 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 5 } check_variable = { ddt_judith_quantite = 17 } }
+		capital_scope = { add_resource = { type = chromium amount = 17 } }
+	}
+	else_if = {
+		limit = { check_variable = { ddt_judith_ressource_mission = 5 } check_variable = { ddt_judith_quantite = 20 } }
+		capital_scope = { add_resource = { type = chromium amount = 20 } }
+	}
+}

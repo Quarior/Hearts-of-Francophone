@@ -1,0 +1,36 @@
+﻿# Hearts of Francophone : destroyers anti-sous-marins pour l'IA amelioree (ITA), charges par load_oob le 1er avril 1939
+units = {
+	fleet = {
+		name = "Squadra Antisommergibile Venezia"
+		naval_base = 11584
+		task_force = {
+			name = "Squadra Antisommergibile Venezia"
+			location = 11584
+			ship = { name = "RCT Rialto" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT San Marco" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Murano" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Burano" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Torcello" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Lido" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Giudecca" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Cannaregio" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Dorsoduro" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Castello" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Santa Croce" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT San Polo" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Gondola" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Vaporetto" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Bucintoro" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Arsenale" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Serenissima" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Leone di San Marco" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Ponte dei Sospiri" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Canal Grande" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Laguna" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Chioggia" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Malamocco" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Mestre" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+			ship = { name = "RCT Spritz" definition = destroyer equipment = { ship_hull_light_3 = { amount = 1 owner = ITA version_name = "Classe Comandanti II" } } }
+		}
+	}
+}

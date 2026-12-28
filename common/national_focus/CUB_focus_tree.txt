@@ -1587,29 +1587,38 @@ focus_tree = {
 
 		completion_reward = {
 			set_technology = {
+				early_ship_hull_heavy = 1 # HoF : recherches du modele "Roi des Pirates"
+				basic_ship_hull_heavy = 1
+				improved_ship_hull_heavy = 1
 				advanced_ship_hull_heavy = 1
+				basic_heavy_armor_scheme = 1
 				improved_heavy_armor_scheme = 1
+				basic_battery = 1 basic_heavy_shell = 1 basic_heavy_battery = 1
 				advanced_heavy_battery = 1
-				basic_light_battery = 1
+				basic_light_battery = 1 basic_dp_light_battery = 1
+				interwar_antiair = 1
 			}
 			create_equipment_variant = {
-				name = "Black Pearl"
-				type = ship_hull_heavy_4
+				name = "Roi des Pirates"
+				type = ship_hull_heavy_2
 				allow_without_tech = yes
 				modules = {
-					fixed_ship_battery_slot = ship_heavy_battery_4
-					fixed_ship_secondaries_slot = ship_secondaries_2
-					fixed_ship_armor_slot = ship_armor_bb_3
-					fixed_ship_engine_slot = heavy_ship_engine_4
-					front_1_custom_slot = ship_heavy_battery_4
-					mid_1_custom_slot = ship_secondaries_2
-					mid_2_custom_slot = ship_secondaries_2
-					mid_3_custom_slot = ship_secondaries_2
+					fixed_ship_battery_slot = ship_heavy_battery_2
+					fixed_ship_anti_air_slot = ship_anti_air_2
+					fixed_ship_fire_control_system_slot = ship_fire_control_system_0
+					fixed_ship_radar_slot = empty
+					fixed_ship_engine_slot = heavy_ship_engine_2
+					fixed_ship_secondaries_slot = dp_ship_secondaries_2
+					fixed_ship_armor_slot = ship_armor_bb_2
+					front_1_custom_slot = ship_heavy_battery_2
+					mid_1_custom_slot = ship_heavy_battery_2
+					mid_2_custom_slot = ship_heavy_battery_2
+					rear_1_custom_slot = dp_ship_secondaries_2
 				}
 			}
 			create_ship = {
-				type = ship_hull_heavy_4
-				equipment_variant = "Black Pearl"
+				type = ship_hull_heavy_2
+				equipment_variant = "Roi des Pirates"
 				name = "Black Pearl"
 				amount = 1
 			}

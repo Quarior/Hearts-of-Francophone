@@ -1,0 +1,26 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_ddt_equipe_caid_niveau"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid_niveau.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_caid_sabotage"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid_sabotage.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_caid_fuite"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid_fuite.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_caid_arrestation"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid_arrestation.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_caid_plans"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid_plans.dds"
+	}
+	spriteType = {
+		name = "GFX_ddt_equipe_caid_stock"
+		texturefile = "gfx/event_pictures/ddt_equipe_caid_stock.dds"
+	}
+}

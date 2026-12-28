@@ -1,0 +1,66 @@
+# Hearts of Francophone : renforts navals pour le Japon (IA amelioree, partie historique classique)
+# 6 juin 1941 : +30 croiseurs legers et +35 destroyers a Kure (province 1092)
+on_actions = {
+	on_daily = {
+		effect = {
+			# 6 juin 1941 : +30 croiseurs legers et +35 destroyers (JAP, IA amelioree, partie historique classique)
+			if = {
+				limit = {
+					NOT = { has_global_flag = HOF_JAP_renforts_navals_faits }
+					date > 1941.6.5
+					has_dlc = "Man the Guns"
+					has_game_rule = { rule = hearts_of_mod_better_ai_jap option = ENABLED }
+					HOF_partie_histo_classique = yes
+					country_exists = JAP
+					JAP = {
+						is_ai = yes
+						controls_province = 1092 # Kure
+					}
+				}
+				set_global_flag = HOF_JAP_renforts_navals_faits
+				JAP = {
+					create_equipment_variant = {
+						name = "Agano-B Class"
+						type = ship_hull_cruiser_3
+						name_group = JAP_CL_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = ship_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_fire_control_system_2
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = cruiser_ship_engine_2
+							fixed_ship_secondaries_slot = dp_ship_secondaries_3
+							fixed_ship_armor_slot = ship_armor_cruiser_4
+							front_1_custom_slot = ship_light_battery_3
+							mid_1_custom_slot = ship_anti_air_2
+							mid_2_custom_slot = dp_ship_secondaries_3
+							rear_1_custom_slot = ship_light_battery_3
+							rear_2_custom_slot = dp_light_battery_3
+						}
+					}
+					create_equipment_variant = {
+						name = "Yugumo-B Class"
+						type = ship_hull_light_3
+						name_group = JAP_DD_HISTORICAL
+						parent_version = 0
+						allow_without_tech = yes
+						modules = {
+							fixed_ship_battery_slot = dp_light_battery_3
+							fixed_ship_anti_air_slot = ship_anti_air_2
+							fixed_ship_fire_control_system_slot = ship_sonar_3
+							fixed_ship_radar_slot = ship_radar_2
+							fixed_ship_engine_slot = light_ship_engine_3
+							fixed_ship_torpedo_slot = ship_torpedo_2
+							front_1_custom_slot = ship_depth_charge_3
+							mid_1_custom_slot = ship_depth_charge_3
+							rear_1_custom_slot = ship_depth_charge_3
+						}
+					}
+					load_oob = "HOF_JAP_renforts_navals"
+				}
+			}
+		}
+	}
+}
