@@ -1,0 +1,29 @@
+# Hearts of Francophone : 7 jours apres la capitulation de la France (partie historique),
+# event "De Gaulle continue la lutte !" (hof_fra_demission.4). "En avant !" fait la decision "Continuer le combat"
+# si le joueur ne l'a pas encore prise.
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = FRA
+					has_capitulated = yes
+					NOT = { has_country_flag = HOF_FRA_combat_continue }
+					NOT = { has_country_flag = HOF_FRA_de_gaulle_event_fait }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } }
+					NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } }
+					NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } }
+				}
+				if = {
+					limit = { NOT = { has_country_flag = HOF_FRA_capitulation_jour } }
+					set_country_flag = HOF_FRA_capitulation_jour
+				}
+				else_if = {
+					limit = { has_country_flag = { flag = HOF_FRA_capitulation_jour days > 6 } }
+					set_country_flag = HOF_FRA_de_gaulle_event_fait
+					country_event = { id = hof_fra_demission.4 }
+				}
+			}
+		}
+	}
+}

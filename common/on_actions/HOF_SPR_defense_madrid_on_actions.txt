@@ -1,0 +1,65 @@
+# Hearts of Francophone : IA amelioree Allemagne ou Italie (partie historique classique)
+# Si un ennemi de l'Espagne (IA) debarque et prend un territoire national espagnol :
+# une seule fois, 15 divisions d'infanterie de largeur 20 apparaissent a Madrid (province 3938).
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = SPR # on_daily tourne pour chaque pays : seulement dans l'Espagne
+					NOT = { has_global_flag = HOF_SPR_defense_madrid_faite }
+					OR = {
+						has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+						has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+					}
+					HOF_partie_histo_classique = yes
+					is_ai = yes
+					has_war = yes
+					has_capitulated = no
+					41 = { is_controlled_by = SPR } # Madrid encore tenue
+					any_state = {
+						is_core_of = SPR
+						NOT = { is_controlled_by = SPR }
+						CONTROLLER = { has_war_with = SPR }
+					}
+				}
+				set_global_flag = HOF_SPR_defense_madrid_faite
+				division_template = {
+					name = "Defense de Madrid"
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						anti_tank = { x = 0 y = 1 }
+					}
+				}
+				41 = { # Madrid
+					create_unit = { division = "name = \"Defense de Madrid 1\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 2\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 3\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 4\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 5\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 6\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 7\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 8\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 9\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 10\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 11\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 12\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 13\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 14\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+					create_unit = { division = "name = \"Defense de Madrid 15\" division_template = \"Defense de Madrid\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = SPR prioritize_location = 3938 }
+				}
+			}
+		}
+	}
+}

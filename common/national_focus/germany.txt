@@ -13229,6 +13229,7 @@ focus_tree = {
 	focus = {
 		id = GER_alliance_with_portugal
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {
@@ -13315,6 +13316,7 @@ focus_tree = {
 	focus = {
 		id = GER_operation_isabella
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {
@@ -18208,6 +18210,7 @@ focus_tree = {
 	focus = {
 		id = GER_influence_the_middle_east
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {
@@ -18722,6 +18725,7 @@ focus_tree = {
 	focus = {
 		id = GER_reclaim_former_african_colonies
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {
@@ -19370,6 +19374,7 @@ focus_tree = {
 	focus = {
 		id = GER_mittelafrika
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {
@@ -20930,6 +20935,7 @@ focus_tree = {
 	focus = {
 		id = GER_create_asian_reichskommissariat
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {
@@ -20995,6 +21001,7 @@ focus_tree = {
 	focus = {
 		id = GER_south_east_asian_natural_wealth
 		allow_branch = {
+			has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED }	# HoF : branche non historique, cachee en partie historique (sinon elle se superpose au reste de l arbre)
 			# HoF : cachee avec sa branche (GER_remilitarize_the_rhineland), sinon elle reste affichee et se melange au reste de l arbre
 			AND = {
 				if = {

@@ -11,6 +11,7 @@ on_actions = {
 					NOT = { has_global_flag = HOF_BRA_annexions_faites }
 					date > 1942.6.30
 					HOF_partie_histo_classique = yes
+					HOF_BRA_cibles_sans_joueur = yes	# HoF : aucune annexion si un joueur est au Paraguay, en Bolivie ou en Uruguay
 					is_ai = yes
 					has_capitulated = no
 				}

@@ -73,3 +73,31 @@ news_event = {
 		}
 	}
 }
+
+# 7 jours apres la capitulation de la France (HOF_FRA_de_gaulle_on_actions.txt, partie historique)
+# "En avant !" : fait la decision "Continuer le combat" (FRA_continue_the_fight) si elle n'a pas ete prise
+country_event = {
+	id = hof_fra_demission.4
+	title = hof_fra_demission.4.t
+	desc = hof_fra_demission.4.d
+	picture = GFX_report_event_hof_fra_de_gaulle
+
+	is_triggered_only = yes
+
+	option = {
+		name = hof_fra_demission.4.a
+		ai_chance = { base = 1 }
+		if = {
+			limit = {
+				NOT = { has_country_flag = HOF_FRA_combat_continue }
+				FFL = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			set_country_flag = HOF_FRA_combat_continue
+			annex_country = { target = FFL transfer_troops = yes }
+			news_event = { id = hof_fra_demission.3 days = 3 }
+		}
+	}
+}

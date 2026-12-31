@@ -8,6 +8,8 @@ MCBRA_cat_mil = {
 
 		visible = {
 			original_tag = BRA
+			HOF_partie_histo_classique = yes	# HoF : seulement en partie historique classique
+			HOF_BRA_cibles_sans_joueur = yes	# HoF : aucune annexion si un joueur est au Paraguay, en Bolivie ou en Uruguay
 			country_exists = PAR
 		}
 
@@ -42,6 +44,8 @@ MCBRA_cat_mil = {
 
 		visible = {
 			original_tag = BRA
+			HOF_partie_histo_classique = yes	# HoF : seulement en partie historique classique
+			HOF_BRA_cibles_sans_joueur = yes	# HoF : aucune annexion si un joueur est au Paraguay, en Bolivie ou en Uruguay
 			has_country_flag = MCBRA_mil_1_fait
 			country_exists = BOL
 		}
@@ -77,6 +81,8 @@ MCBRA_cat_mil = {
 
 		visible = {
 			original_tag = BRA
+			HOF_partie_histo_classique = yes	# HoF : seulement en partie historique classique
+			HOF_BRA_cibles_sans_joueur = yes	# HoF : aucune annexion si un joueur est au Paraguay, en Bolivie ou en Uruguay
 			has_country_flag = MCBRA_mil_2_fait
 			country_exists = URG
 		}
