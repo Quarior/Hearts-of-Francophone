@@ -1,0 +1,111 @@
+# Hearts of Francophone : en partie historique classique, l'IA japonaise ne cherche pas a justifier
+# de buts de guerre ni a conquerir l'Allemagne et ses allies (par ex. apres la prise des colonies britanniques).
+# (le focus JAP_strike_the_southern_road ne leur donne plus de buts de guerre non plus : japan.txt)
+
+HOF_JAP_pas_contre_axe_GER = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = GER
+		GER = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "GER" value = -1000 }
+	ai_strategy = { type = antagonize id = "GER" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_ITA = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = ITA
+		ITA = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "ITA" value = -1000 }
+	ai_strategy = { type = antagonize id = "ITA" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_HUN = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = HUN
+		HUN = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "HUN" value = -1000 }
+	ai_strategy = { type = antagonize id = "HUN" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_ROM = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = ROM
+		ROM = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "ROM" value = -1000 }
+	ai_strategy = { type = antagonize id = "ROM" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_BUL = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = BUL
+		BUL = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "BUL" value = -1000 }
+	ai_strategy = { type = antagonize id = "BUL" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_SPR = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = SPR
+		SPR = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "SPR" value = -1000 }
+	ai_strategy = { type = antagonize id = "SPR" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_FIN = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = FIN
+		FIN = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "FIN" value = -1000 }
+	ai_strategy = { type = antagonize id = "FIN" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_YUG = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = YUG
+		YUG = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "YUG" value = -1000 }
+	ai_strategy = { type = antagonize id = "YUG" value = -500 }
+}
+
+HOF_JAP_pas_contre_axe_VIC = {
+	allowed = { original_tag = JAP }
+	enable = {
+		HOF_partie_histo_classique = yes
+		country_exists = VIC
+		VIC = { HOF_JAP_cible_axe_histo = yes }
+	}
+	abort_when_not_enabled = yes
+	ai_strategy = { type = conquer id = "VIC" value = -1000 }
+	ai_strategy = { type = antagonize id = "VIC" value = -500 }
+}

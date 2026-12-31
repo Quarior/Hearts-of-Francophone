@@ -1,0 +1,40 @@
+# Hearts of Francophone : decision "Continuer le combat" (France capitulee, partie historique)
+# Deplacee depuis _generic_decisions.txt (political_actions) dans sa propre categorie, affichee tout en haut.
+# Voir aussi l'event hof_fra_demission.4 "De Gaulle continue la lutte !" (7 jours apres la capitulation).
+HOF_FRA_france_libre_category = {
+	FRA_continue_the_fight = {
+		name = HOF_dec_FRA_continue_the_fight # HoF : nom traduit (localisation)
+		icon = GFX_decision_jap_conquer_china
+		cost = 0
+		priority = 1000 # HoF : tout en haut
+		available = {
+			FFL = {
+				exists = yes
+				NOT = {
+					has_war_with = ROOT
+				}
+			}
+			has_capitulated = yes
+		}
+		ai_will_do = {
+			base = 2
+		}
+		visible = {
+			tag = FRA
+			has_capitulated = yes # HoF : seulement si la France a capitule
+			NOT = { has_country_flag = HOF_FRA_combat_continue } # HoF : deja fait par l'event "De Gaulle continue la lutte !"
+			NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED } } # HoF : pas en Battle Royale
+			NOT = { has_game_rule = { rule = hearts_of_mod_game_mode_draw option = ENABLED } } # HoF : pas en Tirage
+			NOT = { has_game_rule = { rule = RULE_ALLOW_AHISTORICAL option = AHISTORICAL_ENABLED } } # HoF : pas en partie non-historique
+		}
+		allowed = {
+			original_tag = FRA
+		}
+		fire_only_once = yes
+		complete_effect = {
+			set_country_flag = HOF_FRA_combat_continue
+		annex_country = { target = FFL transfer_troops = yes }
+			news_event = { id = hof_fra_demission.3 days = 3 } # HoF : "Le combat continue pour la France !"
+		}
+	}
+}

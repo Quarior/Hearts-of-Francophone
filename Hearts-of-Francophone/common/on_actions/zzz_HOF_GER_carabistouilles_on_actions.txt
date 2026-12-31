@@ -1,0 +1,970 @@
+# Hearts of Francophone : "Les Carabistouilles du Fuhrer" (IA amelioree allemande, partie historique classique)
+# A partir du 6 juillet 1940, si la France n'a toujours pas capitule et que l'Allemagne (IA) est en guerre contre elle :
+# tous les 15 jours, un plan tire au hasard parmi ceux pas encore sortis ; quand les 12 sont sortis et que la France tient, nouveau tour.
+# 3 tours au maximum (36 plans) : ensuite l'IA laisse tomber.
+# Si la France capitule, tout s'arrete (plus de nouveau plan, largages en cours stoppes).
+#  A guerre a la Suisse / B 8 largages en France (1 par jour, Paris obligatoire) / C para espagnol Perpignan + port
+#  D para espagnol province 743 + port / E 500 bombardiers "Fuhrer de l'air" / F 1000 chasseurs + 500 AAR
+#  G 10 div. de chars veterans GER + ITA / H 15 div. de montagne GER + ITA / I 20 div. d'infanterie GER + ITA
+#  J canons sur rails (5 GER, 3 ITA) / K assaut permanent contre la France pendant 120 jours (common/ai_strategy/HOF_GER_carabistouilles.txt)
+#  L 8 largages en Angleterre (1 par jour, Londres obligatoire)
+# Un plan indisponible pour l'instant (Suisse deja en guerre, Espagne pas en guerre, pas en guerre contre l'Angleterre) reste pour plus tard.
+# Les dons a l'Italie : seulement si l'Italie est une IA avec l'IA amelioree italienne.
+# Modeles de divisions : common/scripted_effects/HOF_carabistouilles_effects.txt 
+# on_daily tourne pour chaque pays : tout le script ne s'execute que dans celui de l'Allemagne (tag = GER).
+on_actions = {
+	on_daily = {
+		effect = {
+			# Fin de la phase si la France capitule
+			if = {
+				limit = {
+					has_global_flag = HOF_carab_debut
+					NOT = { has_global_flag = HOF_carab_fin }
+					OR = {
+						NOT = { country_exists = FRA }
+						FRA = { has_capitulated = yes }
+					}
+				}
+				set_global_flag = HOF_carab_fin
+				clr_global_flag = HOF_carab_B_actif
+				clr_global_flag = HOF_carab_L_actif
+			}
+			if = {
+				limit = {
+					tag = GER
+					NOT = { has_global_flag = HOF_carab_fin }
+					date > 1940.7.5
+					HOF_partie_histo_classique = yes
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					country_exists = GER
+					country_exists = FRA
+					FRA = { has_capitulated = no }
+					GER = { is_ai = yes has_war_with = FRA }
+				}
+				if = { limit = { NOT = { has_global_flag = HOF_carab_debut } } set_global_flag = HOF_carab_debut }
+				# Nouveau plan tous les 15 jours
+				if = {
+					limit = {
+						OR = {
+							NOT = { has_global_flag = HOF_carab_attente }
+							has_global_flag = { flag = HOF_carab_attente days > 14 }
+						}
+					}
+					clr_global_flag = HOF_carab_attente
+					set_global_flag = HOF_carab_attente
+					# Les 12 plans sont tous sortis et la France tient toujours : on recommence un nouveau tour
+				# HoF : 3 tours au maximum, ensuite l'IA laisse tomber (pour ne pas abuser)
+					if = {
+						limit = {
+							has_global_flag = HOF_carab_plan_A_fait
+							has_global_flag = HOF_carab_plan_B_fait
+							has_global_flag = HOF_carab_plan_C_fait
+							has_global_flag = HOF_carab_plan_D_fait
+							has_global_flag = HOF_carab_plan_E_fait
+							has_global_flag = HOF_carab_plan_F_fait
+							has_global_flag = HOF_carab_plan_G_fait
+							has_global_flag = HOF_carab_plan_H_fait
+							has_global_flag = HOF_carab_plan_I_fait
+							has_global_flag = HOF_carab_plan_J_fait
+							has_global_flag = HOF_carab_plan_K_fait
+							has_global_flag = HOF_carab_plan_L_fait
+						}
+						add_to_variable = { var = global.HOF_carab_tours value = 1 }
+						if = {
+							limit = { check_variable = { var = global.HOF_carab_tours value = 2 compare = greater_than } }
+							# 3e tour termine : fin des carabistouilles (plus aucun plan, les 12 restent marques comme faits)
+							set_global_flag = HOF_carab_fin
+							clr_global_flag = HOF_carab_B_actif
+							clr_global_flag = HOF_carab_L_actif
+						}
+						else = {
+							clr_global_flag = HOF_carab_plan_A_fait
+							clr_global_flag = HOF_carab_plan_B_fait
+							clr_global_flag = HOF_carab_plan_C_fait
+							clr_global_flag = HOF_carab_plan_D_fait
+							clr_global_flag = HOF_carab_plan_E_fait
+							clr_global_flag = HOF_carab_plan_F_fait
+							clr_global_flag = HOF_carab_plan_G_fait
+							clr_global_flag = HOF_carab_plan_H_fait
+							clr_global_flag = HOF_carab_plan_I_fait
+							clr_global_flag = HOF_carab_plan_J_fait
+							clr_global_flag = HOF_carab_plan_K_fait
+							clr_global_flag = HOF_carab_plan_L_fait
+						}
+					}
+					random_list = {
+					# Plan A : Suisse
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_A_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								country_exists = SWI
+							SWI = { exists = yes NOT = { has_war_with = GER } NOT = { is_in_faction_with = GER } is_subject = no }
+							}
+						}
+						set_global_flag = HOF_carab_plan_A_fait
+						GER = { declare_war_on = { target = SWI type = annex_everything } }
+					}
+					# Plan B : Parachutages France
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_B_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_B_fait
+						GER = { HOF_carab_modele_para = yes }
+						set_variable = { global.HOF_paraB_jour = 0 }
+						set_global_flag = HOF_carab_B_actif
+						clr_global_flag = HOF_para_PARIS_fait
+						clr_global_flag = HOF_para_MANTES_fait
+						clr_global_flag = HOF_para_DIEPPE_fait
+						clr_global_flag = HOF_para_ORLEANS_fait
+						clr_global_flag = HOF_para_LYON_fait
+						clr_global_flag = HOF_para_HAVRE_fait
+						clr_global_flag = HOF_para_MARSEILLE_fait
+						clr_global_flag = HOF_para_TOURS_fait
+						clr_global_flag = HOF_para_MANS_fait
+						clr_global_flag = HOF_para_CHERBOURG_fait
+					}
+					# Plan C : Parachutage espagnol Perpignan
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_C_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								OR = {
+								AND = { country_exists = SPR SPR = { has_war_with = FRA } }
+								AND = { country_exists = SPA SPA = { has_war_with = FRA } }
+							}
+							}
+						}
+						set_global_flag = HOF_carab_plan_C_fait
+												if = {
+							limit = { country_exists = SPR SPR = { has_war_with = FRA } }
+							SPR = {
+								HOF_carab_modele_para = yes
+								31 = {
+									create_unit = {
+										division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = SPR
+										prioritize_location = 9853
+										allow_spawning_on_enemy_provs = yes
+										country_score = {
+											base = 1
+											modifier = { tag = FRA add = 100 }
+										}
+										count = 1
+									}
+								}
+							}
+						}
+						else_if = {
+							limit = { country_exists = SPA SPA = { has_war_with = FRA } }
+							SPA = {
+								HOF_carab_modele_para = yes
+								31 = {
+									create_unit = {
+										division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = SPA
+										prioritize_location = 9853
+										allow_spawning_on_enemy_provs = yes
+										country_score = {
+											base = 1
+											modifier = { tag = FRA add = 100 }
+										}
+										count = 1
+									}
+								}
+							}
+						}
+						set_global_flag = HOF_SPR_port_PERP_actif
+					}
+					# Plan D : Parachutage espagnol province 743
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_D_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								OR = {
+								AND = { country_exists = SPR SPR = { has_war_with = FRA } }
+								AND = { country_exists = SPA SPA = { has_war_with = FRA } }
+							}
+							}
+						}
+						set_global_flag = HOF_carab_plan_D_fait
+												if = {
+							limit = { country_exists = SPR SPR = { has_war_with = FRA } }
+							SPR = {
+								HOF_carab_modele_para = yes
+								806 = {
+									create_unit = {
+										division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = SPR
+										prioritize_location = 743
+										allow_spawning_on_enemy_provs = yes
+										country_score = {
+											base = 1
+											modifier = { tag = FRA add = 100 }
+										}
+										count = 1
+									}
+								}
+							}
+						}
+						else_if = {
+							limit = { country_exists = SPA SPA = { has_war_with = FRA } }
+							SPA = {
+								HOF_carab_modele_para = yes
+								806 = {
+									create_unit = {
+										division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = SPA
+										prioritize_location = 743
+										allow_spawning_on_enemy_provs = yes
+										country_score = {
+											base = 1
+											modifier = { tag = FRA add = 100 }
+										}
+										count = 1
+									}
+								}
+							}
+						}
+						set_global_flag = HOF_SPR_port_P743_actif
+					}
+					# Plan E : Bombardiers Fuhrer de l'air
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_E_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_E_fait
+						GER = {
+							HOF_carab_bombardier = yes
+							add_equipment_to_stockpile = { type = medium_plane_airframe_1 amount = 500 producer = GER variant_name = "Fuhrer de l'air" }
+						}
+					}
+					# Plan F : Renfort aerien
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_F_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_F_fait
+						if = {
+							limit = { has_dlc = "By Blood Alone" }
+							GER = {
+								add_equipment_to_stockpile = { type = small_plane_airframe_2 amount = 1000 producer = GER variant_name = "Bf 109 E" }
+								add_equipment_to_stockpile = { type = small_plane_cas_airframe_2 amount = 500 producer = GER variant_name = "Ju 87 D" }
+							}
+						}
+						else = {
+							GER = {
+								add_equipment_to_stockpile = { type = fighter_equipment_2 amount = 1000 producer = GER }
+								add_equipment_to_stockpile = { type = CAS_equipment_2 amount = 500 producer = GER }
+							}
+						}
+					}
+					# Plan G : Chars
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_G_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_G_fait
+						GER = {
+							HOF_carab_modele_chars = yes
+							42 = {
+								create_unit = {
+										division = "division_template = \"Chars Carabistouilles\" start_experience_factor = 0.8 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = GER
+										prioritize_location = 11531
+										count = 10
+									}
+							}
+						}
+						if = {
+							limit = {
+								country_exists = ITA
+								ITA = { is_ai = yes }
+								has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+							}
+							ITA = {
+								HOF_carab_modele_chars = yes
+								158 = {
+									create_unit = {
+										division = "division_template = \"Chars Carabistouilles\" start_experience_factor = 0.8 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = ITA
+										prioritize_location = 6780
+										count = 10
+									}
+								}
+							}
+						}
+					}
+					# Plan H : Montagnards
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_H_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_H_fait
+						GER = {
+							HOF_carab_modele_montagne = yes
+							42 = {
+								create_unit = {
+										division = "division_template = \"Montagnards Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = GER
+										prioritize_location = 11531
+										count = 15
+									}
+							}
+						}
+						if = {
+							limit = {
+								country_exists = ITA
+								ITA = { is_ai = yes }
+								has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+							}
+							ITA = {
+								HOF_carab_modele_montagne = yes
+								158 = {
+									create_unit = {
+										division = "division_template = \"Montagnards Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = ITA
+										prioritize_location = 6780
+										count = 15
+									}
+								}
+							}
+						}
+					}
+					# Plan I : Infanterie
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_I_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_I_fait
+						GER = {
+							HOF_carab_modele_infanterie = yes
+							42 = {
+								create_unit = {
+										division = "division_template = \"Infanterie Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = GER
+										prioritize_location = 11531
+										count = 20
+									}
+							}
+						}
+						if = {
+							limit = {
+								country_exists = ITA
+								ITA = { is_ai = yes }
+								has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+							}
+							ITA = {
+								HOF_carab_modele_infanterie = yes
+								158 = {
+									create_unit = {
+										division = "division_template = \"Infanterie Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+										owner = ITA
+										prioritize_location = 6780
+										count = 20
+									}
+								}
+							}
+						}
+					}
+					# Plan J : Canons sur rails
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_J_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_J_fait
+						create_railway_gun = { equipment = railway_gun_equipment_1 location = 11531 }
+create_railway_gun = { equipment = railway_gun_equipment_1 location = 11531 }
+create_railway_gun = { equipment = railway_gun_equipment_1 location = 11531 }
+create_railway_gun = { equipment = railway_gun_equipment_1 location = 11531 }
+create_railway_gun = { equipment = railway_gun_equipment_1 location = 11531 }
+						if = {
+							limit = {
+								country_exists = ITA
+								ITA = { is_ai = yes }
+								has_game_rule = { rule = hearts_of_mod_better_ai_ita option = ENABLED }
+							}
+							ITA = {
+								create_railway_gun = { equipment = railway_gun_equipment_1 location = 6780 }
+								create_railway_gun = { equipment = railway_gun_equipment_1 location = 6780 }
+								create_railway_gun = { equipment = railway_gun_equipment_1 location = 6780 }
+							}
+						}
+					}
+					# Plan K : Assaut permanent 120 jours
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_K_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								always = yes
+							}
+						}
+						set_global_flag = HOF_carab_plan_K_fait
+						GER = { set_country_flag = { flag = HOF_GER_carab_assaut value = 1 days = 120 } }
+					}
+					# Plan L : Parachutages Angleterre
+					10 = {
+						modifier = { factor = 0 has_global_flag = HOF_carab_plan_L_fait }
+						modifier = {
+							factor = 0
+							NOT = {
+								GER = { has_war_with = ENG }
+							ENG = { has_capitulated = no }
+							}
+						}
+						set_global_flag = HOF_carab_plan_L_fait
+						GER = { HOF_carab_modele_para = yes }
+						set_variable = { global.HOF_paraL_jour = 0 }
+						set_global_flag = HOF_carab_L_actif
+						clr_global_flag = HOF_para_LONDRES_fait
+						clr_global_flag = HOF_para_DOUVRES_fait
+						clr_global_flag = HOF_para_P13070_fait
+						clr_global_flag = HOF_para_IPSWICH_fait
+						clr_global_flag = HOF_para_PORTSMOUTH_fait
+						clr_global_flag = HOF_para_P11446_fait
+						clr_global_flag = HOF_para_BRISTOL_fait
+						clr_global_flag = HOF_para_NORWICH_fait
+						clr_global_flag = HOF_para_BIRMINGHAM_fait
+					}
+					}
+				}
+			# ---- Plan B : un largage par jour pendant 8 jours (PARIS obligatoire) ----
+			if = {
+				limit = { has_global_flag = HOF_carab_B_actif }
+				if = {
+					limit = {
+						check_variable = { global.HOF_paraB_jour > 6 }
+						NOT = { has_global_flag = HOF_para_PARIS_fait }
+					}
+					set_global_flag = HOF_para_PARIS_fait
+							16 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 11506
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+				}
+				else = {
+					random_list = {
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_PARIS_fait }
+							set_global_flag = HOF_para_PARIS_fait
+							16 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 11506
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_MANTES_fait }
+							set_global_flag = HOF_para_MANTES_fait
+							16 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 9523
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_DIEPPE_fait }
+							set_global_flag = HOF_para_DIEPPE_fait
+							15 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 485
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_ORLEANS_fait }
+							set_global_flag = HOF_para_ORLEANS_fait
+							24 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 512
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_LYON_fait }
+							set_global_flag = HOF_para_LYON_fait
+							20 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 6613
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_HAVRE_fait }
+							set_global_flag = HOF_para_HAVRE_fait
+							15 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 9434
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_MARSEILLE_fait }
+							set_global_flag = HOF_para_MARSEILLE_fait
+							21 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 11834
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_TOURS_fait }
+							set_global_flag = HOF_para_TOURS_fait
+							24 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 3671
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_MANS_fait }
+							set_global_flag = HOF_para_MANS_fait
+							30 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 3509
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_CHERBOURG_fait }
+							set_global_flag = HOF_para_CHERBOURG_fait
+							15 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 6449
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = FRA add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+					}
+				}
+				add_to_variable = { global.HOF_paraB_jour = 1 }
+				if = {
+					limit = { check_variable = { global.HOF_paraB_jour > 7 } }
+					clr_global_flag = HOF_carab_B_actif
+				}
+			}
+
+			# ---- Plan L : un largage par jour pendant 8 jours (LONDRES obligatoire) ----
+			if = {
+				limit = { has_global_flag = HOF_carab_L_actif }
+				if = {
+					limit = {
+						check_variable = { global.HOF_paraL_jour > 6 }
+						NOT = { has_global_flag = HOF_para_LONDRES_fait }
+					}
+					set_global_flag = HOF_para_LONDRES_fait
+							126 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 6103
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+				}
+				else = {
+					random_list = {
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_LONDRES_fait }
+							set_global_flag = HOF_para_LONDRES_fait
+							126 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 6103
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_DOUVRES_fait }
+							set_global_flag = HOF_para_DOUVRES_fait
+							127 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 3501
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_P13070_fait }
+							set_global_flag = HOF_para_P13070_fait
+							127 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 13070
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_IPSWICH_fait }
+							set_global_flag = HOF_para_IPSWICH_fait
+							125 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 271
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_PORTSMOUTH_fait }
+							set_global_flag = HOF_para_PORTSMOUTH_fait
+							127 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 9458
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_P11446_fait }
+							set_global_flag = HOF_para_P11446_fait
+							127 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 11446
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_BRISTOL_fait }
+							set_global_flag = HOF_para_BRISTOL_fait
+							338 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 3369
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_NORWICH_fait }
+							set_global_flag = HOF_para_NORWICH_fait
+							125 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 322
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+						10 = {
+							modifier = { factor = 0 has_global_flag = HOF_para_BIRMINGHAM_fait }
+							set_global_flag = HOF_para_BIRMINGHAM_fait
+							128 = {
+								create_unit = {
+									division = "division_template = \"Parachutistes Carabistouilles\" start_experience_factor = 0.3 start_equipment_factor = 1 start_manpower_factor = 1"
+									owner = GER
+									prioritize_location = 9297
+									allow_spawning_on_enemy_provs = yes
+									country_score = {
+										base = 1
+										modifier = { tag = ENG add = 100 }
+									}
+									count = 1
+								}
+							}
+						}
+					}
+				}
+				add_to_variable = { global.HOF_paraL_jour = 1 }
+				if = {
+					limit = { check_variable = { global.HOF_paraL_jour > 7 } }
+					clr_global_flag = HOF_carab_L_actif
+				}
+			}
+
+			}
+			# ---- Port espagnol Perpignan (province 9853, etat 31) : niveau +1 tous les 7 jours tenus, jusqu'au niveau 6 ----
+			if = {
+				limit = {
+					tag = GER
+					has_global_flag = HOF_SPR_port_PERP_actif
+					NOT = { has_global_flag = HOF_SPR_port_PERP_max }
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = { country_exists = SPR SPR = { controls_province = 9853 } }
+							AND = { country_exists = SPA SPA = { controls_province = 9853 } }
+						}
+					}
+					if = { limit = { NOT = { has_global_flag = HOF_SPR_tient_PERP } } set_global_flag = HOF_SPR_tient_PERP }
+					if = {
+						limit = { has_global_flag = { flag = HOF_SPR_tient_PERP days > 6 } }
+						clr_global_flag = HOF_SPR_tient_PERP
+						set_global_flag = HOF_SPR_tient_PERP
+						add_to_variable = { global.HOF_SPR_port_PERP = 1 }
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP = 1 } }
+							31 = { set_building_level = { type = naval_base level = 1 province = 9853 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP = 2 } }
+							31 = { set_building_level = { type = naval_base level = 2 province = 9853 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP = 3 } }
+							31 = { set_building_level = { type = naval_base level = 3 province = 9853 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP = 4 } }
+							31 = { set_building_level = { type = naval_base level = 4 province = 9853 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP = 5 } }
+							31 = { set_building_level = { type = naval_base level = 5 province = 9853 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP = 6 } }
+							31 = { set_building_level = { type = naval_base level = 6 province = 9853 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_PERP > 5 } }
+							set_global_flag = HOF_SPR_port_PERP_max
+						}
+					}
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_SPR_tient_PERP }
+					clr_global_flag = HOF_SPR_tient_PERP
+				}
+			}
+
+			# ---- Port espagnol province 743 (province 743, etat 806) : niveau +1 tous les 7 jours tenus, jusqu'au niveau 6 ----
+			if = {
+				limit = {
+					tag = GER
+					has_global_flag = HOF_SPR_port_P743_actif
+					NOT = { has_global_flag = HOF_SPR_port_P743_max }
+				}
+				if = {
+					limit = {
+						OR = {
+							AND = { country_exists = SPR SPR = { controls_province = 743 } }
+							AND = { country_exists = SPA SPA = { controls_province = 743 } }
+						}
+					}
+					if = { limit = { NOT = { has_global_flag = HOF_SPR_tient_P743 } } set_global_flag = HOF_SPR_tient_P743 }
+					if = {
+						limit = { has_global_flag = { flag = HOF_SPR_tient_P743 days > 6 } }
+						clr_global_flag = HOF_SPR_tient_P743
+						set_global_flag = HOF_SPR_tient_P743
+						add_to_variable = { global.HOF_SPR_port_P743 = 1 }
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 = 1 } }
+							806 = { set_building_level = { type = naval_base level = 1 province = 743 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 = 2 } }
+							806 = { set_building_level = { type = naval_base level = 2 province = 743 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 = 3 } }
+							806 = { set_building_level = { type = naval_base level = 3 province = 743 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 = 4 } }
+							806 = { set_building_level = { type = naval_base level = 4 province = 743 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 = 5 } }
+							806 = { set_building_level = { type = naval_base level = 5 province = 743 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 = 6 } }
+							806 = { set_building_level = { type = naval_base level = 6 province = 743 instant_build = yes } }
+						}
+						if = {
+							limit = { check_variable = { global.HOF_SPR_port_P743 > 5 } }
+							set_global_flag = HOF_SPR_port_P743_max
+						}
+					}
+				}
+				else_if = {
+					limit = { has_global_flag = HOF_SPR_tient_P743 }
+					clr_global_flag = HOF_SPR_tient_P743
+				}
+			}
+
+		}
+	}
+}
