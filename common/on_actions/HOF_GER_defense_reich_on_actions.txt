@@ -1,0 +1,125 @@
+# Hearts of Francophone : IA amelioree de l'Allemagne (partie historique classique)
+# Entre le 1er janvier 1939 et le 1er octobre 1940 inclus, si Francfort (6488), Dortmund (495) ou Nuremberg (11544) tombe :
+# une seule fois, a Berlin (province 6521, etat 64) :
+#  - 20 divisions d'infanterie "Defense du Reich" de largeur 20 (7 infanterie + 2 artillerie)
+#  - 8 divisions "Chars lourds 1940 A" (meme modele que HOF_GER_panzer_on_actions.txt, DLC No Step Back)
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GER # on_daily tourne pour chaque pays : seulement dans l'Allemagne
+					NOT = { has_global_flag = HOF_GER_defense_reich_faite }
+					date > 1938.12.31
+					date < 1940.10.2
+					has_game_rule = { rule = hearts_of_mod_better_ai_ger option = ENABLED }
+					HOF_partie_histo_classique = yes
+					is_ai = yes
+					has_capitulated = no
+					64 = { is_controlled_by = GER } # Berlin encore tenue
+					OR = {
+						NOT = { controls_province = 6488 } # Francfort
+						NOT = { controls_province = 495 } # Dortmund
+						NOT = { controls_province = 11544 } # Nuremberg
+					}
+				}
+				set_global_flag = HOF_GER_defense_reich_faite
+				division_template = {
+					name = "Defense du Reich"
+					is_locked = yes # l'IA ne peut ni modifier ni supprimer ce modele
+					regiments = {
+						infantry = { x = 0 y = 0 }
+						infantry = { x = 0 y = 1 }
+						infantry = { x = 0 y = 2 }
+						infantry = { x = 0 y = 3 }
+						infantry = { x = 1 y = 0 }
+						infantry = { x = 1 y = 1 }
+						infantry = { x = 1 y = 2 }
+						artillery_brigade = { x = 2 y = 0 }
+						artillery_brigade = { x = 2 y = 1 }
+					}
+					support = {
+						engineer = { x = 0 y = 0 }
+						anti_tank = { x = 0 y = 1 }
+					}
+				}
+				# Chars : meme modele que les renforts blindes de l'IA amelioree (cree s'il n'existe pas encore)
+				if = {
+					limit = { has_dlc = "No Step Back" }
+					if = {
+						limit = { NOT = { has_template = "Chars lourds 1940 A" } }
+						set_technology = {
+							motorised_infantry = 1 mechanised_infantry = 1
+							tech_recon = 1 tech_field_hospital = 1 sp_armored_signal_tech = 1
+							popup = no
+						}
+						division_template = {
+							name = "Chars lourds 1940 A"
+							is_locked = yes
+							regiments = {
+								mechanized = { x = 0 y = 0 }
+								mechanized = { x = 0 y = 1 }
+								mechanized = { x = 0 y = 2 }
+								mechanized = { x = 0 y = 3 }
+								mechanized = { x = 0 y = 4 }
+								mechanized = { x = 1 y = 0 }
+								mechanized = { x = 1 y = 1 }
+								mechanized = { x = 1 y = 2 }
+								medium_armor = { x = 2 y = 0 }
+								medium_armor = { x = 2 y = 1 }
+								medium_armor = { x = 2 y = 2 }
+								heavy_armor = { x = 2 y = 3 }
+								heavy_armor = { x = 2 y = 4 }
+								heavy_armor = { x = 3 y = 0 }
+								heavy_armor = { x = 3 y = 1 }
+								heavy_armor = { x = 3 y = 2 }
+								heavy_armor = { x = 4 y = 0 }
+								heavy_armor = { x = 4 y = 1 }
+								heavy_armor = { x = 4 y = 2 }
+							}
+							support = {
+								field_hospital = { x = 0 y = 0 }
+								light_tank_recon = { x = 0 y = 1 }
+								engineer = { x = 0 y = 2 }
+								armored_signal = { x = 0 y = 3 }
+								anti_air = { x = 0 y = 4 }
+							}
+						}
+					}
+					64 = { # Berlin
+						create_unit = { division = "name = \"1. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"2. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"3. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"4. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"5. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"6. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"7. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+						create_unit = { division = "name = \"8. Panzer-Division Reich\" division_template = \"Chars lourds 1940 A\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					}
+				}
+				64 = { # Berlin
+					create_unit = { division = "name = \"1. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"2. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"3. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"4. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"5. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"6. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"7. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"8. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"9. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"10. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"11. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"12. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"13. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"14. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"15. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"16. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"17. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"18. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"19. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+					create_unit = { division = "name = \"20. Infanterie-Division Reich\" division_template = \"Defense du Reich\" start_experience_factor = 0.3 start_equipment_factor = 1.0" owner = GER prioritize_location = 6521 }
+				}
+			}
+		}
+	}
+}

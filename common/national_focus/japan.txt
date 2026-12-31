@@ -15592,6 +15592,7 @@ focus_tree = {
 			else = {
 				IF = {
 					limit = {
+						NOT = { PHI = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						PHI = {
 							exists = yes
 							NOT = {
@@ -15614,6 +15615,7 @@ focus_tree = {
 
 				IF = {
 					limit = {
+						NOT = { INS = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						country_exists = INS
 						NOT = {
 							has_wargoal_against = INS
@@ -15658,10 +15660,13 @@ focus_tree = {
 								}
 
 								ROOT = {
-									create_wargoal = {
-										target = PREV.controller
-										type = annex_everything
-										expire = 0
+									if = {
+										limit = { PREV = { CONTROLLER = { NOT = { HOF_JAP_cible_axe_histo = yes } } } }	# HoF : jamais contre l'Axe en partie historique
+										create_wargoal = {
+											target = PREV.controller
+											type = annex_everything
+											expire = 0
+										}
 									}
 								}
 							}
@@ -15694,17 +15699,20 @@ focus_tree = {
 					}
 					335 = {
 						OWNER = {
-							ROOT = {
-								create_wargoal = {
-									target = PREV
-									type = take_state_focus
-									expire = 0
-									generator = { 335 334 672 673 668 667 669 738 }
-								}
-								add_ai_strategy = {
-									type = conquer
-									id = PREV
-									value = 200
+							if = {
+								limit = { NOT = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
+								ROOT = {
+									create_wargoal = {
+										target = PREV
+										type = take_state_focus
+										expire = 0
+										generator = { 335 334 672 673 668 667 669 738 }
+									}
+									add_ai_strategy = {
+										type = conquer
+										id = PREV
+										value = 200
+									}
 								}
 							}
 						}
@@ -15712,6 +15720,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { MAL = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						NOT = { has_wargoal_against = MAL }
 						NOT = { has_war_with = MAL }
 						country_exists = MAL
@@ -15740,17 +15749,20 @@ focus_tree = {
 					}
 					336 = {
 						OWNER = {
-							ROOT = {
-								create_wargoal = {
-									target = PREV
-									type = take_state_focus
-									expire = 0
-									generator = { 336 }
-								}
-								add_ai_strategy = {
-									type = conquer
-									id = PREV
-									value = 200
+							if = {
+								limit = { NOT = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
+								ROOT = {
+									create_wargoal = {
+										target = PREV
+										type = take_state_focus
+										expire = 0
+										generator = { 336 }
+									}
+									add_ai_strategy = {
+										type = conquer
+										id = PREV
+										value = 200
+									}
 								}
 							}
 						}
@@ -15758,6 +15770,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { FRA = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						OR = {
 							671 = {
 								is_controlled_by = FRA
@@ -15785,6 +15798,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { WPG = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						NOT = { has_wargoal_against = WPG }
 						NOT = { has_war_with = WPG }
 						country_exists = WPG
@@ -15802,6 +15816,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { SNG = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						NOT = { has_wargoal_against = SNG }
 						NOT = { has_war_with = SNG }
 						country_exists = SNG
@@ -15819,6 +15834,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { SAR = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						NOT = { has_wargoal_against = SAR }
 						NOT = { has_war_with = SAR }
 						country_exists = SAR
@@ -15836,6 +15852,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { SAB = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						NOT = { has_wargoal_against = SAB }
 						NOT = { has_war_with = SAB }
 						country_exists = SAB
@@ -15853,6 +15870,7 @@ focus_tree = {
 				}
 				IF = {
 					limit = {
+						NOT = { BRN = { HOF_JAP_cible_axe_histo = yes } }	# HoF : jamais contre l'Axe en partie historique
 						NOT = { has_wargoal_against = BRN }
 						NOT = { has_war_with = BRN }
 						country_exists = BRN

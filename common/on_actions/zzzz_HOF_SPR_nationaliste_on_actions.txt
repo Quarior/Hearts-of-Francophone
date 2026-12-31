@@ -1,0 +1,90 @@
+# Hearts of Francophone : en partie historique classique (depart 1936), l'Espagne est nationaliste des le 1er jour,
+# sans guerre civile, et reste dans l'Axe.
+# On reprend le reglage du depart 1939 du jeu (history/countries/SPR - Spain.txt, bloc 1939.1.1) :
+# les focus de guerre civile sont debloques ou valides pour que l'arbre nationaliste reste jouable.
+# Pas de malus de fin de guerre (pertes de manpower, "Se remettre de la guerre civile") : l'Espagne ne s'est pas battue.
+on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = {
+					country_exists = SPR
+					date < 1939.1.1
+				}
+				SPR = {
+					if = {
+						limit = { HOF_partie_histo_classique = yes }
+						# Guerre civile consideree comme terminee (a mettre en premier : les focus et evenements le verifient)
+						set_global_flag = spanish_civil_war
+						set_global_flag = scw_over
+						if = {
+							limit = { has_dlc = "La Resistance" }
+							remove_ideas = {
+								SPR_military_disloyalty
+								SPR_political_violence
+								SPR_national_strikes_3
+							}
+							set_country_flag = SPR_nationalist_spain_flag
+							set_cosmetic_tag = SPR_nationalist_spain
+							unlock_national_focus = SPA_a_great_spain
+							unlock_national_focus = SPA_hand_over_the_ceda_campaign_chest
+							unlock_national_focus = SPA_negotiate_carlist_support
+							unlock_national_focus = SPA_the_army_of_africa
+							unlock_national_focus = SPA_secure_the_northern_garrisons
+							complete_national_focus = SPA_con_paquito
+							unlock_national_focus = SPA_unify_the_nationalist_front
+							unlock_national_focus = SPA_save_the_alcazar
+							unlock_national_focus = SPA_martyrdom_for_primo_de_rivera
+							complete_national_focus = SPA_caudillo_of_spain
+							unlock_national_focus = SPA_consolidate_the_north
+							complete_national_focus = SPA_foment_a_carlist_split
+							unlock_national_focus = SPA_a_methodical_approach
+							unlock_national_focus = SPA_tackle_the_vulnerable_fronts
+							unlock_national_focus = SPA_portuguese_aid
+							complete_national_focus = SPA_extol_the_martyrs_of_the_war
+							complete_national_focus = SPA_banish_the_party_leaders
+							complete_national_focus = SPA_expand_conscription
+							complete_national_focus = SPA_safeguard_the_freedom_of_worship
+							complete_national_focus = SPA_fuse_the_parties
+							complete_national_focus = SPA_integrate_the_requetes
+							complete_national_focus = SPA_utilize_the_intellectuals
+							# Les generaux republicains quittent l'armee
+							every_unit_leader = {
+								limit = { NOT = { has_trait = trait_SPA_nationalist_sympathies } }
+								retire = yes
+							}
+							every_unit_leader = {
+								limit = { has_trait = trait_SPA_nationalist_sympathies }
+								remove_unit_leader_trait = trait_SPA_nationalist_sympathies
+							}
+							set_politics = {
+								ruling_party = neutrality
+								last_election = "1934.3.26"
+								election_frequency = 60
+								elections_allowed = no
+							}
+							set_popularities = {
+								democratic = 17
+								neutrality = 38
+								fascism = 45
+							}
+						}
+						else = {
+							set_politics = {
+								ruling_party = fascism
+								last_election = "1934.3.26"
+								election_frequency = 60
+								elections_allowed = no
+							}
+							set_popularities = {
+								democratic = 22
+								fascism = 76
+								communism = 2
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,13 @@
+# Hearts of Francophone : categorie "France Libre" (decision Continuer le combat), tout en haut des decisions francaises
+HOF_FRA_france_libre_category = {
+	icon = generic_political_actions
+	priority = 1000
+	allowed = {
+		original_tag = FRA
+	}
+	visible = {
+		tag = FRA
+		has_capitulated = yes
+		NOT = { has_country_flag = HOF_FRA_combat_continue }
+	}
+}

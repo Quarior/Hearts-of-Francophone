@@ -9,6 +9,7 @@ fascism_on_the_rise = {
 		}
 
 		visible = {
+			NOT = { AND = { original_tag = SPR HOF_partie_histo_classique = yes } }	# HoF : pas de guerre civile en Espagne en partie historique
 			NOT = { has_country_flag = preparation_for_fascist_civil_war }
 			OR = {
 				has_idea_with_trait = fascist_demagogue
@@ -341,6 +342,7 @@ fascism_on_the_rise = {
 		}
 
 		visible = {
+			NOT = { AND = { original_tag = SPR HOF_partie_histo_classique = yes } }	# HoF : pas de guerre civile en Espagne en partie historique
 			has_country_flag = preparation_for_fascist_civil_war
 			OR = {
 				has_idea_with_trait = fascist_demagogue
@@ -654,6 +656,7 @@ democratic_on_the_rise = {
 		}
 
 		visible = {
+			NOT = { AND = { original_tag = SPR HOF_partie_histo_classique = yes } }	# HoF : pas de guerre civile en Espagne en partie historique
 			NOT = { has_country_flag = preparation_for_democratic_civil_war }
 			OR = {
 				has_idea_with_trait = democratic_reformer
@@ -963,6 +966,7 @@ democratic_on_the_rise = {
 		}
 
 		visible = {
+			NOT = { AND = { original_tag = SPR HOF_partie_histo_classique = yes } }	# HoF : pas de guerre civile en Espagne en partie historique
 			has_country_flag = preparation_for_democratic_civil_war
 			OR = {
 				has_idea_with_trait = democratic_reformer
@@ -1234,6 +1238,7 @@ communism_on_the_rise = {
 		}
 
 		visible = {
+			NOT = { AND = { original_tag = SPR HOF_partie_histo_classique = yes } }	# HoF : pas de guerre civile en Espagne en partie historique
 			NOT = { has_country_flag = preparation_for_communism_civil_war }
 			OR = {
 				has_idea_with_trait = communist_revolutionary
@@ -1575,6 +1580,7 @@ communism_on_the_rise = {
 		}
 
 		visible = {
+			NOT = { AND = { original_tag = SPR HOF_partie_histo_classique = yes } }	# HoF : pas de guerre civile en Espagne en partie historique
 			has_country_flag = preparation_for_communist_civil_war
 			OR = {
 				has_idea_with_trait = communist_revolutionary

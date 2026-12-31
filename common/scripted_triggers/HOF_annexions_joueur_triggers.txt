@@ -1,0 +1,23 @@
+# Hearts of Francophone : annexions automatiques du Mexique et du Bresil
+# Si un joueur humain est sur l'un des pays que le Mexique / le Bresil doit annexer,
+# le Mexique / le Bresil ne fait plus AUCUNE annexion (pour laisser de l'espace au joueur).
+
+# Mexique : Guatemala, Honduras, Salvador, Nicaragua, Costa Rica
+HOF_MEX_cibles_sans_joueur = {
+	NOT = {
+		any_country = {
+			OR = { tag = GUA tag = HON tag = ELS tag = NIC tag = COS }
+			is_ai = no
+		}
+	}
+}
+
+# Bresil : Paraguay, Bolivie, Uruguay
+HOF_BRA_cibles_sans_joueur = {
+	NOT = {
+		any_country = {
+			OR = { tag = PAR tag = BOL tag = URG }
+			is_ai = no
+		}
+	}
+}

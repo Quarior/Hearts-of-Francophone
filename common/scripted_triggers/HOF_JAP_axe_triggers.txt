@@ -1,0 +1,19 @@
+# Hearts of Francophone : le Japon ne vise jamais l'Axe en partie historique classique
+# Vrai si le pays (scope) est l'Allemagne, un membre de sa faction, ou un sujet de l'un d'eux,
+# et seulement en partie historique classique.
+HOF_JAP_cible_axe_histo = {
+	HOF_partie_histo_classique = yes
+	OR = {
+		tag = GER
+		is_in_faction_with = GER
+		AND = {
+			is_subject = yes
+			OVERLORD = {
+				OR = {
+					tag = GER
+					is_in_faction_with = GER
+				}
+			}
+		}
+	}
+}

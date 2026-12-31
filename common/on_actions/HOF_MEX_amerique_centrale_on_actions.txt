@@ -11,6 +11,7 @@ on_actions = {
 					NOT = { has_global_flag = HOF_MEX_amerique_centrale_faite }
 					date > 1941.3.31
 					HOF_partie_histo_classique = yes
+					HOF_MEX_cibles_sans_joueur = yes	# HoF : aucune annexion si un joueur est sur un des pays vises
 					country_exists = MEX
 					MEX = { is_ai = yes }
 				}

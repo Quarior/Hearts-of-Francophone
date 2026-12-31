@@ -9,6 +9,8 @@ ideas = {
 					has_war = yes
 					# Fin pour tous le 1er juillet 1939
 					date > 1939.7.1
+					# HoF : jamais en Battle Royale (cumule avec les autres bonus, les divisions sortaient instantanement sans materiel ni hommes)
+					has_game_rule = { rule = hearts_of_mod_game_mode_battle_royale option = ENABLED }
 					AND = {
 						tag = SPR
 						any_country = {

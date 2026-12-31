@@ -7,4 +7,8 @@ spriteTypes = {
 		name = "GFX_news_event_hof_fra_combat_continue"
 		texturefile = "gfx/event_pictures/hof_fra_combat_continue.dds"
 	}
+	spriteType = {
+		name = "GFX_report_event_hof_fra_de_gaulle"
+		texturefile = "gfx/event_pictures/hof_fra_de_gaulle.dds"
+	}
 }

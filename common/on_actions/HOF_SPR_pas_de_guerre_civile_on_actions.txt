@@ -1,0 +1,29 @@
+# Hearts of Francophone : pas de guerre civile en Espagne en partie historique classique
+# Les decisions de guerre civile sont cachees pour l'Espagne (political_decisions.txt).
+# Filet de securite (coup d'Etat etranger, autre script...) : si un camp rebelle espagnol apparait
+# en guerre contre l'Espagne, l'Espagne d'origine le reprend aussitot (le gouvernement reste en place).
+on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = SPR
+					HOF_partie_histo_classique = yes
+					any_country = {
+						original_tag = SPR
+						NOT = { tag = SPR }
+						has_war_with = SPR
+					}
+				}
+				every_country = {
+					limit = {
+						original_tag = SPR
+						NOT = { tag = SPR }
+						has_war_with = SPR
+					}
+					SPR = { annex_country = { target = PREV transfer_troops = yes } }
+				}
+			}
+		}
+	}
+}
